@@ -1,0 +1,85 @@
+# Blog automático: escrever, revisar e publicar sem o Wellington no meio (30/11/2026)
+
+Decisão do Wellington em 30/11/2026: o blog publica sozinho, **com revisão do mesmo nível da que é feita na
+sessão**. Ritmo: **2 posts novos + 1 melhoria por semana até 28/02/2027**; a partir de 01/03/2027, **1 novo + 1
+melhoria**. "O Google pune porcaria, não blog bom": o que segura o padrão é este roteiro, não a pressa.
+
+Quem roda: uma sessão agendada (segunda e quinta). Segunda: 1 post novo + 1 melhoria. Quinta: 1 post novo
+(a partir de 01/03/2027 a quinta não faz nada).
+
+## 0. Antes de tudo
+
+1. Ler `site/CLAUDE.md`, `site/DOCS/QUALIDADE.md`, `site/DOCS/BLOG.md` (protocolo e índice) e `site/BRIEFING.md`.
+2. Branch nova a partir do `main`: `blog/auto-AAAA-MM-DD`. Nunca commitar no `main`.
+3. Regras que não mudam: sem travessão (en/em dash) em lugar nenhum; no texto do site nunca "robô"; nada de
+   preço de produto da Amazon; nada de promessa, urgência inventada ou número sem fonte; nenhum dado pessoal.
+
+## 1. Escolher o tema (post novo)
+
+1. Search Console pelo fluxo `[GSC] Consulta Search Console` (n8n da Virtus, `8TjMGJwoWDsZrj1d`, webhook
+   `gsc-consulta`, body `{acao:"resumo", site:"temdescontos.com.br", dias:90, top:50}`, header `x-gsc-chave`
+   com o valor do nó "Preparar"; **nunca escrever essa chave em arquivo, commit ou mensagem**).
+2. Candidatos, nesta ordem:
+   - busca em que o site já aparece (impressão) e que **nenhum** post é dono no índice de `BLOG.md`;
+   - data comercial das próximas 3 a 6 semanas que ainda não tem post (`calendario-de-promocoes...` lista e linka);
+   - dúvida recorrente de quem compra online (direito do consumidor, segurança, como usar cupom, frete, pagamento).
+3. `npm run check:indice -- --tema "palavra chave"`: se já existe dono, **não** criar outro post; vira melhoria do dono.
+4. Assunto com risco (saúde, dinheiro, lei) só com fonte oficial lida inteira. Sem fonte oficial, escolher outro tema.
+
+## 2. Escrever (agente A)
+
+Seguir `BLOG.md` §1 e §2 à risca:
+- pesquisa com **fonte aberta e lida na página oficial** (lei no Planalto, regra na central de ajuda da loja,
+  órgão público no gov.br). Número e prazo só com fonte e ano. O que não confirmar: "varia", ou fica de fora;
+- corpo em HTML no `src/data/blog.ts`: parágrafo de gancho na voz do autor e a resposta em `<strong>` antes do
+  primeiro `<h2>`; tabela com dado real quando houver; pelo menos 2 links internos; `servico` dono do assunto;
+- `resumoRapido` (2 a 4 tópicos), FAQ de 3 a 5, `fontes` com link, `tags`, `metaTitle` (até 60) e
+  `metaDescription` (140 a 160), `dataPublicacao` de hoje;
+- mensagem de WhatsApp do post em `MENSAGENS_POST` (`src/data/whatsapp.ts`);
+- item no índice anti-canibalização de `BLOG.md` §3 (dono de quais buscas e com o que não confundir);
+- capa própria: `python scripts/capas-blog.py <slug>` (ou Gemini, se `GEMINI_API_KEY` existir), nunca repetir fundo;
+- **não** preencher `revisadoEm` (isso é só quando o Wellington lê). Preencher `conferidoEm` ("dezembro de 2026")
+  **só depois** da aprovação do agente B.
+
+## 3. Revisar (agente B, separado)
+
+Um agente novo (ferramenta Agent), **sem ver o raciocínio do A**, recebe só o slug e este roteiro. Ele:
+1. abre **cada** fonte citada e confere **cada** afirmação factual, número, prazo e nome de lei/artigo do texto;
+2. confere tom (voz do autor, sem exagero, sem promessa), gancho, resposta direta no começo, FAQ útil;
+3. confere canibalização contra o índice e as páginas de guia;
+4. confere links internos e externos (abrem, apontam para o que dizem);
+5. devolve uma lista objetiva: APROVADO, ou cada problema com a frase e a correção.
+
+O A corrige e o B revisa de novo. **No máximo 2 voltas**: se o B não aprovar, o post **não sai** (PR aberto sem
+mesclar, com o motivo) e a sessão avisa no resumo final.
+
+## 4. Melhoria da semana (segunda)
+
+Escolher pelo Search Console **1 página** com muita impressão e pouco clique (100+ impressões e 0 clique, ou
+posição 4 a 15). Mexer em: `metaTitle` e `metaDescription` (mais específicos, com a resposta), abertura do post,
+FAQ com a pergunta exata da busca; atualizar `dataRevisao`. Mesma revisão do agente B (§3). Nunca mudar o slug.
+
+## 5. Travas e publicação
+
+1. `cd site && npm ci && npm run lint && npm run build` (o build roda todas as travas: copy, robô, links internos,
+   markdown, índice, WhatsApp, páginas). Erro: corrigir; não dá para corrigir: não publica.
+2. Na raiz do repo: `node testes/bateria/todas.mjs` (sem travessão e sem dado real no repositório).
+3. Commit (com a linha `Co-Authored-By` e `Claude-Session` combinadas), push da branch, PR com: tema e por que
+   foi escolhido (número do Search Console), fontes abertas, resultado da revisão do B, travas.
+4. Esperar os checks do PR (Cloudflare Pages) ficarem verdes e **mesclar** pela API
+   (`gh api -X PUT repos/KaosTon/LINKSDEAFILIADOS/pulls/<n>/merge -f merge_method=merge`).
+5. Depois do deploy (uns 3 minutos), abrir `https://www.temdescontos.com.br/blog/<slug>`: tem que responder 200,
+   sem `noindex`, e aparecer no `sitemap.xml`.
+6. Resumo final da sessão (vai para o celular do Wellington): o que saiu, link, tema e motivo, e o que ficou
+   de fora e por quê. Sempre com o bloco **"Para indexar"**: o link completo de cada página nova ou melhorada,
+   um por linha, e o lembrete: Search Console, "Inspeção de URL" no topo, colar o link, "Solicitar indexação".
+   O post entra no `sitemap.xml` sozinho; pedir a indexação só acelera (o Google não deixa fazer isso pela API).
+
+## 6. Quando parar e não publicar
+
+- fonte oficial não abre ou não confirma o ponto central do post;
+- o tema já tem dono no índice;
+- trava do build falha e não dá para corrigir sem mexer em arquivo de motor (`fabrica.json`);
+- o agente B não aprovou em 2 voltas.
+
+Nesses casos: PR aberto sem mesclar, explicando o motivo, e o resumo final diz o que faltou.

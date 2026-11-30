@@ -32,8 +32,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     keywords: p.tags,
     alternates: { canonical: url },
     // Post sem revisao do Wellington nao vai pro Google (19/10/2026): a pagina abre para quem tem o
-    // link, mas so entra na busca depois de `revisadoEm` (DOCS/REVISAO-BLOG.md).
-    ...(p.revisadoEm ? {} : { robots: { index: false, follow: true } }),
+    // link, mas so entra na busca depois de `revisadoEm` (DOCS/REVISAO-BLOG.md) ou de `conferidoEm`
+    // (conferencia automatica, DOCS/BLOG-AUTOMATICO.md).
+    ...(p.revisadoEm || p.conferidoEm ? {} : { robots: { index: false, follow: true } }),
     twitter: { card: "summary_large_image", title: p.metaTitle, description: p.metaDescription, images: [p.imagem] },
     // openGraph da pagina substitui o do layout inteiro (inclusive a imagem): por isso a imagem vai aqui
     openGraph: {
@@ -196,6 +197,8 @@ export default async function PaginaPost(props: Props) {
           <p>
             {p.revisadoEm ? (
               <>Revisado por {AUTOR.nome} em {p.revisadoEm}.</>
+            ) : p.conferidoEm ? (
+              <>Fontes conferidas em {p.conferidoEm}.</>
             ) : (
               // PENDENTE: revisao do autor antes do lancamento (preencher revisadoEm)
               <span className="text-marca-escura">Revisão técnica pendente.</span>

@@ -1,7 +1,8 @@
 # Blog: protocolo e índice
 
 O método completo está no `METODO.md` do fabrica-sites (§3). Aqui fica o que é específico deste
-site e o índice que as travas conferem.
+site e o índice que as travas conferem. Desde 30/11/2026 o blog também publica sozinho, com escrita e
+revisão por agentes separados: o roteiro é `DOCS/BLOG-AUTOMATICO.md`.
 
 ## 1. Antes de escrever
 

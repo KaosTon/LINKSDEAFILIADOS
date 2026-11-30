@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/blog`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE.url}/politica-de-privacidade`, changeFrequency: "yearly", priority: 0.2 },
     // so post revisado pelo autor (os outros estao com noindex na pagina)
-    ...POSTS.filter((p) => p.revisadoEm).map((p) => ({
+    ...POSTS.filter((p) => p.revisadoEm || p.conferidoEm).map((p) => ({
       url: `${SITE.url}/blog/${p.slug}`,
       lastModified: p.dataPublicacao,
       changeFrequency: "monthly" as const,
