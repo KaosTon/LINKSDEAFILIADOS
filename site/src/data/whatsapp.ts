@@ -58,6 +58,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "whey-e-creatina-como-saber-se-e-original": "post:whey-creatina",
   "celulares-mais-vendidos-mercado-livre": "post:celulares-mais-vendidos-ml",
   "gta-5-em-cada-console": "post:gta-5-consoles",
+  "gta-6-em-qual-console-jogar": "post:gta-6-console",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */

@@ -45,6 +45,7 @@ CENAS = {
     "taxa-de-importacao-compra-internacional": "A woman at her front door holding an international parcel covered in shipping stickers and customs labels with no readable text, looking at the label with curiosity.",
     "tv-box-homologado-anatel-como-saber": "A small black TV streaming box on a wooden TV rack under a TV, a person's hand holding the box upside down to look at the label sticker underneath.",
     "gta-5-em-cada-console": "Two young Brazilian friends on a living room sofa at night wearing plain solid-color t-shirts without any print, playing a video game with plain black game controllers, laughing, the TV in front of them showing a sunny open-world city with palm trees and a sports car driving on a coastal highway, game console on the TV rack.",
+    "gta-6-em-qual-console-jogar": "A group of three young Brazilian friends wearing plain solid-color t-shirts without any print, sitting on a living room sofa at night, excited and celebrating while one holds a plain black game controller, the big TV in front of them showing a vibrant neon-lit tropical city at sunset with palm trees, a beach and a sports car, the room lit by the colorful glow of the screen.",
     "whey-e-creatina-como-saber-se-e-original": "On a kitchen counter, a person's hands turning a plain unlabeled protein powder tub to read the back, a measuring scoop with white powder and a smartphone lying beside it.",
 }
 
