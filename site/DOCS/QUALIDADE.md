@@ -65,10 +65,12 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
   imagem antes de publicar** (no máximo 2 rodadas de ajuste). Aqui: `python3 scripts/capas-gemini.py slug`
   (Gemini, lê `GEMINI_API_KEY`; uma cena por slug no próprio script). Sem a chave no ambiente, a capa
   tipográfica de `scripts/capas-blog.py` segura.
-- Estilo (11/11/2026): um objeto só, grande e literal, em fundo de cor cheia da marca (marinho, azul,
-  laranja ou vermelho, alternando). Sem texto e sem logo na imagem (o Google pede isso para mostrar
-  a capa grande, e o título já aparece escrito ao lado), sem rosto, sem marca de loja e sem cena
-  exagerada (fogo, raio): tem cara de isca e briga com a proposta de conferir antes de confiar.
+- Estilo (30/11/2026, pedido do Wellington: "imagens reais das coisas"): **foto realista** de revista, cena do dia
+  a dia numa casa brasileira, luz natural; pode ter gente (rosto, sorriso, criança, pet) quando ajuda a cena. Sem
+  texto e sem logo na imagem (o Google pede isso para mostrar a capa grande, e o título já aparece ao lado), sem
+  marca de loja e sem cena exagerada. Substituiu o objeto 3D em fundo de cor (11/11) e a capa tipográfica.
+- Post de lista com produtos reais (BLOG.md §6): a capa é montada com as fotos dos próprios produtos do post,
+  `node scripts/capas-produtos.mjs slug` (produtos do post no dicionário do script).
 
 ## 3. Método da Fábrica de Sites (resumo; a íntegra está no `METODO.md`)
 

@@ -5,11 +5,11 @@ import type { ProdutoPost } from "@/data/blog";
 // Produtos reais dentro de um post de lista (30/11/2026, DOCS/BLOG.md §6). Entra onde o conteudo tem o marcador
 // <!--produtos-->. Sem preco no card (preco muda todo dia; o botao leva ao preco de hoje na loja). O link e o
 // curto do encurtador, com a etiqueta de afiliado e a campanha do post, para contar os cliques do blog a parte.
-export function AvisoAfiliado() {
+export function AvisoAfiliado({ ordem }: { ordem?: string }) {
   return (
     <p className="mt-5 rounded-2xl border border-linha bg-white p-4 text-sm text-tinta-2 leading-relaxed">
       <strong className="text-tinta">Transparência:</strong> os botões deste post são links de afiliado. Se você comprar por eles, o Tem Descontos
-      pode ganhar uma comissão, sem nenhum custo a mais para você. A ordem da lista segue o ranking da loja, não a comissão.{" "}
+      pode ganhar uma comissão, sem nenhum custo a mais para você. {ordem || "A ordem da lista segue o ranking da loja, não a comissão."}{" "}
       <Link href="/blog/link-de-afiliado-o-preco-muda" className="underline decoration-linha underline-offset-4 hover:decoration-marca">
         Como funciona o link de afiliado
       </Link>

@@ -33,6 +33,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/garantia-estendida-vale-a-pena", tags: ["garantia estendida vale a pena", "garantia estendida o que cobre", "cancelar garantia estendida", "garantia estendida é obrigatória", "garantia estendida venda casada", "seguro de garantia estendida susep"] },
   { href: "/blog/whey-e-creatina-como-saber-se-e-original", tags: ["como saber se whey é original", "suplemento falsificado como identificar", "whey registrado na anvisa", "creatina falsificada", "consultar suplemento na anvisa", "custo por grama de proteína"] },
   { href: "/blog/celulares-mais-vendidos-mercado-livre", tags: ["celulares mais vendidos", "celular mais vendido mercado livre", "celulares mais vendidos mercado livre"] },
+  { href: "/blog/gta-5-em-cada-console", tags: ["gta 5 em cada console", "gta 5 ps5 ou ps4", "gta 5 xbox series s", "gta 5 roda no xbox series s", "gta 5 ps4 no ps5", "upgrade gta 5 ps5 grátis"] },
 ];
 
 const MAPA = new Map<string, string>();
