@@ -59,6 +59,7 @@ disputa com elas.
 20. `tv-box-homologado-anatel-como-saber`: dono de "tv box homologado anatel", "como saber se tv box é homologada", "tv box pirata", "selo anatel tv box". Não confundir com /blog/como-saber-se-um-site-e-confiavel (checagem da loja; aqui é a regularidade do aparelho na Anatel), com /blog/como-saber-se-loja-da-shopee-e-confiavel (reputação do vendedor; aqui só a régua em 1 parágrafo com link) nem com /blog/direito-de-arrependimento-compra-online (dono dos 7 dias; aqui 1 parágrafo com link). Tem 1 link de ponte para iptvdacasa.com.br (player, do mesmo dono): nunca indicar fornecedor de lista, canal ou conteúdo.
 21. `garantia-estendida-vale-a-pena`: dono de "garantia estendida vale a pena", "garantia estendida o que cobre", "cancelar garantia estendida", "garantia estendida venda casada". Não confundir com /blog/produto-com-defeito-comprado-online (dono de "garantia legal" e "garantia legal e contratual"; aqui as duas têm 1 tabela e 1 parágrafo com link) nem com /blog/garantia-de-a-a-z-amazon e /blog/compra-garantida-mercado-livre (proteção da plataforma, não seguro). Tem 1 link de ponte para virtuscorretora.com.br (corretora de seguros do mesmo dono, dito na frase).
 22. `whey-e-creatina-como-saber-se-e-original`: dono de "como saber se whey é original", "suplemento falsificado como identificar", "whey registrado na anvisa", "creatina falsificada", "custo por grama de proteína". Não confundir com /guias/como-saber-se-a-promocao-e-verdadeira (dono de preço riscado; aqui a conta é por grama de proteína e o preço riscado só tem 1 frase com link) nem com /blog/como-saber-se-loja-da-shopee-e-confiavel (reputação da loja; aqui 1 item com link). Tem 1 link de ponte para evolprot.com (sistema para nutricionistas e personal trainers, do mesmo dono, dito na frase): não indicar marca nem dose.
+23. `celulares-mais-vendidos-mercado-livre`: dono de "celulares mais vendidos", "celular mais vendido mercado livre", "celulares mais vendidos mercado livre". Post de lista com produtos reais (ranking oficial de mais vendidos do ML em 30/11/2026, ficha conferida no fabricante, sem preço). Não confundir com /blog/compra-garantida-mercado-livre (dono da proteção do ML; aqui 1 item da lista de segurança com link), com /guias/como-saber-se-a-promocao-e-verdadeira (desconto falso; aqui 1 item com link) nem com /blog/garantia-estendida-vale-a-pena (seguro no carrinho; aqui 1 parágrafo com link). Ranking muda: atualizar no mesmo endereço, com nova data, em vez de criar outro post.
 
 Donos de busca que os posts não disputam: `/guias/como-saber-se-a-promocao-e-verdadeira` (promoção falsa, preço riscado, "De" inflado), `/guias/grupo-de-ofertas-no-whatsapp-e-seguro` (golpe, link falso, segurança do grupo) e `/guias/cupom-da-amazon-como-usar` (tipos de cupom da Amazon).
 
@@ -93,3 +94,22 @@ Conversa com o Wellington em 17/11/2026, com o blog em 22 posts e o site com um 
   `atualizar-motor`. Até lá, quem escrever o post 50 confere esta seção.
 - **Arquivo dos posts:** `src/data/blog.ts` é um arquivo só (290 KB com 22 posts). Não pesa no
   site, só fica ruim de editar: junto com a divisão da lista, vale separar um arquivo por post.
+
+## 6. Post de lista com produtos reais (30/11/2026)
+
+Pedido do Wellington: lista de produto "com a realidade", que valha a pena ler e indicar. Modelo:
+`celulares-mais-vendidos-mercado-livre`.
+
+1. **Ranking com fonte.** "Mais vendidos" só com a lista oficial da loja, citada com data e hora. Fluxo 95 do n8n
+   do Railway (`[Ofertas] 95 Blog: mais vendidos do ML com link`, manual): troque `CATEGORIA`, `TOPO` e `CAMPANHA`
+   no nó, rode com `ENCURTAR = false` para ler o ranking e a ficha, depois com `true` para gerar os links curtos.
+2. **Ficha do fabricante, não a do anúncio.** A ficha de catálogo do ML tem erro (peso da caixa, câmera trocada).
+   Todo número sai da página oficial do fabricante; o que não confirmar fica "não informado".
+3. **Sem preço no texto.** O botão "Ver preço de hoje" leva ao link curto (etiqueta + `utm_campaign` do post, para
+   os cliques do blog contarem a parte no encurtador). Amazon nunca.
+4. **Campo `produtos`** do post (tipo `ProdutoPost`), com o marcador `<!--produtos-->` no `conteudo`. Os cards e o
+   aviso de link de afiliado no topo saem sozinhos (`src/components/ProdutosDoPost.tsx`). Fotos 600x600 em
+   `public/blog/produtos/`.
+5. **Honestidade:** cada card tem "Para quem é" e, quando houver, "Atenção" com o ponto fraco real. Tabela
+   comparativa e um "como escolher" com critério; lista rasa de link não passa na revisão.
+6. **Atualizar** a cada 1 a 2 meses (ranking novo, `dataRevisao`), como melhoria de segunda.

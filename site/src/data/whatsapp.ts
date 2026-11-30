@@ -56,6 +56,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "tv-box-homologado-anatel-como-saber": "post:tv-box-anatel",
   "garantia-estendida-vale-a-pena": "post:garantia-estendida",
   "whey-e-creatina-como-saber-se-e-original": "post:whey-creatina",
+  "celulares-mais-vendidos-mercado-livre": "post:celulares-mais-vendidos-ml",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */

@@ -37,6 +37,7 @@ CAPAS = {
     "tv-box-homologado-anatel-como-saber": ("ANATEL", "TV box: como saber se é homologada pela Anatel", "selo", LARANJA_CLARO, AZUL, 200, "grade"),
     "garantia-estendida-vale-a-pena": ("GARANTIA", "Garantia estendida vale a pena? O que ela cobre", "+1 ano", LARANJA_CLARO, VERMELHO, 215, "linhas"),
     "whey-e-creatina-como-saber-se-e-original": ("SUPLEMENTO", "Whey e creatina: como saber se o suplemento é regular", "R$/g", MARINHO, AZUL, 140, "faixas"),
+    "celulares-mais-vendidos-mercado-livre": ("MAIS VENDIDOS", "Os 5 celulares mais vendidos no Mercado Livre", "top 5", LARANJA, LARANJA_CLARO, 190, "pontos"),
 }
 
 

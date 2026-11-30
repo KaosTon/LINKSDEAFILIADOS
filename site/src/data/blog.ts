@@ -22,6 +22,26 @@ export const CATEGORIAS = {
 
 export type Categoria = keyof typeof CATEGORIAS;
 
+/**
+ * Produto real num post de lista (30/11/2026, DOCS/BLOG.md §6). Vem do fluxo 95 do n8n (ranking oficial de mais
+ * vendidos do ML, ficha de catalogo e link curto com etiqueta); os numeros dos destaques sao conferidos na pagina do
+ * fabricante. Sem preco: preco muda todo dia, o botao leva ao preco de hoje. Amazon nunca.
+ */
+export type ProdutoPost = {
+  nome: string;
+  loja: "Mercado Livre" | "Shopee" | "Magalu";
+  /** foto 600x600 em public/blog/produtos/ */
+  foto: string;
+  /** link curto do encurtador (https://temdescontos.com.br/xxxxx), com etiqueta e utm_campaign do post */
+  link: string;
+  /** rotulo do card ("1º mais vendido"); sem isso, a ordem */
+  posicao?: string;
+  /** 2 a 4 pontos com dado da ficha do fabricante */
+  destaques: string[];
+  paraQuem: string;
+  atencao?: string;
+};
+
 export type Post = {
   slug: string;
   titulo: string;
@@ -57,7 +77,10 @@ export type Post = {
   imagem: string;
   faq: { q: string; a: string }[];
   fontes: Fonte[];
+  /** HTML; o marcador <!--produtos--> diz onde entram os cards de `produtos` */
   conteudo: string;
+  /** post de lista com produtos reais (links de afiliado): mostra o aviso de transparencia no topo */
+  produtos?: ProdutoPost[];
 };
 
 export const POSTS: Post[] = [
@@ -2177,6 +2200,163 @@ export const POSTS: Post[] = [
 <li>O custo por grama de proteína é melhor que o do pote que você já compra?</li>
 <li>O preço está muito abaixo de todas as outras lojas? Se sim, descubra o porquê antes de pagar.</li>
 </ol>`,
+  },
+  {
+    slug: "celulares-mais-vendidos-mercado-livre",
+    titulo: "Os 5 celulares mais vendidos no Mercado Livre: o que muda entre eles e para quem serve cada um",
+    metaTitle: "5 celulares mais vendidos no Mercado Livre, comparados",
+    metaDescription: "Galaxy A17 4G lidera o ranking de celulares do Mercado Livre em 30/11/2026. Veja tela, RAM, NFC e anos de atualização dos 5 primeiros, com dado do fabricante.",
+    resumo: "O ranking oficial de mais vendidos do Mercado Livre em 30 de novembro de 2026, com a ficha de cada celular conferida na página do fabricante e para quem cada um serve.",
+    resumoRapido: [
+      "No ranking de mais vendidos do Mercado Livre em 30 de novembro de 2026, a ordem era: Galaxy A17 4G, Galaxy A07, Moto G06, Moto G17 e iPhone 17.",
+      "Para a maioria das pessoas, o Galaxy A17 4G é o mais equilibrado dos quatro de entrada: tela Super AMOLED Full HD+, 8 GB de RAM, NFC e 6 atualizações de Android prometidas pela Samsung.",
+      "Galaxy A07 e Moto G06 não têm NFC (não pagam por aproximação). Moto G06 e Moto G17 têm 4 GB de RAM física; o \"RAM Boost\" é memória virtual.",
+      "O iPhone 17 é o único 5G e o único com IP68 da lista, mas é de outra faixa de preço: compare com aparelhos do mesmo nível."
+    ],
+    dataPublicacao: "2026-11-30",
+    conferidoEm: "novembro de 2026",
+    tags: ["celulares mais vendidos", "celular mais vendido mercado livre", "celulares mais vendidos mercado livre", "galaxy a17 ou moto g06", "celular barato com nfc", "melhor celular custo benefício"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/celulares-mais-vendidos-mercado-livre.webp",
+    faq: [
+      { q: "Qual o celular mais vendido no Mercado Livre?", a: "Em 30 de novembro de 2026, o primeiro lugar do ranking de mais vendidos da categoria Celulares e Smartphones do Mercado Livre era o Samsung Galaxy A17 4G de 256 GB e 8 GB de RAM. O ranking é atualizado pela loja e muda com o tempo; o link está nas fontes do post." },
+      { q: "Quais celulares baratos da lista têm NFC para pagar por aproximação?", a: "Entre os quatro de entrada, o Galaxy A17 e o Moto G17 têm NFC, segundo a Samsung e a Motorola. O Galaxy A07 e o Moto G06 não têm: a Motorola diz na página do G06 que ele não faz pagamento por aproximação, e a tabela de lançamento da Samsung marca o A07 sem NFC." },
+      { q: "Galaxy A07 ou Moto G06: qual escolher?", a: "Os dois são 4G, sem NFC e com tela HD+. O A07 tem 8 GB de RAM e 6 atualizações de Android prometidas pela Samsung; o G06 tem tela maior (6,9 polegadas, 120 Hz), bateria de 5.200 mAh e IP64, mas 4 GB de RAM física, carregador de 10 W e nenhum prazo de atualização informado na página da Motorola. Para ficar anos com o aparelho, o A07 leva vantagem." },
+      { q: "RAM Boost e RAM Plus contam como memória RAM?", a: "Não. A Motorola diz na página do produto que o RAM Boost não corresponde à RAM física e usa parte do armazenamento interno; a Samsung diz no comunicado de lançamento que o RAM Plus é memória virtual criada com parte da memória interna. Para comparar aparelhos, vale a RAM física." },
+      { q: "É seguro comprar celular no Mercado Livre?", a: "É, quando a compra é feita e paga dentro do site ou do app: aí vale a Compra Garantida, com prazo para reclamar se o aparelho não chegar ou vier diferente do anúncio. Prefira a loja oficial da marca, confira se o modelo do anúncio é exatamente o que você quer (4G ou 5G, 128 ou 256 GB) e nunca pague o vendedor por fora." }
+    ],
+    fontes: [
+      { nome: "Mercado Livre: mais vendidos em Celulares e Smartphones (ranking consultado em 30/11/2026, 14h30)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB1055" },
+      { nome: "Samsung Newsroom Brasil: comunicado de lançamento do Galaxy A17 e do Galaxy A07 no Brasil, com tabela de especificações (8/9/2025)", url: "https://news.samsung.com/br/feitos-para-durar-samsung-apresenta-galaxy-a17-e-galaxy-a07-no-brasil-com-armazenamento-robusto-recursos-ai-processador-de-alto-desempenho-e-ate-6-anos-de-atualizacoes" },
+      { nome: "Samsung Brasil: Galaxy A17 256 GB (SM-A175F), especificações (consultada em 30/11/2026)", url: "https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a17-light-blue-256gb-sm-a175flbhzto/" },
+      { nome: "Samsung Brasil: Galaxy A07 256 GB (SM-A075M), especificações (consultada em 30/11/2026)", url: "https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a07-green-256gb-sm-a075mzgizto/" },
+      { nome: "Motorola, loja oficial no Brasil: Moto G06 256 GB, ficha técnica (consultada em 30/11/2026)", url: "https://www.motorola.com.br/smartphone-moto-g06-256-gb/p" },
+      { nome: "Motorola, loja oficial no Brasil: Moto G17 128 GB, ficha técnica (consultada em 30/11/2026)", url: "https://www.motorola.com.br/smartphone-moto-g17-128-gb/p" },
+      { nome: "Apple Brasil: iPhone 17, especificações técnicas (consultada em 30/11/2026)", url: "https://www.apple.com/br/iphone-17/specs/" }
+    ],
+    produtos: [
+      {
+        nome: "Samsung Galaxy A17 4G 256 GB / 8 GB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/galaxy-a17.webp",
+        link: "https://temdescontos.com.br/xcyea",
+        posicao: "1º mais vendido",
+        destaques: [
+          "Tela Super AMOLED de 6,7\" Full HD+ (1080 x 2340), com 90 Hz",
+          "8 GB de RAM, 256 GB e processador MediaTek Helio G99",
+          "Câmera principal de 50 MP com estabilização óptica, NFC e proteção IP54",
+          "6 atualizações de Android; segurança até 30 de setembro de 2031, segundo a Samsung"
+        ],
+        paraQuem: "quem quer o aparelho mais completo da faixa de entrada e pretende ficar com ele por anos: tela melhor, pagamento por aproximação e o suporte mais longo da lista entre os Android.",
+        atencao: "esta é a versão 4G. O Galaxy A17 5G é outro aparelho, com outro processador (Exynos 1330): confira o nome do anúncio antes de pagar."
+      },
+      {
+        nome: "Samsung Galaxy A07 4G 256 GB / 8 GB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/galaxy-a07.webp",
+        link: "https://temdescontos.com.br/xeebi",
+        posicao: "2º mais vendido",
+        destaques: [
+          "Tela de 6,7\" HD+ (720 x 1600, PLS LCD), com 90 Hz",
+          "8 GB de RAM, 256 GB e o mesmo Helio G99 do A17 4G",
+          "Bateria de 5.000 mAh e proteção IP54",
+          "6 atualizações de Android; segurança até 31 de agosto de 2031, segundo a Samsung"
+        ],
+        paraQuem: "quem quer gastar menos sem abrir mão de memória e de atualização por muitos anos, e não usa o celular para pagar por aproximação.",
+        atencao: "não tem NFC e a tela é HD+, menos nítida que a Full HD+ do A17. A câmera frontal é de 8 MP."
+      },
+      {
+        nome: "Motorola Moto G06 256 GB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/moto-g06.webp",
+        link: "https://temdescontos.com.br/2ttwn",
+        posicao: "3º mais vendido",
+        destaques: [
+          "A maior tela da lista: 6,9\" HD+ (720 x 1640), com 120 Hz",
+          "Bateria de 5.200 mAh e proteção IP64",
+          "Alto-falantes estéreo com Dolby Atmos e entrada para fone P2",
+          "4 GB de RAM, 256 GB e processador MediaTek Helio G81 Extreme"
+        ],
+        paraQuem: "quem quer tela grande e bateria para vídeo, WhatsApp e redes sociais, num uso leve.",
+        atencao: "4 GB de RAM física (os outros 8 GB de \"RAM Boost\" são memória virtual), sem NFC, carregador de 10 W (a Motorola fala em cerca de 2 horas para a carga completa) e a página não informa por quantos anos ele recebe atualização."
+      },
+      {
+        nome: "Motorola Moto G17 128 GB / 4 GB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/moto-g17.webp",
+        link: "https://temdescontos.com.br/sn9qm",
+        posicao: "4º mais vendido",
+        destaques: [
+          "Tela de 6,7\" Full HD+ (1080 x 2400), 60 Hz, até 1050 nits",
+          "Câmera de 50 MP (sensor Sony LYTIA 600) com ultra-wide de 5 MP; frontal de 32 MP",
+          "5.200 mAh, carregador TurboPower de 20 W na caixa, NFC e IP64"
+        ],
+        paraQuem: "quem prefere Motorola, quer tela nítida e NFC para pagar por aproximação, e tira muita selfie.",
+        atencao: "4 GB de RAM física e 128 GB nesta versão, tela de 60 Hz e a página da Motorola não informa por quantos anos ele recebe atualização."
+      },
+      {
+        nome: "Apple iPhone 17 256 GB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/iphone-17.webp",
+        link: "https://temdescontos.com.br/7h88q",
+        posicao: "5º mais vendido",
+        destaques: [
+          "Tela OLED Super Retina XDR de 6,3\" com ProMotion de até 120 Hz",
+          "Chip A19; câmeras traseiras de 48 MP (principal e ultra-angular) e frontal de 18 MP",
+          "5G, NFC e IP68 (até 6 metros por até 30 minutos)",
+          "Até 30 horas de reprodução de vídeo, segundo a Apple"
+        ],
+        paraQuem: "quem já usa iPhone ou quer o aparelho mais potente da lista e pode pagar bem mais por isso.",
+        atencao: "é de outra faixa de preço: compare com os Android topo de linha, não com os outros quatro desta lista. A Apple não informa a capacidade da bateria em mAh nem a RAM na ficha técnica."
+      }
+    ],
+    conteudo: `<p>Toda vez que chega uma data de desconto, a pergunta "qual celular eu compro?" volta. Uma pista honesta é olhar o que as pessoas estão comprando de fato, e o Mercado Livre publica isso: o ranking de mais vendidos de cada categoria. <strong>Em 30 de novembro de 2026, os 5 celulares mais vendidos no Mercado Livre eram, nesta ordem, o Samsung Galaxy A17 4G, o Galaxy A07, o Moto G06, o Moto G17 e o iPhone 17. Para a maioria das pessoas, o Galaxy A17 4G é o mais equilibrado dos quatro de entrada: tela Super AMOLED Full HD+, 8 GB de RAM, NFC e 6 atualizações de Android prometidas pela Samsung.</strong> Mais vendido não quer dizer melhor para você, então abaixo vai a ficha de cada um, conferida na página do fabricante, e para quem cada um serve.</p>
+<p>Um aviso de método. A ficha de catálogo dos anúncios do Mercado Livre tem erro: ao montar este post, achamos peso da caixa no lugar do peso do aparelho e câmera frontal com o número trocado. Por isso, todo número de tela, bateria, processador, memória, NFC, resistência e atualização daqui saiu da página oficial da Samsung, da Motorola ou da Apple no Brasil. O que o fabricante não informa, nós também não informamos. E não há preço escrito: preço de celular muda todo dia, e o botão de cada card abre o preço de hoje.</p>
+
+<h2>Quais são os 5 celulares mais vendidos no Mercado Livre?</h2>
+<p>Esta é a lista do ranking oficial da categoria Celulares e Smartphones, consultado em 30 de novembro de 2026, às 14h30. O ranking é da loja e muda com as vendas: se você abrir a página em outro dia, a ordem pode ser outra.</p>
+<!--produtos-->
+<p>Só para contexto, do 6º ao 10º lugar estavam o Moto G37 5G, o Motorola Edge 60 Fusion, o Galaxy S25 FE, o Motorola Edge 70 Fusion e o Galaxy A17 5G. Repare no último: o Galaxy A17 aparece duas vezes no ranking porque a versão 4G e a 5G são aparelhos diferentes, e a Samsung informa processadores diferentes para cada uma (MediaTek Helio G99 na 4G, Exynos 1330 na 5G).</p>
+
+<h2>Comparativo: tela, bateria, memória e atualizações</h2>
+<p>A tabela junta os pontos que mais pesam na compra. Os dados são das versões do ranking (256 GB nos dois Samsung, no Moto G06 e no iPhone; 128 GB no Moto G17).</p>
+<table>
+<thead><tr><th>Modelo</th><th>Tela</th><th>Bateria</th><th>Processador</th><th>RAM física</th><th>Rede</th><th>NFC</th><th>Resistência</th><th>Atualizações</th></tr></thead>
+<tbody>
+<tr><td>Galaxy A17 4G</td><td>6,7" Super AMOLED Full HD+, 90 Hz</td><td>5.000 mAh</td><td>MediaTek Helio G99</td><td>8 GB</td><td>4G</td><td>Sim</td><td>IP54</td><td>6 versões de Android; segurança até 30/09/2031</td></tr>
+<tr><td>Galaxy A07</td><td>6,7" LCD HD+, 90 Hz</td><td>5.000 mAh</td><td>MediaTek Helio G99</td><td>8 GB</td><td>4G</td><td>Não</td><td>IP54</td><td>6 versões de Android; segurança até 31/08/2031</td></tr>
+<tr><td>Moto G06</td><td>6,9" HD+, 120 Hz</td><td>5.200 mAh</td><td>MediaTek Helio G81 Extreme</td><td>4 GB</td><td>4G</td><td>Não</td><td>IP64</td><td>Não informado na página</td></tr>
+<tr><td>Moto G17</td><td>6,7" Full HD+, 60 Hz</td><td>5.200 mAh</td><td>MediaTek Helio G81 Extreme</td><td>4 GB</td><td>4G</td><td>Sim</td><td>IP64</td><td>Não informado na página</td></tr>
+<tr><td>iPhone 17</td><td>6,3" OLED, até 120 Hz</td><td>Não informado em mAh</td><td>Apple A19</td><td>Não informado</td><td>5G</td><td>Sim</td><td>IP68</td><td>Não informado na ficha técnica</td></tr>
+</tbody>
+</table>
+<p>Fontes: comunicado de lançamento e páginas da Samsung Brasil (Galaxy A17 e A07), loja oficial da Motorola no Brasil (Moto G06 e G17) e especificações da Apple Brasil (iPhone 17), todas consultadas em 30 de novembro de 2026. Os links estão no fim do post.</p>
+<p>Uma observação honesta sobre a última coluna. A Samsung escreve o prazo: seis atualizações de sistema e seis anos de atualização de segurança, contados do lançamento global, com a data final na própria ficha de cada modelo. Na página do Moto G17, a Motorola diz que ele recebe atualizações regulares de segurança e de software, sem dizer quantas nem até quando; na do Moto G06, não há informação sobre atualizações. Não é o mesmo que dizer que não recebem; é que não dá para comparar um prazo escrito com um prazo que não foi informado.</p>
+
+<h2>Como escolher entre eles?</h2>
+<p>Quatro perguntas resolvem quase todos os casos. Responda na ordem.</p>
+<h3>1. Você paga com o celular por aproximação?</h3>
+<p>Se sim, a escolha fica entre o Galaxy A17, o Moto G17 e o iPhone 17. Pagar encostando o celular na maquininha depende de NFC, e o Galaxy A07 e o Moto G06 não têm. A Motorola escreve isso com todas as letras na página do G06: sem NFC, não é possível usar pagamentos por aproximação.</p>
+<h3>2. Quanto de memória RAM de verdade o aparelho tem?</h3>
+<p>Desconfie do número grande no título do anúncio. Os dois Motorola da lista têm 4 GB de RAM física; os "mais 8 GB de RAM Boost" são memória virtual. A própria Motorola explica, na página do produto, que o RAM Boost não corresponde à RAM física e que usa parte do armazenamento interno. A Samsung explica o mesmo sobre o RAM Plus no comunicado de lançamento. Na prática, 4 GB servem para WhatsApp, redes sociais e vídeo, mas o aparelho tende a recarregar apps que estavam abertos quando você troca muito de um para outro. Se você usa muitos apps ao mesmo tempo, os 8 GB físicos do A17 e do A07 fazem diferença.</p>
+<h3>3. A tela é Full HD+ ou HD+?</h3>
+<p>O Galaxy A17 e o Moto G17 têm tela Full HD+ (1080 pixels na largura). O Galaxy A07 e o Moto G06 têm HD+ (720 pixels). Numa tela de 6,7 ou 6,9 polegadas, a HD+ mostra letra e foto menos nítidas, o que se nota mais em quem lê muito no celular. A taxa de atualização é outra coisa: ela diz quão suave fica a rolagem. O Moto G06 tem 120 Hz, mais suave, mas em resolução HD+; o Moto G17 tem 60 Hz, menos suave, mas Full HD+. O A17 junta Full HD+ e 90 Hz.</p>
+<h3>4. Por quanto tempo você pretende ficar com o aparelho?</h3>
+<p>Se a ideia é usar por quatro, cinco anos, o prazo de atualização de segurança pesa: celular sem atualização fica mais exposto a falhas que já são conhecidas. Entre os Android da lista, só os dois Samsung têm o prazo escrito na ficha (até 2031). Se você troca de celular a cada dois anos, esse ponto pesa menos e entram na conta a bateria e a tela grande do G06.</p>
+<p>E o 5G? Entre os cinco, só o iPhone 17 tem. Os quatro de entrada são 4G. Para quem usa o celular para WhatsApp, redes e vídeo, o 4G resolve; se você mora onde o 5G já funciona bem e quer usar, os modelos 5G do ranking estão do 6º lugar para baixo, inclusive o Galaxy A17 5G.</p>
+<p>Um atalho, se você quer só uma frase por perfil: quem quer o mais completo sem sair da faixa de entrada, Galaxy A17 4G; quem quer gastar menos e ficar anos com o aparelho, Galaxy A07; quem quer tela gigante e bateria para vídeo, Moto G06; quem quer Motorola com NFC e boa selfie, Moto G17; quem já está no ecossistema da Apple, iPhone 17.</p>
+
+<h2>Como comprar celular no Mercado Livre com segurança?</h2>
+<p>O ranking diz o que vende, não quem vende. O mesmo celular aparece em vários anúncios, de vendedores diferentes. Antes de pagar:</p>
+<ul>
+<li><strong>Confira o modelo exato.</strong> Galaxy A17 4G e A17 5G são aparelhos diferentes; 128 GB com 4 GB de RAM e 256 GB com 8 GB também. O título do anúncio tem de bater com o que você escolheu.</li>
+<li><strong>Prefira a loja oficial da marca</strong> ou vendedor com bom histórico de vendas e reputação. Aparelho com nota fiscal e garantia do fabricante no Brasil evita dor de cabeça no conserto.</li>
+<li><strong>Pague sempre dentro do Mercado Livre.</strong> É isso que dá direito à Compra Garantida, que tem prazo para reclamar se o aparelho não chegar ou vier diferente do anúncio. O passo a passo está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>. Vendedor que pede Pix por fora, no WhatsApp, tira você dessa proteção.</li>
+<li><strong>Compare o preço com o de outros dias.</strong> Celular é um dos produtos em que o desconto anunciado mais engana. Veja como checar em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> e como ler o gráfico em <a href="/blog/historico-de-preco-como-consultar">histórico de preço</a>.</li>
+</ul>
+<p>Se no carrinho aparecer uma garantia estendida ou um seguro junto com o celular, ele é opcional e cobre coisas diferentes (defeito depois da garantia de fábrica, não roubo nem queda). Explicamos a diferença em <a href="/blog/garantia-estendida-vale-a-pena">garantia estendida vale a pena?</a>.</p>
+<p>Um dado nosso, para fechar: no grupo do Tem Descontos, o preço de uma oferta é conferido na página da loja antes de ser postado, porque ele muda. Pelo mesmo motivo este post não traz preço: o que fica de pé por meses é a ficha do fabricante, e é ela que separa um celular do outro.</p>`,
   },
 ];
 

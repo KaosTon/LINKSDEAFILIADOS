@@ -10,6 +10,7 @@ import { AUTOR, CREDENCIAIS, SERVICOS, SITE, TEXTOS, linkWhats } from "@/data/si
 import { destinoDaTag } from "@/data/tag-destinos";
 import { ID_ORGANIZACAO, pessoaNode } from "@/components/Schemas";
 import { MENSAGENS_POST } from "@/data/whatsapp";
+import ProdutosDoPost, { AvisoAfiliado } from "@/components/ProdutosDoPost";
 
 // Ate o primeiro post (16/10/2026) esta pagina ficou na pasta privada _post, porque o export
 // estatico nao aceita rota dinamica sem pagina nenhuma. Saiu de la em 18/10/2026, com os 10 primeiros.
@@ -124,6 +125,8 @@ export default async function PaginaPost(props: Props) {
               </ul>
             </div>
 
+            {p.produtos?.length ? <AvisoAfiliado /> : null}
+
             {/* Convite logo depois do resumo (17/11): o outro convite do post fica no fim, umas 10 telas
                 abaixo no celular, e pouca gente chega la. Mesma origem do post na contagem. */}
             <div className="mt-5 rounded-2xl bg-white border border-linha p-5 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -144,7 +147,20 @@ export default async function PaginaPost(props: Props) {
           </div>
         </header>
 
-        <div className="max-w-3xl mx-auto px-4 py-10 prosa" dangerouslySetInnerHTML={{ __html: p.conteudo }} />
+        {p.produtos?.length ? (
+          // Post de lista: o conteudo se divide no marcador e os cards entram no meio (sem marcador, no fim)
+          <div className="max-w-3xl mx-auto px-4 py-10">
+            {p.conteudo.split("<!--produtos-->").map((parte, i) => (
+              <div key={i}>
+                {i > 0 ? <ProdutosDoPost produtos={p.produtos!} /> : null}
+                <div className="prosa" dangerouslySetInnerHTML={{ __html: parte }} />
+              </div>
+            ))}
+            {p.conteudo.includes("<!--produtos-->") ? null : <ProdutosDoPost produtos={p.produtos} />}
+          </div>
+        ) : (
+          <div className="max-w-3xl mx-auto px-4 py-10 prosa" dangerouslySetInnerHTML={{ __html: p.conteudo }} />
+        )}
 
         {/* CTA do post: mensagem propria, pra saber de onde veio */}
         <div className="max-w-3xl mx-auto px-4">
