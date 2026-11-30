@@ -125,7 +125,7 @@ export default async function PaginaPost(props: Props) {
               </ul>
             </div>
 
-            {p.produtos?.length ? <AvisoAfiliado /> : null}
+            {p.produtos?.length ? <AvisoAfiliado ordem={p.ordemProdutos} /> : null}
 
             {/* Convite logo depois do resumo (17/11): o outro convite do post fica no fim, umas 10 telas
                 abaixo no celular, e pouca gente chega la. Mesma origem do post na contagem. */}
@@ -148,15 +148,18 @@ export default async function PaginaPost(props: Props) {
         </header>
 
         {p.produtos?.length ? (
-          // Post de lista: o conteudo se divide no marcador e os cards entram no meio (sem marcador, no fim)
+          // Post de lista: o conteudo se divide nos marcadores <!--produtos--> (cards sem grupo) e
+          // <!--produtos:grupo--> (cards daquele grupo); sem marcador nenhum, os cards vao no fim.
           <div className="max-w-3xl mx-auto px-4 py-10">
-            {p.conteudo.split("<!--produtos-->").map((parte, i) => (
-              <div key={i}>
-                {i > 0 ? <ProdutosDoPost produtos={p.produtos!} /> : null}
-                <div className="prosa" dangerouslySetInnerHTML={{ __html: parte }} />
-              </div>
-            ))}
-            {p.conteudo.includes("<!--produtos-->") ? null : <ProdutosDoPost produtos={p.produtos} />}
+            {p.conteudo.split(/(<!--produtos(?::[a-z0-9-]+)?-->)/).map((parte, i) => {
+              const m = parte.match(/^<!--produtos(?::([a-z0-9-]+))?-->$/);
+              if (m) {
+                const doGrupo = p.produtos!.filter((x) => (x.grupo || "") === (m[1] || ""));
+                return doGrupo.length ? <ProdutosDoPost key={i} produtos={doGrupo} /> : null;
+              }
+              return <div key={i} className="prosa" dangerouslySetInnerHTML={{ __html: parte }} />;
+            })}
+            {p.conteudo.includes("<!--produtos") ? null : <ProdutosDoPost produtos={p.produtos} />}
           </div>
         ) : (
           <div className="max-w-3xl mx-auto px-4 py-10 prosa" dangerouslySetInnerHTML={{ __html: p.conteudo }} />

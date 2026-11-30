@@ -7,53 +7,50 @@
 # configurado, o proxy coloca a chave e qualquer valor em GEMINI_API_KEY serve.
 # Sem chave no ambiente, a capa tipográfica de scripts/capas-blog.py segura.
 #
-# Regras da imagem: sem texto, sem logo e sem marca de loja, sem rosto de pessoa real, nas cores
-# do site (marinho, azul, laranja, vermelho). Uma cena por post, casada com o tema.
+# Regras da imagem: foto realista, sem texto, sem logo e sem marca de loja. Uma cena por post, casada com o tema.
 import base64, io, json, os, sys, urllib.request
 from PIL import Image
 
 MODELO = os.environ.get("GEMINI_MODELO_IMAGEM", "gemini-3.1-flash-image")
-# Estilo (11/11/2026): um objeto só, grande e literal (o tema se reconhece em 1 segundo), em fundo de cor
-# cheia da marca. Fundo claro some no feed; cena exagerada (fogo, raio) tem cara de isca e briga com
-# a proposta do site, que é conferir antes de confiar. Sem texto e sem logo: o Google pede isso para
-# mostrar a capa grande, e o título já aparece escrito ao lado da imagem no site e nas prévias de link.
-FUNDOS = {
-    "marinho": "a solid deep navy blue (#032451) background with a subtle lighter blue glow behind the subject; the subject in warm orange, white and yellow-gold",
-    "laranja": "a solid vivid orange (#f26027) background with a subtle lighter orange glow behind the subject; the subject in deep navy blue and white with small yellow-gold details",
-    "vermelho": "a solid rich red (#d2212b) background with a subtle lighter glow behind the subject; the subject in white, deep navy blue and yellow-gold",
-    "azul": "a solid medium blue (#094f82) background with a subtle lighter glow behind the subject; the subject in warm orange, white and yellow-gold",
-}
-ESTILO = ("Clean premium 3D render, one single large subject centered and filling about 65 percent of the frame, slightly tilted, "
-          "soft studio lighting with a gentle shadow under the subject, smooth matte and glossy materials, calm and trustworthy, high contrast, on {fundo}. "
-          "Realistic everyday objects only: no fire, no explosions, no lightning, no fantasy. "
-          "Absolutely no text, no letters, no numbers, no logos, no brand names, no watermarks, no human faces. Wide 16:9.")
+# Estilo (30/11/2026, pedido do Wellington: "imagens reais das coisas"): FOTO realista de revista, cena do dia a dia
+# numa casa brasileira, luz natural. Pode ter gente (rosto, sorriso, criança, pet) quando ajuda a cena. Sem texto
+# e sem logo: o Google pede isso para mostrar a capa grande, e o titulo ja aparece ao lado da imagem.
+# Post de lista com produtos reais NAO usa este script: a capa e montada com as fotos dos produtos
+# (scripts/capas-produtos.mjs).
+ESTILO = ("Realistic editorial lifestyle photograph, shot on a full-frame camera with a 35mm lens, natural light, shallow depth of field, "
+          "real Brazilian everyday setting, true-to-life colors with warm tones, sharp focus on the main subject, natural candid expressions. "
+          "Absolutely no text, no readable letters or numbers, no logos, no brand names, no watermarks, no store uniforms. Wide 16:9.")
 
-# slug: (cena, fundo)
+# slug: cena
 CENAS = {
-    "como-saber-se-um-site-e-confiavel": ("A large laptop with a blank web page on its screen and a big magnifying glass in front of it, with a shield bearing a check mark seen through the lens.", "azul"),
-    "compra-online-nao-chegou-o-que-fazer": ("A large empty doormat in front of a closed front door, with a big round clock leaning beside it and the dotted outline of a missing parcel on the mat.", "marinho"),
-    "loja-cancelou-compra-preco-errado": ("A large blank price tag torn in half, with a shopping cart tipped on its side behind it.", "vermelho"),
-    "black-friday-2026-quando-e": ("A large glossy black price tag with a string, leaning against a desk calendar that has one day circled.", "vermelho"),
-    "direito-de-arrependimento-compra-online": ("A large open cardboard box with a thick curved return arrow looping around it.", "azul"),
-    "produto-com-defeito-comprado-online": ("A large smartphone with a cracked screen, with a wrench and a screwdriver crossed in front of it.", "laranja"),
-    "taxa-de-importacao-compra-internacional": ("A large cardboard parcel resting on a globe, with a small airplane flying around it and a few golden coins beside it.", "marinho"),
-    "pix-ou-cartao-compra-online": ("A large balance scale with a smartphone on one plate and a plain credit card without numbers on the other plate.", "laranja"),
-    "como-saber-se-loja-da-shopee-e-confiavel": ("A small shop front with a striped awning, with a large shield bearing a check mark in front of it and three stars above.", "vermelho"),
-    "cupom-shopee-e-mercado-livre-como-usar": ("A large blank perforated coupon ticket with a dashed cut line, being cut by a pair of scissors.", "marinho"),
-    "compra-garantida-mercado-livre": ("A large shield with a check mark standing in front of a cardboard parcel, protecting it.", "azul"),
-    "garantia-de-a-a-z-amazon": ("A large open umbrella sheltering a cardboard parcel underneath it.", "laranja"),
-    "link-de-afiliado-o-preco-muda": ("A large metal chain link connecting a smartphone on the left to a shopping bag on the right.", "vermelho"),
-    "historico-de-preco-como-consultar": ("A large smartphone showing a simple line chart that rises and then drops sharply, with a big magnifying glass over the lowest point of the line.", "marinho"),
-    "esquenta-black-friday-comprar-antes-ou-esperar": ("A large shopping cart with a big hourglass standing inside it, sand still falling.", "laranja"),
-    "cyber-monday-2026-quando-e": ("A large open laptop with a shopping bag emerging from its screen and a big mouse cursor arrow touching the bag.", "azul"),
-    "frete-gratis-amazon-mercado-livre-shopee": ("A large plain cardboard parcel with a blank hanging tag, resting on top of a small delivery van seen from the side.", "vermelho"),
-    "cashback-como-funciona": ("A large open leather wallet with golden coins flying back into it in a curved arc.", "marinho"),
-    "calendario-de-promocoes-datas-de-desconto": ("A large desk calendar with several days marked by blank price tags and one small gift box sitting on it.", "laranja"),
+    "black-friday-2026-quando-e": "A smiling young Brazilian woman sitting on a living room sofa with a laptop on her lap and a credit card in her hand, a handwritten shopping list on a notebook beside her, warm evening lamp light.",
+    "calendario-de-promocoes-datas-de-desconto": "A person's hand circling a day with a red marker on a paper wall calendar hanging in a bright Brazilian kitchen, a cup of coffee on the counter in the foreground.",
+    "cashback-como-funciona": "A smiling man in his thirties sitting at a small cafe table looking at his smartphone, an open wallet and a few coins on the table beside a cup of coffee.",
+    "como-saber-se-loja-da-shopee-e-confiavel": "A young woman sitting cross-legged on her bed scrolling a shopping app on her smartphone with a focused, careful expression, a small delivered parcel next to her.",
+    "como-saber-se-um-site-e-confiavel": "A man at a home office desk leaning toward a laptop with a careful, suspicious look, one hand on his chin, the screen glowing with a plain bright web page.",
+    "compra-garantida-mercado-livre": "A person's hands opening a cardboard delivery box on a small wooden table near the front door, a smartphone in one hand with a plain bright screen, plants in the background.",
+    "compra-online-nao-chegou-o-que-fazer": "A worried woman standing at the open door of her apartment looking at her smartphone, the hallway outside empty with no package.",
+    "cupom-shopee-e-mercado-livre-como-usar": "A smiling young man at a kitchen table typing on his smartphone while holding a small paper ticket in the other hand, a laptop open beside him.",
+    "cyber-monday-2026-quando-e": "A man at night on the sofa shopping on a laptop, his face lit by the screen, a couple of paper shopping bags on the floor beside him, cozy dim living room.",
+    "direito-de-arrependimento-compra-online": "A woman taping a cardboard box closed on a living room table to send it back, a pair of sneakers still visible inside, a roll of packing tape in her hand.",
+    "esquenta-black-friday-comprar-antes-ou-esperar": "A couple sitting on a sofa comparing what they see on two smartphones, thoughtful and slightly amused, a laptop open on the coffee table.",
+    "frete-gratis-amazon-mercado-livre-shopee": "A delivery person in plain clothes handing a cardboard parcel to a smiling woman at the gate of a Brazilian house on a sunny day.",
+    "garantia-de-a-a-z-amazon": "A man sitting at a table holding a dented, damaged cardboard box, looking at his laptop with a calm determined face, ready to ask for a refund.",
+    "garantia-estendida-vale-a-pena": "A new flat-screen TV just taken out of its cardboard box in a living room, a person's hands holding the paper warranty booklet and the purchase receipt in front of it.",
+    "historico-de-preco-como-consultar": "A woman at a desk looking at a laptop showing a simple line chart, writing notes with a pen in a paper notebook, morning light from the window.",
+    "link-de-afiliado-o-preco-muda": "A smiling young man showing something on his smartphone to a friend sitting next to him on a sofa, both looking at the phone screen and laughing.",
+    "loja-cancelou-compra-preco-errado": "A frustrated man sitting at a kitchen table looking at his smartphone with a sigh, one hand on his forehead, a laptop open beside him.",
+    "pix-ou-cartao-compra-online": "A person's hands at a desk holding a smartphone with a plain QR code on the screen in one hand and a plain credit card without numbers in the other, a laptop in the background.",
+    "produto-com-defeito-comprado-online": "A man at a kitchen counter holding the plug of a new blender that will not turn on, puzzled look, the open cardboard box and manual beside it.",
+    "taxa-de-importacao-compra-internacional": "A woman at her front door holding an international parcel covered in shipping stickers and customs labels with no readable text, looking at the label with curiosity.",
+    "tv-box-homologado-anatel-como-saber": "A small black TV streaming box on a wooden TV rack under a TV, a person's hand holding the box upside down to look at the label sticker underneath.",
+    "gta-5-em-cada-console": "Two young Brazilian friends on a living room sofa at night wearing plain solid-color t-shirts without any print, playing a video game with plain black game controllers, laughing, the TV in front of them showing a sunny open-world city with palm trees and a sports car driving on a coastal highway, game console on the TV rack.",
+    "whey-e-creatina-como-saber-se-e-original": "On a kitchen counter, a person's hands turning a plain unlabeled protein powder tub to read the back, a measuring scoop with white powder and a smartphone lying beside it.",
 }
 
 
 def gerar(slug):
-    corpo = {"contents": [{"parts": [{"text": f"{CENAS[slug][0]} {ESTILO.format(fundo=FUNDOS[CENAS[slug][1]])}"}]}],
+    corpo = {"contents": [{"parts": [{"text": f"{CENAS[slug]} {ESTILO}"}]}],
              "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9"}}}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent",
                                  data=json.dumps(corpo).encode(), method="POST",

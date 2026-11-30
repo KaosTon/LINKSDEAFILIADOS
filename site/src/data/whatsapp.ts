@@ -57,6 +57,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "garantia-estendida-vale-a-pena": "post:garantia-estendida",
   "whey-e-creatina-como-saber-se-e-original": "post:whey-creatina",
   "celulares-mais-vendidos-mercado-livre": "post:celulares-mais-vendidos-ml",
+  "gta-5-em-cada-console": "post:gta-5-consoles",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */
