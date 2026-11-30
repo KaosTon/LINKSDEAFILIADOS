@@ -37,6 +37,12 @@ export type Post = {
   dataPublicacao: string;
   /** mes/ano da revisao tecnica do AUTOR (site.ts). Sem isso, a tela mostra revisao pendente. */
   revisadoEm?: string;
+  /**
+   * mes/ano da conferencia AUTOMATICA (30/11/2026, DOCS/BLOG-AUTOMATICO.md): um agente escreve, outro agente
+   * separado abre cada fonte, confere cada numero e roda as travas. Libera o post para o Google, mas NAO diz
+   * que o autor revisou (reviewedBy so sai com revisadoEm).
+   */
+  conferidoEm?: string;
   /** ISO AAAA-MM-DD da ultima revisao do conteudo (vira dateModified). Sem isso, vale a publicacao. */
   dataRevisao?: string;
   /** buscas de que o post trata; tag com dono vira link (src/data/tag-destinos.ts) e keywords */
