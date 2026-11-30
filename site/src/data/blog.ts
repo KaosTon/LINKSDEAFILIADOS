@@ -2376,22 +2376,25 @@ export const POSTS: Post[] = [
     ],
     dataPublicacao: "2026-11-30",
     conferidoEm: "novembro de 2026",
+    dataRevisao: "2026-11-30",
     tags: ["gta 5 em cada console", "gta 5 ps5 ou ps4", "gta 5 xbox series s", "gta 5 roda no xbox series s", "gta 5 ps4 no ps5", "upgrade gta 5 ps5 grátis", "gta online precisa de ps plus", "cartão psn", "cartão xbox"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/gta-5-em-cada-console.webp",
     faq: [
       { q: "GTA 5 roda no Xbox Series S?", a: "Roda, e na versão melhorada de PS5 e Xbox Series. Segundo a Rockstar, no Series S o modo Fidelidade usa 4K reconstruído mirando 30 quadros por segundo e o modo Desempenho usa 1080p mirando 60; o modo Desempenho RT, com ray tracing a 60, existe só no PS5 e no Series X. Como o Series S não tem leitor de disco, o jogo tem de ser digital." },
-      { q: "Dá para jogar GTA 5 do PS4 no PS5?", a: "Dá. O PS5 roda a grande maioria dos jogos de PS4, segundo a Sony, e desde 18 de junho de 2026 a Rockstar libera a versão de PS5 sem custo para quem tem qualquer versão de PS4 do GTA V. Com o jogo em disco, a Sony exige um PS5 com leitor, um disco do mesmo país ou região da sua conta PlayStation e o disco no leitor sempre que for jogar: confira no anúncio se o disco é da edição brasileira. A Edição Digital só roda jogo baixado; a dos modelos slim (CFI-2000/2100) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não." },
+      { q: "Dá para jogar GTA 5 do PS4 no PS5?", a: "Dá. O PS5 roda a grande maioria dos jogos de PS4, segundo a Sony, e desde 18 de junho de 2026 a Rockstar libera a versão de PS5 sem custo para quem tem qualquer versão de PS4 do GTA V. Com o jogo em disco, a Sony exige um PS5 com leitor, um disco do mesmo país ou região da sua conta PlayStation e o disco no leitor sempre que for jogar: confira no anúncio se o disco é da edição brasileira. A Edição Digital só roda jogo baixado; a dos modelos do grupo CFI-2000 (slim) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não." },
       { q: "Precisa de PS Plus para jogar GTA Online?", a: "Precisa. A página do GTA V na PlayStation Store diz \"PS Plus necessário para o jogo online\". No Xbox, o multijogador online no console vem nos planos Essential, Premium e Ultimate do Game Pass. A exceção são semanas de jogo grátis que a Rockstar anuncia de vez em quando, como a de julho de 2026." },
       { q: "GTA 5 em disco de Xbox One tem upgrade grátis para o Xbox Series?", a: "Pelo anúncio da Rockstar, não. A oferta de 18 de junho de 2026 vale para qualquer versão de PS4 e para a versão digital de Xbox One. O disco de Xbox One não aparece na oferta da Rockstar. A Microsoft tem um programa que converte disco qualificado em licença digital, mas a Rockstar não diz se isso conta para o upgrade: não confirmamos. Quem pensa em ir para o Series X|S deve comparar com a versão digital." },
-      { q: "O GTA 6 roda no PS4 ou no Xbox One?", a: "Não. A Rockstar lançou o GTA VI em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, e só para eles. Quem compra console pensando também no GTA 6 precisa de um desses dois." }
+      { q: "O GTA 6 roda no PS4 ou no Xbox One?", a: "No PS4, não. A Rockstar lançou o GTA VI em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, e a Sony diz que ele não pode ser jogado no PS4. No Xbox One o jogo não é instalado, mas dá para jogar pela nuvem, com o Xbox Cloud Gaming, segundo a Rockstar, com o jogo comprado e tempo de nuvem, Game Pass com nuvem ou nuvem com anúncios, segundo a Microsoft. Quem compra console pensando também no GTA 6 precisa de um PS5 ou de um Xbox Series." }
     ],
     fontes: [
       { nome: "Rockstar Games Newswire: GTAV e GTA Online chegam em 15 de março para PS5 e Xbox Series X|S, com modos gráficos, DualSense e transferência de progresso (4/3/2022)", url: "https://www.rockstargames.com/newswire/article/172872k8a375k8/gtav-and-gta-online-coming-march-15-for-playstation-5-and-xbox-series" },
       { nome: "Rockstar Games Newswire: The Next Big Score, upgrade grátis de PS4 e Xbox One digital para PS5 e Xbox Series X|S (17/6/2026)", url: "https://www.rockstargames.com/newswire/article/517k8ak75ao327/the-next-big-score" },
       { nome: "Rockstar Games Newswire: The Kortz Center Heist já disponível no GTA Online, com conteúdo só nas versões novas e semana grátis (14/7/2026)", url: "https://www.rockstargames.com/newswire/article/2525o93834o413/the-kortz-center-heist-now-available-in-gta-online" },
       { nome: "Rockstar Games Newswire: Grand Theft Auto VI já disponível para PS5 e Xbox Series X|S (19/11/2026)", url: "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available" },
+      { nome: "Rockstar Games Newswire: pré-download do GTA VI e Xbox Cloud Gaming no Xbox One (10/11/2026)", url: "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now" },
+      { nome: "PlayStation Brasil: Grand Theft Auto VI, perguntas frequentes (não roda no PS4) (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/games/grand-theft-auto-vi/" },
       { nome: "PlayStation Store Brasil: Grand Theft Auto V (PS4 e PS5), recursos e requisito de PS Plus para o online (consultada em 30/11/2026)", url: "https://store.playstation.com/pt-br/product/UP1004-PPSA03420_00-GTAVCROSSGENBUND" },
       { nome: "PlayStation Brasil: compatibilidade regressiva, jogos do PS4 no PS5 (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/support/games/ps5-backward-compatibility-games/" },
       { nome: "PlayStation Brasil: página do PS5, modelos com disco e Edição Digital (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/ps5/" },
@@ -2405,25 +2408,26 @@ export const POSTS: Post[] = [
       { nome: "Suporte do Xbox: licença digital a partir de disco no Xbox (consultada em 30/11/2026)", url: "https://support.xbox.com/pt-BR/help/games-apps/game-setup-and-play/disc-to-digital-licensing-on-xbox" },
       { nome: "Loja do Xbox: Grand Theft Auto V (Xbox One e Xbox Series X|S) (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/games/store/grand-theft-auto-v-xbox-one-e-xbox-series-xs/9p8rqh67ttt1" },
       { nome: "Xbox Brasil: planos do Xbox Game Pass e multijogador online no console (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/xbox-game-pass" },
-      { nome: "Microsoft Store Brasil: cartão-presente do Xbox, código digital (consultada em 30/11/2026)", url: "https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g" }
+      { nome: "Microsoft Store Brasil: cartão-presente do Xbox, código digital (consultada em 30/11/2026)", url: "https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g" },
+      { nome: "Mercado Livre: mais vendidos em Consoles (ranking consultado em 30/11/2026, 16h13)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB11172" }
     ],
     ordemProdutos: "Os produtos estão separados por console, não pela comissão.",
     produtos: [
       {
         grupo: "ps5",
-        nome: "Console PlayStation 5 com leitor de disco, 825 GB",
+        nome: "Console PS5 Slim com leitor de disco, 1 TB (CFI-2014)",
         loja: "Mercado Livre",
-        foto: "/blog/produtos/ps5.webp",
-        link: "https://temdescontos.com.br/rmncy",
+        foto: "/blog/produtos/ps5-slim-disco.webp",
+        link: "https://temdescontos.com.br/6avgi",
         posicao: "Console",
         destaques: [
           "Roda a versão melhorada do GTA V nos três modos: Fidelidade, Desempenho e Desempenho RT, segundo a Rockstar",
-          "Leitor de disco: roda jogos de PS5 e de PS4 em disco",
-          "No GTA V, vibração háptica e gatilhos adaptáveis do DualSense e áudio 3D Tempest",
-          "Roda a grande maioria dos jogos de PS4, segundo a Sony"
+          "Leitor de disco Blu-ray: roda jogos de PS5 e de PS4 em disco, segundo a Sony",
+          "1 TB de armazenamento, o modelo com leitor que a Sony vende hoje",
+          "No GTA V, vibração háptica e gatilhos adaptáveis do DualSense e áudio 3D Tempest"
         ],
         paraQuem: "quem quer jogar o GTA V na melhor versão de console, usar jogo em disco e já ter o console do GTA 6.",
-        atencao: "é o modelo original com leitor, de 825 GB; hoje a Sony vende o modelo com leitor em 1 TB. Confira no anúncio se é novo e o modelo. A ficha cita um kit com controles e jogo, e isso varia de vendedor para vendedor: confira o que vem na caixa."
+        atencao: "a ficha do anúncio diz que é da região Brasil e que vem com o Astro's Playroom; isso varia de vendedor para vendedor: confira no anúncio o modelo (CFI-2014), se é novo e o que vem na caixa."
       },
       {
         grupo: "ps5",
@@ -2442,18 +2446,18 @@ export const POSTS: Post[] = [
       },
       {
         grupo: "ps4",
-        nome: "Console PS4 Slim 1 TB",
+        nome: "Console PS4 Slim 1 TB, kit com dois controles e um jogo",
         loja: "Mercado Livre",
-        foto: "/blog/produtos/ps4-slim.webp",
-        link: "https://temdescontos.com.br/tagc5",
+        foto: "/blog/produtos/ps4-slim-kit.webp",
+        link: "https://temdescontos.com.br/bbjz7",
         posicao: "Console",
         destaques: [
           "Roda a versão original do GTA V; a Rockstar não informa resolução nem quadros por segundo dessa versão",
-          "1 TB de armazenamento e leitor de disco",
+          "1 TB de armazenamento e leitor de disco; o kit traz dois controles, segundo o anúncio",
           "Se você passar para o PS5 depois, o GTA V de PS4 dá direito à versão de PS5 sem custo, segundo a Rockstar"
         ],
-        paraQuem: "quem quer gastar menos para jogar o GTA V e não se importa com a imagem da versão antiga.",
-        atencao: "é um console da geração anterior: o anúncio pode ser de vendedor terceiro e de aparelho usado ou recondicionado. Confira condição, nota fiscal e garantia. E o GTA 6 não sai para ele."
+        paraQuem: "quem quer gastar menos para jogar o GTA V, com um controle a mais para revezar ou para outros jogos, e não se importa com a imagem da versão antiga.",
+        atencao: "o anúncio lista \"GTA 5 / Red Dead Redemption 2 / FC 25\" como jogo do kit: confira qual dos três vem e, se você quer o GTA, peça a confirmação ao vendedor antes de pagar. É console da geração anterior vendido por terceiros: confira se é novo, usado ou recondicionado, nota fiscal e garantia. E o GTA 6 não sai para ele."
       },
       {
         grupo: "ps4",
@@ -2468,37 +2472,22 @@ export const POSTS: Post[] = [
           "Inclui o GTA Online; o progresso pode ser levado para o PS5"
         ],
         paraQuem: "quem tem PS4 hoje e pensa em ir para o PS5 mais tarde.",
-        atencao: "para atualizar um jogo de PS4 em disco para a versão de PS5, a Sony exige PS5 com leitor, disco do mesmo país ou região da conta PlayStation e o disco no leitor sempre que for jogar: confira no anúncio se o disco é da edição brasileira. A Edição Digital só roda jogo baixado; a dos modelos slim (CFI-2000/2100) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não."
+        atencao: "para atualizar um jogo de PS4 em disco para a versão de PS5, a Sony exige PS5 com leitor, disco do mesmo país ou região da conta PlayStation e o disco no leitor sempre que for jogar: confira no anúncio se o disco é da edição brasileira. A Edição Digital só roda jogo baixado; a dos modelos do grupo CFI-2000 (slim) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não."
       },
       {
         grupo: "xbox-series",
-        nome: "Console Xbox Series S 1 TB (Carbon Black)",
+        nome: "Console Xbox Series S 512 GB, branco",
         loja: "Mercado Livre",
-        foto: "/blog/produtos/xbox-series-s.webp",
-        link: "https://temdescontos.com.br/jv2hn",
+        foto: "/blog/produtos/xbox-series-s-branco.webp",
+        link: "https://temdescontos.com.br/3ysiy",
         posicao: "Console",
         destaques: [
           "Roda a versão melhorada do GTA V: 4K reconstruído a 30 quadros ou 1080p a 60, segundo a Rockstar",
           "Feito para jogar em 1440p, com possibilidade de ampliar para 4K, segundo a Microsoft",
-          "SSD de 1 TB e jogos de Xbox One digitais compatíveis"
+          "SSD de 512 GB, que dá para ampliar com o cartão de expansão vendido à parte, segundo a Microsoft"
         ],
         paraQuem: "quem quer o jeito mais em conta de jogar a versão nova do GTA V e compra jogo digital.",
-        atencao: "não tem leitor de disco: o GTA V em disco não roda nele. O jogo tem de ser comprado na loja do Xbox (dá para pagar com o cartão-presente do Xbox). O modo Desempenho RT não existe no Series S."
-      },
-      {
-        grupo: "xbox-series",
-        nome: "Console Xbox Series X 1 TB",
-        loja: "Mercado Livre",
-        foto: "/blog/produtos/xbox-series-x.webp",
-        link: "https://temdescontos.com.br/frpsq",
-        posicao: "Console",
-        destaques: [
-          "Os três modos do GTA V, inclusive Desempenho RT: 4K reconstruído com ray tracing, mirando 60 quadros",
-          "4K nativo e até 120 quadros por segundo em jogos compatíveis, segundo a Microsoft",
-          "Leitor de disco Blu-ray UHD e SSD de 1 TB"
-        ],
-        paraQuem: "quem quer a melhor imagem do GTA V no Xbox e quer jogar em disco.",
-        atencao: "se você quer jogo físico, confira no título do anúncio que é o Series X com leitor de disco."
+        atencao: "não tem leitor de disco: o GTA V em disco não roda nele, e o jogo tem de ser comprado na loja do Xbox (dá para pagar com o cartão-presente do Xbox). O modo Desempenho RT não existe no Series S. A ficha do anúncio indica região de venda mexicana: confira no anúncio a origem do aparelho, o tipo de tomada e a garantia no Brasil."
       },
       {
         grupo: "xbox-series",
@@ -2581,7 +2570,7 @@ export const POSTS: Post[] = [
 
 <h2>PS5: a versão mais completa no PlayStation</h2>
 <p>No PS5 o GTA V tem os três modos da tabela e usa o controle a favor: a Rockstar descreve vibração háptica e resistência nos gatilhos adaptáveis do DualSense para clima, dano, piso ruim e explosões, além do áudio 3D Tempest. É também o console em que o GTA 6 já roda, o que pesa para quem está comprando agora.</p>
-<p>Escolha com cuidado entre os modelos de PS5 com leitor e Edição Digital. O modelo com leitor de disco roda jogos de PS5 e de PS4 em disco. A Edição Digital só roda jogo baixado; a dos modelos slim (CFI-2000/2100) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não. Para o GTA em disco, que é o link abaixo, o PS5 precisa de leitor.</p>
+<p>Escolha com cuidado entre os modelos de PS5 com leitor e Edição Digital. O modelo com leitor de disco roda jogos de PS5 e de PS4 em disco. A Edição Digital só roda jogo baixado; a dos modelos do grupo CFI-2000 (slim) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não. Para o GTA em disco, que é o link abaixo, o PS5 precisa de leitor.</p>
 <!--produtos:ps5-->
 
 <h2>PS4: roda a versão original, e o upgrade agora é grátis</h2>
@@ -2593,6 +2582,7 @@ export const POSTS: Post[] = [
 <h2>Xbox Series X e Series S: o que muda entre os dois?</h2>
 <p>O Series X roda o GTA V igual ao PS5, com os três modos. O Series S roda a mesma versão melhorada, mas com dois limites que a Rockstar escreve: no modo Fidelidade a imagem é 4K reconstruído, não nativo, e no modo Desempenho a resolução cai para 1080p para chegar aos 60 quadros. O modo Desempenho RT não existe no Series S. A Microsoft descreve o Series S como feito para jogar em 1440p, com possibilidade de ampliar para 4K, e o Series X como o modelo de 4K nativo.</p>
 <p>A diferença que mais pesa na compra, porém, é o disco. A Microsoft responde sem rodeio na página do Series S: ele "não reproduz discos físicos", e jogos em disco não são compatíveis com as versões de 512 GB ou de 1 TB. Então o GTA V em disco de Xbox Series, no link abaixo, só serve para o Series X. Com Series S, o caminho é a versão digital, que a loja do Xbox vende como "Grand Theft Auto V (Xbox One e Xbox Series X|S)".</p>
+<p>Abaixo não há link do console Series X: no ranking de mais vendidos em Consoles do Mercado Livre consultado em 30 de novembro de 2026, às 16h13, ele não estava entre os 20 primeiros, e não conseguimos confirmar um anúncio com estoque. Se você quer jogo em disco no Xbox, é ele que você procura, com "Series X" no título do anúncio.</p>
 <!--produtos:xbox-series-->
 
 <h2>Xbox One: ainda roda, mas atenção ao upgrade</h2>
@@ -2626,7 +2616,7 @@ export const POSTS: Post[] = [
 <p>Um detalhe para quem gosta de disco: a Sony avisa na página do PS5 que, a partir de janeiro de 2028, os jogos novos de PlayStation serão vendidos só em formato digital. Os discos lançados antes disso continuam funcionando no console.</p>
 
 <h2>E o GTA 6?</h2>
-<p>Já saiu. A Rockstar anunciou em 19 de novembro de 2026 que o Grand Theft Auto VI está disponível no mundo todo para PlayStation 5 e Xbox Series X|S. Não há versão para PS4 nem para Xbox One. Quem está escolhendo console hoje e pensa em jogar o GTA 6 precisa de um dos três: PS5, Series X ou Series S.</p>
+<p>Já saiu. A Rockstar anunciou em 19 de novembro de 2026 que o Grand Theft Auto VI está disponível no mundo todo para PlayStation 5 e Xbox Series X|S. Não há versão para PS4 nem para Xbox One; no Xbox One, a Rockstar oferece o jogo só pela nuvem, com o Xbox Cloud Gaming. Quem está escolhendo console hoje e pensa em jogar o GTA 6 precisa de um dos três: PS5, Series X ou Series S. Como o GTA 6 roda em cada um, o tamanho do download e as edições estão em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>.</p>
 
 <h2>Como comprar console e jogo com segurança?</h2>
 <ul>
@@ -2637,6 +2627,264 @@ export const POSTS: Post[] = [
 </ul>
 <p>Se no carrinho aparecer garantia estendida junto com o console, ela é opcional e cobre outra coisa que a garantia de fábrica. Explicamos em <a href="/blog/garantia-estendida-vale-a-pena">garantia estendida vale a pena?</a>.</p>
 <p>Um dado nosso, para fechar: no grupo do Tem Descontos, o preço de uma oferta é conferido na página da loja antes de ser postado, porque ele muda. Pelo mesmo motivo este post não traz preço: o que fica de pé por meses é o que a Rockstar, a Sony e a Microsoft escrevem, e é isso que separa um console do outro no GTA.</p>`,
+  },
+  {
+    slug: "gta-6-em-qual-console-jogar",
+    titulo: "GTA 6: em qual console jogar, como roda no PS5, PS5 Pro e Xbox Series, tamanho e edições",
+    metaTitle: "GTA 6: em qual console jogar, tamanho e edições",
+    metaDescription: "O GTA 6 saiu só para PS5 e Xbox Series X|S e mira 30 quadros por segundo. Veja o PS5 Pro, o Series S, os 212 GB, as edições e se precisa de PS Plus.",
+    resumo: "Em quais consoles o GTA VI roda, segundo a Rockstar, a Sony e a Microsoft: o que muda no PS5 Pro e no Series S, o tamanho do download, a edição padrão e a Ultimate, a caixa com código e a assinatura.",
+    resumoRapido: [
+      "O GTA VI saiu em 19 de novembro de 2026 só para PS5 e Xbox Series X|S. Não roda no PS4; no Xbox One, só pela nuvem (Xbox Cloud Gaming), com as configurações gráficas do Series S, segundo a Rockstar.",
+      "A Rockstar diz que o jogo mira 30 quadros por segundo nos dois consoles e não informa resolução. No PS5 Pro ele ganha PSSR (imagem mais nítida) e sombras com ray tracing, que a Rockstar diz serem exclusivas do Pro.",
+      "O download pede até 212 GB, segundo a Rockstar. A versão física é uma caixa com código para baixar o jogo, não um disco: roda no PS5 Edição Digital e no Series S.",
+      "É um jogo para um jogador, sem GTA Online próprio até agora: jogar no console não pede PS Plus nem Game Pass. PC ainda não foi anunciado."
+    ],
+    dataPublicacao: "2026-11-30",
+    conferidoEm: "novembro de 2026",
+    tags: ["gta 6 em qual console", "gta 6 roda no ps4", "gta 6 roda no xbox series s", "gta 6 ps5 pro", "gta 6 tamanho", "gta 6 tem para pc", "gta 6 ultimate edition", "gta 6 precisa de ps plus", "gta 6 mídia física"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/gta-6-em-qual-console-jogar.webp",
+    faq: [
+      { q: "GTA 6 roda no PS4?", a: "Não. A Sony responde na página do jogo: o GTA VI só pode ser jogado nos consoles PlayStation 5 e não estará disponível para PS4. No Xbox One a situação é diferente: o jogo não é instalado nele, mas dá para jogar pela nuvem, com o Xbox Cloud Gaming, que usa as configurações gráficas do Series S e depende da sua internet, segundo a Rockstar. Para isso é preciso tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, além de comprar o jogo, segundo a Microsoft." },
+      { q: "GTA 6 tem para PC?", a: "Até 30 de novembro de 2026, não. A Rockstar lançou o GTA VI só para PlayStation 5 e Xbox Series X|S, e nem o anúncio do lançamento nem o site oficial do jogo falam de versão para PC ou de data. Quando houver anúncio, atualizamos este post." },
+      { q: "Precisa de PS Plus para jogar GTA 6 online?", a: "Não há o que jogar online no GTA VI por enquanto: a Rockstar e a Sony descrevem o jogo como uma experiência para um jogador, e a página da PlayStation Store marca \"1 jogador\" e \"Jogo offline habilitado\", sem pedir PS Plus. No Xbox, a loja marca \"Um jogador\". O GTA Online que existe hoje é o do GTA V, e esse pede PS Plus ou Game Pass com multijogador." },
+      { q: "GTA 6 roda no Xbox Series S?", a: "Roda. A Rockstar diz que o jogo mira 30 quadros por segundo nos consoles desta geração, sem dar resolução para cada um. O ponto de atenção é o espaço: a loja do Xbox informa cerca de 210 GB para o jogo, e o Series S de entrada tem SSD de 512 GB. E como ele não tem leitor de disco, a versão tem de ser digital ou a caixa com código." },
+      { q: "GTA 6 em mídia física roda no PS5 Edição Digital?", a: "Roda, porque não é disco. Segundo a Rockstar, a versão física do GTA VI é uma caixa com um código de download dentro. O código é resgatado na loja e o jogo é baixado, então serve no PS5 sem leitor e no Xbox Series S. Confira só se o código é da mesma região da sua conta: a Sony diz que código de outra região não é aceito." }
+    ],
+    fontes: [
+      { nome: "Rockstar Games Newswire: Grand Theft Auto VI já disponível para PS5 e Xbox Series X|S (19/11/2026)", url: "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available" },
+      { nome: "Rockstar Games Newswire: pré-download do GTA VI, 30 quadros por segundo, PS5 Pro com PSSR e sombras com ray tracing, DualSense e Xbox Cloud Gaming (10/11/2026)", url: "https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now" },
+      { nome: "Rockstar Games Newswire: pré-download começa em 10 de novembro, até 212 GB e versão com código na caixa (3/11/2026)", url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10" },
+      { nome: "Rockstar Games Newswire: pré-venda do GTA VI, jogo para um jogador e versão física com código de download na caixa (24/6/2026)", url: "https://www.rockstargames.com/newswire/article/5171972o3ak5oa/pre-order-grand-theft-auto-vi-on-june-25" },
+      { nome: "Rockstar Games: edições do GTA VI, Standard (digital ou código na caixa) e Ultimate (digital) (consultada em 30/11/2026)", url: "https://www.rockstargames.com/VI/editions" },
+      { nome: "Rockstar Games: site oficial do GTA VI, plataformas (consultada em 30/11/2026)", url: "https://www.rockstargames.com/VI" },
+      { nome: "PlayStation Brasil: Grand Theft Auto VI, recursos do PS5, PS5 Pro Aprimorado, idiomas e perguntas frequentes (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/games/grand-theft-auto-vi/" },
+      { nome: "PlayStation Store Brasil: Grand Theft Auto VI, Standard Edition (consultada em 30/11/2026)", url: "https://store.playstation.com/pt-br/product/EP1004-PPSA01547_00-GTAVISTANDARD001" },
+      { nome: "PlayStation Brasil: página do PS5, modelos com disco (1 TB) e Edição Digital (825 GB) (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/ps5/" },
+      { nome: "PlayStation Brasil: cartões-presente da PlayStation Store (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/playstation-gift-cards/" },
+      { nome: "PlayStation Brasil: problemas ao usar códigos de voucher na PlayStation Store, região do voucher (consultada em 30/11/2026)", url: "https://www.playstation.com/pt-br/support/store/ps-store-voucher-code-problems/" },
+      { nome: "Xbox Brasil: Grand Theft Auto VI, plataformas e Xbox Cloud Gaming (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/games/grand-theft-auto-vi" },
+      { nome: "Loja do Xbox: Grand Theft Auto VI, tamanho aproximado e recursos, inclusive Ray Tracing (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/games/store/grand-theft-auto-vi/9np019g7nzxt" },
+      { nome: "Loja do Xbox: Grand Theft Auto VI Ultimate Edition, o que a Melhoria Ultimate Edition traz (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/games/store/grand-theft-auto-vi-ultimate-edition/9pn8dw2wtff8" },
+      { nome: "Xbox Brasil: Xbox Series S, especificações e perguntas frequentes (consultada em 30/11/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-s" },
+      { nome: "Suporte do Xbox: como resgatar cartões-presente e códigos (consultada em 30/11/2026)", url: "https://support.xbox.com/pt-BR/help/subscriptions-billing/redeem-codes-gifting/redeem-prepaid-codes" },
+      { nome: "Microsoft Store Brasil: cartão-presente do Xbox, código digital (consultada em 30/11/2026)", url: "https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g" },
+      { nome: "PlayStation Store Brasil: Grand Theft Auto V (PS4 e PS5), requisito de PS Plus para o online (consultada em 30/11/2026)", url: "https://store.playstation.com/pt-br/product/UP1004-PPSA03420_00-GTAVCROSSGENBUND" },
+      { nome: "Mercado Livre: mais vendidos em Consoles (ranking consultado em 30/11/2026, 16h13)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB11172" },
+      { nome: "Mercado Livre: mais vendidos em Video Games (ranking consultado em 30/11/2026, 16h13)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB186456" }
+    ],
+    ordemProdutos: "Os produtos estão separados por console, não pela comissão.",
+    produtos: [
+      {
+        grupo: "ps5",
+        nome: "Console PS5 Slim com leitor de disco, 1 TB (CFI-2014)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ps5-slim-disco.webp",
+        link: "https://temdescontos.com.br/4vixw",
+        posicao: "Console",
+        destaques: [
+          "Roda o GTA VI com resposta tátil e gatilhos adaptáveis do DualSense e áudio 3D Tempest, segundo a Sony",
+          "Leitor de disco Blu-ray: roda jogos de PS5 e de PS4 em disco, segundo a Sony",
+          "1 TB de armazenamento, folga para o GTA VI e outros jogos"
+        ],
+        paraQuem: "quem vai comprar o primeiro PS5 e também quer jogar em disco, inclusive jogos antigos de PS4.",
+        atencao: "para o GTA VI o leitor não faz diferença, porque a versão física é caixa com código. A ficha do anúncio diz que é da região Brasil e que vem com o Astro's Playroom: confira no anúncio o modelo, se é novo e o que vem na caixa."
+      },
+      {
+        grupo: "ps5",
+        nome: "Console PS5 Slim Edição Digital, 825 GB (CFI-2114B)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ps5-slim-digital.webp",
+        link: "https://temdescontos.com.br/5v6mq",
+        posicao: "Console",
+        destaques: [
+          "Roda o GTA VI igual ao PS5 com leitor: para o jogo, a diferença é só o leitor",
+          "Sem leitor: joga o que é baixado da PlayStation Store, inclusive o GTA VI comprado em caixa com código",
+          "Aceita a unidade de disco vendida à parte, por ser do grupo de modelos CFI-2000 (slim), segundo a Sony"
+        ],
+        paraQuem: "quem compra jogo digital e quer o PS5 para o GTA VI gastando menos que no modelo com leitor.",
+        atencao: "são 825 GB, e o GTA VI pede até 212 GB, segundo a Rockstar: com três ou quatro jogos grandes, o espaço acaba. Jogo em disco só com a unidade vendida à parte."
+      },
+      {
+        grupo: "ps5",
+        nome: "GTA VI para PS5, versão física (caixa com código)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/gta6-ps5.webp",
+        link: "https://temdescontos.com.br/ihsje",
+        posicao: "1º mais vendido em Video Games",
+        destaques: [
+          "Edição padrão do GTA VI; segundo a Rockstar, a versão física traz na caixa um código para baixar o jogo",
+          "Serve no PS5 com leitor e no PS5 Edição Digital, porque não é disco",
+          "Áudio em inglês e legendas e menus em português do Brasil, segundo a PlayStation Store",
+          "Era o 1º mais vendido em Video Games no Mercado Livre em 30 de novembro de 2026, às 16h13"
+        ],
+        paraQuem: "quem quer dar o jogo de presente em caixa ou prefere pagar pelo Mercado Livre em vez da PlayStation Store.",
+        atencao: "a ficha do anúncio indica região LATAM. A Sony diz que código de voucher só é resgatado na PlayStation Store da mesma região da conta, e a região da conta não muda: antes de pagar, pergunte ao vendedor se o código entra em conta do Brasil. O download é de até 212 GB, então conte com internet."
+      },
+      {
+        grupo: "xbox",
+        nome: "Console Xbox Series S 512 GB, branco",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/xbox-series-s-branco.webp",
+        link: "https://temdescontos.com.br/i4t9b",
+        posicao: "Console",
+        destaques: [
+          "Roda o GTA VI, que mira 30 quadros por segundo nos consoles desta geração, segundo a Rockstar",
+          "Feito para jogar em 1440p, com possibilidade de ampliar para 4K, segundo a Microsoft",
+          "SSD de 512 GB, que dá para ampliar com o cartão de expansão vendido à parte, segundo a Microsoft"
+        ],
+        paraQuem: "quem quer o jeito mais em conta de jogar o GTA VI no próprio console e compra jogo digital.",
+        atencao: "não tem leitor de disco. O GTA VI ocupa cerca de 210 GB, segundo a loja do Xbox: sobra pouco para outros jogos grandes. A ficha do anúncio indica região de venda mexicana: confira no anúncio a origem do aparelho, o tipo de tomada e a garantia no Brasil."
+      },
+      {
+        grupo: "xbox",
+        nome: "GTA VI para Xbox Series X|S, código digital (Brasil)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/gta6-xbox.webp",
+        link: "https://temdescontos.com.br/9ztgt",
+        posicao: "Jogo",
+        destaques: [
+          "Edição padrão do GTA VI, para Xbox Series X e Series S",
+          "Código resgatado em xbox.com/redeem ou no console; códigos do Xbox têm 25 caracteres, segundo a Microsoft",
+          "Também vale para jogar pela nuvem no Xbox One, com tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, segundo a Microsoft"
+        ],
+        paraQuem: "quem tem Xbox Series S ou X e quer comprar o jogo fora da loja do console.",
+        atencao: "confira na conta Microsoft certa antes de resgatar: a Microsoft diz que código resgatado não passa para outra conta. O anúncio diz que o código é da região Brasil: use numa conta Microsoft do Brasil."
+      },
+      {
+        grupo: "xbox",
+        nome: "GTA VI Ultimate Edition para Xbox Series X|S, código digital (Brasil)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/gta6-xbox-ultimate.webp",
+        link: "https://temdescontos.com.br/4cjpt",
+        posicao: "Jogo",
+        destaques: [
+          "Jogo completo mais a Melhoria Ultimate Edition, segundo a loja do Xbox",
+          "Itens novos em todos os capítulos: Grotti Cheetah de 1995, revólveres Hawk e Little Morgan, lancha Shitzu Squalo, buggy Vapid Dominator de 1967 com garagem, coleção de carros clássicos e mais",
+          "Cinco lugares que só abrem na Ultimate: Rideout Customs, Salão Unissex da Sara, Stock 305, Electric Fang Tattoo e One-Eyed Willie's"
+        ],
+        paraQuem: "quem vai jogar a história com calma e quer os carros, armas, roupas e lojas extras desde o começo.",
+        atencao: "a Ultimate não muda gráfico nem desempenho: são itens e lugares dentro do jogo. Quem comprar a padrão pode levar a Melhoria Ultimate Edition depois, vendida à parte na loja do Xbox. Mesmo cuidado com a conta Microsoft no resgate."
+      },
+      {
+        grupo: "cartoes",
+        nome: "Cartão-presente PlayStation Store Brasil (digital)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/cartao-psn.webp",
+        link: "https://temdescontos.com.br/ikcuy",
+        posicao: "Cartão",
+        destaques: [
+          "Vira saldo na conta, para jogos, expansões e assinaturas na PlayStation Store, segundo a Sony",
+          "No GTA VI: compra a edição padrão ou a Ultimate digital e os itens à parte, como o Pacote Vintage Vice City",
+          "Código de 12 caracteres, resgatado no PS5, no app ou no navegador"
+        ],
+        paraQuem: "quem não quer deixar cartão de crédito salvo na conta ou vai dar o GTA VI digital de presente.",
+        atencao: "só funciona em conta da mesma região: a Sony diz que o voucher só é resgatado na PlayStation Store da mesma região e que a região da conta não muda. Cartão do Brasil para conta do Brasil. Há valores diferentes: some o necessário para a edição que você quer."
+      },
+      {
+        grupo: "cartoes",
+        nome: "Cartão-presente Xbox Brasil (digital)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/cartao-xbox.webp",
+        link: "https://temdescontos.com.br/muem9",
+        posicao: "Cartão",
+        destaques: [
+          "Vira saldo na conta Microsoft, para jogos, apps e mais na loja do Xbox e na Microsoft Store",
+          "No GTA VI: compra a edição padrão, a Ultimate ou a Melhoria Ultimate Edition à parte",
+          "Sem tarifa e sem data de validade, segundo a Microsoft"
+        ],
+        paraQuem: "quem tem Xbox Series S ou X e prefere controlar o gasto com o jogo.",
+        atencao: "a Microsoft diz que o valor vale quando resgatado numa conta Microsoft do Brasil e que há restrições de país: cartão do Brasil para conta do Brasil. Os valores variam: escolha no anúncio."
+      }
+    ],
+    conteudo: `<p>Desde 19 de novembro a pergunta que mais chega no grupo é a mesma, com variações: "o GTA 6 roda no meu PS4?", "o Series S aguenta?", "vale pegar o PS5 Pro?", "a versão em caixa funciona no PS5 sem leitor?". <strong>Resposta curta: o GTA VI roda só no PS5 e no Xbox Series X|S, mirando 30 quadros por segundo nos dois, segundo a Rockstar; no PS5 Pro ele ganha imagem mais nítida e sombras com ray tracing. Não roda no PS4, e no Xbox One só pela nuvem. O download pede até 212 GB, a versão física é uma caixa com código (por isso serve no PS5 Edição Digital e no Series S) e, no PS5 e no Xbox Series, por ser um jogo para um jogador, não pede PS Plus nem Game Pass.</strong> Abaixo, console por console, com o que a Rockstar, a Sony e a Microsoft dizem, e onde comprar.</p>
+<p>Um aviso de método. Toda informação técnica daqui saiu do Newswire da Rockstar, da página do jogo na PlayStation e no Xbox do Brasil ou das lojas oficiais, abertas em 30 de novembro de 2026. A Rockstar não divulgou resolução por console, e por isso este post também não traz: número de vídeo de terceiros não entra aqui. Não há preço escrito: preço de console e de jogo muda toda semana, e o botão de cada card abre o preço de hoje.</p>
+
+<h2>Em quais consoles o GTA 6 roda?</h2>
+<p>A Rockstar anunciou em 19 de novembro de 2026 que o Grand Theft Auto VI está disponível no mundo todo para PlayStation 5 e Xbox Series X|S. Nove dias antes do lançamento, ela explicou como o jogo roda: foi feito do zero para esta geração, "mirando 30 quadros por segundo" nas duas plataformas, sem cortar a densidade do mundo de Leonida.</p>
+<table>
+<thead><tr><th>Console</th><th>Roda o GTA VI?</th><th>Como, segundo a Rockstar e a Sony</th><th>Precisa de leitor de disco?</th></tr></thead>
+<tbody>
+<tr><td>PS5 (com leitor ou Edição Digital)</td><td>Sim</td><td>Mira 30 qps. Resposta tátil e gatilhos adaptáveis do DualSense, áudio 3D Tempest e carregamento rápido. Resolução não informada</td><td>Não: a versão física é caixa com código</td></tr>
+<tr><td>PS5 Pro</td><td>Sim, "PS5 Pro Aprimorado"</td><td>Além do PS5: PSSR (imagem mais nítida) e sombras com ray tracing, no Pro, segundo a Rockstar. Requer tela compatível</td><td>Não</td></tr>
+<tr><td>Xbox Series X</td><td>Sim</td><td>Mira 30 qps. Resolução não informada</td><td>Não</td></tr>
+<tr><td>Xbox Series S</td><td>Sim</td><td>Mira 30 qps. A Rockstar fala em "configurações gráficas do Series S", sem dar números</td><td>Não tem leitor: digital ou caixa com código</td></tr>
+<tr><td>Xbox One</td><td>Só pela nuvem</td><td>Xbox Cloud Gaming, com as configurações gráficas do Series S; a qualidade depende da sua conexão</td><td>Não se aplica</td></tr>
+<tr><td>PS4</td><td>Não</td><td>A Sony diz que o jogo não pode ser jogado no PS4</td><td>Não se aplica</td></tr>
+<tr><td>PC</td><td>Não anunciado</td><td>Até 30/11/2026, a Rockstar não anunciou versão nem data</td><td>Não se aplica</td></tr>
+</tbody>
+</table>
+<p>qps = quadros por segundo. Fontes: anúncios da Rockstar de 24 de junho, 3, 10 e 19 de novembro de 2026, página do GTA VI na PlayStation Brasil e no Xbox Brasil, consultadas em 30 de novembro de 2026. Os links estão no fim do post.</p>
+<p>Se a sua dúvida é o GTA V, que roda também no PS4 e no Xbox One e tem upgrade grátis, o post certo é <a href="/blog/gta-5-em-cada-console">GTA 5 em cada console</a>.</p>
+
+<h2>Como o GTA 6 roda no PS5 e no PS5 Pro?</h2>
+<p>No PS5, a Rockstar descreve resposta tátil "totalmente integrada" ao jogo no DualSense, ajustável nas opções de acessibilidade, áudio espacial pensado para o 3D Tempest e carregamento mais rápido. A Sony acrescenta os gatilhos adaptáveis e o alto-falante do controle. O jogo também aceita o Uso remoto, para jogar do PS5 em outro aparelho.</p>
+<p>O PS5 Pro tem recursos que o PS5 comum não tem. Segundo a Rockstar, nele o GTA VI usa o PSSR, a super-resolução da Sony, que deixa a imagem mais nítida, e ganha sombras com ray tracing "só disponíveis no PS5 Pro". A Sony também cita o PSSR e as sombras com ray tracing do Pro na página do jogo, sem falar em exclusividade. A Rockstar não fala em mais quadros por segundo no Pro. Não colocamos card do PS5 Pro porque ele não estava entre os 20 primeiros do ranking de mais vendidos em Consoles do Mercado Livre consultado em 30 de novembro de 2026, às 16h13.</p>
+<p>Entre os dois PS5 abaixo, a diferença para o GTA VI é nenhuma: o jogo roda igual. O modelo com leitor, de 1 TB, roda jogos de PS5 e de PS4 em disco; a Edição Digital, de 825 GB, só roda o que é baixado, e, por ser do grupo de modelos CFI-2000 (slim), aceita a unidade de disco vendida à parte, segundo a Sony. Como o GTA VI em caixa vem com código, ele serve nos dois.</p>
+<!--produtos:ps5-->
+
+<h2>Xbox Series X ou Series S: o GTA 6 roda nos dois?</h2>
+<p>Roda, e a Rockstar trata os dois juntos: "mirando 30 quadros por segundo" no Xbox Series X|S. Ela não publicou resolução de nenhum deles. O único sinal de diferença está no anúncio da nuvem, em que a Rockstar diz que o Xbox Cloud Gaming usa as "configurações gráficas do Xbox Series S": ou seja, o Series S tem um ajuste próprio, mas os números não foram divulgados. A Microsoft descreve o Series S como feito para jogar em 1440p, com possibilidade de ampliar para 4K, e o Series X como o modelo de 4K nativo, com leitor de discos Blu-ray UHD.</p>
+<p>No Series S, o ponto que mais pesa é o espaço. A loja do Xbox informa cerca de 210 GB para o GTA VI, e o Series S de entrada tem SSD de 512 GB. O jogo cabe, mas sobra pouco para outros jogos grandes. A Microsoft vende cartão de expansão de armazenamento à parte.</p>
+<p>Não há link do console Series X abaixo: no ranking de mais vendidos em Consoles do Mercado Livre consultado em 30 de novembro de 2026, às 16h13, ele não estava entre os 20 primeiros. Se você quer o melhor do Xbox ou jogo em disco de outros títulos, é ele que você procura, com "Series X" no título do anúncio.</p>
+<p>E quem tem Xbox One? Dá para jogar pela nuvem. A Rockstar confirma o GTA VI no Xbox Cloud Gaming para Xbox One, e para isso é preciso tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, além de comprar o jogo, segundo a Microsoft, com limites de sessão. A própria Rockstar avisa que a velocidade da internet pode afetar o desempenho.</p>
+<!--produtos:xbox-->
+
+<h2>Qual é o tamanho do GTA 6?</h2>
+<p>A Rockstar avisou, antes do lançamento, que o arquivo do pré-download pediria "até 212 GB, dependendo do aparelho". Na loja do Xbox, o tamanho aproximado informado em 30 de novembro de 2026 é de 209,86 GB. A página da PlayStation Store na web não mostra o tamanho. Antes de comprar, abra espaço: no PS5 Edição Digital, de 825 GB, e no Series S, de 512 GB, o GTA VI ocupa uma parte grande do total.</p>
+
+<h2>Edição padrão ou Ultimate: o que muda?</h2>
+<p>São duas edições. A padrão traz o jogo e é vendida em versão digital ou em caixa com código. A Ultimate é só digital e traz o jogo mais a Melhoria Ultimate Edition, uma coleção de itens que, segundo a loja do Xbox, aparecem em todos os capítulos da história:</p>
+<ul>
+<li><strong>Veículos:</strong> Grotti Cheetah de 1995, a lancha Shitzu Squalo, o buggy Vapid Dominator de 1967 com garagem em Watson Bay, a moto e o caiaque do esconderijo do Jason, a picape Ganado retrô e uma coleção de carros clássicos para buscar a pedido de um colecionador.</li>
+<li><strong>Armas e visual:</strong> os revólveres Hawk e Little Morgan, versões personalizadas das pistolas de Jason e Lucia, roupas, penteados e tatuagens exclusivos e o equipamento Goodtime.</li>
+<li><strong>Lugares só da Ultimate:</strong> a oficina Rideout Customs, o Salão Unissex da Sara, a loja Stock 305, o estúdio Electric Fang Tattoo e a oficina One-Eyed Willie's, além de um ataque ao complexo da gangue PTT Youngin$, com itens especiais de recompensa.</li>
+</ul>
+<p>O que a Ultimate não traz: gráfico melhor, desempenho melhor ou modo online. É conteúdo dentro do jogo. Quem compra a padrão pode passar para a Ultimate depois: a loja do Xbox vende a Melhoria Ultimate Edition à parte; na PlayStation Store, em 30 de novembro de 2026, ela aparecia como indisponível. Quem comprou até 19 de novembro ganhou o Pacote Vintage Vice City; hoje ele é vendido à parte nas duas lojas.</p>
+
+<h2>Existe GTA 6 em disco?</h2>
+<p>Não do jeito que muita gente imagina. A Rockstar escreve que a versão física do GTA VI traz um código de download dentro da caixa. Você resgata o código na loja do console e baixa o jogo. Isso tem três consequências práticas:</p>
+<ul>
+<li><strong>Serve em console sem leitor.</strong> O PS5 Edição Digital e o Xbox Series S rodam a versão em caixa normalmente.</li>
+<li><strong>Precisa de internet.</strong> São até 212 GB para baixar, segundo a Rockstar.</li>
+<li><strong>A região do código importa.</strong> A Sony diz que código de voucher só é resgatado na PlayStation Store da mesma região, que a região vem impressa no código e que a região da conta não muda. Conta do Brasil pede código do Brasil. No Mercado Livre, pergunte ao vendedor antes de pagar.</li>
+</ul>
+<p>No PS5, a página do jogo informa áudio em inglês e textos na tela em português do Brasil, entre outros idiomas.</p>
+
+<h2>Tem GTA Online no GTA 6? Precisa de PS Plus ou Game Pass?</h2>
+<p>Até agora, não há modo online. A Rockstar anunciou o GTA VI como "uma experiência para um jogador", e a Sony responde o mesmo nas perguntas frequentes da página do jogo. Na PlayStation Store, a ficha marca "1 jogador" e "Jogo offline habilitado", sem a linha de "PS Plus necessário" que aparece no GTA V. Na loja do Xbox, a ficha marca "Um jogador".</p>
+<p>Na prática: para jogar o GTA VI no PS5 ou no Xbox Series, você não precisa de PS Plus nem de Game Pass. A exceção é jogar pela nuvem no Xbox One, que pede tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, além de comprar o jogo, segundo a Microsoft. O GTA Online que existe hoje é o do GTA V, e esse continua pedindo assinatura para jogar online. A Rockstar não anunciou, até 30 de novembro de 2026, um GTA Online do VI.</p>
+
+<h2>GTA 6 tem para PC?</h2>
+<p>Ainda não. O anúncio de lançamento, o site oficial do jogo e as lojas falam só em PlayStation 5 e Xbox Series X|S, e a Rockstar não anunciou versão para PC nem data até 30 de novembro de 2026. Quem joga só no computador hoje tem duas saídas: esperar um anúncio oficial ou comprar um dos consoles da tabela.</p>
+
+<h2>Cartão da PlayStation Store ou do Xbox: vale para o GTA 6?</h2>
+<p>Vale para a versão digital. O cartão-presente vira saldo na conta, e com ele você compra na loja do console a edição padrão, a Ultimate ou os itens vendidos à parte. A Sony descreve o cartão para jogos digitais, expansões e assinaturas, e a Microsoft diz que o cartão vendido no Brasil vale quando resgatado numa conta Microsoft do Brasil.</p>
+<p>A regra que mais dá problema é a mesma da caixa com código: região. Cartão do Brasil para conta do Brasil. Cartão de outro país, mesmo mais barato, pode não entrar.</p>
+<!--produtos:cartoes-->
+
+<h2>Qual console comprar para jogar GTA 6?</h2>
+<p>Depende do que você já tem. Quatro casos cobrem quase todo mundo.</p>
+<h3>1. Você já tem PS5 ou Xbox Series</h3>
+<p>Não precisa trocar de console. Compre só o jogo e confira o espaço livre antes: até 212 GB.</p>
+<h3>2. Você tem PS4 ou Xbox One</h3>
+<p>No PS4 não há como jogar. No Xbox One dá pela nuvem, com tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, além de comprar o jogo, segundo a Microsoft, mas a qualidade depende da internet. Para jogar no próprio console, é preciso PS5 ou Xbox Series.</p>
+<h3>3. Você quer gastar o mínimo</h3>
+<p>O Xbox Series S roda o GTA VI. Conte com dois limites: o SSD de 512 GB, que o jogo ocupa em boa parte, e a imagem ajustada para ele, que a Rockstar não detalhou. Entre os PS5, a Edição Digital roda o GTA VI igual ao modelo com leitor.</p>
+<h3>4. Você quer a melhor imagem</h3>
+<p>Entre os PlayStation, é o PS5 Pro: segundo a Rockstar, ele tem PSSR e sombras com ray tracing que o PS5 comum não tem. A loja do Xbox lista "Ray Tracing" entre os recursos do jogo no Series X|S, sem detalhar. Fora isso, nem a Rockstar, nem a Sony, nem a Microsoft publicaram diferença de resolução entre os consoles para este jogo.</p>
+<p>Um lembrete de família: o GTA VI tem classificação de 18 anos na loja do Xbox no Brasil, por conteúdo sexual, drogas, linguagem imprópria e violência. Se o presente é para um adolescente, vale saber antes.</p>
+
+<h2>Como comprar console e jogo com segurança?</h2>
+<ul>
+<li><strong>Confira o modelo exato.</strong> PS5 com leitor ou Edição Digital; Series X ou Series S; jogo de PS5 ou de Xbox Series. O título do anúncio tem de bater com o seu console.</li>
+<li><strong>Confira a região.</strong> Caixa com código, código digital e cartão-presente têm de ser da mesma região da sua conta. Console importado pode vir com outra tomada e sem garantia no Brasil.</li>
+<li><strong>Pague sempre dentro do Mercado Livre.</strong> É isso que dá direito à Compra Garantida, com prazo para reclamar se o produto não chegar ou vier diferente do anúncio. O passo a passo está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>. Vendedor que pede Pix por fora tira você dessa proteção.</li>
+<li><strong>Compare o preço com o de outros dias.</strong> Jogo de lançamento e console são dos produtos em que o desconto anunciado mais engana. Veja como checar em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> e como ler o gráfico em <a href="/blog/historico-de-preco-como-consultar">histórico de preço</a>.</li>
+</ul>
+<p>Um dado nosso, para fechar: no grupo do Tem Descontos, o preço de uma oferta é conferido na página da loja antes de ser postado, porque ele muda. Pelo mesmo motivo este post não traz preço: o que fica de pé é o que a Rockstar, a Sony e a Microsoft escrevem, e é isso que separa um console do outro no GTA 6.</p>`,
   },
 ];
 

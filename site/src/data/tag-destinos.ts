@@ -34,6 +34,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/whey-e-creatina-como-saber-se-e-original", tags: ["como saber se whey é original", "suplemento falsificado como identificar", "whey registrado na anvisa", "creatina falsificada", "consultar suplemento na anvisa", "custo por grama de proteína"] },
   { href: "/blog/celulares-mais-vendidos-mercado-livre", tags: ["celulares mais vendidos", "celular mais vendido mercado livre", "celulares mais vendidos mercado livre"] },
   { href: "/blog/gta-5-em-cada-console", tags: ["gta 5 em cada console", "gta 5 ps5 ou ps4", "gta 5 xbox series s", "gta 5 roda no xbox series s", "gta 5 ps4 no ps5", "upgrade gta 5 ps5 grátis"] },
+  { href: "/blog/gta-6-em-qual-console-jogar", tags: ["gta 6 em qual console", "gta 6 roda no ps4", "gta 6 roda no xbox series s", "gta 6 ps5 pro", "gta 6 tamanho", "gta 6 tem para pc", "gta 6 ultimate edition", "gta 6 precisa de ps plus", "gta 6 mídia física"] },
 ];
 
 const MAPA = new Map<string, string>();
