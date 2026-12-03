@@ -59,6 +59,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "celulares-mais-vendidos-mercado-livre": "post:celulares-mais-vendidos-ml",
   "gta-5-em-cada-console": "post:gta-5-consoles",
   "gta-6-em-qual-console-jogar": "post:gta-6-console",
+  "troca-de-presente-de-natal-loja-e-obrigada": "post:troca-presente-natal",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */

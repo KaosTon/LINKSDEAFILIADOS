@@ -1415,7 +1415,7 @@ export const POSTS: Post[] = [
 <tr><td>Black Friday</td><td>Sexta, 27 de novembro</td><td>Maior data de vendas do e-commerce no ano</td></tr>
 <tr><td>Cyber Monday</td><td>Segunda, 30 de novembro</td><td>Fecha a semana da Black Friday</td></tr>
 <tr><td>12.12</td><td>Sábado, 12 de dezembro</td><td>Última data dupla do ano; na Shopee, liquidação de Natal</td></tr>
-<tr><td>Natal</td><td>Sexta, 25 de dezembro</td><td>Compras de presente; confira o prazo de entrega</td></tr>
+<tr><td>Natal</td><td>Sexta, 25 de dezembro</td><td>Compras de presente; confira o prazo de entrega e a <a href="/blog/troca-de-presente-de-natal-loja-e-obrigada">regra de troca</a></td></tr>
 </tbody>
 </table>
 <p>Para a reta final de novembro temos três posts: <a href="/blog/black-friday-2026-quando-e">Black Friday 2026: quando é e como se preparar</a>, <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a> e <a href="/blog/cyber-monday-2026-quando-e">Cyber Monday 2026</a>.</p>
@@ -2885,6 +2885,98 @@ export const POSTS: Post[] = [
 <li><strong>Compare o preço com o de outros dias.</strong> Jogo de lançamento e console são dos produtos em que o desconto anunciado mais engana. Veja como checar em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> e como ler o gráfico em <a href="/blog/historico-de-preco-como-consultar">histórico de preço</a>.</li>
 </ul>
 <p>Um dado nosso, para fechar: no grupo do Tem Descontos, o preço de uma oferta é conferido na página da loja antes de ser postado, porque ele muda. Pelo mesmo motivo este post não traz preço: o que fica de pé é o que a Rockstar, a Sony e a Microsoft escrevem, e é isso que separa um console do outro no GTA 6.</p>`,
+  },
+  {
+    slug: "troca-de-presente-de-natal-loja-e-obrigada",
+    titulo: "Troca de presente de Natal: a loja é obrigada a trocar?",
+    metaTitle: "Troca de presente de Natal: a loja é obrigada a trocar?",
+    metaDescription: "Por gosto ou tamanho, a loja só troca se prometeu; com defeito, é obrigada. Comprado online, há 7 dias do recebimento. Veja regras, prazos e o que guardar.",
+    resumo: "Presente que não serviu nem sempre tem troca garantida. Veja quando a loja é obrigada, o que muda em compra online, o que vale em liquidação e o que pedir na hora de comprar.",
+    resumoRapido: [
+      "Por gosto, cor ou tamanho, a loja física não é obrigada a trocar, a não ser que tenha prometido a troca na venda; aí vale a regra que ela anunciou (Procon-SP e Procon Porto Alegre).",
+      "Com defeito, a troca não é favor: a loja tem até 30 dias para resolver, e você tem 30 dias (não durável) ou 90 dias (durável) para reclamar (CDC, arts. 18 e 26).",
+      "Comprado pela internet: 7 dias corridos a partir do recebimento para desistir, sem motivo (CDC, art. 49); no Mercado Livre, a página oficial fala em até 30 dias para devolver.",
+      "Na troca vale o valor pago, mesmo se o produto entrou em liquidação depois, segundo o Procon-SP."
+    ],
+    dataPublicacao: "2026-12-03",
+    conferidoEm: "dezembro de 2026",
+    tags: ["troca de presente de natal", "loja é obrigada a trocar presente", "troca por tamanho", "cupom de troca", "trocar presente comprado online", "troca em liquidação"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "seus-direitos",
+    imagem: "/blog/troca-de-presente-de-natal-loja-e-obrigada.webp",
+    faq: [
+      { q: "A loja é obrigada a trocar presente que não serviu?", a: "Não, se o produto não tem defeito e foi comprado na loja física. O Procon-SP orienta que o Código de Defesa do Consumidor não obriga a troca por gosto ou tamanho. A exceção é quando a loja prometeu a troca na hora da venda: aí ela tem de cumprir, nas condições que anunciou." },
+      { q: "Posso trocar presente sem nota fiscal?", a: "Depende da regra da loja. Na troca por gosto ou tamanho, a loja pode exigir nota fiscal, cupom de troca e etiqueta, e o Procon-SP orienta manter a etiqueta e guardar o cupom fiscal ou o cupom de troca. Para defeito, a nota é a prova da compra; uma orientação publicada pela Prefeitura de Belo Horizonte lembra que dá para pedir a segunda via, sem custo, em até cinco anos." },
+      { q: "O presente foi comprado pela internet. Quanto tempo tenho para devolver?", a: "Pelo art. 49 do CDC, 7 dias corridos contados do recebimento, sem precisar dar motivo, e com devolução do que foi pago, frete incluído. Algumas lojas dão mais: no Mercado Livre, a página oficial fala em até 30 dias depois de receber, com devolução grátis." },
+      { q: "O produto entrou em liquidação depois do Natal. A loja pode trocar pelo preço novo?", a: "Não. O Procon-SP orienta que, na troca, vale o valor pago pelo produto, mesmo com liquidação ou aumento de preço, e que a loja não pode cobrar diferença quando a troca é pelo mesmo produto em outro tamanho ou cor." },
+      { q: "Onde reclamar se a loja não cumprir a troca que prometeu?", a: "Primeiro na própria loja, por escrito, com o print ou o papel da política de troca. Sem acordo, no consumidor.gov.br e no Procon da sua cidade." },
+    ],
+    fontes: [
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 26, 30 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Agência Brasil: Procon-SP orienta consumidores sobre trocas de presentes de Natal (26/12/2022)", url: "https://agenciabrasil.ebc.com.br/geral/noticia/2022-12/procon-orienta-consumidores-sobre-trocas-de-presentes-de-natal" },
+      { nome: "Prefeitura de Porto Alegre, Procon: direitos do consumidor na troca de presentes de Natal (27/12/2025)", url: "https://prefeitura.poa.br/smtc/noticias/confira-os-direitos-do-consumidor-na-troca-de-presentes-de-natal" },
+      { nome: "Prefeitura de Belo Horizonte, Procon BH: como fazer o troca-troca dos presentes de Natal (2017)", url: "https://prefeitura.pbh.gov.br/noticias/como-fazer-o-troca-troca-dos-presentes-de-natal" },
+      { nome: "Mercado Livre: compre com confiança, devolução grátis (página oficial)", url: "https://www.mercadolivre.com.br/seguranca" },
+      { nome: "consumidor.gov.br: como funciona", url: "https://www.consumidor.gov.br/pages/principal/como-funciona" },
+    ],
+    conteudo: `<p>Todo ano é a mesma cena: o presente chega, a camisa ficou apertada, o fone é igual ao que a pessoa já tinha, e no dia 26 começa a fila da troca. Só que muita gente vai para a loja achando que a troca é direito garantido, e ela nem sempre é. <strong>Se o produto não tem defeito e foi comprado na loja física, a loja não é obrigada a trocar por gosto, cor ou tamanho, a não ser que tenha prometido a troca na venda; com defeito, a loja é obrigada a resolver: tem até 30 dias para consertar e, se não consertar, você escolhe troca, dinheiro de volta ou abatimento; e, se o presente foi comprado pela internet, há 7 dias corridos a partir do recebimento para desistir sem dar motivo.</strong> O jeito de não passar raiva é resolver isso antes, na hora de comprar.</p>
+
+<h2>A loja é obrigada a trocar presente por tamanho ou gosto?</h2>
+<p>Não, quando o produto não tem defeito e a compra foi feita na loja física. O Procon-SP, em orientação publicada pela Agência Brasil em dezembro de 2022, explica que o Código de Defesa do Consumidor não obriga a loja ou o fornecedor a fazer uma troca por motivo de gosto ou tamanho. O Procon de Porto Alegre repetiu a mesma regra no fim de 2025.</p>
+<p>Por que tanta loja troca, então? Porque quer o cliente de volta. É uma política comercial, e por isso cada loja define o prazo, se exige etiqueta e se aceita sem nota.</p>
+<p>A observação honesta: "não é obrigada" não quer dizer "pode fazer o que quiser". Se a loja disse na venda que troca, ela fica presa ao que disse. O art. 30 do CDC diz que a informação ou publicidade "suficientemente precisa" sobre o produto "obriga o fornecedor que a fizer veicular ou dela se utilizar e integra o contrato que vier a ser celebrado". Placa no caixa, etiqueta "troca em 30 dias" e cupom de troca contam.</p>
+
+<h2>E se o presente veio com defeito?</h2>
+<p>Aí a conversa muda: a loja tem de resolver, com ou sem política de troca. O art. 18 do CDC diz que os fornecedores "respondem solidariamente pelos vícios de qualidade ou quantidade", e dá a eles até 30 dias para consertar. Se não resolverem nesse prazo, você escolhe entre outro produto igual, o dinheiro de volta atualizado ou abatimento no preço.</p>
+<p>O prazo para reclamar está no art. 26: 30 dias para produto não durável e 90 dias para produto durável, contados da entrega. Brinquedo, roupa, celular e eletrodoméstico são duráveis; chocolate e cesta de Natal não são. Se o defeito estava escondido e só apareceu depois, o prazo começa quando ele aparece.</p>
+<p>O passo a passo completo, com modelo de pedido e onde reclamar, está em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
+
+<h2>Presente comprado pela internet tem regra diferente?</h2>
+<p>Tem, e ela ajuda quem presenteia. Compra online é compra "fora do estabelecimento comercial", e o art. 49 do CDC dá 7 dias para desistir, contados do recebimento, sem precisar explicar o motivo. Você recebe de volta o que pagou, inclusive o frete. Os detalhes, como quem paga a devolução e como pedir em cada loja, estão em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento</a>.</p>
+<p>O ponto que pega no Natal é a data. Os 7 dias são corridos e contam da entrega, não do dia em que o presente é aberto. Se o pacote chegou em 15 de dezembro, o prazo da lei termina em 22 de dezembro, antes da ceia. Duas saídas práticas:</p>
+<ul>
+<li><strong>Confira o prazo da própria loja.</strong> Algumas dão mais que a lei. No Mercado Livre, a página oficial de segurança diz que dá para devolver até 30 dias depois de receber, de graça, se o tamanho, o modelo ou a cor não servirem, nas condições de cobertura indicadas pelo Mercado Livre.</li>
+<li><strong>Combine com quem vai ganhar.</strong> A compra está na sua conta, e é por ela que se pede a devolução. Se a pessoa vai querer trocar, ela precisa te avisar dentro do prazo, e o Procon-SP orienta fazer a desistência por escrito; pelo próprio pedido no site ou app já fica registrado.</li>
+</ul>
+
+<h2>O que a loja pode exigir na troca?</h2>
+<p>Na troca por gosto ou tamanho, as condições que ela informou: prazo, etiqueta, nota ou cupom de troca, produto sem sinal de uso. O Procon-SP orienta manter a etiqueta e apresentar o cupom fiscal ou o cupom de troca. Numa reportagem da Prefeitura de Belo Horizonte, uma vendedora conta que a loja dela trocava em até 30 dias, com a etiqueta presa.</p>
+<p>O que ela não pode é mudar o valor. Segundo o Procon-SP, na troca prevalece o valor pago, mesmo que o produto tenha entrado em liquidação ou subido de preço depois, e, se a troca é pelo mesmo produto em outro tamanho ou cor, a loja não pode cobrar diferença.</p>
+<table>
+<thead><tr><th>Situação</th><th>A loja é obrigada?</th><th>Prazo</th></tr></thead>
+<tbody>
+<tr><td>Loja física, sem defeito, por gosto, cor ou tamanho</td><td>Não, a não ser que tenha prometido a troca</td><td>O que a loja informou</td></tr>
+<tr><td>Loja física, com promessa de troca (placa, etiqueta, cupom)</td><td>Sim, nas condições anunciadas (CDC, art. 30)</td><td>O que a loja informou</td></tr>
+<tr><td>Qualquer loja, com defeito</td><td>Sim: até 30 dias para resolver (CDC, art. 18)</td><td>30 dias (não durável) ou 90 dias (durável) para reclamar (art. 26)</td></tr>
+<tr><td>Compra pela internet, sem defeito</td><td>Sim, a desistência com dinheiro de volta (CDC, art. 49)</td><td>7 dias corridos do recebimento, ou mais se a loja der</td></tr>
+<tr><td>Troca depois de liquidação</td><td>Vale o valor pago (Procon-SP)</td><td>O da troca</td></tr>
+</tbody>
+</table>
+
+<h2>O que pedir na hora de comprar o presente?</h2>
+<ol>
+<li><strong>Pergunte a política de troca antes de pagar</strong> e, se possível, peça por escrito ou tire foto da placa. É ela que vale depois.</li>
+<li><strong>Peça o cupom de troca.</strong> Ele vai com o presente sem mostrar o preço, e a pessoa troca sem depender de você.</li>
+<li><strong>Guarde a nota fiscal.</strong> Ela é a prova da compra se aparecer defeito. Perdeu? Uma orientação publicada pela Prefeitura de Belo Horizonte lembra que dá para pedir a segunda via, sem custo, em até cinco anos.</li>
+<li><strong>Online, anote a data de entrega</strong> e confira na página do pedido até quando a devolução é aceita.</li>
+<li><strong>Não corte a etiqueta</strong> da roupa antes de saber se serviu.</li>
+</ol>
+
+<h2>E se a loja não cumprir?</h2>
+<p>Reclame primeiro na própria loja, por escrito, com a foto da política de troca ou o cupom. Sem acordo, registre no <a href="https://www.consumidor.gov.br/pages/principal/como-funciona" target="_blank" rel="noopener">consumidor.gov.br</a>, onde a empresa tem até 10 dias para responder, ou procure o Procon da sua cidade. Se o problema for um preço anunciado que a loja não quis honrar, o caminho está em <a href="/blog/loja-cancelou-compra-preco-errado">loja cancelou a compra por preço errado</a>.</p>
+
+<h2>Comprando presente pelas ofertas do grupo</h2>
+<p>A regra de troca é de cada loja, e nenhuma conferência muda isso. O que dá para fazer é diminuir a chance de cair no caso mais chato, o do defeito com vendedor que some. No grupo do Tem Descontos, produto da Shopee só é postado com nota 4,5 ou mais e pelo menos 50 vendas, e, na Shopee, produto de R$ 1.000 para cima só sai de Loja Oficial ou de Vendedor Indicado. O preço também é conferido na página da loja antes do post; mesmo assim, compare com outros dias, como mostramos em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
+<p>E se for comprar nas datas do fim do ano, o <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a> mostra o 12.12 e as liquidações de janeiro, que é quando muita troca acaba virando compra nova.</p>
+
+<h2>Resumo para não esquecer</h2>
+<ul>
+<li>Sem defeito, na loja física: troca só se a loja prometeu, e nas condições dela.</li>
+<li>Com defeito: a loja tem de resolver em até 30 dias; se não resolver, você escolhe troca, dinheiro de volta ou abatimento (CDC, arts. 18 e 26).</li>
+<li>Online: 7 dias corridos do recebimento para desistir (art. 49); veja se a loja dá mais.</li>
+<li>Liquidação depois não reduz o valor do seu presente na troca.</li>
+<li>Peça cupom de troca, guarde a nota e não corte a etiqueta.</li>
+</ul>`,
   },
 ];
 
