@@ -2982,15 +2982,16 @@ export const POSTS: Post[] = [
     slug: "estorno-de-compra-prazo-para-o-dinheiro-voltar",
     titulo: "Estorno de compra: qual o prazo para o dinheiro voltar?",
     metaTitle: "Estorno de compra: qual o prazo para o dinheiro voltar?",
-    metaDescription: "A lei manda devolver de imediato, sem número de dias. No cartão, o crédito pode levar até 2 faturas; no Pix, a loja devolve. Veja cada caso e onde reclamar.",
+    metaDescription: "No arrependimento, a lei manda devolver de imediato. No cartão, o crédito pode levar até 2 faturas; no Pix, a loja devolve. Veja cada caso e onde reclamar.",
     resumo: "Cancelou, devolveu ou a loja desistiu da venda? Veja o que a lei diz sobre o prazo do estorno, quanto demora em cada forma de pagamento e o que fazer quando o dinheiro não volta.",
     resumoRapido: [
       "A lei não fixa um número de dias: no arrependimento, o CDC manda devolver o valor de imediato, com correção (art. 49); no defeito não resolvido em 30 dias, também, se você escolher o dinheiro de volta (art. 18).",
-      "No cartão de crédito, a loja tem de avisar a administradora na hora; o crédito pode aparecer em até 2 faturas, segundo a Shopee e o Mercado Pago, por causa da data de fechamento.",
+      "No cartão de crédito, no arrependimento a loja tem de avisar a administradora na hora; o crédito pode aparecer em até 2 faturas, segundo a Shopee e o Mercado Pago, por causa da data de fechamento.",
       "No Pix não há estorno automático: quem devolve é a loja ou a plataforma. No boleto, o dinheiro volta por depósito ou transferência.",
       "Passou do prazo que a loja informou? Reclame por escrito na loja e, sem resposta, no consumidor.gov.br (até 10 dias para a empresa responder) ou no Procon."
     ],
     dataPublicacao: "2026-12-07",
+    conferidoEm: "dezembro de 2026",
     tags: ["prazo para estorno de compra", "quanto tempo a loja tem para estornar", "prazo para devolução do dinheiro", "reembolso compra online prazo", "estorno no cartão de crédito", "estorno não caiu"],
     servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
     categoria: "seus-direitos",
@@ -3069,7 +3070,7 @@ export const POSTS: Post[] = [
 <h2>Resumo para não esquecer</h2>
 <ul>
 <li>Arrependimento: devolução de imediato, com correção (CDC, art. 49). Defeito não resolvido em 30 dias: se você escolher o dinheiro, também de imediato (art. 18).</li>
-<li>Cartão de crédito: a loja avisa a administradora na hora; o crédito pode levar até 2 faturas.</li>
+<li>Cartão de crédito: no arrependimento, a loja avisa a administradora na hora; o crédito pode levar até 2 faturas.</li>
 <li>Pix e boleto: o dinheiro só volta se a loja fizer a devolução.</li>
 <li>Guarde o protocolo, cobre por escrito e, sem solução, consumidor.gov.br ou Procon.</li>
 </ul>`,
