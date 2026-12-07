@@ -15,7 +15,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/produto-com-defeito-comprado-online", tags: ["produto com defeito comprado online", "prazo para reclamar de defeito", "garantia legal", "garantia legal e contratual"] },
   { href: "/blog/taxa-de-importacao-compra-internacional", tags: ["taxa de importação", "taxa das blusinhas 2026", "remessa conforme", "icms compra internacional"] },
   { href: "/blog/pix-ou-cartao-compra-online", tags: ["pix ou cartão", "pix é seguro para compra online", "med pix", "desconto no pix vale a pena", "estorno pix"] },
-  { href: "/blog/como-saber-se-loja-da-shopee-e-confiavel", tags: ["loja oficial da shopee é confiável", "loja indicada shopee é confiável", "loja da shopee é confiável", "garantia shopee", "loja oficial shopee", "vendedor indicado shopee"] },
+  { href: "/blog/como-saber-se-loja-da-shopee-e-confiavel", tags: ["loja oficial da shopee é confiável", "vendedor da shopee é confiável", "loja indicada shopee é confiável", "loja da shopee é confiável", "garantia shopee", "loja oficial shopee", "vendedor indicado shopee"] },
   { href: "/blog/cupom-shopee-e-mercado-livre-como-usar", tags: ["cupom shopee", "cupom mercado livre", "cupom indisponível", "moedas shopee", "cupom primeira compra"] },
   { href: "/blog/compra-garantida-mercado-livre", tags: ["compra garantida mercado livre", "como pedir reembolso no mercado livre", "mediação mercado livre"] },
   { href: "/blog/garantia-de-a-a-z-amazon", tags: ["garantia de a a z amazon", "como acionar garantia amazon", "reembolso amazon vendedor parceiro"] },
@@ -36,6 +36,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/gta-5-em-cada-console", tags: ["gta 5 em cada console", "gta 5 ps5 ou ps4", "gta 5 xbox series s", "gta 5 roda no xbox series s", "gta 5 ps4 no ps5", "upgrade gta 5 ps5 grátis"] },
   { href: "/blog/gta-6-em-qual-console-jogar", tags: ["gta 6 em qual console", "gta 6 roda no ps4", "gta 6 roda no xbox series s", "gta 6 ps5 pro", "gta 6 tamanho", "gta 6 tem para pc", "gta 6 ultimate edition", "gta 6 precisa de ps plus", "gta 6 mídia física"] },
   { href: "/blog/troca-de-presente-de-natal-loja-e-obrigada", tags: ["troca de presente de natal", "loja é obrigada a trocar presente", "troca por tamanho", "cupom de troca", "trocar presente comprado online", "troca em liquidação"] },
+  { href: "/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar", tags: ["prazo para estorno de compra", "quanto tempo a loja tem para estornar", "prazo para devolução do dinheiro", "reembolso compra online prazo", "estorno no cartão de crédito", "estorno não caiu"] },
 ];
 
 const MAPA = new Map<string, string>();
