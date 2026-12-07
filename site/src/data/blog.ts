@@ -252,7 +252,7 @@ export const POSTS: Post[] = [
 
 <h2>A loja pode devolver em vale-compra ou recusar porque não há defeito?</h2>
 <p>Não. A cartilha de Black Friday da Senacon (edição 2025) orienta dois pontos sobre o arrependimento: a loja não pode recusar a devolução alegando que o produto não tem defeito, porque esse direito não depende de motivo, e não pode impor que o reembolso seja feito em créditos ou vale-compra.</p>
-<p>Se a loja oferecer um vale e você preferir, tudo bem: a escolha é sua. O que ela não pode é transformar o vale na única saída. O dinheiro volta pela forma de pagamento usada, e o prazo para aparecer varia com o meio (o estorno no cartão depende da data da fatura).</p>
+<p>Se a loja oferecer um vale e você preferir, tudo bem: a escolha é sua. O que ela não pode é transformar o vale na única saída. O dinheiro volta pela forma de pagamento usada, e o prazo para aparecer varia com o meio (o estorno no cartão depende da data da fatura); quanto demora em cada um está em <a href="/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar">prazo do estorno</a>.</p>
 
 <h2>O direito de arrependimento vale para compra em loja física?</h2>
 <p>Não. O art. 49 fala em contratação "fora do estabelecimento comercial". Quem comprou dentro da loja viu o produto antes de pagar, e a lei não dá os 7 dias. A Senacon registra isso de forma direta na cartilha de 2025: o direito de arrependimento não vale para compras feitas em lojas físicas.</p>
@@ -473,8 +473,8 @@ export const POSTS: Post[] = [
 {
     slug: "como-saber-se-loja-da-shopee-e-confiavel",
     titulo: "Loja oficial da Shopee é confiável? Como saber se a loja é segura",
-    metaTitle: "Loja oficial da Shopee é confiável? Veja como saber",
-    metaDescription: "Loja Oficial é da própria marca e é a mais segura da Shopee. Veja como conferir o selo, a nota e as vendas, e o que muda na loja indicada e na loja comum.",
+    metaTitle: "Loja oficial da Shopee é confiável? Sim, veja como conferir",
+    metaDescription: "Sim: Loja Oficial é a própria marca, com selo Oficial. Em qualquer loja ou vendedor da Shopee, confira nota 4,5 ou mais, 50 vendas e avaliações com foto.",
     resumo: "Os sinais que mostram se uma loja da Shopee merece seu dinheiro, com a mesma régua que o Tem Descontos usa antes de postar uma oferta.",
     resumoRapido: [
       "Confira nota (4,5 ou mais) e número de vendas (50 ou mais): é o mínimo que o Tem Descontos exige para postar um produto da Shopee.",
@@ -484,15 +484,15 @@ export const POSTS: Post[] = [
     ],
     dataPublicacao: "2026-10-18",
     revisadoEm: "outubro de 2026",
-    dataRevisao: "2026-11-12",
-    tags: ["loja oficial da shopee é confiável", "loja da shopee é confiável", "loja indicada shopee é confiável", "garantia shopee", "loja oficial shopee", "vendedor indicado shopee", "como comprar na shopee com segurança"],
+    dataRevisao: "2026-12-07",
+    tags: ["loja oficial da shopee é confiável", "loja da shopee é confiável", "vendedor da shopee é confiável", "loja indicada shopee é confiável", "garantia shopee", "loja oficial shopee", "vendedor indicado shopee", "como comprar na shopee com segurança"],
     servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
     categoria: "garantias-das-lojas",
     imagem: "/blog/como-saber-se-loja-da-shopee-e-confiavel.webp",
     faq: [
-      { q: "Como saber se uma loja da Shopee é confiável?", a: "Olhe nota, número de vendas, avaliações com foto, selo (Oficial ou Indicado) e a taxa de resposta do chat na página da loja. No Tem Descontos, só postamos produto com nota 4,5 ou mais e 50 vendas ou mais." },
+      { q: "Como saber se uma loja ou um vendedor da Shopee é confiável?", a: "Olhe nota, número de vendas, avaliações com foto, selo (Oficial ou Indicado) e a taxa de resposta do chat na página da loja. No Tem Descontos, só postamos produto com nota 4,5 ou mais e 50 vendas ou mais; de R$ 1.000 para cima, só de Loja Oficial ou Vendedor Indicado." },
       { q: "A Garantia Shopee protege meu dinheiro?", a: "Sim, desde que você pague pelo app: segundo a central de ajuda da Shopee, o pagamento fica retido e só é repassado ao vendedor depois da confirmação do recebimento ou do fim do prazo de autoconfirmação." },
-      { q: "Loja oficial da Shopee é confiável?", a: "Sim, é a opção mais segura dentro da Shopee: Loja Oficial é a loja da própria marca, identificada pelo selo vermelho Oficial, e a Shopee informa que os produtos vendidos ali são oficiais das marcas. Confira se o selo aparece na página da loja e pague sempre pelo app." },
+      { q: "Loja oficial da Shopee é confiável?", a: "Sim: as Lojas Oficiais são a opção mais segura dentro da Shopee. Loja Oficial é a loja da própria marca, identificada pelo selo vermelho Oficial, e a Shopee informa que os produtos vendidos ali são oficiais das marcas. Confira se o selo aparece na página da loja e pague sempre pelo app." },
       { q: "Loja indicada da Shopee é confiável?", a: "É um bom sinal, mas não uma garantia. Vendedor Indicado é uma loja comum que a Shopee selecionou pelo desempenho em avaliações, atendimento e envio. Olhe também a nota e o número de vendas do produto." },
       { q: "Posso confirmar o recebimento antes de o produto chegar?", a: "Não faça isso. A própria Shopee orienta a nunca confirmar o recebimento de um produto que não foi entregue, mesmo que o vendedor prometa brinde ou vantagem." }
     ],
@@ -506,9 +506,9 @@ export const POSTS: Post[] = [
       { nome: "Shopee Brasil, Central de Ajuda: O que é a taxa de resposta do chat (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/129713" },
       { nome: "Shopee Brasil, Central de Ajuda: O que são produtos do exterior (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/78028" }
     ],
-    conteudo: `<p>A dúvida que mais chega antes de uma compra na Shopee é se dá para confiar na loja, principalmente quando o preço está bom demais. <strong>Loja Oficial da Shopee é confiável: é a loja da própria marca, com selo vermelho, e é a opção mais segura da plataforma. Loja indicada é um bom sinal, e loja comum pede que você confira nota, vendas e avaliações antes de pagar.</strong> Abaixo está como conferir cada uma, com a mesma régua que usamos antes de enviar uma oferta ao grupo.</p>
+    conteudo: `<p>A dúvida que mais chega antes de uma compra na Shopee é se dá para confiar na loja, principalmente quando o preço está bom demais. <strong>Sim, Loja Oficial da Shopee é confiável: é a loja da própria marca, com selo vermelho, e é a opção mais segura da plataforma. Loja indicada é um bom sinal; em loja comum, confira se o produto tem nota 4,5 ou mais, pelo menos 50 vendas e avaliações com foto que batem com o anúncio antes de pagar.</strong> Nota e vendas são a régua que usamos antes de enviar uma oferta ao grupo; abaixo está como conferir cada item.</p>
 
-<h2>Como saber se uma loja da Shopee é confiável?</h2>
+<h2>Como saber se uma loja ou um vendedor da Shopee é confiável?</h2>
 <p>Olhe cinco coisas antes de pagar: a nota do produto, quantas unidades já foram vendidas, se a loja tem selo (Oficial ou Indicado), o que dizem as avaliações com foto e se o produto vem do Brasil ou do exterior. Nenhum desses sinais sozinho garante nada, mas juntos eles separam bem a loja séria da loja que apareceu ontem com preço bom demais.</p>
 <p>No Tem Descontos, essa conferência não fica só no olho. Aplicamos uma régua fixa antes de mandar qualquer oferta da Shopee para o grupo, e é essa régua que vamos abrir aqui, item por item, para você usar nas suas compras também.</p>
 
@@ -2976,6 +2976,103 @@ export const POSTS: Post[] = [
 <li>Online: 7 dias corridos do recebimento para desistir (art. 49); veja se a loja dá mais.</li>
 <li>Liquidação depois não reduz o valor do seu presente na troca.</li>
 <li>Peça cupom de troca, guarde a nota e não corte a etiqueta.</li>
+</ul>`,
+  },
+{
+    slug: "estorno-de-compra-prazo-para-o-dinheiro-voltar",
+    titulo: "Estorno de compra: qual o prazo para o dinheiro voltar?",
+    metaTitle: "Estorno de compra: qual o prazo para o dinheiro voltar?",
+    metaDescription: "No arrependimento, a lei manda devolver de imediato. No cartão, o crédito pode levar até 2 faturas; no Pix, a loja devolve. Veja cada caso e onde reclamar.",
+    resumo: "Cancelou, devolveu ou a loja desistiu da venda? Veja o que a lei diz sobre o prazo do estorno, quanto demora em cada forma de pagamento e o que fazer quando o dinheiro não volta.",
+    resumoRapido: [
+      "A lei não fixa um número de dias: no arrependimento, o CDC manda devolver o valor de imediato, com correção (art. 49); no defeito não resolvido em 30 dias, também, se você escolher o dinheiro de volta (art. 18).",
+      "No cartão de crédito, no arrependimento a loja tem de avisar a administradora na hora; o crédito pode aparecer em até 2 faturas, segundo a Shopee e o Mercado Pago, por causa da data de fechamento.",
+      "No Pix não há estorno automático: quem devolve é a loja ou a plataforma. No boleto, o dinheiro volta por depósito ou transferência.",
+      "Passou do prazo que a loja informou? Reclame por escrito na loja e, sem resposta, no consumidor.gov.br (até 10 dias para a empresa responder) ou no Procon."
+    ],
+    dataPublicacao: "2026-12-07",
+    conferidoEm: "dezembro de 2026",
+    tags: ["prazo para estorno de compra", "quanto tempo a loja tem para estornar", "prazo para devolução do dinheiro", "reembolso compra online prazo", "estorno no cartão de crédito", "estorno não caiu"],
+    servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
+    categoria: "seus-direitos",
+    imagem: "/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar.webp",
+    faq: [
+      { q: "Quanto tempo a loja tem para estornar uma compra?", a: "O Código de Defesa do Consumidor não dá um número de dias: no arrependimento (art. 49), o valor tem de ser devolvido de imediato, com correção, e no defeito não resolvido em 30 dias (art. 18) também, se você escolher o dinheiro de volta. O que demora é o caminho do dinheiro: no cartão de crédito, a Shopee e o Mercado Pago informam que o crédito pode levar até 2 faturas." },
+      { q: "O estorno no cartão de crédito cai na fatura ou na conta?", a: "Na fatura. Pelo Decreto 7.962/2013, no arrependimento a loja avisa a administradora do cartão para que a compra não seja lançada ou, se já foi, para que o valor seja estornado. Por isso o crédito aparece como um valor a seu favor na fatura, e pode cair na seguinte se a atual já fechou." },
+      { q: "Paguei com Pix. Como o dinheiro volta?", a: "Por um Pix de volta feito pela loja ou pela plataforma. O Mercado Pago explica que pagamento por Pix não tem estorno automático: o vendedor precisa devolver o valor. Se ele não devolver, a reclamação é contra a loja, como em qualquer outro meio de pagamento." },
+      { q: "A loja pode ficar com o dinheiro e me dar um vale-compra?", a: "No arrependimento, não pode impor: a Senacon orienta que a loja não pode obrigar o consumidor a aceitar o reembolso em créditos ou vale-compra. Se você preferir o vale, a escolha é sua." },
+      { q: "O estorno não caiu. Onde reclamar?", a: "Primeiro na loja, por escrito, com o protocolo do cancelamento. Sem solução, no consumidor.gov.br, onde a empresa cadastrada tem até 10 dias para responder, ou no Procon da sua cidade. No cartão, também vale falar com o banco que emitiu o cartão e perguntar como contestar a compra." },
+    ],
+    fontes: [
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 35, 42 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Decreto 7.962/2013, comércio eletrônico, art. 5º (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
+      { nome: "Shopee: reembolso Shopee, prazos por forma de pagamento (blog oficial, 28/05/2026)", url: "https://shopee.com.br/blog/reembolso-shopee/" },
+      { nome: "Mercado Pago: estorno de pagamento, prazos e como solicitar em compras online (blog oficial, 21/07/2026)", url: "https://www.mercadopago.com.br/blog/estorno-pagamento-prazos-como-solicitar" },
+      { nome: "Senacon: cartilha Black Friday, boas compras exigem atenção (edição 2025)", url: "https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025" },
+      { nome: "consumidor.gov.br: como funciona", url: "https://www.consumidor.gov.br/pages/principal/como-funciona" },
+    ],
+    conteudo: `<p>Cancelar a compra é a parte fácil: dois toques no app e pronto. A ansiedade começa depois, quando a fatura fecha e o valor continua lá, ou quando o Pix saiu na hora mas não volta nunca. A pergunta que mais aparece é "quantos dias a loja tem?", e a resposta surpreende. <strong>A lei não dá um número de dias: no arrependimento, o Código de Defesa do Consumidor manda devolver o dinheiro de imediato, com correção, e no defeito não resolvido em 30 dias, se você escolher o dinheiro de volta, a devolução também é imediata. O que leva tempo é o caminho até você: no cartão de crédito, o crédito pode aparecer em até 2 faturas, segundo a Shopee e o Mercado Pago; no Pix e no boleto, depende de a loja fazer a devolução.</strong> Abaixo, cada caso, quanto costuma demorar e o que fazer quando passa do ponto.</p>
+
+<h2>O que a lei diz sobre o prazo do estorno?</h2>
+<p>Ela fala em "imediato", e não em dias. Leia o parágrafo único do art. 49 do CDC, que vale para quem desiste de compra feita pela internet: os valores pagos "a qualquer título, durante o prazo de reflexão, serão devolvidos, de imediato, monetariamente atualizados". "A qualquer título" inclui o frete que você pagou.</p>
+<p>O Decreto 7.962/2013, que regulamenta o comércio eletrônico, diz como isso chega ao cartão. O art. 5º, § 3º, manda que o arrependimento seja "comunicado imediatamente pelo fornecedor à instituição financeira ou à administradora do cartão de crédito ou similar", para que a compra não seja lançada na fatura ou, se já foi, para que o valor seja estornado. E o § 4º obriga a loja a enviar "confirmação imediata do recebimento da manifestação de arrependimento".</p>
+<p>A observação honesta: você vai achar na internet "a loja tem 30 dias para devolver". Esse número não está no CDC como prazo de reembolso. Os 30 dias do art. 18 são o prazo que a loja tem para <em>consertar</em> um produto com defeito; só se ela não resolver nesse tempo é que você pode pedir o dinheiro de volta, e aí a devolução também é "imediata".</p>
+
+<h2>Cada situação, uma regra</h2>
+<p>O direito ao dinheiro de volta depende do motivo do cancelamento. Esta tabela junta os casos mais comuns de compra online:</p>
+<table>
+<thead><tr><th>Situação</th><th>O que a lei garante</th><th>Onde está</th></tr></thead>
+<tbody>
+<tr><td>Desistiu da compra online em até 7 dias do recebimento</td><td>Devolução de tudo o que pagou, de imediato e corrigido</td><td>CDC, art. 49; Decreto 7.962/2013, art. 5º</td></tr>
+<tr><td>Produto com defeito que a loja não resolveu em 30 dias</td><td>Você escolhe: troca, abatimento ou "restituição imediata da quantia paga, monetariamente atualizada"</td><td>CDC, art. 18, § 1º</td></tr>
+<tr><td>A loja não cumpriu a oferta (cancelou a venda, não entregou o anunciado)</td><td>Você pode exigir o cumprimento, aceitar outro produto ou desfazer a compra com a "restituição de quantia eventualmente antecipada, monetariamente atualizada"</td><td>CDC, art. 35</td></tr>
+<tr><td>Cobrança indevida que você pagou</td><td>Devolução em dobro do que pagou a mais, com correção e juros, "salvo hipótese de engano justificável"</td><td>CDC, art. 42, parágrafo único</td></tr>
+</tbody>
+</table>
+<p>Cada caso tem um post próprio com o passo a passo: <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento</a> (os 7 dias e quem paga o frete de volta), <a href="/blog/produto-com-defeito-comprado-online">produto com defeito</a>, <a href="/blog/loja-cancelou-compra-preco-errado">loja que cancelou a compra</a> e <a href="/blog/compra-online-nao-chegou-o-que-fazer">compra que não chegou</a>. Este aqui cuida só da última etapa: o dinheiro voltar.</p>
+
+<h2>Quanto demora em cada forma de pagamento?</h2>
+<p>Aqui entra a prática das lojas e dos meios de pagamento, que não é lei e pode mudar. O que as próprias empresas informam nas páginas oficiais:</p>
+<table>
+<thead><tr><th>Forma de pagamento</th><th>Como o dinheiro volta</th><th>Prazo informado</th></tr></thead>
+<tbody>
+<tr><td>Cartão de crédito</td><td>Crédito na fatura</td><td>Até 2 faturas, conforme a data de fechamento (Shopee e Mercado Pago)</td></tr>
+<tr><td>Cartão de débito</td><td>Volta para a conta</td><td>Até 5 dias úteis, segundo o Mercado Pago</td></tr>
+<tr><td>Pix</td><td>Um Pix de volta, feito pela loja ou pela plataforma</td><td>Não há estorno automático: depende de a loja devolver (Mercado Pago)</td></tr>
+<tr><td>Boleto</td><td>Depósito ou transferência para a sua conta</td><td>Na Shopee, até 5 dias úteis depois de preencher o formulário enviado por e-mail</td></tr>
+</tbody>
+</table>
+<p>Por que o cartão de crédito demora mais? Porque a fatura tem data para fechar. Se a loja processou o estorno depois do fechamento, o crédito só aparece na fatura seguinte. Se você já pagou a fatura com a compra, o valor costuma entrar como crédito a seu favor na próxima fatura; se preferir o dinheiro na conta, pergunte ao banco.</p>
+<p>No Pix o caminho é o inverso: o dinheiro saiu na hora, mas não volta sozinho. O Mercado Pago explica que o vendedor "precisa devolver o valor manualmente". Golpe e Pix para site falso são outro assunto, com outro mecanismo do Banco Central, explicado em <a href="/blog/pix-ou-cartao-compra-online">Pix ou cartão na compra online</a>.</p>
+
+<h2>Como acompanhar e o que guardar</h2>
+<ol>
+<li><strong>Guarde o protocolo ou o print do cancelamento</strong>, com data e hora. Pelo Decreto 7.962/2013, a loja tem de confirmar na hora que recebeu o pedido de arrependimento.</li>
+<li><strong>Anote o prazo que a loja informou</strong> na tela do pedido. É ele que você vai cobrar.</li>
+<li><strong>No cartão, procure um crédito com o nome da loja</strong> na fatura atual e na seguinte. No app do banco, às vezes o estorno aparece antes de a fatura fechar.</li>
+<li><strong>Compra parcelada:</strong> como as parcelas aparecem e somem muda de banco para banco. Se ficar confuso, peça ao banco o extrato da compra.</li>
+<li><strong>Não aceite vale-compra no lugar do dinheiro</strong> se não quiser: no arrependimento, a Senacon orienta que a loja não pode impor reembolso em crédito.</li>
+</ol>
+
+<h2>Passou do prazo e o dinheiro não voltou: o que fazer?</h2>
+<p>Siga a ordem, sempre por escrito:</p>
+<ol>
+<li><strong>Na loja</strong>, pelo mesmo pedido, com o protocolo do cancelamento e o artigo da lei do seu caso (49 no arrependimento, 18 no defeito, 35 na oferta não cumprida).</li>
+<li><strong>No banco do cartão</strong>, se a loja confirmou o cancelamento e o crédito não apareceu: pergunte como contestar a compra. O procedimento e o prazo de resposta variam de banco para banco.</li>
+<li><strong>No <a href="https://www.consumidor.gov.br/pages/principal/como-funciona" target="_blank" rel="noopener">consumidor.gov.br</a></strong>, se a empresa estiver cadastrada: ela tem até 10 dias para responder, e você tem até 20 dias para dizer se o problema foi resolvido.</li>
+<li><strong>No Procon da sua cidade</strong>, com todos os prints.</li>
+</ol>
+<p>Se a compra foi no Mercado Livre ou na Amazon, a própria plataforma tem um programa que devolve o dinheiro quando o vendedor não resolve: veja a <a href="/blog/compra-garantida-mercado-livre">Compra Garantida</a> e a <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z</a>.</p>
+
+<h2>Como diminuir a chance de precisar de estorno</h2>
+<p>O estorno mais fácil é o que não precisa acontecer. Nas ofertas do grupo do Tem Descontos, o preço é conferido na página da loja antes do post, e produto da Shopee só sai com nota 4,5 ou mais e pelo menos 50 vendas; de R$ 1.000 para cima, só de Loja Oficial ou de Vendedor Indicado. Isso não elimina problema, mas tira do caminho boa parte do vendedor que some depois da venda. Antes de pagar em qualquer loja, vale o checklist de <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">segurança em grupo de ofertas</a>.</p>
+
+<h2>Resumo para não esquecer</h2>
+<ul>
+<li>Arrependimento: devolução de imediato, com correção (CDC, art. 49). Defeito não resolvido em 30 dias: se você escolher o dinheiro, também de imediato (art. 18).</li>
+<li>Cartão de crédito: no arrependimento, a loja avisa a administradora na hora; o crédito pode levar até 2 faturas.</li>
+<li>Pix e boleto: o dinheiro só volta se a loja fizer a devolução.</li>
+<li>Guarde o protocolo, cobre por escrito e, sem solução, consumidor.gov.br ou Procon.</li>
 </ul>`,
   },
 ];
