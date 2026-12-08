@@ -1,91 +1,5 @@
 [
   {
-    "id": "reel-dica-arrependimento",
-    "data": "2026-11-15",
-    "video": "reel-dica-arrependimento.mp4",
-    "fonte": "../reels/src/ArrependimentoPersonagens.tsx",
-    "legenda": "Comprou pela internet e se arrependeu? Você tem 7 dias corridos, contados do dia em que o produto chega, para desistir sem dar motivo. E o que você pagou volta, inclusive o frete.\n\nEstá no art. 49 do Código de Defesa do Consumidor.\n\nO passo a passo em cada loja está no blog (link na bio).\n\n#direitodoconsumidor #compraonline #dicasdecompra #consumidor"
-  },
-  {
-    "id": "data-novembro-azul",
-    "data": "2026-11-16",
-    "selo": "NOVEMBRO AZUL",
-    "titulo": "Mês de cuidar da saúde do homem",
-    "texto": "Marque a consulta que você está adiando. E lembre quem você gosta de marcar a dele.",
-    "fundo": "fundos/novembro-azul.webp",
-    "cheio": true,
-    "legenda": "Novembro Azul é o mês de conscientização sobre a saúde do homem.\n\nSe você está adiando uma consulta, este é um bom mês para marcar. E vale mandar este lembrete para o pai, o irmão, o amigo.\n\n#novembroazul #saudedohomem #cuidese"
-  },
-  {
-    "id": "dica-preco-subiu",
-    "data": "2026-11-17",
-    "carrossel": "preco-subiu"
-  },
-  {
-    "id": "dica-site-falso",
-    "data": "2026-11-19",
-    "carrossel": "site-falso"
-  },
-  {
-    "id": "dica-pix-cartao",
-    "data": "2026-11-21",
-    "carrossel": "pix-cartao"
-  },
-  {
-    "id": "dica-frete",
-    "data": "2026-11-24",
-    "selo": "VOCÊ SABIA?",
-    "titulo": "Frete grátis nem sempre é o mais barato",
-    "texto": "Compare o total: produto mais entrega.",
-    "fundo": "../../site/public/blog/frete-gratis-amazon-mercado-livre-shopee.webp",
-    "legenda": "Entrega tem custo, e às vezes ele está dentro do preço do produto.\n\nAntes de fechar, some produto e frete em cada loja e compare o total. E não encha o carrinho só para bater o valor mínimo do frete grátis: gastar mais para economizar menos é prejuízo.\n\nAs regras de frete de cada loja estão no blog (link na bio).\n\n#fretegratis #dicasdecompra #compraonline #economia"
-  },
-  {
-    "id": "dica-vespera-black-friday",
-    "data": "2026-11-26",
-    "selo": "AMANHÃ É BLACK FRIDAY",
-    "titulo": "Anote hoje o preço do que você quer comprar",
-    "texto": "Só dá para saber se o desconto é de verdade comparando com o preço de antes.",
-    "fundo": "../../site/public/blog/esquenta-black-friday-comprar-antes-ou-esperar.webp",
-    "legenda": "Amanhã é Black Friday.\n\nSe você tem uma compra planejada, anote hoje o preço em cada loja, com print. Amanhã, compare. Preço igual ao de hoje com etiqueta de promoção não é desconto.\n\nO guia completo da Black Friday está no blog (link na bio).\n\n#blackfriday #blackfriday2026 #dicasdecompra #consumidor"
-  },
-  {
-    "id": "data-black-friday",
-    "data": "2026-11-27",
-    "selo": "BLACK FRIDAY",
-    "titulo": "3 cuidados antes de pagar",
-    "texto": "Confira o endereço do site, compare com o preço de antes e guarde o print da oferta.",
-    "fundo": "../../site/public/blog/black-friday-2026-quando-e.webp",
-    "legenda": "Hoje é Black Friday. Três cuidados antes de pagar:\n\n1. Confira se o endereço do site é exatamente o da loja.\n2. Compare o preço com o das últimas semanas.\n3. Guarde o print da oferta e do pagamento.\n\nE lembre: compra pela internet tem 7 dias para arrependimento, contados do recebimento.\n\n#blackfriday #blackfriday2026 #compraonline #consumidor"
-  },
-  {
-    "id": "dica-shopee-recebimento",
-    "data": "2026-11-28",
-    "selo": "VOCÊ SABIA?",
-    "titulo": "Na Shopee, só confirme o recebimento depois de receber",
-    "texto": "O pagamento fica retido até você confirmar. É a sua proteção.",
-    "fundo": "../../site/public/blog/como-saber-se-loja-da-shopee-e-confiavel.webp",
-    "legenda": "Na Shopee, o dinheiro não vai direto para o vendedor: fica retido até você confirmar que recebeu.\n\nPor isso, nunca confirme o recebimento de um pedido que ainda não chegou, mesmo que o vendedor peça ou prometa um brinde.\n\nComo saber se uma loja da Shopee é confiável: no blog (link na bio).\n\n#shopee #compraonline #dicasdecompra #consumidor"
-  },
-  {
-    "id": "dica-compra-atrasou",
-    "data": "2026-12-01",
-    "selo": "VOCÊ SABIA?",
-    "titulo": "A compra atrasou? A escolha é sua.",
-    "texto": "Exigir a entrega, aceitar outro produto ou receber o dinheiro de volta.",
-    "fundo": "../../site/public/blog/compra-online-nao-chegou-o-que-fazer.webp",
-    "legenda": "Passou o prazo e a compra não chegou? Isso é descumprimento de oferta.\n\nPelo art. 35 do Código de Defesa do Consumidor, quem escolhe é você: exigir a entrega, aceitar um produto equivalente ou cancelar e receber de volta o que pagou.\n\nReclame por escrito no canal da loja e guarde o protocolo. O caminho em cada loja está no blog (link na bio).\n\n#direitodoconsumidor #compraonline #entregaatrasada #consumidor"
-  },
-  {
-    "id": "dica-loja-fisica",
-    "data": "2026-12-03",
-    "selo": "VOCÊ SABIA?",
-    "titulo": "Os 7 dias de arrependimento não valem em loja física",
-    "texto": "Na loja física, trocar produto sem defeito é cortesia. Pergunte a regra antes de comprar o presente.",
-    "fundo": "../../site/public/blog/produto-com-defeito-comprado-online.webp",
-    "legenda": "Vai comprar presente de Natal em loja física? Os 7 dias de arrependimento da lei valem só para compra feita fora da loja, como pela internet.\n\nNa loja física, a troca de produto sem defeito é cortesia. Pergunte a regra e o prazo antes de pagar, e peça para anotarem na nota.\n\n#natal #presentedenatal #direitodoconsumidor #dicasdecompra"
-  },
-  {
     "id": "dica-cnpj",
     "data": "2026-12-05",
     "selo": "VOCÊ SABIA?",
@@ -104,6 +18,52 @@
     "legenda": "Faltam poucos dias para o Natal.\n\nSe o presente vem pela internet, confira o prazo de entrega para o seu CEP antes de pagar e guarde o print. A loja é obrigada a informar o prazo, e se ela não cumprir, você pode cancelar e receber o dinheiro de volta.\n\n#natal #presentedenatal #compraonline #dicasdecompra"
   },
   {
+    "id": "dica-troca-natal",
+    "data": "2026-12-10",
+    "carrossel": "troca-natal"
+  },
+  {
+    "id": "data-1212",
+    "data": "2026-12-12",
+    "selo": "HOJE É 12.12",
+    "titulo": "A última data dupla do ano. Desconto de verdade?",
+    "texto": "Data de promoção não garante preço baixo. Compare com as semanas anteriores.",
+    "fundo": "fundos/data-1212.webp",
+    "legenda": "Hoje é 12.12, a última data dupla do ano.\n\nDatas duplas são as que repetem dia e mês, como 11.11 e 12.12, com cupons e frete grátis concentrados em 24 horas.\n\nSó que data de promoção não garante desconto. Antes de comprar, compare com o preço das semanas anteriores. Como ver o histórico de preço está no blog (link na bio).\n\n#1212 #promocao #dicasdecompra #compraonline"
+  },
+  {
+    "id": "dica-defeito",
+    "data": "2026-12-15",
+    "carrossel": "defeito"
+  },
+  {
+    "id": "dica-cashback",
+    "data": "2026-12-17",
+    "selo": "VOCÊ SABIA?",
+    "titulo": "Cashback só conta se você ativar antes de comprar",
+    "texto": "E compre na janela que o programa abriu. Cupom de fora pode cancelar o cashback.",
+    "fundo": "../../site/public/blog/cashback-como-funciona.webp",
+    "legenda": "Vai usar cashback nas compras de Natal? Três cuidados:\n\n1. Ative antes de comprar e conclua a compra na mesma janela que o programa abriu.\n2. Cupom de outro site e comparador de preço aberto no meio da compra costumam cancelar o cashback.\n3. O saldo entra como pendente e só vira dinheiro depois que a loja confirma, passado o prazo de troca e devolução.\n\nE a conta que importa: vale quando o total com cashback fica menor que o total com o melhor cupom.\n\n#cashback #dicasdecompra #compraonline #economia"
+  },
+  {
+    "id": "dica-frete-total",
+    "data": "2026-12-19",
+    "selo": "VOCÊ SABIA?",
+    "titulo": "Frete grátis não quer dizer menor preço",
+    "texto": "Compare sempre o total: produto mais entrega. É o que aparece no carrinho que vale.",
+    "fundo": "../../site/public/blog/frete-gratis-amazon-mercado-livre-shopee.webp",
+    "legenda": "Frete grátis decide muita compra, mas não quer dizer o menor preço.\n\nUm produto mais barato com frete pago pode sair mais em conta que outro com frete grátis. Compare sempre o total, produto mais entrega, para o seu CEP.\n\nAs regras de frete grátis de cada loja estão no blog (link na bio).\n\n#fretegratis #compraonline #dicasdecompra #natal"
+  },
+  {
+    "id": "dica-pedido-cancelado",
+    "data": "2026-12-22",
+    "selo": "VOCÊ SABIA?",
+    "titulo": "Pagou e a loja cancelou? A oferta obriga a loja.",
+    "texto": "Cancelar pedido pago alegando erro de sistema é prática abusiva. Guarde os prints.",
+    "fundo": "../../site/public/blog/loja-cancelou-compra-preco-errado.webp",
+    "legenda": "Pagou, comemorou, e no dia seguinte veio o e-mail: \"pedido cancelado por erro no sistema\"?\n\nA oferta anunciada obriga a loja (art. 30 do Código de Defesa do Consumidor). Pela Senacon, cancelar pedido já pago alegando erro de sistema ou falta de estoque é prática abusiva.\n\nA exceção é o erro grosseiro de preço, evidente para qualquer pessoa e corrigido rápido.\n\nGuarde prints do anúncio e do pedido: sem prova da oferta, não há como exigir. O caminho completo está no blog (link na bio).\n\n#direitodoconsumidor #compraonline #consumidor #dicasdecompra"
+  },
+  {
     "id": "data-natal",
     "data": "2026-12-24",
     "selo": "FELIZ NATAL",
@@ -112,6 +72,24 @@
     "fundo": "fundos/natal.webp",
     "cheio": true,
     "legenda": "Feliz Natal!\n\nQue a sua noite seja de mesa cheia e gente querida. Obrigado por acompanhar o Tem Descontos neste ano.\n\n#feliznatal #natal"
+  },
+  {
+    "id": "dica-troca-valor-pago",
+    "data": "2026-12-26",
+    "selo": "TROCA DE PRESENTE",
+    "titulo": "Na troca, vale o valor que foi pago",
+    "texto": "Mesmo se o produto entrou em liquidação depois do Natal, segundo o Procon-SP.",
+    "fundo": "../../site/public/blog/troca-de-presente-de-natal-loja-e-obrigada.webp",
+    "legenda": "Hoje começa a fila da troca.\n\nUma regra que pouca gente sabe: na troca, vale o valor que foi pago pelo presente, mesmo se o produto entrou em liquidação depois, segundo o Procon-SP.\n\nE lembre: na loja física, trocar produto sem defeito é cortesia, a não ser que a loja tenha prometido a troca. Leve a nota ou o cupom de troca.\n\nTodas as regras no blog (link na bio).\n\n#trocadepresente #natal #direitodoconsumidor #procon"
+  },
+  {
+    "id": "dica-janeiro",
+    "data": "2026-12-29",
+    "selo": "VEM AÍ",
+    "titulo": "Janeiro tem liquidação. Mas compare antes.",
+    "texto": "Depois do Natal vem a queima de estoque. Data de promoção não garante desconto.",
+    "fundo": "../../site/public/blog/calendario-de-promocoes-datas-de-desconto.webp",
+    "legenda": "Depois do Natal, o calendário de promoções começa nas liquidações de janeiro, a queima de estoque de início de ano. Cada loja define a sua.\n\nA regra de sempre: data de promoção não garante desconto. Compare com o preço das semanas anteriores antes de comprar.\n\nE já anote: em 2027, o Dia do Consumidor é em 15 de março e a Black Friday, em 26 de novembro. O calendário completo está no blog (link na bio).\n\n#liquidacao #promocao #dicasdecompra #2027"
   },
   {
     "id": "data-ano-novo",
