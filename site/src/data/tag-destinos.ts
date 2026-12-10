@@ -37,6 +37,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/gta-6-em-qual-console-jogar", tags: ["gta 6 em qual console", "gta 6 roda no ps4", "gta 6 roda no xbox series s", "gta 6 ps5 pro", "gta 6 tamanho", "gta 6 tem para pc", "gta 6 ultimate edition", "gta 6 precisa de ps plus", "gta 6 mídia física"] },
   { href: "/blog/troca-de-presente-de-natal-loja-e-obrigada", tags: ["troca de presente de natal", "loja é obrigada a trocar presente", "troca por tamanho", "cupom de troca", "trocar presente comprado online", "troca em liquidação"] },
   { href: "/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar", tags: ["prazo para estorno de compra", "quanto tempo a loja tem para estornar", "prazo para devolução do dinheiro", "reembolso compra online prazo", "estorno no cartão de crédito", "estorno não caiu"] },
+  { href: "/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir", tags: ["lista de material escolar", "o que a escola não pode pedir", "material escolar de uso coletivo", "escola pode exigir marca", "selo do inmetro material escolar", "comprar material escolar online"] },
 ];
 
 const MAPA = new Map<string, string>();

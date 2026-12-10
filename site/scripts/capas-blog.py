@@ -38,6 +38,7 @@ CAPAS = {
     "garantia-estendida-vale-a-pena": ("GARANTIA", "Garantia estendida vale a pena? O que ela cobre", "+1 ano", LARANJA_CLARO, VERMELHO, 215, "linhas"),
     "whey-e-creatina-como-saber-se-e-original": ("SUPLEMENTO", "Whey e creatina: como saber se o suplemento é regular", "R$/g", MARINHO, AZUL, 140, "faixas"),
     "celulares-mais-vendidos-mercado-livre": ("MAIS VENDIDOS", "Os 5 celulares mais vendidos no Mercado Livre", "top 5", LARANJA, LARANJA_CLARO, 190, "pontos"),
+    "lista-de-material-escolar-o-que-a-escola-nao-pode-pedir": ("VOLTA ÀS AULAS", "Lista de material escolar: o que a escola não pode pedir", "lista", VERMELHO, AZUL, 30, "circulos"),
     "gta-5-em-cada-console": ("CONSOLES", "GTA 5 em cada console: PS5, PS4, Xbox e qual escolher", "60 qps", LARANJA_CLARO, LARANJA, 165, "faixas"),
 }
 
