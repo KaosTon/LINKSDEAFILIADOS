@@ -61,6 +61,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "gta-6-em-qual-console-jogar": "post:gta-6-console",
   "troca-de-presente-de-natal-loja-e-obrigada": "post:troca-presente-natal",
   "estorno-de-compra-prazo-para-o-dinheiro-voltar": "post:estorno-prazo",
+  "lista-de-material-escolar-o-que-a-escola-nao-pode-pedir": "post:material-escolar",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */

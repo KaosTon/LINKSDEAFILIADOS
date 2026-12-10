@@ -1431,7 +1431,7 @@ export const POSTS: Post[] = [
 <table>
 <thead><tr><th>Mês</th><th>Data</th><th>Dia da semana</th><th>O que é</th></tr></thead>
 <tbody>
-<tr><td>Janeiro</td><td>Liquidações de início de ano</td><td>Cada loja define</td><td>Queima de estoque depois do Natal</td></tr>
+<tr><td>Janeiro</td><td>Liquidações de início de ano</td><td>Cada loja define</td><td>Queima de estoque depois do Natal; é também o mês da <a href="/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir">lista de material escolar</a></td></tr>
 <tr><td>Março</td><td>15 de março</td><td>Segunda</td><td>Dia do Consumidor, com a Semana do Consumidor em volta</td></tr>
 <tr><td>Maio</td><td>9 de maio</td><td>Domingo</td><td>Dia das Mães</td></tr>
 <tr><td>Junho</td><td>12 de junho</td><td>Sábado</td><td>Dia dos Namorados</td></tr>
@@ -3073,6 +3073,113 @@ export const POSTS: Post[] = [
 <li>Cartão de crédito: no arrependimento, a loja avisa a administradora na hora; o crédito pode levar até 2 faturas.</li>
 <li>Pix e boleto: o dinheiro só volta se a loja fizer a devolução.</li>
 <li>Guarde o protocolo, cobre por escrito e, sem solução, consumidor.gov.br ou Procon.</li>
+</ul>`,
+  },
+  {
+    slug: "lista-de-material-escolar-o-que-a-escola-nao-pode-pedir",
+    titulo: "Lista de material escolar: o que a escola não pode pedir",
+    metaTitle: "Lista de material escolar: o que a escola não pode pedir",
+    metaDescription: "Papel higiênico, produto de limpeza, marca e loja obrigatória: veja o que a lei e o Procon-SP proíbem na lista de material escolar e como comprar online.",
+    resumo: "A lista de material chegou com item estranho? Veja o que a lei proíbe a escola de pedir, o que ela pode exigir, quais itens precisam do selo do Inmetro e como comprar online sem pagar mais.",
+    resumoRapido: [
+      "A escola não pode exigir material de uso coletivo (papel higiênico, copos descartáveis, produtos de limpeza, material de escritório) nem cobrar a mais por ele: a cláusula é nula (Lei 9.870/1999, art. 1º, § 7º).",
+      "Também não pode determinar a loja ou o site da compra nem especificar marca. A exceção, segundo o Procon-SP, são as apostilas do sistema de ensino da escola.",
+      "Lápis, borracha, cola, tesoura, lancheira e outros artigos escolares só podem ser vendidos com o selo do Inmetro, inclusive na internet.",
+      "Na compra online, some o frete ao preço, confira o prazo de entrega antes do início das aulas e lembre dos 7 dias para desistir."
+    ],
+    dataPublicacao: "2026-12-10",
+    conferidoEm: "dezembro de 2026",
+    tags: ["lista de material escolar", "o que a escola não pode pedir", "material escolar de uso coletivo", "escola pode exigir marca", "selo do inmetro material escolar", "comprar material escolar online"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "seus-direitos",
+    imagem: "/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir.webp",
+    faq: [
+      { q: "A escola pode pedir papel higiênico na lista de material?", a: "Não. Papel higiênico, copos descartáveis, produtos de limpeza e material de escritório são exemplos de artigos de uso coletivo que o Procon-SP diz que a escola não pode exigir. Pela Lei 9.870/1999 (art. 1º, § 7º), a cláusula que obriga a família a fornecer ou pagar a mais por material de uso coletivo é nula, e esse custo tem de entrar no cálculo da anuidade." },
+      { q: "A escola pode exigir marca de caderno, lápis ou canetinha?", a: "Não. O Procon-SP orienta que a escola não pode especificar marcas nem determinar a loja ou o site da compra. A exceção citada pelo órgão são as apostilas específicas do sistema de ensino adotado pela instituição." },
+      { q: "Sou obrigado a comprar o material na papelaria indicada pela escola?", a: "Não. A escola não pode determinar a loja ou o site onde o material será comprado, segundo o Procon-SP. Para livros, o Procon Paulistano diz que a lista deve trazer título, autor, editora e edição, para você pesquisar, e que exigir a compra em uma única livraria é abusivo." },
+      { q: "A escola pode cobrar taxa de material de uso coletivo?", a: "Não. A lei declara nula a cláusula que obrigue a família a um pagamento adicional por material de uso coletivo dos estudantes ou da instituição. O Procon-SP acrescenta que a escola também não pode cobrar taxas para suprir despesas como água, luz e telefone." },
+      { q: "Quais materiais escolares precisam ter o selo do Inmetro?", a: "Segundo a lista divulgada pelo Inmetro em janeiro de 2026: apontador, borracha, canetas, cola, compasso, corretor, estojo, esquadro, giz de cera, lápis de cor, lápis preto, lapiseira, marcador de texto, massa de modelar, lancheira, pasta com aba elástica, régua, tesoura de ponta redonda, transferidor e tintas, entre outros. O selo vem no produto ou na embalagem." },
+    ],
+    fontes: [
+      { nome: "Lei 9.870/1999, anuidades escolares, art. 1º, § 7º, e art. 2º (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l9870.htm" },
+      { nome: "Lei 12.886/2013, que incluiu o § 7º sobre material de uso coletivo (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12886.htm" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 26, 39 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Procon-SP: folheto Material Escolar (fevereiro de 2026)", url: "https://www.procon.sp.gov.br/wp-content/uploads/2026/07/MaterialEscolar-fev2026-corrigido-072026site.pdf" },
+      { nome: "Procon Paulistano (Prefeitura de São Paulo): Cartilha de Volta às Aulas (janeiro de 2026)", url: "https://prefeitura.sp.gov.br/documents/d/procon/cartilha-volta-as-aulas_20260120_180339_0000" },
+      { nome: "Inmetro: orientação de volta às aulas e lista dos artigos escolares regulamentados (07/01/2026)", url: "https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2026/volta-as-aulas-inmetro-orienta-pais-sobre-seguranca-na-compra-de-materiais-escolares" },
+    ],
+    conteudo: `<p>A lista de material chega junto com a rematrícula, e quase sempre tem alguma coisa nela que faz a gente parar: papel higiênico, copo descartável, a marca exata da canetinha, o nome da papelaria "parceira". Antes de pôr tudo no carrinho, vale saber onde termina o que é do seu filho e começa o que é conta da escola. <strong>A escola não pode exigir material de uso coletivo, como papel higiênico, copos descartáveis, produtos de limpeza e material de escritório, nem cobrar a mais por ele: a Lei 9.870/1999 diz que essa cláusula é nula. Segundo o Procon-SP, ela também não pode determinar a loja ou o site da compra nem especificar marca, com exceção das apostilas do sistema de ensino.</strong> Abaixo, o que a lei diz, o que pode e o que não pode, e como comprar o restante pela internet sem pagar mais do que precisa.</p>
+
+<h2>O que a lei diz sobre a lista de material escolar?</h2>
+<p>A regra está na lei das anuidades escolares, a Lei 9.870/1999, que trata do contrato entre a família e a escola particular, da pré-escola ao ensino superior. Em 2013, a Lei 12.886 acrescentou a ela o § 7º do art. 1º:</p>
+<p>"Será nula cláusula contratual que obrigue o contratante ao pagamento adicional ou ao fornecimento de qualquer material escolar de uso coletivo dos estudantes ou da instituição, necessário à prestação dos serviços educacionais contratados, devendo os custos correspondentes ser sempre considerados nos cálculos do valor das anuidades ou das semestralidades escolares."</p>
+<p>Leia de novo duas partes. "Nula" quer dizer que a cláusula não vale mesmo que você tenha assinado o contrato. E "pagamento adicional ou ao fornecimento" fecha as duas portas: a escola não pode pedir o item na lista nem trocar o pedido por uma cobrança à parte. O custo desse material já tem de estar dentro da mensalidade.</p>
+<p>A observação honesta: a lei fala em "uso coletivo", mas não traz uma lista de itens. Quem dá os exemplos são os órgãos de defesa do consumidor, e é com eles que a tabela abaixo foi montada.</p>
+
+<h2>O que a escola pode e o que não pode pedir?</h2>
+<table>
+<thead><tr><th>O que aparece na lista</th><th>Pode?</th><th>Quem diz</th></tr></thead>
+<tbody>
+<tr><td>Papel higiênico, copos descartáveis, produtos de limpeza, material de escritório</td><td>Não. São artigos de uso coletivo, "não relacionados às atividades escolares"</td><td>Procon-SP (folheto de fevereiro de 2026)</td></tr>
+<tr><td>Cobrança à parte por material de uso coletivo</td><td>Não. A cláusula é nula</td><td>Lei 9.870/1999, art. 1º, § 7º</td></tr>
+<tr><td>Taxa para despesas como água, luz e telefone</td><td>Não</td><td>Procon-SP</td></tr>
+<tr><td>Marca específica de caderno, lápis, tinta</td><td>Não</td><td>Procon-SP e Procon Paulistano</td></tr>
+<tr><td>Loja ou site onde o material deve ser comprado</td><td>Não</td><td>Procon-SP</td></tr>
+<tr><td>Apostilas específicas do sistema de ensino da escola</td><td>Pode: é a exceção à regra de marca e loja</td><td>Procon-SP</td></tr>
+<tr><td>Livros</td><td>Pode, com título, autor, editora e edição para você pesquisar. Exigir a compra em uma única livraria é abusivo</td><td>Procon Paulistano (cartilha de janeiro de 2026)</td></tr>
+<tr><td>Material de uso do aluno nas atividades (caderno, lápis, cola, tinta)</td><td>Pode. A lista deve ter "apenas os materiais indispensáveis para as atividades pedagógicas"</td><td>Procon Paulistano</td></tr>
+</tbody>
+</table>
+<p>Um caso que confunde é o do papel. O Procon-SP sugere pedir à escola informações sobre eventuais sobras de materiais que ficam lá, e cita sulfite, papel crepom e cartolina. Na nossa leitura, isso mostra que nem todo item pedido em quantidade é proibido: o que conta é se o material vai para a atividade do aluno. Na dúvida, pergunte à escola em que atividade o seu filho vai usar aquilo.</p>
+<p>Sobre uniforme, o Procon-SP orienta conferir no contrato se o uso é obrigatório e informa que a escola só pode determinar a compra nela mesma ou em lojas predeterminadas se tiver marca comprovadamente registrada.</p>
+
+<h2>Obrigar a comprar na papelaria da escola é venda casada?</h2>
+<p>O Código de Defesa do Consumidor proíbe, no art. 39, inciso I, "condicionar o fornecimento de produto ou de serviço ao fornecimento de outro produto ou serviço". É o que se chama de venda casada. Na nossa leitura, é onde se encaixa a escola que só aceita o material comprado no balcão dela ou na loja indicada. A cartilha do Procon Paulistano usa a mesma ideia na parte de pagamento: "Não aceite o condicionamento da venda de um produto ou serviço ao fornecimento de outro produto ou serviço".</p>
+<p>Indicar uma papelaria como sugestão é diferente de obrigar. A sugestão pode até ajudar, desde que você continue livre para comprar onde achar melhor.</p>
+
+<h2>Como comprar o material pela internet sem pagar mais?</h2>
+<p>Tirado o que não é da sua conta, sobra a lista de verdade. As dicas abaixo são dos folhetos do Procon-SP e do Procon Paulistano:</p>
+<ol>
+<li><strong>Comece pelo que já tem em casa.</strong> Reaproveite material do ano anterior e divida entre os filhos o que der.</li>
+<li><strong>Pesquise em vários sites e some o frete.</strong> O Procon-SP avisa que muitas vezes "o produto parece mais barato, mas o frete encarece a compra". As regras de cada loja estão no post sobre <a href="/blog/frete-gratis-amazon-mercado-livre-shopee">frete grátis na Amazon, no Mercado Livre e na Shopee</a>.</li>
+<li><strong>Confira o prazo de entrega</strong> para o material chegar antes do início das aulas.</li>
+<li><strong>Fuja do personagem.</strong> Item de marca famosa ou com personagem licenciado é mais caro, dizem os dois Procons.</li>
+<li><strong>Se o orçamento apertar, divida a compra</strong> por bimestre ou trimestre, como sugere o Procon Paulistano. Outra saída do Procon-SP é juntar um grupo de pais e comprar no atacado.</li>
+<li><strong>Não pague por Pix ou depósito em nome de pessoa física</strong> em loja que você não conhece. Antes, veja <a href="/blog/como-saber-se-um-site-e-confiavel">como saber se um site é confiável</a>.</li>
+</ol>
+<p>Janeiro também é mês de liquidação, e desconto anunciado nem sempre é desconto de verdade: o guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> mostra como conferir o preço riscado. Nas ofertas do grupo do Tem Descontos, o preço é conferido na página da loja antes do post, e produto da Shopee só sai de loja com nota 4,5 ou mais e pelo menos 50 vendas.</p>
+
+<h2>Quais materiais precisam do selo do Inmetro?</h2>
+<p>O Procon-SP explica que alguns artigos escolares "só podem ser comercializados com o selo do Inmetro", que indica que o produto passou por testes de substâncias tóxicas, de segurança mecânica (pontas e bordas cortantes) e de inflamabilidade. A lista divulgada pelo Inmetro em 7 de janeiro de 2026 é esta:</p>
+<ul>
+<li>Apontador, borracha e ponteira de borracha</li>
+<li>Caneta esferográfica, roller e gel, caneta hidrográfica e marcador de texto</li>
+<li>Lápis preto, lápis de cor, lapiseira e giz de cera</li>
+<li>Cola líquida ou sólida, corretor e massa plástica (a massinha de modelar)</li>
+<li>Tinta guache, nanquim, plástica, aquarela e de pintura a dedo</li>
+<li>Régua, esquadro, transferidor, compasso, curva francesa e normógrafo</li>
+<li>Tesoura de ponta redonda</li>
+<li>Estojo, pasta com aba elástica e merendeira ou lancheira</li>
+</ul>
+<p>O selo vem no próprio item ou na embalagem; no produto vendido a granel, na embalagem expositora. Vale para o importado também, que, segundo o Procon-SP, precisa ter as informações em português. Na internet, o Inmetro informa que monitora as principais plataformas, notifica quando acha irregularidade e, sem solução, o anúncio sai do ar; mas quem confere a foto e a descrição antes de comprar é você. Livro não entra nessa lista.</p>
+
+<h2>Comprou e deu problema: quais são os prazos?</h2>
+<p>Os mesmos de qualquer compra. Pela internet, você tem 7 dias a partir do recebimento para desistir, com o dinheiro de volta: é o <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento</a>. Se o produto veio com problema, o prazo para reclamar é de 30 dias para os não duráveis e de 90 dias para os duráveis, como lembra o folheto do Procon-SP; o passo a passo está em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>. Guarde a nota fiscal: o Inmetro e o Procon recomendam pedir sempre.</p>
+
+<h2>A lista veio com item proibido: o que fazer?</h2>
+<ol>
+<li><strong>Pergunte à escola, por escrito,</strong> para que atividade o item será usado. Muitas vezes a resposta já resolve.</li>
+<li><strong>Cite a regra:</strong> Lei 9.870/1999, art. 1º, § 7º, para material de uso coletivo ou cobrança à parte; orientação do Procon para marca e loja.</li>
+<li><strong>Sem acordo, procure o Procon</strong> da sua cidade com a lista e o contrato em mãos. Em São Paulo, o Procon-SP atende pelo site e pelo telefone 151 na capital.</li>
+</ol>
+<p>A mesma lei ajuda em outro ponto da rematrícula: pelo art. 2º, a escola tem de divulgar o texto da proposta de contrato e o valor da anuidade pelo menos 45 dias antes da data final de matrícula. Dá tempo de ler antes de assinar.</p>
+
+<h2>Resumo para não esquecer</h2>
+<ul>
+<li>Material de uso coletivo e cobrança à parte por ele: a cláusula é nula (Lei 9.870/1999, art. 1º, § 7º).</li>
+<li>Marca e loja obrigatórias: a escola não pode exigir, segundo o Procon-SP. Exceção: apostilas do sistema de ensino.</li>
+<li>Lápis, cola, tinta, tesoura, lancheira e outros: só com selo do Inmetro.</li>
+<li>Na internet: preço mais frete, prazo de entrega, 7 dias para desistir e nota fiscal guardada.</li>
 </ul>`,
   },
 ];
