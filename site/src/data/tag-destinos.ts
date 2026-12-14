@@ -38,6 +38,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/troca-de-presente-de-natal-loja-e-obrigada", tags: ["troca de presente de natal", "loja é obrigada a trocar presente", "troca por tamanho", "cupom de troca", "trocar presente comprado online", "troca em liquidação"] },
   { href: "/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar", tags: ["prazo para estorno de compra", "quanto tempo a loja tem para estornar", "prazo para devolução do dinheiro", "reembolso compra online prazo", "estorno no cartão de crédito", "estorno não caiu"] },
   { href: "/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir", tags: ["lista de material escolar", "o que a escola não pode pedir", "material escolar de uso coletivo", "escola pode exigir marca", "selo do inmetro material escolar", "comprar material escolar online"] },
+  { href: "/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia", tags: ["liquidação de janeiro", "produto em promoção tem garantia", "produto de mostruário tem garantia", "não trocamos peças em promoção", "preço da etiqueta diferente do caixa", "queima de estoque", "saldão de janeiro", "ponta de estoque"] },
 ];
 
 const MAPA = new Map<string, string>();
