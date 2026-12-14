@@ -4,7 +4,7 @@ import { workflow, node, trigger, ifElse, expr } from '@n8n/workflow-sdk';
  *
  * Em 21/11, às 18h, o WhatsApp do robô desconectou da Z-API e só se soube no dia seguinte. A cada 10
  * minutos este fluxo pergunta à Z-API se a instância está conectada. Caiu (2 conferências seguidas):
- * push no celular pelo ntfy (app grátis; tópico em AVISO_NTFY_TOPICO), repetido a cada
+ * push no celular pelo ntfy (app grátis; tópico em AVISO_NTFY_TOPICO; memória na data table vigia_memoria desde 14/12), repetido a cada
  * AVISO_REPETIR_MIN (180) minutos, sem tocar das 23h às 7h. Voltou: push e aviso no rascunho.
  * Uma vez por dia confere o vencimento do plano da Z-API (aviso com 3 dias de antecedência).
  * Sem AVISO_NTFY_TOPICO o fluxo só confere (dá para ver na execução) e avisa a volta no rascunho.
@@ -12,6 +12,25 @@ import { workflow, node, trigger, ifElse, expr } from '@n8n/workflow-sdk';
 const GATEWAY = '0lJeNYqZyDG9Rq2J';
 const ENTRADAS = ['phone', 'message', 'image', 'origem', 'link', 'titulo'].map(id => ({
   id, displayName: id, required: false, defaultMatch: false, display: true, canBeUsedToMatch: true, type: 'string' }));
+
+const TABELA = { __rl: true, mode: 'id', value: 'FLTYo9lD3y9zeebO' };   // data table vigia_memoria
+const CHAVE = { conditions: [{ keyName: 'chave', condition: 'eq', keyValue: 'zapi' }] };
+
+const leMem = node({
+  type: 'n8n-nodes-base.dataTable', version: 1.1,
+  config: { name: 'Lê memória', position: [120, 0], alwaysOutputData: true,
+    parameters: { resource: 'row', operation: 'get', dataTableId: TABELA, matchType: 'allConditions', filters: CHAVE, limit: 1 } },
+  output: [{ chave: 'zapi', mem: '{}' }]
+});
+
+const guarda = node({
+  type: 'n8n-nodes-base.dataTable', version: 1.1,
+  config: { name: 'Guarda memória', position: [480, 200],
+    parameters: { resource: 'row', operation: 'upsert', dataTableId: TABELA, matchType: 'allConditions', filters: CHAVE,
+      columns: { mappingMode: 'defineBelow', value: { chave: 'zapi', mem: expr('{{ $json.memJson }}') }, matchingColumns: [],
+        schema: ['chave', 'mem'].map(id => ({ id, displayName: id, required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true })) } } },
+  output: [{ id: 1 }]
+});
 
 const relogio = trigger({
   type: 'n8n-nodes-base.scheduleTrigger', version: 1.2,
@@ -22,11 +41,13 @@ const relogio = trigger({
 
 const confere = node({
   type: 'n8n-nodes-base.code', version: 2,
-  config: { name: 'Confere a Z-API', position: [240, 0],
+  config: { name: 'Confere a Z-API', position: [300, 0],
     parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: [
 "/*LIB:vigia-zapi*/",
 "const env = $env, agora = Date.now();",
-"const mem = $getWorkflowStaticData('global');",
+"// Memória na tabela vigia_memoria (14/12): o staticData não persistia e o vigia nunca chegava a 2 quedas seguidas.",
+"let mem = {};",
+"try { mem = JSON.parse(($('Lê memória').first().json || {}).mem || '{}') || {}; } catch (e) { mem = {}; }",
 "const raiz = String(env.ZAPI_BASE_URL || 'https://api.z-api.io').replace(/\\/+$/, '') + '/instances/' + env.ZAPI_INSTANCE_ID + '/token/' + env.ZAPI_INSTANCE_TOKEN;",
 "const H = env.ZAPI_CLIENT_TOKEN ? { 'client-token': env.ZAPI_CLIENT_TOKEN } : {};",
 "// Nunca deixa token na execução.",
@@ -50,7 +71,7 @@ const confere = node({
 "  if (!p) { enviados.push({ titulo: a.titulo, push: 'sem_topico' }); continue; }",
 "  try { await this.helpers.httpRequest(p); enviados.push({ titulo: a.titulo, push: true }); } catch (e) { enviados.push({ titulo: a.titulo, push: false, erro: String((e && e.message) || e).slice(0, 80) }); }",
 "}",
-"return [{ json: { conectado, erro: r && r.erro ? r.erro : null, avisos: enviados, rascunho: d.rascunho || '', avisar: !!(d.rascunho && env.GRUPO_RASCUNHO), grupo: env.GRUPO_RASCUNHO || '' } }];"
+"return [{ json: { conectado, erro: r && r.erro ? r.erro : null, avisos: enviados, rascunho: d.rascunho || '', avisar: !!(d.rascunho && env.GRUPO_RASCUNHO), grupo: env.GRUPO_RASCUNHO || '', memJson: JSON.stringify(mem) } }];"
 ].join('\n') } },
   output: [{ conectado: true, avisos: [], rascunho: '', avisar: false, grupo: '' }]
 });
@@ -75,4 +96,5 @@ const rascunho = node({
 });
 
 export default workflow('ofertas-08-vigia-zapi', '[Ofertas] 08 Vigia da Z-API (avisa se o WhatsApp cair)')
-  .add(relogio.to(confere).to(avisa.onTrue(rascunho)));
+  .add(relogio.to(leMem).to(confere).to(avisa.onTrue(rascunho)))
+  .add(confere.to(guarda));
