@@ -191,8 +191,8 @@ export const POSTS: Post[] = [
   {
     slug: "direito-de-arrependimento-compra-online",
     titulo: "Direito de arrependimento: como devolver compra online em 7 dias",
-    metaTitle: "Direito de arrependimento: devolver compra online em 7 dias",
-    metaDescription: "O CDC dá 7 dias, contados do recebimento, para desistir da compra online e receber tudo de volta. Veja quem paga o frete e como pedir em cada grande loja.",
+    metaTitle: "Direito de arrependimento: 7 dias e frete de volta na compra",
+    metaDescription: "Devolução de produto comprado pela internet: 7 dias corridos depois de receber, sem dar motivo e com o frete de volta (CDC, art. 49). Como pedir em cada loja.",
     resumo: "Comprou pela internet e se arrependeu? O art. 49 do CDC dá 7 dias a partir do recebimento para desistir. Veja quem paga o frete e como pedir na Amazon, Mercado Livre, Shopee e Magalu.",
     resumoRapido: [
       "Prazo: 7 dias a partir do recebimento do produto (art. 49 do CDC), sem precisar dar motivo.",
@@ -202,14 +202,14 @@ export const POSTS: Post[] = [
     ],
     dataPublicacao: "2026-10-18",
     revisadoEm: "outubro de 2026",
-    dataRevisao: "2026-11-12",
+    dataRevisao: "2026-12-14",
     tags: ["direito de arrependimento", "devolver compra online", "prazo de 7 dias para devolução", "frete de devolução quem paga", "art. 49 cdc", "direito de arrependimento loja física", "reembolso em vale-compra"],
     servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
     categoria: "seus-direitos",
     imagem: "/blog/direito-de-arrependimento-compra-online.webp",
     faq: [
-      { q: "O prazo de 7 dias para devolver conta da compra ou da entrega?", a: "Conta do recebimento do produto. O art. 49 do CDC diz \"a contar de sua assinatura ou do ato de recebimento do produto ou serviço\", e o Procon-SP orienta que são dias corridos." },
-      { q: "Quem paga o frete da devolução por arrependimento?", a: "A loja. O Procon-SP orienta que o fornecedor não pode cobrar frete de devolução, e o art. 49 manda devolver os valores pagos a qualquer título, o que inclui o frete da compra." },
+      { q: "Qual é o prazo para devolução de produto comprado pela internet?", a: "São 7 dias, contados do recebimento do produto, para desistir sem dar motivo. O art. 49 do CDC diz \"a contar de sua assinatura ou do ato de recebimento do produto ou serviço\", e o Procon-SP orienta que são dias corridos." },
+      { q: "O direito de arrependimento inclui o valor do frete?", a: "Inclui. O art. 49 do CDC manda devolver os valores pagos \"a qualquer título\", o que abrange o frete que você pagou na compra. E o frete da devolução é por conta da loja: o Procon-SP orienta que o fornecedor não pode cobrar nada por ele." },
       { q: "O direito de arrependimento vale para compra em loja física?", a: "Não. O art. 49 do CDC vale para compra feita fora do estabelecimento comercial, como internet e telefone. Em loja física, a troca de produto sem defeito é cortesia da loja, e vale a política que ela anunciou." },
       { q: "A loja pode devolver o dinheiro em vale-compra?", a: "Não pode impor. A Senacon orienta que, no arrependimento, a loja não pode obrigar o consumidor a aceitar o reembolso em créditos ou vale-compra, nem recusar a devolução alegando que o produto não tem defeito." },
       { q: "Posso devolver se já abri a embalagem?", a: "Pode. O Procon-SP orienta que a loja não pode exigir embalagem não violada para aceitar o arrependimento; as lojas pedem o produto completo, com acessórios e manual." },
@@ -219,6 +219,7 @@ export const POSTS: Post[] = [
       { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, art. 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
       { nome: "Decreto 7.962/2013, comércio eletrônico, art. 5º (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
       { nome: "Procon-SP: Guia de Comércio Eletrônico (2024)", url: "https://www.procon.sp.gov.br/wp-content/uploads/2024/08/Guia_de_Comercio_Eletronico.pdf" },
+      { nome: "Procon-SP: Perguntas Frequentes, pergunta 27, prazo de arrependimento em dias corridos (consultada em 14/12/2026)", url: "https://www.procon.sp.gov.br/perguntas-frequentes/" },
       { nome: "Ministério da Justiça: consumidor tem direito ao arrependimento em compras on-line", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/consumidor-tem-direito-ao-arrependimento-em-compras-on-line" },
       { nome: "Amazon.com.br: política de devolução (ajuda)", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7" },
       { nome: "Amazon.com.br: frete de devolução (ajuda)", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GFLBEJCLHMVFEPA8" },
@@ -229,7 +230,7 @@ export const POSTS: Post[] = [
       { nome: "Magalu: Me arrependi da compra. E agora? (atendimento)", url: "https://atendimento.magazineluiza.com.br/hc/pt-br/articles/360045957712-Me-arrependi-da-compra-E-agora" },
       { nome: "Magalu: prazo para devolver o produto nos Correios (atendimento)", url: "https://atendimento.magazineluiza.com.br/hc/pt-br/articles/34393198524301-Qual-o-prazo-para-devolver-meu-produto-nos-correios" },
     ],
-    conteudo: `<p>O pacote chegou, você abriu e não era bem aquilo: a cor é outra, o tamanho não serve ou você simplesmente se arrependeu. <strong>Em compra pela internet, você pode desistir em até 7 dias corridos depois de receber, sem precisar dar motivo, e tem de volta tudo o que pagou, inclusive o frete.</strong> Não é favor da loja, é lei. Este guia mostra de quando contam os 7 dias, quem paga a devolução e o caminho em cada loja, com o artigo da lei ao lado para você conferir.</p>
+    conteudo: `<p>O pacote chegou, você abriu e não era bem aquilo: a cor é outra, o tamanho não serve ou você simplesmente se arrependeu da compra. <strong>O prazo para devolução de produto comprado pela internet é de 7 dias corridos depois de receber: nesse prazo você pode desistir, sem precisar dar motivo, e tem de volta tudo o que pagou, inclusive o valor do frete.</strong> Não é favor da loja, é lei. Este guia mostra de quando contam os 7 dias, quem paga a devolução e o caminho em cada loja, com o artigo da lei ao lado para você conferir.</p>
 
 <h2>O que é o direito de arrependimento?</h2>
 <p>É o direito de desistir de uma compra feita fora da loja física, sem dar motivo, em até 7 dias. Ele está no art. 49 do Código de Defesa do Consumidor (Lei 8.078/1990), que continua vigente no texto compilado do Planalto: "O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio."</p>
@@ -268,7 +269,7 @@ export const POSTS: Post[] = [
 <p>Em loja física, o que a lei garante é outra coisa: a solução para produto com defeito, que tem prazos próprios. Está em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
 
 <h2>Quem paga o frete de devolução?</h2>
-<p>A loja. O Guia de Comércio Eletrônico do Procon-SP (2024) diz que, no arrependimento, o fornecedor não pode cobrar qualquer quantia a título de frete de devolução, nem exigir que a embalagem não tenha sido violada como condição para aceitar o pedido.</p>
+<p>A loja. O arrependimento inclui o frete nas duas pontas: o da compra volta junto com o preço, como manda o art. 49, e o da devolução não pode ser cobrado de você. O Guia de Comércio Eletrônico do Procon-SP (2024) diz que, no arrependimento, o fornecedor não pode cobrar qualquer quantia a título de frete de devolução, nem exigir que a embalagem não tenha sido violada como condição para aceitar o pedido.</p>
 <p>Isso não quer dizer que você pode devolver o produto de qualquer jeito. As lojas pedem o item completo, com acessórios e manual, e sem sinal de mau uso. Abrir a caixa para ver o produto é normal; usar até gastar é outra coisa.</p>
 
 <h2>Como pedir a devolução em cada loja?</h2>
@@ -1431,7 +1432,7 @@ export const POSTS: Post[] = [
 <table>
 <thead><tr><th>Mês</th><th>Data</th><th>Dia da semana</th><th>O que é</th></tr></thead>
 <tbody>
-<tr><td>Janeiro</td><td>Liquidações de início de ano</td><td>Cada loja define</td><td>Queima de estoque depois do Natal; é também o mês da <a href="/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir">lista de material escolar</a></td></tr>
+<tr><td>Janeiro</td><td>Liquidações de início de ano</td><td>Cada loja define</td><td>Queima de estoque depois do Natal (veja se <a href="/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia">produto em liquidação tem garantia</a>); é também o mês da <a href="/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir">lista de material escolar</a></td></tr>
 <tr><td>Março</td><td>15 de março</td><td>Segunda</td><td>Dia do Consumidor, com a Semana do Consumidor em volta</td></tr>
 <tr><td>Maio</td><td>9 de maio</td><td>Domingo</td><td>Dia das Mães</td></tr>
 <tr><td>Junho</td><td>12 de junho</td><td>Sábado</td><td>Dia dos Namorados</td></tr>
@@ -3147,7 +3148,7 @@ export const POSTS: Post[] = [
 <li><strong>Se o orçamento apertar, divida a compra</strong> por bimestre ou trimestre, como sugere o Procon Paulistano. Outra saída do Procon-SP é juntar um grupo de pais e comprar no atacado.</li>
 <li><strong>Não pague por Pix ou depósito em nome de pessoa física</strong> em loja que você não conhece. Antes, veja <a href="/blog/como-saber-se-um-site-e-confiavel">como saber se um site é confiável</a>.</li>
 </ol>
-<p>Janeiro também é mês de liquidação, e desconto anunciado nem sempre é desconto de verdade: o guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> mostra como conferir o preço riscado. Nas ofertas do grupo do Tem Descontos, o preço é conferido na página da loja antes do post, e produto da Shopee só sai de loja com nota 4,5 ou mais e pelo menos 50 vendas.</p>
+<p>Janeiro também é mês de liquidação (e <a href="/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia">produto em liquidação tem garantia</a>), e desconto anunciado nem sempre é desconto de verdade: o guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a> mostra como conferir o preço riscado. Nas ofertas do grupo do Tem Descontos, o preço é conferido na página da loja antes do post, e produto da Shopee só sai de loja com nota 4,5 ou mais e pelo menos 50 vendas.</p>
 
 <h2>Quais materiais precisam do selo do Inmetro?</h2>
 <p>O Procon-SP explica que alguns artigos escolares "só podem ser comercializados com o selo do Inmetro", que indica que o produto passou por testes de substâncias tóxicas, de segurança mecânica (pontas e bordas cortantes) e de inflamabilidade. A lista divulgada pelo Inmetro em 7 de janeiro de 2026 é esta:</p>
@@ -3180,6 +3181,106 @@ export const POSTS: Post[] = [
 <li>Marca e loja obrigatórias: a escola não pode exigir, segundo o Procon-SP. Exceção: apostilas do sistema de ensino.</li>
 <li>Lápis, cola, tinta, tesoura, lancheira e outros: só com selo do Inmetro.</li>
 <li>Na internet: preço mais frete, prazo de entrega, 7 dias para desistir e nota fiscal guardada.</li>
+</ul>`,
+  },
+  {
+    slug: "liquidacao-de-janeiro-produto-em-promocao-tem-garantia",
+    titulo: "Liquidação de janeiro: produto em promoção tem garantia?",
+    metaTitle: "Liquidação de janeiro: produto em promoção tem garantia?",
+    metaDescription: "Produto em liquidação tem a mesma garantia legal: 90 dias para duráveis e 30 para não duráveis. Veja o que muda em peça de mostruário, troca e preço.",
+    resumo: "Placa de \"não trocamos peças em promoção\", produto de mostruário, preço da etiqueta diferente do caixa: veja o que a lei e o Procon-SP dizem antes de comprar na liquidação de janeiro.",
+    resumoRapido: [
+      "Produto em liquidação tem a mesma garantia legal de qualquer outro: 90 dias para reclamar de defeito em produto durável e 30 dias em não durável (CDC, arts. 24 e 26).",
+      "A placa \"não trocamos peças em promoção\" só vale para troca por gosto, cor ou tamanho, que a loja não é obrigada a fazer. Para defeito, não vale.",
+      "Peça de mostruário ou com pequeno defeito: segundo o Procon-SP, o defeito tem de ser informado antes e constar na nota fiscal. Só o defeito anotado fica sem garantia.",
+      "Etiqueta com um preço e caixa com outro, na mesma loja: você paga o menor (Lei 10.962/2004, art. 5º)."
+    ],
+    dataPublicacao: "2026-12-14",
+    conferidoEm: "dezembro de 2026",
+    tags: ["liquidação de janeiro", "produto em promoção tem garantia", "produto de mostruário tem garantia", "não trocamos peças em promoção", "preço da etiqueta diferente do caixa", "queima de estoque", "saldão de janeiro", "ponta de estoque"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "seus-direitos",
+    imagem: "/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia.webp",
+    faq: [
+      { q: "Produto em promoção tem garantia?", a: "Tem. O art. 24 do CDC diz que a garantia legal \"independe de termo expresso, vedada a exoneração contratual do fornecedor\". O prazo para reclamar de defeito é de 90 dias para produto durável e de 30 dias para não durável (art. 26), com ou sem desconto." },
+      { q: "A loja pode se recusar a trocar peça comprada em liquidação?", a: "Depende do motivo. Se a peça está perfeita e você só não gostou da cor, do tamanho ou do modelo, a loja não é obrigada a trocar, segundo o Procon-SP, a não ser que tenha prometido a troca. Se a peça tem defeito, a loja tem até 30 dias para resolver (CDC, art. 18, § 1º), em promoção ou não." },
+      { q: "Produto de mostruário tem garantia?", a: "Tem, menos para o defeito que foi informado antes da compra. O Procon-SP orienta que os defeitos de uma peça de mostruário devem ser claramente informados e constar detalhadamente na nota fiscal. Para esses não cabe garantia; para qualquer outro que aparecer, vale o prazo da garantia legal." },
+      { q: "O preço da etiqueta é diferente do preço no caixa. Qual vale?", a: "O menor. A Lei 10.962/2004, no art. 5º, diz que, havendo divergência de preços para o mesmo produto entre os sistemas de informação de preços do estabelecimento, \"o consumidor pagará o menor dentre eles\"." },
+      { q: "Comprei pela internet na liquidação. Posso devolver?", a: "Pode. Os 7 dias do direito de arrependimento (CDC, art. 49) valem para toda compra feita fora da loja física, com ou sem desconto, e contam do recebimento do produto." },
+    ],
+    fontes: [
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 24, 26, 30, 31, 49 e 51, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Lei 10.962/2004, oferta e afixação de preços, arts. 2º e 5º (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.962.htm" },
+      { nome: "Decreto 5.903/2006, informação de preços, arts. 3º, 9º e 10 (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5903.htm" },
+      { nome: "Procon-SP: Perguntas Frequentes, pergunta 22, peças de mostruário (consultada em 14/12/2026)", url: "https://www.procon.sp.gov.br/perguntas-frequentes/" },
+      { nome: "Agência SP (Governo de São Paulo): Procon-SP orienta consumidores sobre cuidados nas liquidações de inverno (15/08/2026)", url: "https://www.agenciasp.sp.gov.br/procon-orienta-consumidores-sobre-inverno/" },
+      { nome: "Procon-SP: condições para a troca de presentes e itens em promoção (26/12/2024)", url: "https://www.procon.sp.gov.br/procon-sp-esclarece-sobre-condicoes-para-a-trocas-de-presentes-e-alerta-para-os-prazos/" },
+    ],
+    conteudo: `<p>Janeiro é o mês da placa de "queima de estoque", e junto dela costuma vir outra, menor, perto do caixa: "não trocamos peças em promoção". Muita gente lê a segunda placa e conclui que produto barato vem sem direito nenhum. Não é assim. <strong>Produto comprado em liquidação tem a mesma garantia legal de qualquer outro: 90 dias para reclamar de defeito em produto durável e 30 dias em não durável. A loja pode se recusar a trocar por gosto, cor ou tamanho, mas não pode se livrar do defeito, a não ser daquele que ela informou antes da venda e anotou na nota fiscal, como orienta o Procon-SP.</strong> Abaixo, o que a lei diz em cada situação que aparece numa liquidação, na loja física e na internet.</p>
+
+<h2>Produto em liquidação tem garantia?</h2>
+<p>Tem, e não depende de a loja querer. O Código de Defesa do Consumidor (Lei 8.078/1990) trata disso no art. 24:</p>
+<p>"A garantia legal de adequação do produto ou serviço independe de termo expresso, vedada a exoneração contratual do fornecedor."</p>
+<p>Leia de novo o fim da frase. "Vedada a exoneração contratual" quer dizer que a loja não pode se livrar da garantia por contrato, cartaz ou carimbo na nota. O art. 51, inciso I, reforça: são nulas as cláusulas que "impossibilitem, exonerem ou atenuem a responsabilidade do fornecedor por vícios de qualquer natureza dos produtos e serviços". A lei não abre exceção para preço baixo.</p>
+<p>O prazo para reclamar está no art. 26: 30 dias para produtos não duráveis e 90 dias para produtos duráveis, contados da entrega; se o defeito é oculto, o prazo começa quando ele aparece. O Procon-SP diz o mesmo com outras palavras: "Na compra de itens em promoção, o consumidor também tem seus direitos garantidos." Como reclamar e o que pedir está no post sobre <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
+
+<h2>A loja pode pôr a placa "não trocamos peças em promoção"?</h2>
+<p>Pode, mas a placa vale para um tipo de troca só. Existem duas situações bem diferentes, e a confusão entre elas é o que mais dá briga em janeiro.</p>
+<table>
+<thead><tr><th>Situação</th><th>A loja é obrigada?</th><th>De onde vem a regra</th></tr></thead>
+<tbody>
+<tr><td>Peça perfeita, mas você não gostou da cor, do tamanho ou do modelo (loja física)</td><td>Não. Só se ela prometeu a troca</td><td>Procon-SP: o CDC "não obriga o fornecedor a trocar produtos em perfeito estado"</td></tr>
+<tr><td>A loja prometeu troca (etiqueta, nota fiscal, cartaz)</td><td>Sim, nas condições que anunciou</td><td>CDC, art. 30: a informação "obriga o fornecedor"</td></tr>
+<tr><td>Peça com defeito que não foi avisado</td><td>Sim. Tem até 30 dias para resolver; depois disso você escolhe entre produto novo, dinheiro de volta ou abatimento</td><td>CDC, art. 18, § 1º</td></tr>
+<tr><td>Defeito informado antes da compra e anotado na nota fiscal</td><td>Não, para esse defeito. Para outros que aparecerem, sim</td><td>Procon-SP, Perguntas Frequentes</td></tr>
+<tr><td>Compra pela internet, com ou sem defeito</td><td>Sim: você pode desistir em 7 dias depois de receber</td><td>CDC, art. 49</td></tr>
+</tbody>
+</table>
+<p>Ou seja: a placa é uma política de troca por gosto, e essa a loja define como quiser. O que ela não alcança é o defeito. Por isso o Procon-SP recomenda perguntar a regra antes de pagar e pedir que a condição de troca fique por escrito, "como na etiqueta, nota fiscal ou outro documento da compra". Os detalhes da troca por gosto, inclusive o valor que vale quando o preço muda depois, estão em <a href="/blog/troca-de-presente-de-natal-loja-e-obrigada">troca de presente: a loja é obrigada a trocar?</a></p>
+
+<h2>Produto de mostruário ou com pequeno defeito tem garantia?</h2>
+<p>É aqui que a liquidação tem uma regra própria. Segundo a orientação do Procon-SP divulgada pela Agência SP em agosto de 2026, nas liquidações "é comum que alguns produtos sejam comercializados com pequenos defeitos", e o texto dá os exemplos: roupas manchadas ou descosturadas, móveis arranhados, eletrônicos com pequenos amassados. A loja pode vender assim. O que ela não pode é esconder.</p>
+<p>Nas Perguntas Frequentes do Procon-SP, a resposta sobre peças de mostruário diz que os defeitos "devem ser claramente informados ao consumidor, que poderá comprar ou não o produto", e que, se você decidir comprar, eles "deverão constar detalhadamente na nota fiscal". A consequência vem em duas frases:</p>
+<ul>
+<li>para os defeitos informados previamente, "não caberá a garantia legal ou garantia contratual";</li>
+<li>se o produto apresentar um defeito que não estava relacionado na nota fiscal, você "poderá exigir o reparo no prazo de garantia legal ou garantia contratual, se houver".</li>
+</ul>
+<p>Na prática: a geladeira de mostruário com a porta riscada, com o risco descrito na nota, não dá direito a reclamar do risco. Se o motor parar no segundo mês, a garantia vale normalmente, porque esse defeito ninguém avisou.</p>
+<p>A observação honesta: o CDC não tem um artigo sobre mostruário nem sobre liquidação. Essa regra é a orientação do Procon-SP, construída em cima do dever de informar do art. 31, que exige "informações corretas, claras, precisas, ostensivas" sobre o produto. E na nossa leitura ela vale igual na internet: anúncio de produto de vitrine, reembalado ou "com pequenas avarias" tem de dizer qual é a avaria, e, na compra online, os 7 dias para desistir continuam valendo.</p>
+
+<h2>O preço da etiqueta é diferente do caixa: qual vale?</h2>
+<p>Em liquidação, a etiqueta é remarcada às pressas e o sistema do caixa nem sempre acompanha. A Lei 10.962/2004, que trata da afixação de preços, resolve no art. 5º:</p>
+<p>"No caso de divergência de preços para o mesmo produto entre os sistemas de informação de preços utilizados pelo estabelecimento, o consumidor pagará o menor dentre eles."</p>
+<p>Etiqueta, gôndola, leitor de código de barras e caixa são sistemas de informação de preços da mesma loja. Se dois deles mostram valores diferentes para o mesmo produto, vale o menor. O Decreto 5.903/2006, que regulamenta essa lei, lista como infração "atribuir preços distintos para o mesmo item" e também "informar preços apenas em parcelas, obrigando o consumidor ao cálculo do total" (art. 9º). O preço tem de aparecer com o total à vista (art. 3º).</p>
+<p>Na internet a regra é parecida: a mesma lei manda a loja virtual divulgar o preço à vista de forma ostensiva, junto à imagem do produto, e o decreto diz que os arts. 2º, 3º e 9º valem para o comércio eletrônico. Quando o problema é o site anunciar um preço e depois cancelar o pedido, o assunto é outro, e está em <a href="/blog/loja-cancelou-compra-preco-errado">loja cancelou a compra por preço errado</a>.</p>
+<p>Para provar, o Procon-SP recomenda guardar o material de divulgação da promoção. Na prática, isso é o folheto, o anúncio, a foto da etiqueta ou o print da tela: se a loja se recusar a praticar o preço ou a condição divulgada, é com isso que você reclama.</p>
+
+<h2>Antes de comprar: o desconto é de verdade?</h2>
+<p>Uma das principais recomendações do Procon-SP para liquidação é pesquisar antes: comparar o que está anunciado em folhetos, sites e redes sociais, o que também ajuda a separar o que você precisa do que é compra por impulso. Preço riscado alto não prova desconto; o que prova é o preço que o produto tinha nas semanas anteriores.</p>
+<p>Nas ofertas que saem no grupo do Tem Descontos, o preço é conferido na página da loja antes de a oferta ser postada, e o preço riscado só aparece quando o desconto fica em até 70%; acima disso, ele sai do post. As outras conferências estão no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>, e o jeito de ver o preço antigo de um produto está em <a href="/blog/historico-de-preco-como-consultar">histórico de preço: como consultar</a>.</p>
+
+<h2>O que conferir antes de comprar em liquidação?</h2>
+<p>A lista abaixo parte das orientações do Procon-SP para liquidações:</p>
+<ol>
+<li><strong>Pesquise o preço antes</strong> e guarde o anúncio ou a foto da etiqueta.</li>
+<li><strong>Examine o produto com calma.</strong> Em roupa, olhe costura e manchas; em móvel e eletrônico, riscos e amassados.</li>
+<li><strong>Achou defeito e quer levar assim mesmo?</strong> Peça que ele seja descrito de forma detalhada na nota fiscal, no recibo ou no pedido. Isso protege você: fica claro qual defeito você aceitou e, por exclusão, que os outros não estavam lá.</li>
+<li><strong>Pergunte a regra de troca</strong> por gosto ou tamanho e peça por escrito, na etiqueta ou na nota.</li>
+<li><strong>Veja a forma de pagamento.</strong> À vista, vale negociar desconto; no cartão, confira as condições e o preço informado.</li>
+<li><strong>Exija a nota fiscal e guarde.</strong> É ela que prova a compra se você precisar reclamar.</li>
+</ol>
+<p>Na compra pela internet, some o frete ao preço e lembre que o <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento</a> de 7 dias vale também para produto em promoção.</p>
+
+<h2>Quando são as liquidações de janeiro?</h2>
+<p>Não existe data única: cada loja define quando começa e quando termina a sua, e nenhuma é obrigada a fazer. Costuma ser assim: o comércio liquida depois do Natal o que sobrou das vendas de fim de ano. As datas de desconto que têm dia marcado, das datas duplas à Black Friday, estão no <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a>.</p>
+
+<h2>Resumo para não esquecer</h2>
+<ul>
+<li>Liquidação não tira a garantia legal: 90 dias para produto durável, 30 para não durável (CDC, arts. 24 e 26).</li>
+<li>"Não trocamos peças em promoção" vale para troca por gosto. Para defeito, não vale.</li>
+<li>Mostruário e peça com pequeno defeito: o defeito tem de estar na nota fiscal. Só ele fica sem garantia (Procon-SP).</li>
+<li>Dois preços na mesma loja para o mesmo produto: vale o menor (Lei 10.962/2004, art. 5º).</li>
+<li>Pela internet: 7 dias para desistir, com ou sem desconto.</li>
 </ul>`,
   },
 ];
