@@ -40,6 +40,7 @@ CAPAS = {
     "celulares-mais-vendidos-mercado-livre": ("MAIS VENDIDOS", "Os 5 celulares mais vendidos no Mercado Livre", "top 5", LARANJA, LARANJA_CLARO, 190, "pontos"),
     "lista-de-material-escolar-o-que-a-escola-nao-pode-pedir": ("VOLTA ÀS AULAS", "Lista de material escolar: o que a escola não pode pedir", "lista", VERMELHO, AZUL, 30, "circulos"),
     "liquidacao-de-janeiro-produto-em-promocao-tem-garantia": ("LIQUIDAÇÃO", "Liquidação de janeiro: produto em promoção tem garantia?", "90 dias", MARINHO, VERMELHO, 120, "linhas"),
+    "meli-mais-vale-a-pena": ("ASSINATURA", "Meli+ vale a pena? Planos, preços e limites", "R$ 12,90", AZUL, LARANJA, 60, "circulos"),
     "gta-5-em-cada-console": ("CONSOLES", "GTA 5 em cada console: PS5, PS4, Xbox e qual escolher", "60 qps", LARANJA_CLARO, LARANJA, 165, "faixas"),
 }
 

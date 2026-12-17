@@ -63,6 +63,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "estorno-de-compra-prazo-para-o-dinheiro-voltar": "post:estorno-prazo",
   "lista-de-material-escolar-o-que-a-escola-nao-pode-pedir": "post:material-escolar",
   "liquidacao-de-janeiro-produto-em-promocao-tem-garantia": "post:liquidacao-janeiro",
+  "meli-mais-vale-a-pena": "post:meli-mais",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */
