@@ -37,11 +37,11 @@ Seguir `BLOG.md` §1 e §2 à risca:
   `metaDescription` (140 a 160), `dataPublicacao` de hoje;
 - mensagem de WhatsApp do post em `MENSAGENS_POST` (`src/data/whatsapp.ts`);
 - item no índice anti-canibalização de `BLOG.md` §3 (dono de quais buscas e com o que não confundir);
-- capa própria em **foto realista** (QUALIDADE.md §2): cena nova em `CENAS` de `scripts/capas-gemini.py` e
-  `GEMINI_API_KEY=proxy python3 scripts/capas-gemini.py <slug>` (o proxy da sessão põe a chave; precisa de Pillow:
-  sem ele, `python3 -m venv /tmp/v && /tmp/v/bin/pip install pillow`). Olhar a imagem antes do commit e gerar de novo
-  se tiver texto, logo ou defeito. Post de lista com produtos: `node scripts/capas-produtos.mjs <slug>`. A capa
-  tipográfica (`capas-blog.py`) só se o Gemini falhar, e o resumo final avisa;
+- capa própria em **foto realista** (QUALIDADE.md §2), **sem Gemini** (decisão do Wellington, 17/12/2026): escrever a
+  cena nova em `CENAS` de `scripts/capas-gemini.py`, gerar a capa tipográfica provisória (`capas-blog.py`) e rodar
+  `python3 scripts/capas-fila.py <slug>`, que põe o pedido em `capas-fila.json`. A máquina de GPU do Wellington gera
+  a foto depois e troca o arquivo (roteiro no topo de `scripts/capas-fila.py`). Commitar o `capas-fila.json` junto.
+  Post de lista com produtos: `node scripts/capas-produtos.mjs <slug>`, sem fila;
 - **não** preencher `revisadoEm` (isso é só quando o Wellington lê). Preencher `conferidoEm` ("dezembro de 2026")
   **só depois** da aprovação do agente B.
 
