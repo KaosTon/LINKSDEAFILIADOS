@@ -1199,7 +1199,7 @@ export const POSTS: Post[] = [
 <h2>Como funciona o frete grátis no Mercado Livre?</h2>
 <p>A página oficial diz que "o benefício do frete grátis está disponível em compras a partir de R$ 19 e leva em consideração diversos fatores". Na prática, não é todo anúncio acima de R$ 19 que tem. Para saber, a orientação do próprio Mercado Livre é procurar a legenda verde no detalhe do anúncio ou verificar no carrinho.</p>
 <p>O valor mínimo era de R$ 79 e caiu para R$ 19 em junho de 2025. O benefício não se aplica a produtos da categoria Supermercado nem a Compras Internacionais. Quando o frete grátis não está disponível, o Mercado Livre informa que pode haver um desconto no frete.</p>
-<p>A assinatura Meli+ acrescenta frete grátis rápido a partir de R$ 19 em produtos selecionados com a etiqueta Meli+. A página de perguntas do programa lista limites: há um teto para o custo de envio coberto, e em alguns casos o benefício vira um desconto no envio rápido em vez de frete grátis. Os planos e preços estão na página do Meli+. Se a compra der problema na entrega, o caminho está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</p>
+<p>A assinatura Meli+ acrescenta frete grátis rápido a partir de R$ 19 em produtos selecionados com a etiqueta Meli+. A página de perguntas do programa lista limites: há um teto para o custo de envio coberto, e em alguns casos o benefício vira um desconto no envio rápido em vez de frete grátis. Os planos, os preços e a conta para saber se a assinatura compensa estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Se a compra der problema na entrega, o caminho está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</p>
 
 <h2>Como funciona o frete grátis na Shopee?</h2>
 <p>Por cupom. A central de ajuda da Shopee informa que "o uso de cupons de frete grátis é válido somente no aplicativo e em pedidos acima de um valor pré-estabelecido". Três detalhes que confundem:</p>
@@ -1331,7 +1331,7 @@ export const POSTS: Post[] = [
 <p>Não exatamente. Algumas lojas devolvem em saldo que só pode ser usado nelas mesmas. Funciona mais como desconto na próxima compra do que como dinheiro.</p>
 <ul>
 <li><strong>Shopee.</strong> As Moedas Shopee valem desconto: cada 100 moedas equivalem a R$ 1, e podem abater até 25% do valor da compra. Não viram dinheiro na conta. Mais em <a href="/blog/cupom-shopee-e-mercado-livre-como-usar">cupom da Shopee e do Mercado Livre</a>.</li>
-<li><strong>Mercado Livre e Mercado Pago.</strong> O cashback em Meli Dólar depende da assinatura Meli+ e de pagar com o cartão Mercado Pago no crédito. Percentuais e limites estão na página do programa.</li>
+<li><strong>Mercado Livre e Mercado Pago.</strong> O cashback em Meli Dólar depende da assinatura Meli+ e de pagar com o cartão Mercado Pago no crédito. Percentuais e limites estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a></li>
 <li><strong>Magalu.</strong> O programa Dinheiro de Volta credita o valor no MagaluPay. Confira o prazo na página da oferta.</li>
 </ul>
 <p>Antes de contar com esse saldo, veja se ele tem validade e onde pode ser usado.</p>
@@ -3281,6 +3281,125 @@ export const POSTS: Post[] = [
 <li>Mostruário e peça com pequeno defeito: o defeito tem de estar na nota fiscal. Só ele fica sem garantia (Procon-SP).</li>
 <li>Dois preços na mesma loja para o mesmo produto: vale o menor (Lei 10.962/2004, art. 5º).</li>
 <li>Pela internet: 7 dias para desistir, com ou sem desconto.</li>
+</ul>`,
+  },
+  {
+    slug: "meli-mais-vale-a-pena",
+    titulo: "Meli+ vale a pena? Planos, preços e os limites que estão nos termos",
+    metaTitle: "Meli+ vale a pena? Planos, preços e limites do frete",
+    metaDescription: "O Meli+ custa a partir de R$ 12,90 por mês. Veja o que cada plano inclui, os limites do frete grátis e do cashback nos termos e a conta para decidir.",
+    resumo: "Frete grátis rápido, cashback, streaming: o que a assinatura do Mercado Livre entrega em cada plano, os limites que só aparecem nos termos e a conta para saber se compensa para você.",
+    resumoRapido: [
+      "Em 17 de dezembro de 2026, a página oficial mostrava três planos: Essencial por R$ 12,90 por mês, Total a partir de R$ 27,90 (com Disney+) e Mega a partir de R$ 74,90 (com quatro streamings).",
+      "O frete grátis do Meli+ vale para produtos selecionados a partir de R$ 19, nos envios rápidos, e cobre até R$ 15 do custo de envio. Não vale para Supermercado nem para Compras Internacionais.",
+      "O cashback de até 3% exige o cartão de crédito Mercado Pago, é pago em Meli Dólar e tem teto de R$ 5 por compra e R$ 15 por mês no Mercado Livre.",
+      "Dá para cancelar a qualquer momento, sem custo, mas os termos dizem que não há reembolso proporcional do ciclo já pago."
+    ],
+    dataPublicacao: "2026-12-17",
+    conferidoEm: "dezembro de 2026",
+    tags: ["meli+ vale a pena", "meli+", "o que é meli+", "planos meli+", "quanto custa o meli+", "meli+ frete grátis", "cancelar meli+", "cashback meli+"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/meli-mais-vale-a-pena.webp",
+    faq: [
+      { q: "Quanto custa o Meli+?", a: "Em 17 de dezembro de 2026, a página de planos do Mercado Livre mostrava o Essencial por R$ 12,90 por mês, o Total a partir de R$ 27,90 por mês e o Mega a partir de R$ 74,90 por mês. A cobrança é mensal, com renovação automática, e os termos permitem mudar o preço com aviso de 10 dias corridos. Confira o valor do dia na página oficial." },
+      { q: "O Meli+ dá frete grátis em tudo?", a: "Não. Pelos termos, o frete grátis vale para milhares de produtos a partir de R$ 19 nos envios rápidos (Full e cross docking) e não se aplica à categoria Supermercado nem a Compras Internacionais. Quando o custo do envio passa de R$ 15, você paga a diferença. A página do programa diz que o benefício vale para produtos selecionados com a etiqueta Meli+." },
+      { q: "O cashback do Meli+ cai em reais?", a: "Não. O cashback é creditado em Meli Dólar, na seção de criptomoedas do aplicativo do Mercado Pago, e depende de pagar com o cartão de crédito Mercado Pago. Nas compras dentro do Mercado Livre, o teto é de R$ 5 por compra e R$ 15 por mês." },
+      { q: "Como cancelar o Meli+? Tem reembolso?", a: "Os termos dizem que você pode cancelar a qualquer momento, sem custo, e continua com acesso até o fim do período já pago. Também dizem que não há reembolso nem pagamento proporcional depois que o ciclo de cobrança começou. A gestão fica na área de assinaturas da sua conta no Mercado Livre." },
+      { q: "Já pago Disney+ ou Netflix. Vou pagar duas vezes se assinar o Meli+?", a: "Depende de como você contratou. Segundo a página do Meli+, se o streaming foi contratado direto, a cobrança anterior é pausada automaticamente (no Disney+, só quando o seu plano atual é igual ou menor ao do Meli+). Se foi contratado por outro fornecedor, é você quem precisa rever a assinatura antiga para não pagar em dobro." },
+    ],
+    fontes: [
+      { nome: "Mercado Livre: planos do Meli+ (consultada em 17/12/2026)", url: "https://www.mercadolivre.com.br/assinaturas/melimais/planos" },
+      { nome: "Mercado Livre: página do Meli+ e perguntas frequentes (consultada em 17/12/2026)", url: "https://www.mercadolivre.com.br/assinaturas/melimais" },
+      { nome: "Mercado Livre, central de ajuda: Termos e condições da Contratação de Assinaturas (última alteração em 30/10/2026)", url: "https://www.mercadolivre.com.br/ajuda/Terminos-y-condiciones-de-Meli-mas_30487" },
+      { nome: "Mercado Livre, central de ajuda: cancelei minha assinatura mas quero ativá-la novamente", url: "https://www.mercadolivre.com.br/ajuda/18160" },
+      { nome: "Mercado Livre, Central de Vendedores: frete grátis a partir de R$ 19", url: "https://vendedores.mercadolivre.com.br/nota/frete-gratis-a-partir-de-r-19-o-que-muda-pro-vendedor" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, art. 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+    ],
+    conteudo: `<p>Assinatura barata é o gasto mais fácil de esquecer: entra no cartão todo mês e ninguém confere se ainda compensa. Antes de recomendar ou criticar o Meli+, vale fazer com ele o que se faz com qualquer oferta: ler os termos inteiros e fazer a conta. É o que este post traz. <strong>O Meli+ Essencial custava R$ 12,90 por mês na página oficial em 17 de dezembro de 2026, e compensa para quem compra com frequência no Mercado Livre produtos em que pagaria o envio rápido: como a assinatura cobre até R$ 15 do frete por envio, um único frete de R$ 12,90 ou mais que você deixa de pagar no mês já cobre a mensalidade. Para quem compra pouco, ou já vê frete grátis no carrinho sem assinar, a conta não fecha só pelo frete.</strong> O resto deste post mostra o que cada plano inclui e os limites que não aparecem na propaganda.</p>
+
+<h2>O que é o Meli+ e quanto custa cada plano?</h2>
+<p>Segundo os termos do Mercado Livre, o Meli+ "é um programa de assinatura que oferece benefícios extras e exclusivos por meio de pagamento mensal com renovação automática". São três planos. Os valores abaixo são os da página de planos em 17 de dezembro de 2026:</p>
+<table>
+<thead><tr><th>Plano</th><th>Valor por mês</th><th>O que inclui</th></tr></thead>
+<tbody>
+<tr><td>Essencial</td><td>R$ 12,90</td><td>Frete grátis rápido a partir de R$ 19, cashback de até 3% com o cartão de crédito Mercado Pago, descontos exclusivos, rendimento de 120% do CDI nos Cofrinhos e 1 e-book por mês</td></tr>
+<tr><td>Total</td><td>A partir de R$ 27,90</td><td>Tudo do Essencial, mais Disney+ Padrão com anúncios e 1 audiobook por mês</td></tr>
+<tr><td>Mega</td><td>A partir de R$ 74,90</td><td>Tudo do Essencial, mais um pacote com Disney+, Netflix, HBO Max e Apple TV, e 1 e-book e 1 audiobook por mês</td></tr>
+</tbody>
+</table>
+<p>No Total e no Mega o valor aparece como "a partir de" porque muda com a versão do streaming: com ou sem anúncios, ou um pacote personalizado. No pacote personalizado do Mega, os termos dizem que o preço final "será exibido na tela antes da confirmação do pagamento". A assinatura é só para maiores de 18 anos.</p>
+<p>No Essencial, a conta do ano é simples: 12 vezes R$ 12,90 dão R$ 154,80. É com esse número que os benefícios abaixo precisam competir.</p>
+
+<h2>O frete grátis do Meli+ vale para qualquer produto?</h2>
+<p>Não, e esse é o ponto que mais muda a conta. Os termos descrevem o benefício assim:</p>
+<p>"O Assinante do MELI+ poderá ter o benefício do frete grátis em milhares produtos a partir de R$19 (dezenove reais) na modalidade de envios 'full' e 'cross docking' (envios rápidos)."</p>
+<p>Repare em três limites que estão no mesmo trecho e nas notas da página do programa:</p>
+<ul>
+<li><strong>Produtos selecionados.</strong> A página diz que "o frete grátis é válido para produtos selecionados com a etiqueta Meli+". Sem a etiqueta no anúncio, a assinatura não muda o frete.</li>
+<li><strong>Categorias fora.</strong> O benefício não se aplica a produtos da categoria Supermercado nem a Compras Internacionais.</li>
+<li><strong>Teto de R$ 15.</strong> Quando o custo do envio passa de R$ 15, você paga a diferença. Nas perguntas frequentes, o Mercado Livre explica que, em algumas áreas, conforme a distância da entrega e o tipo de produto, o assinante pode ter até R$ 15 de desconto no envio rápido em vez de frete grátis.</li>
+</ul>
+<p>A observação honesta: o Mercado Livre já oferece frete grátis a partir de R$ 19 para quem não assina, em parte dos anúncios (a regra está no post sobre <a href="/blog/frete-gratis-amazon-mercado-livre-shopee">frete grátis na Amazon, no Mercado Livre e na Shopee</a>). O que a assinatura promete é "mais frete grátis rápido". Quanto isso vale para você depende do seu CEP e do que você compra, e as páginas oficiais não dão um número que sirva para todo mundo. O teste que funciona é olhar o seu próprio carrinho, como explico mais abaixo.</p>
+
+<h2>Como funciona o cashback do Meli+?</h2>
+<p>A propaganda fala em "até 3% de cashback". Os termos mostram o caminho inteiro, com quatro condições:</p>
+<ol>
+<li><strong>Só com o cartão de crédito Mercado Pago.</strong> Pagando com outro cartão, Pix ou boleto, não há cashback.</li>
+<li><strong>3% só na parcela padrão.</strong> Desde 21 de agosto de 2026, o cashback é de até 3% quando você fica no parcelamento que o checkout mostra como padrão, e cai para 0,5% se escolher parcelas extras. Em anúncio com parcelas sem juros, os termos só preveem cashback para quem paga em 1 parcela.</li>
+<li><strong>Teto baixo.</strong> O máximo é de R$ 5 por compra e R$ 15 por mês nas compras dentro do Mercado Livre. Fora dele, com o mesmo cartão, o cashback é de até 0,5%, com limite de R$ 100 por mês.</li>
+<li><strong>Não cai em reais.</strong> O valor é convertido em Meli Dólar, uma criptomoeda, e fica na seção de criptomoedas do aplicativo do Mercado Pago. Para receber, é preciso aceitar os termos do Meli Dólar e da Ripio, a parceira de cripto do programa. Compras de itens usados não geram cashback.</li>
+</ol>
+<p>Fazendo a conta do teto: R$ 5 é 3% de R$ 166,67. Compra maior que isso não rende mais cashback. Para chegar aos R$ 15 do mês, você precisaria de três compras de pelo menos R$ 166,67 cada, todas no cartão de crédito Mercado Pago e na parcela padrão. Quem tem esse perfil recebe de volta um valor acima da mensalidade do Essencial, só que em Meli Dólar. Quem não usa esse cartão deve tirar o cashback da conta. O que é cashback e quando ele compensa mais que um cupom está em <a href="/blog/cashback-como-funciona">cashback: como funciona</a>.</p>
+
+<h2>Quais são os outros benefícios e os limites de cada um?</h2>
+<table>
+<thead><tr><th>Benefício</th><th>O que o programa promete</th><th>O limite que está nos termos</th></tr></thead>
+<tbody>
+<tr><td>Rendimento</td><td>120% do CDI nos Cofrinhos</td><td>Até R$ 10 mil nos Cofrinhos e 105% do CDI sobre até R$ 20 mil de saldo em conta; acima disso, 100% do CDI. Só para pessoa física. Os termos dizem que o rendimento "não configura investimento, direito adquirido ou promessa de manutenção futura"</td></tr>
+<tr><td>Devoluções agilizadas</td><td>Ilimitadas em moda e 30 por ano nas demais categorias</td><td>Produto novo, enviado pelo Mercado Envios, com a etiqueta "Devolução grátis" ou "Devolução agilizada" no anúncio e de vendedor com mais de 10 vendas, fora das categorias excluídas. Gerado o código, são 5 dias para levar o produto aos Correios. Não vale para devolução aberta por reclamação ao vendedor</td></tr>
+<tr><td>Descontos e cupons</td><td>Descontos exclusivos em milhares de produtos</td><td>As condições aparecem em cada produto, antes de concluir a compra. Os termos não informam percentual</td></tr>
+<tr><td>Streaming (Total e Mega)</td><td>Disney+ no Total; quatro plataformas no Mega</td><td>É preciso ativar cada plataforma com o mesmo e-mail da conta do Mercado Livre. O preço do plano é o mesmo, ative você os serviços ou não</td></tr>
+<tr><td>Livros</td><td>E-book ou audiobook todo mês</td><td>Pela plataforma Skeelo, com os termos de uso dela. O que já foi liberado continua na sua biblioteca depois do cancelamento</td></tr>
+</tbody>
+</table>
+<p>Uma leitura nossa sobre as devoluções: esse benefício é uma facilidade a mais do programa. Ele não substitui o seu direito de desistir da compra em 7 dias, que vale para qualquer pessoa, assinante ou não, e está explicado em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+
+<h2>Como saber se o Meli+ compensa para você?</h2>
+<p>A conta depende do seu histórico, e dá para fazer em cinco minutos antes de assinar:</p>
+<ol>
+<li><strong>Abra as suas compras dos últimos três meses</strong> no Mercado Livre e some o que você pagou de frete em produtos de R$ 19 ou mais. Divida por três. Se a média mensal fica abaixo de R$ 12,90, o frete sozinho não paga o Essencial.</li>
+<li><strong>Olhe o carrinho de hoje.</strong> Nos produtos que você pretende comprar, veja se o anúncio já mostra frete grátis sem a assinatura e se tem a etiqueta Meli+. O que já é grátis não entra na conta.</li>
+<li><strong>Some o cashback só se você usa o cartão de crédito Mercado Pago</strong>, lembrando do teto de R$ 15 por mês e de que ele vem em Meli Dólar.</li>
+<li><strong>No Total e no Mega, compare com o que você já paga de streaming.</strong> Se você já assina o Disney+ e ia continuar assinando, a comparação certa é o preço do plano contra o Essencial mais a sua assinatura atual. A página do Disney+ mostra o valor do dia; não repetimos aqui porque muda.</li>
+</ol>
+<p>Dois perfis ajudam a visualizar. Quem compra toda semana itens baratos com envio rápido (ração, produto de limpeza, acessório de celular) tende a recuperar a mensalidade no frete. Quem faz uma compra grande a cada dois ou três meses provavelmente já tem frete grátis nela, com ou sem assinatura, e paga a mensalidade nos meses em que não compra nada.</p>
+<p>Nas ofertas do Mercado Livre que saem no grupo do Tem Descontos, o preço é o da página da loja, conferido antes de a oferta ser postada, e a chamada só fala de frete quando a informação vem da própria loja. Como o frete do Meli+ depende de assinatura, do CEP e do produto, o valor final para você é sempre o do carrinho. As outras conferências estão no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. E um aviso de transparência: somos afiliados do Mercado Livre nas ofertas de produto, mas este post não tem link de afiliado para a assinatura.</p>
+
+<h2>Como é a cobrança e o que acontece com teste grátis?</h2>
+<p>Três pontos dos termos merecem atenção antes de clicar em "assinar":</p>
+<ul>
+<li><strong>Renovação automática.</strong> As assinaturas "são mensais e renovadas automaticamente, a cada 30 dias", até você cancelar.</li>
+<li><strong>Cobrança em outro meio de pagamento.</strong> Se o pagamento falhar no meio principal, você autoriza a cobrança no meio alternativo, em qualquer outro meio vinculado ao Mercado Pago ou no saldo da sua conta Mercado Pago. Quem assina pagando com Pix tem outro meio de pagamento atribuído automaticamente para as mensalidades seguintes.</li>
+<li><strong>Período grátis ou com desconto.</strong> O Mercado Livre pode oferecer campanhas por tempo determinado. Para ativar, é preciso cadastrar um meio de pagamento, "que será usado para pagamento da mensalidade pelo preço regular vigente após o encerramento" da campanha. Se você só quer testar, anote a data em que a campanha termina.</li>
+</ul>
+<p>Os termos também dizem que o Mercado Livre pode alterar preços e benefícios, publicando as novas condições com 10 dias corridos de antecedência. Por isso este post traz a data da consulta em cada valor.</p>
+
+<h2>Como cancelar o Meli+ e o que acontece depois?</h2>
+<p>O cancelamento é livre. Os termos dizem que a pessoa "pode cancelar as Assinaturas a qualquer momento, sem custo", e a central de ajuda completa: "Ao cancelar uma assinatura, você continua tendo acesso até o período já pago." A gestão fica na área de assinaturas da sua conta, que os termos chamam de Administrador de Assinaturas. Não descrevemos tela por tela porque a página de ajuda que consultamos não traz o passo a passo e o caminho muda com o aplicativo.</p>
+<p>O que você não recebe, pelos termos, é dinheiro de volta pelo mês em andamento: "não haverá nenhum reembolso ou pagamento proporcional às Assinaturas canceladas após o início de qualquer ciclo de faturamento".</p>
+<p>Aqui cabe uma observação. O Código de Defesa do Consumidor (Lei 8.078/1990), no art. 49, diz:</p>
+<p>"O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio."</p>
+<p>O artigo fala em produtos e serviços. Na nossa leitura, isso inclui uma assinatura contratada pela internet: quem assinou e se arrependeu nos primeiros 7 dias pode pedir o cancelamento com a devolução do que pagou, citando o artigo e o seu parágrafo único, que manda devolver os valores pagos durante o prazo de reflexão. Os termos do Meli+ que lemos não tratam desse prazo, então, se o pedido for recusado, o caminho é o atendimento do Mercado Livre e, sem solução, o Procon ou o consumidor.gov.br.</p>
+<p>Quem cancela o Mega deve conferir também os streamings: os termos avisam que, depois do cancelamento, o provedor "poderá reativar a assinatura individual" que estava pausada, e essa cobrança volta a ser tratada direto com ele.</p>
+
+<h2>Resumo para decidir</h2>
+<ul>
+<li>Essencial a R$ 12,90 por mês em 17 de dezembro de 2026: R$ 154,80 por ano.</li>
+<li>Frete grátis só em produtos com a etiqueta Meli+, a partir de R$ 19, com teto de R$ 15 por envio; fora Supermercado e Compras Internacionais.</li>
+<li>Cashback de até 3% só com o cartão de crédito Mercado Pago, em Meli Dólar, com teto de R$ 5 por compra e R$ 15 por mês.</li>
+<li>Faça a conta com as suas compras dos últimos três meses antes de assinar.</li>
+<li>Cancelamento a qualquer momento, sem reembolso proporcional; anote a data se entrar por campanha grátis.</li>
 </ul>`,
   },
 ];
