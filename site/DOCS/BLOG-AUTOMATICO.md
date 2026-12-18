@@ -39,9 +39,13 @@ Seguir `BLOG.md` §1 e §2 à risca:
 - item no índice anti-canibalização de `BLOG.md` §3 (dono de quais buscas e com o que não confundir);
 - capa própria em **foto realista** (QUALIDADE.md §2), **sem Gemini** (decisão do Wellington, 17/12/2026): escrever a
   cena nova em `CENAS` de `scripts/capas-gemini.py`, gerar a capa tipográfica provisória (`capas-blog.py`) e rodar
-  `python3 scripts/capas-fila.py <slug>`, que põe o pedido em `capas-fila.json`. A máquina de GPU do Wellington gera
-  a foto depois e troca o arquivo (roteiro no topo de `scripts/capas-fila.py`). Commitar o `capas-fila.json` junto.
+  `python3 scripts/capas-fila.py <slug>`: ele pede a foto ao porteiro da máquina de GPU e espera até 12 minutos.
+  Saiu: olhar a imagem; com texto, logo ou defeito, rodar de novo (pede outra). Não saiu (máquina ligando ou AWS
+  sem vaga): o post sai com a tipográfica, o pedido fica em `capas-fila.json` e a próxima rodada coleta. Precisa
+  de Pillow (`python3 -m venv /tmp/v && /tmp/v/bin/pip install pillow`).
   Post de lista com produtos: `node scripts/capas-produtos.mjs <slug>`, sem fila;
+- **no começo de toda rodada:** `python3 scripts/capas-fila.py --coletar` instala as capas pedidas antes que já
+  ficaram prontas; olhar cada uma e incluir no PR do dia, junto com o `capas-fila.json`;
 - **não** preencher `revisadoEm` (isso é só quando o Wellington lê). Preencher `conferidoEm` ("dezembro de 2026")
   **só depois** da aprovação do agente B.
 
