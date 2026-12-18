@@ -1,3 +1,7 @@
+# DESDE 17/12/2026 ESTE ARQUIVO NÃO GERA MAIS IMAGEM NAS RODADAS (decisão do Wellington: sem Gemini). Ele continua
+# sendo a fonte de CENAS e ESTILO, lidos por scripts/capas-fila.py, que pede a foto à máquina de GPU pelo porteiro.
+# Cena nova de post novo entra em CENAS aqui, como antes.
+#
 # Capas do blog geradas pelo Gemini (1200x675, public/blog/{slug}.webp). Padrão da Virtus (QUALIDADE.md §2).
 #
 #   GEMINI_API_KEY=... python3 scripts/capas-gemini.py slug [slug ...] [--saida pasta]
