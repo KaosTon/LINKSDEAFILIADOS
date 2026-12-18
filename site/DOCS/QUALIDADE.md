@@ -62,9 +62,11 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
 **Imagem**
 - Imagem própria por post, 1200x675, WebP, nunca repetir fundo, casada com o tema.
 - Padrão da Virtus desde 20/07/2026: o agente gera a capa por IA, converte para WebP e **mostra a
-  imagem antes de publicar** (no máximo 2 rodadas de ajuste). Aqui: `python3 scripts/capas-gemini.py slug`
-  (Gemini, lê `GEMINI_API_KEY`; uma cena por slug no próprio script). Sem a chave no ambiente, a capa
-  tipográfica de `scripts/capas-blog.py` segura.
+  imagem antes de publicar** (no máximo 2 rodadas de ajuste). Aqui, desde 17/12/2026, **sem Gemini**
+  (decisão do Wellington): a capa é gerada na máquina de GPU dele, pedida ao porteiro com
+  `python3 scripts/capas-fila.py slug` (a cena de cada slug fica em `CENAS`, em `scripts/capas-gemini.py`; como
+  funciona: `infra/cloudflare/gpu-porteiro.md`). Enquanto a foto não sai, a capa tipográfica de
+  `scripts/capas-blog.py` segura.
 - Estilo (30/11/2026, pedido do Wellington: "imagens reais das coisas"): **foto realista** de revista, cena do dia
   a dia numa casa brasileira, luz natural; pode ter gente (rosto, sorriso, criança, pet) quando ajuda a cena. Sem
   texto e sem logo na imagem (o Google pede isso para mostrar a capa grande, e o título já aparece ao lado), sem
