@@ -1,36 +1,5 @@
 [
  {
-  "id": "dica-cnpj",
-  "data": "2026-12-05",
-  "imagem": "/instagram/dica-cnpj.jpg",
-  "legenda": "Toda loja online é obrigada a mostrar o CNPJ no site.\n\nCopie o número do rodapé e consulte no site da Receita Federal: a consulta é gratuita e mostra se a empresa existe e está ativa. Compare o nome que aparece com o nome da loja.\n\nMais checagens no blog (link na bio).\n\n#golpe #sitefalso #compraonline #segurancadigital #consumidor"
- },
- {
-  "id": "dica-prazo-natal",
-  "data": "2026-12-08",
-  "imagem": "/instagram/dica-prazo-natal.jpg",
-  "legenda": "Faltam poucos dias para o Natal.\n\nSe o presente vem pela internet, confira o prazo de entrega para o seu CEP antes de pagar e guarde o print. A loja é obrigada a informar o prazo, e se ela não cumprir, você pode cancelar e receber o dinheiro de volta.\n\n#natal #presentedenatal #compraonline #dicasdecompra"
- },
- {
-  "id": "dica-troca-natal",
-  "data": "2026-12-10",
-  "imagens": [
-   "/instagram/dica-troca-natal-1.jpg",
-   "/instagram/dica-troca-natal-2.jpg",
-   "/instagram/dica-troca-natal-3.jpg",
-   "/instagram/dica-troca-natal-4.jpg",
-   "/instagram/dica-troca-natal-5.jpg",
-   "/instagram/dica-troca-natal-6.jpg"
-  ],
-  "legenda": "O presente não serviu: a loja é obrigada a trocar?\n\nNa loja física, por gosto, cor ou tamanho, não. A troca de produto sem defeito é cortesia, a não ser que a loja tenha prometido: placa no caixa, etiqueta ou cupom de troca contam (art. 30 do Código de Defesa do Consumidor).\n\nCom defeito, a loja tem até 30 dias para resolver; se não resolver, você escolhe outro produto, dinheiro de volta ou abatimento. O prazo para reclamar é de 30 dias para produto não durável e 90 para durável.\n\nComprado pela internet: 7 dias corridos, a partir do recebimento, para desistir sem dar motivo.\n\nSalve e mande para quem vai trocar presente. O guia completo está no blog (link na bio).\n\n#natal #trocadepresente #direitodoconsumidor #dicasdecompra"
- },
- {
-  "id": "data-1212",
-  "data": "2026-12-12",
-  "imagem": "/instagram/data-1212.jpg",
-  "legenda": "Hoje é 12.12, a última data dupla do ano.\n\nDatas duplas são as que repetem dia e mês, como 11.11 e 12.12, com cupons e frete grátis concentrados em 24 horas.\n\nSó que data de promoção não garante desconto. Antes de comprar, compare com o preço das semanas anteriores. Como ver o histórico de preço está no blog (link na bio).\n\n#1212 #promocao #dicasdecompra #compraonline"
- },
- {
   "id": "dica-defeito",
   "data": "2026-12-15",
   "imagens": [
@@ -84,5 +53,190 @@
   "data": "2026-12-31",
   "imagem": "/instagram/data-ano-novo.jpg",
   "legenda": "Feliz Ano Novo!\n\nQue 2027 seja um ano de boas escolhas, e de boas economias também. Nos vemos em janeiro.\n\n#felizanonovo #anonovo #2027"
+ },
+ {
+  "id": "dica-liquidacao-garantia",
+  "data": "2027-01-02",
+  "imagem": "/instagram/dica-liquidacao-garantia.jpg",
+  "legenda": "Janeiro é mês de liquidação. Uma regra para levar junto: produto em promoção tem a mesma garantia legal de qualquer outro.\n\nSão 90 dias para reclamar de defeito em produto durável e 30 dias em não durável (CDC, arts. 24 e 26). A loja não pode se livrar disso com cartaz nem carimbo na nota.\n\nO guia completo da liquidação está no blog (link na bio).\n\n#liquidacao #promocao #direitodoconsumidor #dicasdecompra"
+ },
+ {
+  "id": "dica-liquidacao",
+  "data": "2027-01-05",
+  "imagens": [
+   "/instagram/dica-liquidacao-1.jpg",
+   "/instagram/dica-liquidacao-2.jpg",
+   "/instagram/dica-liquidacao-3.jpg",
+   "/instagram/dica-liquidacao-4.jpg",
+   "/instagram/dica-liquidacao-5.jpg",
+   "/instagram/dica-liquidacao-6.jpg"
+  ],
+  "legenda": "Janeiro é mês de liquidação, e junto vem a placa \"não trocamos peças em promoção\". Ela não tira a sua garantia.\n\nProduto em promoção tem a mesma garantia legal de qualquer outro: 90 dias para reclamar de defeito em produto durável e 30 dias em não durável (CDC, arts. 24 e 26).\n\nA placa só vale para troca por gosto, cor ou tamanho. Peça de mostruário: só o defeito informado antes e anotado na nota fica de fora. E etiqueta com um preço e caixa com outro, na mesma loja: você paga o menor (Lei 10.962/2004).\n\nSalve e mande para quem vai às compras. O guia completo está no blog (link na bio).\n\n#liquidacao #direitodoconsumidor #promocao #dicasdecompra"
+ },
+ {
+  "id": "dica-estorno-fatura",
+  "data": "2027-01-07",
+  "imagem": "/instagram/dica-estorno-fatura.jpg",
+  "legenda": "Cancelou e o valor continua na fatura? Calma.\n\nNo arrependimento, a loja tem de avisar a administradora do cartão na hora. Mas, por causa da data de fechamento, o crédito pode aparecer em até 2 faturas, segundo grandes lojas e carteiras digitais.\n\nPassou disso? Reclame por escrito na loja. O passo a passo está no blog (link na bio).\n\n#estorno #cartaodecredito #compraonline #direitodoconsumidor"
+ },
+ {
+  "id": "dica-menor-preco",
+  "data": "2027-01-09",
+  "imagem": "/instagram/dica-menor-preco.jpg",
+  "legenda": "Promoção boa se mede pelo histórico, não pelo preço riscado.\n\nZoom e Buscapé mostram o gráfico de histórico na página do produto, de graça. Compare o preço de hoje com o menor preço do período.\n\nComo ler o gráfico está no blog (link na bio).\n\n#historicodepreco #promocao #dicasdecompra #economia"
+ },
+ {
+  "id": "dica-material-escolar",
+  "data": "2027-01-12",
+  "imagens": [
+   "/instagram/dica-material-escolar-1.jpg",
+   "/instagram/dica-material-escolar-2.jpg",
+   "/instagram/dica-material-escolar-3.jpg",
+   "/instagram/dica-material-escolar-4.jpg",
+   "/instagram/dica-material-escolar-5.jpg",
+   "/instagram/dica-material-escolar-6.jpg"
+  ],
+  "legenda": "A lista de material chegou? Antes de pôr tudo no carrinho:\n\n1. A escola não pode exigir material de uso coletivo, como papel higiênico, copos descartáveis, produtos de limpeza e material de escritório. A Lei 9.870/1999 diz que essa cláusula é nula.\n2. Segundo o Procon-SP, ela também não pode exigir marca nem a loja da compra. A exceção são as apostilas do sistema de ensino.\n3. Lápis, borracha, cola, tesoura e lancheira só podem ser vendidos com o selo do Inmetro, inclusive na internet.\n4. Na compra online, some o frete, confira o prazo de entrega e lembre dos 7 dias para desistir.\n\nSalve e mande para outros pais. O guia completo está no blog (link na bio).\n\n#voltaasaulas #materialescolar #direitodoconsumidor #dicasdecompra"
+ },
+ {
+  "id": "dica-selo-inmetro",
+  "data": "2027-01-14",
+  "imagem": "/instagram/dica-selo-inmetro.jpg",
+  "legenda": "Na hora de comprar o material, procure o selo do Inmetro.\n\nLápis, borracha, cola, tesoura, lancheira e outros artigos escolares só podem ser vendidos com ele, inclusive na internet. Na compra online, veja o selo na foto ou na descrição do produto.\n\nO que a escola pode e não pode pedir está no blog (link na bio).\n\n#voltaasaulas #materialescolar #inmetro #dicasdecompra"
+ },
+ {
+  "id": "dica-importacao-icms",
+  "data": "2027-01-16",
+  "imagem": "/instagram/dica-importacao-icms.jpg",
+  "legenda": "Compra internacional de até US$ 50 ficou mais barata, mas não ficou livre de imposto.\n\nDesde 12/05/2026, para pessoa física em site do Remessa Conforme, o imposto de importação nessa faixa é zero (Receita Federal). O ICMS continua, de 17% a 20% conforme o estado.\n\nAs contas completas estão no blog (link na bio).\n\n#comprainternacional #remessaconforme #taxadeimportacao #dicasdecompra"
+ },
+ {
+  "id": "dica-estorno",
+  "data": "2027-01-19",
+  "imagens": [
+   "/instagram/dica-estorno-1.jpg",
+   "/instagram/dica-estorno-2.jpg",
+   "/instagram/dica-estorno-3.jpg",
+   "/instagram/dica-estorno-4.jpg",
+   "/instagram/dica-estorno-5.jpg",
+   "/instagram/dica-estorno-6.jpg"
+  ],
+  "legenda": "Cancelou a compra e o dinheiro não voltou? A lei não dá um número de dias: no arrependimento, o CDC manda devolver de imediato, com correção, frete incluído (art. 49).\n\nO que demora é o caminho:\n• Cartão de crédito: a loja avisa a administradora na hora, mas o crédito pode aparecer em até 2 faturas, por causa da data de fechamento.\n• Pix e boleto: não há estorno automático. Quem devolve é a loja ou a plataforma.\n\nPassou do prazo que a loja informou? Reclame por escrito na loja e, sem resposta, no consumidor.gov.br (a empresa tem até 10 dias para responder) ou no Procon.\n\nSalve para quando precisar. O guia completo está no blog (link na bio).\n\n#estorno #direitodoconsumidor #compraonline #consumidor"
+ },
+ {
+  "id": "dica-link-afiliado",
+  "data": "2027-01-21",
+  "imagem": "/instagram/dica-link-afiliado.jpg",
+  "legenda": "Como o Tem Descontos se mantém? Pelos links de afiliado. E eles não mudam o preço para quem compra.\n\nQuem paga a comissão é a loja, não você. O link leva para a página oficial do produto, com o mesmo preço, o mesmo vendedor e a mesma garantia. A etiqueta no link só diz quem indicou.\n\nComo funciona, em detalhes, está no blog (link na bio).\n\n#linkdeafiliado #transparencia #compraonline #temdescontos"
+ },
+ {
+  "id": "dica-material-online",
+  "data": "2027-01-23",
+  "imagem": "/instagram/dica-material-online.jpg",
+  "legenda": "Vai comprar o material escolar pela internet?\n\n1. Some o frete ao preço antes de comparar.\n2. Confira o prazo de entrega para o seu CEP: tem que chegar antes do início das aulas.\n3. Lembre que você tem 7 dias, a partir do recebimento, para desistir.\n\nO guia da lista de material está no blog (link na bio).\n\n#voltaasaulas #materialescolar #compraonline #dicasdecompra"
+ },
+ {
+  "id": "dica-importacao",
+  "data": "2027-01-26",
+  "imagens": [
+   "/instagram/dica-importacao-1.jpg",
+   "/instagram/dica-importacao-2.jpg",
+   "/instagram/dica-importacao-3.jpg",
+   "/instagram/dica-importacao-4.jpg",
+   "/instagram/dica-importacao-5.jpg",
+   "/instagram/dica-importacao-6.jpg"
+  ],
+  "legenda": "Comprou de fora? A regra mudou em 2026:\n\n• Até US$ 50, pessoa física, em site do Remessa Conforme: imposto de importação zero desde 12/05/2026 (Receita Federal).\n• De US$ 50,01 a US$ 3.000, no programa: 60%, com desconto de US$ 30 no imposto.\n• Em qualquer faixa: ICMS de 17% a 20%, conforme o estado.\n• Site fora do programa: 60% sem desconto, mesmo abaixo de US$ 50.\n\nSalve antes da próxima compra. As contas completas estão no blog (link na bio).\n\n#comprainternacional #taxadeimportacao #remessaconforme #dicasdecompra"
+ },
+ {
+  "id": "dica-shopee-nota",
+  "data": "2027-01-28",
+  "imagem": "/instagram/dica-shopee-nota.jpg",
+  "legenda": "Antes de uma oferta da Shopee chegar ao grupo, ela passa por um filtro: nota 4,5 ou mais e 50 vendas ou mais.\n\nE uma dica para qualquer compra lá: pague sempre dentro do app. A Garantia Shopee segura o pagamento ao vendedor até você confirmar que recebeu.\n\nComo saber se a loja é confiável está no blog (link na bio).\n\n#shopee #compraonline #dicasdecompra #temdescontos"
+ },
+ {
+  "id": "dica-cupom-falhou",
+  "data": "2027-01-30",
+  "imagem": "/instagram/dica-cupom-falhou.jpg",
+  "legenda": "Colou o cupom e não deu desconto? Quase sempre é uma destas regras:\n\n• valor mínimo da compra;\n• produto ou categoria fora do cupom;\n• validade;\n• cota esgotada;\n• cupom só para novo usuário.\n\nComo usar cupom na Shopee e no Mercado Livre está no blog (link na bio).\n\n#cupom #cupomdedesconto #compraonline #dicasdecompra"
+ },
+ {
+  "id": "dica-compra-garantida",
+  "data": "2027-02-02",
+  "imagem": "/instagram/dica-compra-garantida.jpg",
+  "legenda": "Comprou no Mercado Livre e o produto não chegou? Fique de olho no prazo.\n\nPela Compra Garantida, o Mercado Livre informa 28 dias a partir da data da compra para reclamar de produto que não chegou. Abra a reclamação dentro da própria compra; se o vendedor não resolver, o Mercado Livre pode intervir.\n\nO passo a passo está no blog (link na bio).\n\n#mercadolivre #compragarantida #compraonline #direitodoconsumidor"
+ },
+ {
+  "id": "dica-frete-devolucao",
+  "data": "2027-02-04",
+  "imagem": "/instagram/dica-frete-devolucao.jpg",
+  "legenda": "Desistiu de uma compra online dentro dos 7 dias? O frete para devolver não é com você.\n\nO Procon-SP orienta que a loja não pode cobrar frete de devolução no arrependimento. E o frete que você pagou na compra também volta (art. 49 do CDC).\n\nComo devolver em cada loja está no blog (link na bio).\n\n#direitodearrependimento #compraonline #procon #direitodoconsumidor"
+ },
+ {
+  "id": "dica-meli-cancelar",
+  "data": "2027-02-06",
+  "imagem": "/instagram/dica-meli-cancelar.jpg",
+  "legenda": "Pensando em assinar o Meli+? Um detalhe dos termos: dá para cancelar a qualquer momento, sem custo, mas não há reembolso proporcional do ciclo já pago.\n\nE o frete grátis do plano vale para produtos selecionados, não para tudo. Os planos e os limites estão comparados no blog (link na bio).\n\n#melimais #mercadolivre #assinatura #dicasdecompra"
+ },
+ {
+  "id": "data-carnaval",
+  "data": "2027-02-09",
+  "imagem": "/instagram/data-carnaval.jpg",
+  "legenda": "Bom Carnaval!\n\nAproveite a folia com quem você gosta. E se a fantasia vier pela internet, confira o prazo de entrega para o seu CEP antes de pagar.\n\n#carnaval #carnaval2027"
+ },
+ {
+  "id": "dica-cadeado",
+  "data": "2027-02-11",
+  "imagem": "/instagram/dica-cadeado.jpg",
+  "legenda": "O cadeado na barra do navegador mostra que a conexão é protegida, mas não prova que a loja é honesta.\n\nAntes de pagar: confira o endereço letra por letra, consulte o CNPJ na Receita Federal e veja a reputação no consumidor.gov.br. E site que só aceita Pix ou boleto pede cuidado dobrado.\n\nTodas as checagens estão no blog (link na bio).\n\n#golpe #sitefalso #segurancadigital #compraonline"
+ },
+ {
+  "id": "dica-pix-fora-do-site",
+  "data": "2027-02-13",
+  "imagem": "/instagram/dica-pix-fora-do-site.jpg",
+  "legenda": "O vendedor pediu para fechar pelo WhatsApp, com Pix direto para ele? Cuidado.\n\nNo Mercado Livre, compra combinada fora do site, com Pix direto ao vendedor, não tem a proteção da Compra Garantida. Pague sempre dentro do site ou do app.\n\nComo funciona a proteção está no blog (link na bio).\n\n#golpe #pix #compraonline #segurancadigital"
+ },
+ {
+  "id": "dica-arrependimento",
+  "data": "2027-02-16",
+  "imagens": [
+   "/instagram/dica-arrependimento-1.jpg",
+   "/instagram/dica-arrependimento-2.jpg",
+   "/instagram/dica-arrependimento-3.jpg",
+   "/instagram/dica-arrependimento-4.jpg",
+   "/instagram/dica-arrependimento-5.jpg",
+   "/instagram/dica-arrependimento-6.jpg"
+  ],
+  "legenda": "Comprou pela internet e se arrependeu? Você tem 7 dias a partir do recebimento para desistir, sem dar motivo (art. 49 do CDC).\n\nVolta tudo o que você pagou, atualizado, inclusive o frete da compra. E o Procon-SP orienta que a loja não pode cobrar frete de devolução no arrependimento.\n\nPeça pelo mesmo canal da compra (Decreto 7.962/2013) e guarde o protocolo.\n\nSalve para a próxima compra. O passo a passo em cada loja está no blog (link na bio).\n\n#direitodearrependimento #compraonline #direitodoconsumidor #dicasdecompra"
+ },
+ {
+  "id": "dica-anotar-preco",
+  "data": "2027-02-18",
+  "imagem": "/instagram/dica-anotar-preco.jpg",
+  "legenda": "O produto não tem histórico de preço? Faça o seu.\n\nAnote o preço com a data ou guarde um print, como orientam os Procons. Na próxima promoção, você compara com o que anotou e sabe se o desconto é real.\n\nComo consultar o histórico está no blog (link na bio).\n\n#historicodepreco #promocao #dicasdecompra #economia"
+ },
+ {
+  "id": "dica-dia-consumidor",
+  "data": "2027-02-20",
+  "imagem": "/instagram/dica-dia-consumidor.jpg",
+  "legenda": "Anote: em 2027, o Dia do Consumidor cai em 15 de março, uma segunda-feira.\n\nQuer aproveitar? Comece a acompanhar agora o preço do que você pretende comprar. Data de promoção não garante desconto: só quem conhece o preço de antes sabe se vale.\n\nO calendário de promoções do ano está no blog (link na bio).\n\n#diadoconsumidor #promocao #calendario #dicasdecompra"
+ },
+ {
+  "id": "dica-importacao-fora",
+  "data": "2027-02-23",
+  "imagem": "/instagram/dica-importacao-fora.jpg",
+  "legenda": "Antes de comprar de um site de fora, veja se ele está no programa Remessa Conforme.\n\nFora do programa, o imposto de importação é de 60%, sem desconto, mesmo em compra abaixo de US$ 50. No programa, até US$ 50 o imposto é zero. Nos dois casos entra o ICMS do seu estado.\n\nAs faixas completas estão no blog (link na bio).\n\n#comprainternacional #remessaconforme #taxadeimportacao #dicasdecompra"
+ },
+ {
+  "id": "dica-loja-oficial",
+  "data": "2027-02-25",
+  "imagem": "/instagram/dica-loja-oficial.jpg",
+  "legenda": "Para produto caro, a gente aperta o filtro.\n\nNa Shopee, produto de mil reais ou mais só entra no grupo se for de Loja Oficial ou de Vendedor Indicado. E vale para você também: em compra alta, prefira a loja oficial e leia as avaliações com foto.\n\nComo saber se a loja é confiável está no blog (link na bio).\n\n#shopee #lojaoficial #compraonline #dicasdecompra"
+ },
+ {
+  "id": "dica-reclamar-online",
+  "data": "2027-02-27",
+  "imagem": "/instagram/dica-reclamar-online.jpg",
+  "legenda": "Reclamou na loja e nada? Tem um caminho oficial e gratuito: o consumidor.gov.br.\n\nVocê registra a reclamação pela internet e a empresa tem até 10 dias para responder. Antes, reclame por escrito na própria loja e guarde o protocolo.\n\nComo pedir o dinheiro de volta está no blog (link na bio).\n\n#consumidor #direitodoconsumidor #reclamacao #dicasdecompra"
  }
 ]
