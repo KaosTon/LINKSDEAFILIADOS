@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { criarServidor, lojaPermitida, novoCodigo, ehRobo, ehRedeDaMeta, ipDoPedido, pedidoDeRobo, lerMovimento, lerPostDeCanal, VERSAO } from '../../encurtador/servidor.mjs';
+import { criarServidor, lojaPermitida, novoCodigo, ehRobo, ehRedeDaMeta, ipDoPedido, pedidoDeRobo, lerMovimento, lerPostDeCanal, lerCuponsDoSite, VERSAO } from '../../encurtador/servidor.mjs';
 import { assinarFoto } from '../../encurtador/foto.mjs';
 import { assinarCard, dadosDoCard, linhasDoNome } from '../../encurtador/card.mjs';
 import { assinarReel, lerReel, ffmpegDisponivel } from '../../encurtador/reel.mjs';
@@ -141,12 +141,38 @@ caso('canal: o garimpo (GET sem tipo) nao recebe cupom; ?tipo=cupom so recebe cu
 caso('canal: link que nao e https fica de fora', lerPostDeCanal({ post: { ...POST, links: ['javascript:alert(1)', 'https://maga.lu/ok'] } }).links.join() === 'https://maga.lu/ok');
 caso('canal: hora torta ou de mais de 24h vira a hora de agora', ['ontem', new Date(Date.now() - 2 * 864e5).toISOString()]
   .every(q => Math.abs(Date.parse(lerPostDeCanal({ post: { ...POST, quando: q } }).quando) - Date.now()) < 5000));
+// 21/12: lista pronta da pagina de cupons do site (fluxo 10). POST com senha; GET sem senha, so cupom valido hoje.
+const hojeSP = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const CS = (o = {}) => ({ codigo: 'TESTECUPOM', desconto: '15% OFF', condicao: 'em compras acima de R$ 200, desconto de até R$ 80', categoria: null, obs: null,
+  ate: hojeSP, visto: new Date().toISOString(), fonte: 'telegram', link: 'https://promox.example/abcde', ...o });
+const mandaCupons = (corpo, senha = SENHA) => fetch(`${raiz}/api/cupons`, { method: 'POST',
+  headers: { Authorization: `Bearer ${senha}`, 'Content-Type': 'application/json' }, body: typeof corpo === 'string' ? corpo : JSON.stringify(corpo) });
+caso('cupons: GET sem nada guardado responde lista vazia, sem senha', (await (await fetch(`${raiz}/api/cupons`)).json()).cupons.length === 0);
+caso('cupons: POST sem a senha, 401', (await mandaCupons({ cupons: [CS()] }, 'y'.repeat(40))).status === 401);
+const pcs = await mandaCupons({ geral: 'https://promox.example/geral', cupons: [CS(), CS({ codigo: 'TESTEOFICIAL', fonte: 'oficial', categoria: 'Casa e Construção', link: 'https://www.mercadolivre.com.br/x?matt_word=minhaetiqueta' }),
+  CS({ codigo: 'TESTEVENCIDO', ate: '2020-01-01' }), CS({ codigo: 'TESTESEMLINK', link: null })] });
+caso('cupons: guarda a lista', pcs.status === 200 && (await pcs.json()).guardados === 4);
+const gcs = await fetch(`${raiz}/api/cupons`);
+const gcj = await gcs.json();
+caso('cupons: GET sem senha devolve so os validos hoje, com a hora da lista e o link geral', gcs.status === 200 && gcj.cupons.length === 3 && !gcj.cupons.some(c => c.codigo === 'TESTEVENCIDO')
+  && Number.isFinite(Date.parse(gcj.atualizado)) && gcj.geral === 'https://promox.example/geral', gcj);
+caso('cupons: GET pode ficar 1 minuto em cache', /max-age=60/.test(gcs.headers.get('cache-control') || ''));
+for (const [nome, ruim] of [['codigo minusculo', { cupons: [CS({ codigo: 'teste' })] }], ['html no texto', { cupons: [CS({ condicao: '<b>x</b>' })] }],
+  ['link de outro site', { cupons: [CS({ link: 'https://golpe.example/x' })] }], ['link http', { cupons: [CS({ link: 'http://www.mercadolivre.com.br/x' })] }],
+  ['sem desconto', { cupons: [CS({ desconto: '' })] }], ['fonte desconhecida', { cupons: [CS({ fonte: 'outra' })] }], ['data torta', { cupons: [CS({ ate: '20/12' })] }],
+  ['link geral de outro site', { cupons: [CS()], geral: 'https://golpe.example/x' }], ['lista grande demais', { cupons: Array.from({ length: 41 }, (_, i) => CS({ codigo: 'TESTE' + i })) }], ['sem lista', {}], ['json torto', '{']]) {
+  const rr = await mandaCupons(ruim);
+  caso(`cupons: lista torta recusada (${nome})`, rr.status === 400, rr.status);
+}
+caso('cupons: lista torta nao apaga a boa', (await (await fetch(`${raiz}/api/cupons`)).json()).cupons.length === 3);
+caso('cupons: codigo repetido na lista entra uma vez', lerCuponsDoSite({ cupons: [CS(), CS()] }, 'https://promox.example').lista.length === 1);
 await new Promise((ok) => s.close(ok));
 ({ s, raiz } = await sobe({ convite: 'https://chat.whatsapp.com/CONVITE' }));
 const cm2 = await (await fetch(`${raiz}/api/cliques`, { headers: { Authorization: `Bearer ${SENHA}` } })).json();
 caso('reiniciou: os movimentos continuam (salvos no volume)', cm2.movimentos.length === 3, cm2.movimentos);
 const gc2 = await (await fetch(`${raiz}/api/canal`, { headers: { Authorization: `Bearer ${SENHA}` } })).json();
 caso('reiniciou: o post do canal continua (salvo no volume)', gc2.posts.length === 1 && gc2.posts[0].id === POST.id, gc2.posts);
+caso('reiniciou: a lista de cupons continua (salva no volume)', (await (await fetch(`${raiz}/api/cupons`)).json()).cupons.length === 3);
 // Movimento velho (mais de 30 dias) sai quando chega um novo.
 {
   const arq = fs.readdirSync(pasta).map(f => path.join(pasta, f)).find(f => { try { return fs.statSync(f).isFile() && JSON.parse(fs.readFileSync(f, 'utf8')).movimentos; } catch { return false; } });
@@ -158,6 +184,23 @@ caso('reiniciou: o post do canal continua (salvo no volume)', gc2.posts.length =
   await mandaMov({ tipo: 'entrou', ids: [ID2] });
   const cm3 = await (await fetch(`${raiz}/api/cliques`, { headers: { Authorization: `Bearer ${SENHA}` } })).json();
   caso('movimento de mais de 30 dias sai da memoria', cm3.movimentos.length === 4 && !cm3.movimentos.some(x => x.id === 'ffffffffffff'), cm3.movimentos);
+}
+// Post de cupom fica 10 dias (pagina de cupons); post de produto, 24h. O GET de sempre continua so com as 24h.
+{
+  const arq = fs.readdirSync(pasta).map(f => path.join(pasta, f)).find(f => { try { return fs.statSync(f).isFile() && Array.isArray(JSON.parse(fs.readFileSync(f, 'utf8')).canal); } catch { return false; } });
+  await new Promise((ok) => s.close(ok));
+  const d = JSON.parse(fs.readFileSync(arq, 'utf8'));
+  const tres = new Date(Date.now() - 3 * 864e5).toISOString(), doze = new Date(Date.now() - 12 * 864e5).toISOString();
+  d.canal.push({ ...CUP, id: 'ml-afiliados/3EB0TESTE0010', quando: tres }, { ...CUP, id: 'ml-afiliados/3EB0TESTE0011', quando: doze },
+    { ...POST, id: 'magalu-oficial/3EB0TESTE0012', quando: tres });
+  fs.writeFileSync(arq, JSON.stringify(d));
+  ({ s, raiz } = await sobe({ convite: 'https://chat.whatsapp.com/CONVITE' }));
+  await mandaCanal({ post: { ...CUP, id: 'ml-afiliados/3EB0TESTE0013', quando: haPouco } });
+  const ver = async (q) => (await (await fetch(`${raiz}/api/canal${q}`, { headers: { Authorization: `Bearer ${SENHA}` } })).json()).posts.map(x => x.id);
+  const longo = await ver('?tipo=cupom&horas=240'), curto = await ver('?tipo=cupom'), prod = await ver('');
+  caso('canal: cupom de 3 dias fica e sai no ?horas=240; o de 12 dias sai da memoria', longo.includes('ml-afiliados/3EB0TESTE0010') && !longo.includes('ml-afiliados/3EB0TESTE0011'), longo);
+  caso('canal: sem ?horas, cupom continua so das 24h (fluxo 09 igual)', !curto.includes('ml-afiliados/3EB0TESTE0010') && curto.includes('ml-afiliados/3EB0TESTE0013'), curto);
+  caso('canal: produto de 3 dias sai da memoria (garimpo igual)', !prod.includes('magalu-oficial/3EB0TESTE0012'), prod);
 }
 await new Promise((ok) => s.close(ok));
 

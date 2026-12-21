@@ -1,6 +1,6 @@
 // Bateria dos cupons do Mercado Livre (fluxo 09). Textos no formato do canal "Afiliados e Criadores Mercado Livre",
 // com códigos inventados. O que não pode: cupom vencido, cupom repetido, link sem a sua etiqueta, post de "live" virar cupom.
-import { lerCuponsML, validadeDe, linkMLComEtiqueta, lojaDoLink, escolherCupons, textoCupons, horaDosCupons, anotarCupons } from '../../lib/cupons-ml.mjs';
+import { lerCuponsML, validadeDe, linkMLComEtiqueta, lojaDoLink, escolherCupons, textoCupons, horaDosCupons, anotarCupons, lerCuponsTelegram, juntarCupons, cupomParaSite } from '../../lib/cupons-ml.mjs';
 import { postDoCanalOficial, CANAIS_OFICIAIS } from '../../lib/aviso-entrada.mjs';
 
 let ok = 0, mau = 0;
@@ -88,6 +88,62 @@ console.log('\n=== Canal de cupons no fluxo 01 ===');
   const MAGALU = Object.keys(CANAIS_OFICIAIS).find(k => CANAIS_OFICIAIS[k] === 'magalu-oficial');
   caso('Magalu continua só com foto e tipo produto', postDoCanalOficial({ isNewsletter: true, phone: MAGALU, messageId: '3EB0TESTE000000010', momment: HOJE, text: { message: 'oi' } }) === null
     && postDoCanalOficial({ isNewsletter: true, phone: MAGALU, messageId: '3EB0TESTE000000011', momment: HOJE, image: { imageUrl: 'https://x.example/f.jpg', caption: 'Produto: X' } }).tipo === 'produto');
+}
+
+console.log('\n=== Cupons dos canais do Telegram (página do site, 21/12) ===');
+// Formatos copiados dos canais públicos em 20/12/2026, com códigos e links inventados.
+const TG_LISTA = '🔥 Cupons Mercado Livre\n\nIdeias de Presente\n🎟 15% OFF acima de R$200, limite R$80: TESTEPRESENTE\nLista: https://meli.la/teste1\n\nMúltiplas Categorias\n🎟 20% OFF acima de R$199, limite R$1000: TESTEGERAL\nLista: https://meli.la/teste2';
+const TG_USEM = '🔥 Novos Cupons Mercado Livre!!\n\n▪ 🎟 R$ 100 OFF acima de R$999\n🎯 Usem o cupom: TESTECEM\n\n🎟 R$ 40 OFF acima de R$1.599\n🎯 Usem o cupom: TESTEQUARENTA\n\n🛒 https://i.canal.example/cupom\n\n👀 Visto em https://t.me/canalteste';
+const TG_NA_LINHA = '🔥 Novo Cupom Mercado Livre!!\n\n🎟 15% OFF em CASA E CONSTRUÇÃO, limite de R$80\n🎯 Usem o cupom: TESTECASA\n\n🛒 https://i.canal.example/cupom';
+const TG_FULL = '🔥 Cupom Mercado Livre\n\n🎟 20% OFF acima de R$119, limite R$40: TESTEFULL\n\n✅ Válido em Entregas Full, clique em "Mostrar mais":\nhttps://meli.la/teste3';
+const TG_PRODUTO = 'NO MENOR PREÇO Geladeira Compacta 230L\n\n🔥 R$ 1.198 Pix\nAchado Mercado Livre 👇🏻\n🛒 https://canal.example/123\n➡ Cupom: TESTEPRODUTO';
+const TG_RESGATE = '🔥 Cupom 20% OFF Mercado Livre\n\n⏰ Resgate até às 23h59 e use após meia-noite\n1. Entre no APP 👇\nhttps://meli.la/teste4\n4. Resgate o cupom';
+const TG_SHOPEE = '🔥 Cupom Shopee\n\n🎟 R$ 20 OFF acima de R$100: TESTESHOPEE';
+{
+  const POST = T('2026-12-20T15:00:00Z');
+  const a = lerCuponsTelegram(TG_LISTA, POST);
+  caso('lista com categoria: código, desconto, mínimo e limite de cada um', a.length === 2 && a[0].codigo === 'TESTEPRESENTE' && a[0].pct === 15 && a[0].minimo === 200 && a[0].maximo === 80
+    && a[0].categoria === 'Ideias de Presente', a);
+  caso('link do canal (meli.la abre a vitrine de afiliado dele) não vai para a página', a.every(c => c.link === null), a);
+  caso('"Múltiplas Categorias" não é categoria; sem data, vale só no dia do post', a[1].categoria === null && a.every(c => c.ate === '2026-12-20'), a);
+  const b = lerCuponsTelegram(TG_USEM, POST);
+  caso('"Usem o cupom" com desconto em reais e mínimo de R$1.599', b.length === 2 && b[0].codigo === 'TESTECEM' && b[0].reais === 100 && b[0].minimo === 999 && b[1].reais === 40 && b[1].minimo === 1599, b);
+  caso('link do site do canal e do t.me não viram link do cupom', b.every(c => c.link === null), b);
+  const c = lerCuponsTelegram(TG_NA_LINHA, POST);
+  caso('categoria na própria linha vira "Casa e Construção"; sem mínimo escrito, mínimo fica vazio', c.length === 1 && c[0].categoria === 'Casa e Construção' && c[0].minimo === null && c[0].maximo === 80, c);
+  const d = lerCuponsTelegram(TG_FULL, POST);
+  caso('"Válido em Entregas Full" vira observação', d.length === 1 && d[0].obs === 'vale em Entregas Full' && d[0].link === null, d);
+  caso('post de produto com "Cupom:" e sem desconto do código: nada', lerCuponsTelegram(TG_PRODUTO, POST).length === 0);
+  caso('cupom de resgate no app, sem código: nada', lerCuponsTelegram(TG_RESGATE, POST).length === 0);
+  caso('cupom da Shopee: fora (a página é do Mercado Livre)', lerCuponsTelegram(TG_SHOPEE, POST).length === 0);
+}
+
+console.log('\n=== Lista da página ===');
+{
+  const AGORA = T('2026-12-20T18:00:00Z');   // 15h em SP
+  const OFICIAL = '🎟️ TESTEPRESENTE 👉 15% OFF\nCompra mín.: R$150 | Desconto máx: R$90\n🔗 https://bit.ly/teste9\n\n> Válidos até 31.12, ou enquanto durarem os estoques.';
+  const oficiais = [{ texto: OFICIAL, quando: '2026-12-20T13:00:00Z' }, { texto: '🎟️ TESTEVENCIDO 👉 10% OFF\nCompra mín.: R$50', quando: '2026-12-18T13:00:00Z' }];
+  const telegram = [
+    { texto: TG_LISTA, quando: '2026-12-20T16:00:00Z' },
+    { texto: TG_NA_LINHA, quando: '2026-12-20T15:00:00Z' },
+    { texto: TG_NA_LINHA.replace('limite de R$80', 'acima de R$249, limite de R$80'), quando: '2026-12-20T15:30:00Z' },
+    { texto: TG_USEM, quando: '2026-12-19T12:00:00Z' },
+  ];
+  const l = juntarCupons(oficiais, telegram, AGORA);
+  const por = Object.fromEntries(l.map(c => [c.codigo, c]));
+  caso('código do canal oficial e do Telegram: valem as regras e o link do oficial, com a validade dele', por.TESTEPRESENTE && por.TESTEPRESENTE.fonte === 'oficial' && por.TESTEPRESENTE.minimo === 150
+    && por.TESTEPRESENTE.maximo === 90 && por.TESTEPRESENTE.ate === '2026-12-31' && por.TESTEPRESENTE.link === 'https://bit.ly/teste9', por.TESTEPRESENTE);
+  caso('cupom só do Telegram fica sem link', por.TESTEGERAL && por.TESTEGERAL.link === null, por.TESTEGERAL);
+  caso('"visto" é a última vez que o código apareceu (no Telegram, às 13h)', por.TESTEPRESENTE && por.TESTEPRESENTE.visto === '2026-12-20T16:00:00.000Z', por.TESTEPRESENTE);
+  caso('vencido e post do Telegram de ontem ficam de fora', !por.TESTEVENCIDO && !por.TESTECEM && !por.TESTEQUARENTA, Object.keys(por));
+  caso('mesmo código em dois posts: um completa o que o outro não disse (mínimo)', por.TESTECASA && por.TESTECASA.minimo === 249 && por.TESTECASA.categoria === 'Casa e Construção', por.TESTECASA);
+  caso('geral antes de categoria', l[0].categoria === null && l[l.length - 1].categoria !== null, l.map(c => c.codigo));
+  const s1 = cupomParaSite(por.TESTEPRESENTE, 'https://www.mercadolivre.com.br/x?matt_word=minhaetiqueta');
+  caso('na página: desconto, regras em reais com espaço e o link', s1.desconto === '15% OFF' && s1.condicao === 'em compras acima de R$ 150, desconto de até R$ 90'
+    && s1.link === 'https://www.mercadolivre.com.br/x?matt_word=minhaetiqueta', s1);
+  caso('sem mínimo escrito, a página não diz que não tem', cupomParaSite({ codigo: 'TESTEX', pct: 10, minimo: null, ate: '2026-12-20', visto: '', fonte: 'telegram' }).condicao === 'compra mínima não informada');
+  caso('mínimo de R$1 é "sem compra mínima"; R$ 1.599 com ponto', cupomParaSite({ codigo: 'TESTEX', pct: 10, minimo: 1 }).condicao === 'sem compra mínima'
+    && cupomParaSite({ codigo: 'TESTEX', reais: 40, minimo: 1599 }).desconto === 'R$ 40 OFF' && cupomParaSite({ codigo: 'TESTEX', reais: 40, minimo: 1599 }).condicao === 'em compras acima de R$ 1.599');
 }
 
 console.log(`\n  ${ok}/${ok + mau} PASS`);

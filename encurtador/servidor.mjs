@@ -13,6 +13,9 @@
 //   POST /api/canal         mesma senha; { post } de canal oficial de loja no WhatsApp (20/11), repassado pelo fluxo 01
 //   GET  /api/canal         mesma senha; os posts de produto de canal oficial das ultimas 24h, para o garimpo (fluxo 03).
 //                           ?tipo=cupom: so os posts de cupom (canal de afiliados do ML, 24/11), para o fluxo 09
+//                           (post de cupom fica guardado 10 dias; ?horas= ate 240 traz os mais velhos, para o fluxo 10)
+//   POST /api/cupons        mesma senha; { cupons: [...] } a lista pronta da pagina de cupons do site (21/12), do fluxo 10
+//   GET  /api/cupons        SEM senha: a lista da pagina (so cupom ainda valido hoje), lida pela pagina do site
 //
 // Robô não conta (21/10): Google, Bing, a prévia de link do WhatsApp e do Facebook abrem o link
 // e não são gente. Eles ainda são redirecionados normalmente; só ficam fora da contagem (robos).
@@ -108,7 +111,7 @@ export function pedidoDeRobo(headers) {
 
 const RECENTES = 300, RECENTES_DIAS = 14;
 // Versao do que esta no ar: sai no /api/cliques para dar para conferir, de fora, se a publicacao nova entrou.
-export const VERSAO = '2026-11-24-cupons';
+export const VERSAO = '2026-12-21-cupons-site';
 // Entradas e saidas da comunidade (18/11), avisadas pelo WhatsApp na hora e repassadas pelo fluxo 01 do n8n.
 // So o resumo (hash) de quem entrou ou saiu, a hora e o tipo. Nunca o telefone.
 const MOVIMENTOS = 600, MOVIMENTOS_DIAS = 30;
@@ -141,6 +144,39 @@ export function lerPostDeCanal(corpo, agoraMs = Date.now()) {
   const t = Date.parse(p.quando);
   const quando = new Date(Number.isFinite(t) && t > agoraMs - CANAL_HORAS * 36e5 && t < agoraMs + 5 * 60e3 ? t : agoraMs).toISOString();
   return { id, canal, quando, foto, texto, links, tipo };
+}
+
+// Pagina de cupons do site (21/12/2026): o fluxo 10 do n8n junta os cupons do Mercado Livre do dia (canal oficial de
+// afiliados e canais publicos do Telegram) e manda a lista pronta; a pagina do site le no GET, sem senha. Sao codigos
+// publicos de loja, nada de quem usa. Post de cupom do canal oficial fica 10 dias (cupom que vale ate o fim do mes
+// continua na pagina depois que o post sai das 24h do garimpo).
+const CUPONS_MAX = 40, CUPOM_DIAS = 10, CUPOM_POSTS = 60;
+const diaSP = (ms = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(ms));
+/** Confere a lista de cupons do fluxo 10 e devolve o que guardar ({ lista, geral }), ou null se vier torta.
+ *  geral: o link do botao "Abrir o Mercado Livre" (com a sua etiqueta), para os cupons sem link proprio. */
+export function lerCuponsDoSite(corpo, base) {
+  let j; try { j = typeof corpo === 'string' ? JSON.parse(corpo) : corpo; } catch { return null; }
+  if (!j || !Array.isArray(j.cupons) || j.cupons.length > CUPONS_MAX) return null;
+  let hostBase = ''; try { hostBase = new URL(base).hostname; } catch { hostBase = ''; }
+  // Texto curto e sem < >: a pagina escapa, mas aqui ja nao entra HTML.
+  const txt = (v, max) => (typeof v === 'string' && v.trim() && v.length <= max && !/[<>]/.test(v) ? v.trim() : undefined);
+  const opcional = (v, max) => (v == null ? null : txt(v, max));
+  const linkBom = (l) => { let u; try { u = new URL(l); } catch { return false; }
+    return u.protocol === 'https:' && l.length <= 600 && (u.hostname === hostBase || /(^|\.)mercadolivre\.com\.br$/i.test(u.hostname)); };
+  const lista = [];
+  for (const c of j.cupons) {
+    if (!c || typeof c !== 'object' || !/^[A-Z0-9]{4,24}$/.test(String(c.codigo || ''))) return null;
+    const t = Date.parse(c.visto);
+    const item = { codigo: c.codigo, desconto: txt(c.desconto, 20), condicao: txt(c.condicao, 120), categoria: opcional(c.categoria, 40),
+      obs: opcional(c.obs, 60), ate: /^\d{4}-\d{2}-\d{2}$/.test(String(c.ate || '')) ? c.ate : undefined,
+      visto: Number.isFinite(t) ? new Date(t).toISOString() : undefined, fonte: c.fonte === 'oficial' || c.fonte === 'telegram' ? c.fonte : undefined,
+      link: c.link == null ? null : (linkBom(String(c.link)) ? String(c.link) : undefined) };
+    if (Object.values(item).some(v => v === undefined)) return null;
+    if (!lista.some(x => x.codigo === item.codigo)) lista.push(item);
+  }
+  const geral = j.geral == null ? null : (linkBom(String(j.geral)) ? String(j.geral) : undefined);
+  if (geral === undefined) return null;
+  return { lista, geral };
 }
 
 /** Guarda a foto como jpg (até 1080 px) com o nome tirado do conteúdo; apaga as de mais de 10 dias. */
@@ -176,6 +212,7 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
   dados.robos = dados.robos || { grupo: 0, links: 0 };
   dados.movimentos = Array.isArray(dados.movimentos) ? dados.movimentos : [];
   dados.canal = Array.isArray(dados.canal) ? dados.canal : [];
+  dados.cupons = dados.cupons && Array.isArray(dados.cupons.lista) ? dados.cupons : { atualizado: null, lista: [], geral: null };
   const porUrl = new Map(Object.entries(dados.links).map(([c, l]) => [l.url, c]));
 
   let sujo = false;
@@ -283,7 +320,10 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
       const limite = Date.now() - CANAL_HORAS * 36e5;
       if (req.method === 'GET') {
         const querCupom = u.searchParams.get('tipo') === 'cupom';
-        return responde(res, 200, { posts: dados.canal.filter(x => Date.parse(x.quando) > limite && (x.tipo === 'cupom') === querCupom), versao: VERSAO });
+        // ?horas= (ate 240): os posts de cupom mais velhos, para a pagina de cupons (fluxo 10). Sem isso, 24h como sempre.
+        const horas = Math.min(CUPOM_DIAS * 24, Math.max(1, Number(u.searchParams.get('horas')) || CANAL_HORAS));
+        const desde = Date.now() - horas * 36e5;
+        return responde(res, 200, { posts: dados.canal.filter(x => Date.parse(x.quando) > desde && (x.tipo === 'cupom') === querCupom), versao: VERSAO });
       }
       if (req.method !== 'POST') return responde(res, 405, { erro: 'metodo' });
       let corpo = '';
@@ -292,9 +332,32 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
         const post = lerPostDeCanal(corpo);
         if (!post) return responde(res, 400, { erro: 'post' });
         const novo = !dados.canal.some(x => x.id === post.id);
-        dados.canal = [...dados.canal.filter(x => Date.parse(x.quando) > limite && x.id !== post.id), post].slice(-CANAL_MAX);
+        // Produto fica 24h (o garimpo so quer o recente); cupom fica 10 dias. Cada tipo com o seu limite de posts.
+        const limiteCupom = Date.now() - CUPOM_DIAS * 864e5;
+        const todos = [...dados.canal.filter(x => x.id !== post.id && Date.parse(x.quando) > (x.tipo === 'cupom' ? limiteCupom : limite)), post];
+        dados.canal = [...todos.filter(x => x.tipo !== 'cupom').slice(-CANAL_MAX), ...todos.filter(x => x.tipo === 'cupom').slice(-CUPOM_POSTS)];
         sujo = true;
         responde(res, 200, { ok: true, novo });
+      });
+      return;
+    }
+
+    if (p === '/api/cupons') {
+      if (req.method === 'GET') {
+        const hoje = diaSP();
+        return responde(res, 200, { atualizado: dados.cupons.atualizado, cupons: dados.cupons.lista.filter(x => x.ate >= hoje), geral: dados.cupons.geral || null },
+          { 'Cache-Control': 'public, max-age=60', 'Access-Control-Allow-Origin': raizSite || '*' });
+      }
+      if (req.method !== 'POST') return responde(res, 405, { erro: 'metodo' });
+      if (!autorizado(req)) return responde(res, 401, { erro: 'senha' });
+      let corpo = '';
+      req.on('data', (c) => { corpo += c; if (corpo.length > 6e4) req.destroy(); });
+      req.on('end', () => {
+        const lido = lerCuponsDoSite(corpo, base);
+        if (!lido) return responde(res, 400, { erro: 'cupons' });
+        dados.cupons = { atualizado: new Date().toISOString(), lista: lido.lista, geral: lido.geral };
+        sujo = true;
+        responde(res, 200, { ok: true, guardados: lido.lista.length });
       });
       return;
     }
