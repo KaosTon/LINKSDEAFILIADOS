@@ -98,7 +98,8 @@ export default function CuponsMercadoLivre() {
             </p>
             <p id="cupons-hora" className="mt-4 text-sm text-tinta-3" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: AVISO_HORA }} />
           </div>
-          <aside className="rounded-[2rem] bg-escuro text-white p-7 md:p-8 relative overflow-hidden">
+          {/* No celular a caixa do grupo vem depois da lista: quem chega quer o código primeiro (o topo já tem o botão Entrar). */}
+          <aside className="hidden lg:block rounded-[2rem] bg-escuro text-white p-7 md:p-8 relative overflow-hidden">
             <div className="absolute inset-0 brilho-marca" aria-hidden="true" />
             <div className="relative">
               <p className="text-[10px] uppercase tracking-[0.18em] text-white/60">No WhatsApp</p>
@@ -118,6 +119,18 @@ export default function CuponsMercadoLivre() {
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
           <h2 className="font-display text-3xl md:text-4xl font-extrabold leading-tight">Os cupons de agora</h2>
           <div id="cupons-lista" className="mt-8" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: AVISO_LISTA }} />
+          <div className="lg:hidden mt-8 rounded-[2rem] bg-escuro text-white p-7 relative overflow-hidden">
+            <div className="absolute inset-0 brilho-marca" aria-hidden="true" />
+            <div className="relative">
+              <p className="font-display text-2xl font-extrabold leading-tight">Cupom e oferta conferida, direto no seu celular</p>
+              <p className="mt-3 text-sm text-white/75 leading-relaxed">No grupo, o cupom sai junto com a oferta em que ele vale.</p>
+              <a href={grupo} className="mt-5 w-full inline-flex items-center justify-center gap-2 botao-marca font-semibold px-6 py-4">
+                <IconeWhats />
+                {TEXTOS.agendar}
+              </a>
+              <p className="mt-3 text-xs text-white/60 text-center">{SITE.horario}. Grátis.</p>
+            </div>
+          </div>
           <p className="mt-6 text-xs text-tinta-3 leading-relaxed max-w-3xl">
             Quando o cupom tem botão, o link é de afiliado: a loja nos paga uma comissão e o preço para você é o mesmo. O link dos
             canais públicos não vem para cá; desses, a página mostra só o código e a regra.

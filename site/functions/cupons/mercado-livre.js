@@ -20,7 +20,9 @@ const ddmm = (aaaammdd) => `${aaaammdd.slice(8, 10)}/${aaaammdd.slice(5, 7)}`;
 function cartao(c, geral) {
   const oficial = c.fonte === "oficial";
   const detalhes = [c.categoria ? `Em ${c.categoria}` : null, c.obs ? c.obs.charAt(0).toUpperCase() + c.obs.slice(1) : null].filter(Boolean).join(". ");
-  const prazo = oficial && c.ate > hojeSP() ? `Vale até ${ddmm(c.ate)}, enquanto durar o estoque do cupom.` : "Visto hoje; pode acabar a qualquer momento.";
+  const prazo = oficial && c.ate > hojeSP()
+    ? `Vale até ${ddmm(c.ate)}, enquanto durar o estoque do cupom. Divulgado em ${dia(c.visto)}, às ${hora(c.visto)}.`
+    : `Visto hoje, às ${hora(c.visto)}. Pode acabar a qualquer momento.`;
   const link = c.link || geral;
   const botao = link
     ? `<a href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener" class="mt-auto inline-flex items-center justify-center rounded-full bg-tinta text-white text-sm font-semibold px-5 py-3 hover:bg-marca-escura">${
@@ -32,7 +34,7 @@ function cartao(c, geral) {
 <p class="font-display text-3xl font-extrabold leading-none text-marca-escura">${esc(c.desconto)}</p>
 <p class="text-sm text-tinta-2 leading-relaxed">${esc(c.condicao.charAt(0).toUpperCase() + c.condicao.slice(1))}.${detalhes ? ` ${esc(detalhes)}.` : ""}</p>
 <p class="mt-1 flex items-center justify-between gap-3 rounded-xl border-2 border-dashed border-marca-escura/40 bg-white px-4 py-3"><span class="font-mono text-lg font-bold tracking-wider text-tinta select-all">${esc(c.codigo)}</span><span class="text-xs text-tinta-3">código</span></p>
-<p class="text-xs text-tinta-3">${esc(prazo)} Visto às ${esc(hora(c.visto))}.</p>
+<p class="text-xs text-tinta-3">${esc(prazo)}</p>
 ${botao}
 </li>`;
 }
