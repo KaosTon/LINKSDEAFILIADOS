@@ -17,6 +17,13 @@ const TITULO = "Cupom Mercado Livre hoje: códigos do dia e como usar";
 const DESCRICAO =
   "Cupons do Mercado Livre de hoje, com o desconto, a compra mínima e o limite de cada código. A lista se atualiza a cada 30 minutos e o carrinho confirma.";
 
+// A lista e a hora entram pela funcao do Pages no HTML ja pronto. Com dangerouslySetInnerHTML, o React nao compara
+// nem refaz o que esta dentro desses dois elementos ao hidratar: sem isso, ele trocava a lista de volta pelo aviso
+// (erro 418 de hidratacao, visto na previa de 21/12).
+const AVISO_LISTA =
+  '<p class="rounded-2xl border border-linha bg-fundo p-6 text-tinta-2 leading-relaxed">A lista de hoje não carregou agora. Atualize a página em alguns minutos, ou entre no grupo para receber os cupons junto com as ofertas.</p>';
+const AVISO_HORA = "A lista se atualiza sozinha a cada 30 minutos.";
+
 const FAQ = [
   {
     q: "Esses cupons do Mercado Livre funcionam?",
@@ -89,9 +96,7 @@ export default function CuponsMercadoLivre() {
               </strong>{" "}
               Cupom é da loja: pode acabar antes do prazo e só vale em produtos que participam. Quem confirma é o carrinho.
             </p>
-            <p id="cupons-hora" className="mt-4 text-sm text-tinta-3">
-              A lista se atualiza sozinha a cada 30 minutos.
-            </p>
+            <p id="cupons-hora" className="mt-4 text-sm text-tinta-3" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: AVISO_HORA }} />
           </div>
           <aside className="rounded-[2rem] bg-escuro text-white p-7 md:p-8 relative overflow-hidden">
             <div className="absolute inset-0 brilho-marca" aria-hidden="true" />
@@ -112,12 +117,7 @@ export default function CuponsMercadoLivre() {
       <section className="bg-white border-y border-linha">
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
           <h2 className="font-display text-3xl md:text-4xl font-extrabold leading-tight">Os cupons de agora</h2>
-          <div id="cupons-lista" className="mt-8">
-            <p className="rounded-2xl border border-linha bg-fundo p-6 text-tinta-2 leading-relaxed">
-              A lista de hoje não carregou agora. Atualize a página em alguns minutos, ou entre no grupo para receber os cupons
-              junto com as ofertas.
-            </p>
-          </div>
+          <div id="cupons-lista" className="mt-8" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: AVISO_LISTA }} />
           <p className="mt-6 text-xs text-tinta-3 leading-relaxed max-w-3xl">
             Quando o cupom tem botão, o link é de afiliado: a loja nos paga uma comissão e o preço para você é o mesmo. O link dos
             canais públicos não vem para cá; desses, a página mostra só o código e a regra.
