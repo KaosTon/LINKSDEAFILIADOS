@@ -658,6 +658,7 @@ export const POSTS: Post[] = [
 <li><strong>Cupom no anúncio:</strong> alguns aparecem direto no anúncio do produto participante e entram na finalização.</li>
 </ul>
 <p>A página oficial fica em mercadolivre.com.br/cupons, com os cupons ativos depois que você faz login, e os que você já ativou ficam em Meus cupons. O desconto só aparece na finalização da compra, não no preço do anúncio. Frete grátis da primeira compra é um benefício separado, que vale para quem nunca comprou no Mercado Livre e só em produtos com a etiqueta correspondente.</p>
+<p>Os códigos do Mercado Livre divulgados hoje, com a compra mínima e o limite de cada um, ficam na página <a href="/cupons/mercado-livre">cupons do Mercado Livre de hoje</a>, que se atualiza a cada 30 minutos.</p>
 
 <h2>Shopee x Mercado Livre: como os cupons se comparam?</h2>
 <table>

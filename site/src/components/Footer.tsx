@@ -26,6 +26,9 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/cupons/mercado-livre" className="hover:text-white">Cupons do Mercado Livre de hoje</Link>
+            </li>
+            <li>
               <Link href="/blog" className="hover:text-white">Blog</Link>
             </li>
             <li>

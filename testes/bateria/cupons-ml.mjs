@@ -1,6 +1,6 @@
 // Bateria dos cupons do Mercado Livre (fluxo 09). Textos no formato do canal "Afiliados e Criadores Mercado Livre",
 // com códigos inventados. O que não pode: cupom vencido, cupom repetido, link sem a sua etiqueta, post de "live" virar cupom.
-import { lerCuponsML, validadeDe, linkMLComEtiqueta, lojaDoLink, escolherCupons, textoCupons, horaDosCupons, anotarCupons, lerCuponsTelegram, juntarCupons, cupomParaSite } from '../../lib/cupons-ml.mjs';
+import { lerCuponsML, validadeDe, linkMLComEtiqueta, lojaDoLink, escolherCupons, textoCupons, horaDosCupons, anotarCupons, lerCuponsTelegram, juntarCupons, cupomParaSite, postsDoTelegram } from '../../lib/cupons-ml.mjs';
 import { postDoCanalOficial, CANAIS_OFICIAIS } from '../../lib/aviso-entrada.mjs';
 
 let ok = 0, mau = 0;
@@ -144,6 +144,17 @@ console.log('\n=== Lista da página ===');
   caso('sem mínimo escrito, a página não diz que não tem', cupomParaSite({ codigo: 'TESTEX', pct: 10, minimo: null, ate: '2026-12-20', visto: '', fonte: 'telegram' }).condicao === 'compra mínima não informada');
   caso('mínimo de R$1 é "sem compra mínima"; R$ 1.599 com ponto', cupomParaSite({ codigo: 'TESTEX', pct: 10, minimo: 1 }).condicao === 'sem compra mínima'
     && cupomParaSite({ codigo: 'TESTEX', reais: 40, minimo: 1599 }).desconto === 'R$ 40 OFF' && cupomParaSite({ codigo: 'TESTEX', reais: 40, minimo: 1599 }).condicao === 'em compras acima de R$ 1.599');
+}
+
+console.log('\n=== Página pública do Telegram (fluxo 10) ===');
+{
+  const HTML = '<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="canalteste/10"><div class="tgme_widget_message_text js-message_text" dir="auto">🎟 15% OFF acima de R&#036;200: TESTEHTML<br/>Lista: <a href="https://meli.la/x">https://meli.la/x</a></div><time datetime="2026-12-20T15:00:00+00:00" class="time">12:00</time></div></div>'
+    + '<div class="tgme_widget_message_wrap"><div class="tgme_widget_message" data-post="canalteste/11"><time datetime="2026-12-20T16:00:00+00:00"></time></div></div>';
+  const p = postsDoTelegram(HTML);
+  caso('lê hora e texto do post (<br> vira linha, R&#036; vira R$); post sem texto fica de fora', p.length === 1 && p[0].quando === '2026-12-20T15:00:00+00:00'
+    && p[0].texto === '🎟 15% OFF acima de R$200: TESTEHTML\nLista: https://meli.la/x', p);
+  caso('o cupom sai do post lido da página', lerCuponsTelegram(p[0].texto, Date.parse(p[0].quando))[0].codigo === 'TESTEHTML');
+  caso('página vazia ou torta: nenhum post', postsDoTelegram('').length === 0 && postsDoTelegram('<html>erro</html>').length === 0);
 }
 
 console.log(`\n  ${ok}/${ok + mau} PASS`);
