@@ -22,7 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // so post revisado pelo autor (os outros estao com noindex na pagina)
     ...POSTS.filter((p) => p.revisadoEm || p.conferidoEm).map((p) => ({
       url: `${SITE.url}/blog/${p.slug}`,
-      lastModified: p.dataPublicacao,
+      // data da última revisão quando houver (21/12/2026): o Google usa o lastmod para saber o que mudou
+      lastModified: p.dataRevisao || p.dataPublicacao,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
