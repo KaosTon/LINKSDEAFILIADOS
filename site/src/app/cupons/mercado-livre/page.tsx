@@ -20,7 +20,7 @@ const DESCRICAO =
 const FAQ = [
   {
     q: "Esses cupons do Mercado Livre funcionam?",
-    a: "Cada código foi divulgado hoje pelo canal oficial de afiliados do Mercado Livre ou por canais públicos de cupons, com o desconto e a regra que vieram na divulgação. Não testamos cada código: cupom acaba quando o estoque dele termina, e só o carrinho confirma se ele vale para os seus produtos.",
+    a: "Cada código foi divulgado pelo canal oficial de afiliados do Mercado Livre, dentro da validade informada, ou hoje por canais públicos de cupons, com o desconto e a regra que vieram na divulgação. Não testamos cada código: cupom acaba quando o estoque dele termina, e só o carrinho confirma se ele vale para os seus produtos.",
   },
   {
     q: "Onde coloco o código do cupom no Mercado Livre?",
@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "De quanto em quanto tempo a lista muda?",
-    a: "A lista se atualiza sozinha a cada 30 minutos. Cupom de canal público fica só no dia em que foi visto; cupom do canal oficial fica até a validade informada.",
+    a: "A lista se atualiza sozinha a cada 30 minutos. Cupom de canal público fica só no dia em que foi visto; cupom do canal oficial fica até a validade informada, por até 10 dias.",
   },
 ];
 
@@ -84,8 +84,8 @@ export default function CuponsMercadoLivre() {
             </h1>
             <p className="mt-7 text-lg md:text-xl text-tinta leading-relaxed max-w-2xl">
               <strong>
-                Os códigos abaixo foram divulgados hoje pelo canal oficial de afiliados do Mercado Livre e por canais públicos de
-                cupons, com o desconto, a compra mínima e o limite de cada um.
+                Os códigos abaixo vêm do canal oficial de afiliados do Mercado Livre e de canais públicos de cupons, com o
+                desconto, a compra mínima e o limite de cada um.
               </strong>{" "}
               Cupom é da loja: pode acabar antes do prazo e só vale em produtos que participam. Quem confirma é o carrinho.
             </p>
