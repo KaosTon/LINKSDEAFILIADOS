@@ -474,8 +474,8 @@ export const POSTS: Post[] = [
 {
     slug: "como-saber-se-loja-da-shopee-e-confiavel",
     titulo: "Loja oficial da Shopee é confiável? Como saber se a loja é segura",
-    metaTitle: "Loja oficial da Shopee é confiável? Sim, veja como conferir",
-    metaDescription: "Sim: Loja Oficial é a própria marca, com selo Oficial. Em qualquer loja ou vendedor da Shopee, confira nota 4,5 ou mais, 50 vendas e avaliações com foto.",
+    metaTitle: "Loja oficial da Shopee é confiável? 5 sinais para conferir",
+    metaDescription: "Sim: Loja Oficial é a própria marca, com selo vermelho. Em qualquer loja, confira nota 4,5 ou mais, 50 vendas, selo, avaliações com foto e se vem do exterior.",
     resumo: "Os sinais que mostram se uma loja da Shopee merece seu dinheiro, com a mesma régua que o Tem Descontos usa antes de postar uma oferta.",
     resumoRapido: [
       "Confira nota (4,5 ou mais) e número de vendas (50 ou mais): é o mínimo que o Tem Descontos exige para postar um produto da Shopee.",
@@ -709,7 +709,7 @@ export const POSTS: Post[] = [
     slug: "compra-garantida-mercado-livre",
     titulo: "Compra Garantida do Mercado Livre: como funciona e como pedir o dinheiro de volta",
     metaTitle: "Compra Garantida Mercado Livre: prazos e como reclamar",
-    metaDescription: "28 dias da compra se não chegar e até 30 do recebimento se vier com problema: veja como funciona a Compra Garantida do Mercado Livre e como pedir o reembolso.",
+    metaDescription: "Na Compra Garantida do Mercado Livre, são 28 dias da compra se não chegar e até 30 do recebimento se vier com problema. Veja o que cobre e como reclamar.",
     resumo: "O que a Compra Garantida do Mercado Livre cobre, quais são os prazos oficiais e o passo a passo para abrir a reclamação e pedir o dinheiro de volta.",
     resumoRapido: [
       "Produto que não chegou: o Mercado Livre informa prazo de 28 dias a partir da data da compra para reclamar.",
@@ -1143,8 +1143,8 @@ export const POSTS: Post[] = [
   {
     slug: "frete-gratis-amazon-mercado-livre-shopee",
     titulo: "Frete grátis na Amazon, Mercado Livre e Shopee: as regras",
-    metaTitle: "Frete grátis na Amazon, Mercado Livre e Shopee: as regras",
-    metaDescription: "Veja a partir de quanto o frete é grátis na Amazon, no Mercado Livre, na Shopee e no Magalu, o que muda com assinatura e como conferir o total antes de pagar.",
+    metaTitle: "Frete grátis: valor mínimo na Amazon, Mercado Livre e Shopee",
+    metaDescription: "Amazon e Mercado Livre informam frete grátis a partir de R$ 19 em produtos elegíveis, e a Shopee usa cupom no app. Veja as regras e o que muda com assinatura.",
     resumo: "Cada loja tem um valor mínimo e uma lista de exceções para o frete grátis. Veja as regras da Amazon, do Mercado Livre, da Shopee e do Magalu lado a lado.",
     resumoRapido: [
       "Amazon: frete grátis em pedidos a partir de R$ 19 com produtos elegíveis enviados pela Amazon; com Prime, sem valor mínimo nos elegíveis.",
@@ -1371,24 +1371,25 @@ export const POSTS: Post[] = [
   },
   {
     slug: "calendario-de-promocoes-datas-de-desconto",
-    titulo: "Calendário de promoções: 11.11, 12.12 e datas de 2027",
-    metaTitle: "Calendário de promoções: 11.11, 12.12 e datas de 2027",
-    metaDescription: "Veja o calendário de promoções do e-commerce: 11.11, Black Friday, Cyber Monday e 12.12 em 2026 e todas as datas de 2027, com o que cada uma costuma trazer.",
-    resumo: "As datas de desconto do e-commerce em um lugar só: o que falta em 2026 e o calendário de 2027, das datas duplas à Black Friday, com as campanhas próprias de cada loja.",
+    titulo: "Calendário de promoções 2027: as datas de desconto do ano",
+    metaTitle: "Calendário de promoções 2027: as datas de desconto do ano",
+    metaDescription: "Em 2027, o Dia do Consumidor cai em 15 de março e a Black Friday em 26 de novembro. Veja todas as datas de promoção do ano, com o dia da semana de cada uma.",
+    resumo: "As datas de desconto do e-commerce em um lugar só: o calendário de 2027, das datas duplas à Black Friday, as campanhas próprias de cada loja e as datas de 2026 para comparar.",
     resumoRapido: [
-      "Ainda em 2026: 11.11 (quarta, 11 de novembro), Black Friday (sexta, 27 de novembro), Cyber Monday (segunda, 30 de novembro) e 12.12 (sábado, 12 de dezembro).",
+      "Em 2027: Dia do Consumidor na segunda, 15 de março; Dia das Mães em 9 de maio; Black Friday na sexta, 26 de novembro; e Cyber Monday em 29 de novembro.",
       "Datas duplas são as que repetem dia e mês (7.7, 9.9, 10.10, 11.11, 12.12); a mais conhecida, o 11.11, nasceu na China em 2009.",
-      "Em 2027 a Black Friday cai em 26 de novembro e o Dia do Consumidor em 15 de março.",
+      "As datas de 2026 (11.11, Black Friday, Cyber Monday e 12.12) já passaram; a tabela delas continua no post para comparar.",
       "Data de promoção não garante desconto: compare com o preço das semanas anteriores."
     ],
     dataPublicacao: "2026-11-10",
     revisadoEm: "novembro de 2026",
+    dataRevisao: "2026-12-21",
     tags: ["calendário de promoções", "datas de promoção 2027", "11.11", "12.12", "datas duplas", "dia do consumidor 2027", "black friday 2027"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/calendario-de-promocoes-datas-de-desconto.webp",
     faq: [
-      { q: "O que é o 11.11?", a: "É a data dupla de 11 de novembro. Nasceu como promoção em 2009, na China, quando o Alibaba fez uma liquidação online de 24 horas no Dia dos Solteiros. No Brasil, Shopee, Mercado Livre, Magalu e AliExpress fazem campanha na data." },
+      { q: "Quais são as datas de promoção de 2027?", a: "As principais são o Dia do Consumidor (15 de março), o Dia das Mães (9 de maio), o Dia dos Namorados (12 de junho), o Dia dos Pais (8 de agosto), o Dia das Crianças (12 de outubro), a Black Friday (26 de novembro), a Cyber Monday (29 de novembro) e as datas duplas 7.7, 9.9, 10.10, 11.11 e 12.12." },
       { q: "O que são datas duplas?", a: "São as datas em que o dia e o mês têm o mesmo número, como 7.7, 9.9, 10.10, 11.11 e 12.12. Viraram dias de campanha no e-commerce, com cupons e frete grátis, principalmente em marketplaces." },
       { q: "Quando é a Black Friday 2027?", a: "Em 26 de novembro de 2027, sexta-feira. A Cyber Monday de 2027 cai em 29 de novembro." },
       { q: "Quando é o Dia do Consumidor 2027?", a: "Em 15 de março de 2027, uma segunda-feira. As lojas costumam fazer a Semana do Consumidor em torno da data." },
@@ -1406,26 +1407,7 @@ export const POSTS: Post[] = [
       { nome: "Forbes Brasil: datas duplas no e-commerce, dados Confi Neotrust (2026)", url: "https://forbes.com.br/forbes-money/2026/10/datas-duplas-e-commerce-brasil-consumo/" },
       { nome: "Senacon: Black Friday, como identificar descontos enganosos", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/black-friday-saiba-como-identificar-descontos-enganosos" },
     ],
-    conteudo: `<p>Promoção boa quase nunca é surpresa: o comércio repete as mesmas datas todo ano, e quem sabe quando elas chegam consegue acompanhar o preço antes. <strong>Ainda em 2026 faltam o 11.11 (11 de novembro), a Black Friday (27 de novembro), a Cyber Monday (30 de novembro) e o 12.12 (12 de dezembro); em 2027, o calendário começa nas liquidações de janeiro e passa pelo Dia do Consumidor em 15 de março.</strong> As tabelas abaixo trazem todas as datas, conferidas no calendário.</p>
-
-<h2>Quais datas de promoção ainda faltam em 2026?</h2>
-<table>
-<thead><tr><th>Data</th><th>Dia</th><th>O que é</th></tr></thead>
-<tbody>
-<tr><td>11.11</td><td>Quarta, 11 de novembro</td><td>Data dupla mais conhecida, com campanha em Shopee, Mercado Livre, Magalu e AliExpress</td></tr>
-<tr><td>Black Friday</td><td>Sexta, 27 de novembro</td><td>Maior data de vendas do e-commerce no ano</td></tr>
-<tr><td>Cyber Monday</td><td>Segunda, 30 de novembro</td><td>Fecha a semana da Black Friday</td></tr>
-<tr><td>12.12</td><td>Sábado, 12 de dezembro</td><td>Última data dupla do ano; na Shopee, liquidação de Natal</td></tr>
-<tr><td>Natal</td><td>Sexta, 25 de dezembro</td><td>Compras de presente; confira o prazo de entrega e a <a href="/blog/troca-de-presente-de-natal-loja-e-obrigada">regra de troca</a></td></tr>
-</tbody>
-</table>
-<p>Para a reta final de novembro temos três posts: <a href="/blog/black-friday-2026-quando-e">Black Friday 2026: quando é e como se preparar</a>, <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a> e <a href="/blog/cyber-monday-2026-quando-e">Cyber Monday 2026</a>.</p>
-
-<h2>O que são as datas duplas e de onde vem o 11.11?</h2>
-<p>Datas duplas são aquelas em que o dia e o mês têm o mesmo número: 7.7, 9.9, 10.10, 11.11, 12.12. Viraram dias de campanha no e-commerce, com cupons e frete grátis concentrados em 24 horas.</p>
-<p>A origem é o 11.11. Segundo o Alibaba, a primeira edição foi em 2009, na China: uma liquidação online de 24 horas no Dia dos Solteiros, com 27 lojistas participando. A data deu tão certo que o formato foi copiado para os outros meses.</p>
-<p>No Brasil, a Shopee é a loja que mais usa o calendário. Ela dá nome a cada data (o 11.11 é "A Maior Liquida do Ano" e o 12.12 é a "Liquidação de Natal") e informa já ter feito mais de 68 campanhas de datas duplas em seis anos no país. O Mercado Livre e o Magalu também fazem campanha no 11.11, e o Magalu trata a data como esquenta da Black Friday.</p>
-<p>O tamanho disso, nos dados da Confi Neotrust: as nove datas duplas de janeiro a setembro de 2026 somaram R$ 14,40 bilhões no e-commerce brasileiro. Para 2026, a projeção da mesma consultoria é de R$ 3,17 bilhões no 11.11 e de R$ 13,3 bilhões nos quatro dias da Black Friday.</p>
+    conteudo: `<p>Promoção boa quase nunca é surpresa: o comércio repete as mesmas datas todo ano, e quem sabe quando elas chegam consegue acompanhar o preço antes. <strong>Em 2027, o calendário começa nas liquidações de janeiro, passa pelo Dia do Consumidor em 15 de março e chega à Black Friday em 26 de novembro. Do 11.11 ao 12.12, as datas de 2026 já passaram.</strong> As tabelas abaixo trazem todas as datas, conferidas no calendário.</p>
 
 <h2>Qual é o calendário de promoções de 2027?</h2>
 <p>As datas abaixo são fixas ou seguem regra de calendário (segundo domingo de maio, sexta depois do Dia de Ação de Graças americano). Conferimos uma a uma.</p>
@@ -1450,8 +1432,28 @@ export const POSTS: Post[] = [
 </table>
 <p>Nenhuma dessas datas obriga a loja a dar desconto. São convenções do comércio, e cada loja decide se participa, quando começa e quando termina.</p>
 
+<h2>Quais foram as datas de promoção do fim de 2026?</h2>
+<p>No fim de 2026, as datas de desconto foram o 11.11 (11 de novembro), a Black Friday (27 de novembro), a Cyber Monday (30 de novembro) e o 12.12 (12 de dezembro), antes do Natal.</p>
+<table>
+<thead><tr><th>Data</th><th>Dia</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td>11.11</td><td>Quarta, 11 de novembro</td><td>Data dupla mais conhecida, com campanha em Shopee, Mercado Livre, Magalu e AliExpress</td></tr>
+<tr><td>Black Friday</td><td>Sexta, 27 de novembro</td><td>Maior data de vendas do e-commerce no ano</td></tr>
+<tr><td>Cyber Monday</td><td>Segunda, 30 de novembro</td><td>Fecha a semana da Black Friday</td></tr>
+<tr><td>12.12</td><td>Sábado, 12 de dezembro</td><td>Última data dupla do ano; na Shopee, liquidação de Natal</td></tr>
+<tr><td>Natal</td><td>Sexta, 25 de dezembro</td><td>Compras de presente; confira o prazo de entrega e a <a href="/blog/troca-de-presente-de-natal-loja-e-obrigada">regra de troca</a></td></tr>
+</tbody>
+</table>
+<p>Sobre a semana da Black Friday de 2026, temos três posts: <a href="/blog/black-friday-2026-quando-e">Black Friday 2026: quando é e como se preparar</a>, <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a> e <a href="/blog/cyber-monday-2026-quando-e">Cyber Monday 2026</a>.</p>
+
+<h2>O que são as datas duplas e de onde vem o 11.11?</h2>
+<p>Datas duplas são aquelas em que o dia e o mês têm o mesmo número: 7.7, 9.9, 10.10, 11.11, 12.12. Viraram dias de campanha no e-commerce, com cupons e frete grátis concentrados em 24 horas.</p>
+<p>A origem é o 11.11. Segundo o Alibaba, a primeira edição foi em 2009, na China: uma liquidação online de 24 horas no Dia dos Solteiros, com 27 lojistas participando. A data deu tão certo que o formato foi copiado para os outros meses.</p>
+<p>No Brasil, a Shopee é a loja que mais usa o calendário. Ela dá nome a cada data (o 11.11 é "A Maior Liquida do Ano" e o 12.12 é a "Liquidação de Natal") e informa já ter feito mais de 68 campanhas de datas duplas em seis anos no país. O Mercado Livre e o Magalu também fazem campanha no 11.11, e o Magalu trata a data como esquenta da Black Friday.</p>
+<p>O tamanho disso, nos dados da Confi Neotrust: as nove datas duplas de janeiro a setembro de 2026 somaram R$ 14,40 bilhões no e-commerce brasileiro. Para 2026, a projeção da mesma consultoria era de R$ 3,17 bilhões no 11.11 e de R$ 13,3 bilhões nos quatro dias da Black Friday.</p>
+
 <h2>Quais são as datas próprias de cada loja?</h2>
-<p>Além do calendário comum, cada loja tem campanhas só dela. As de 2027 ainda não foram anunciadas: a tabela mostra quando aconteceram em 2026, para você ter uma ideia da época.</p>
+<p>Além do calendário comum, cada loja tem campanhas só dela. A tabela mostra quando aconteceram em 2026, para você ter uma ideia da época.</p>
 <table>
 <thead><tr><th>Loja</th><th>Campanha</th><th>Quando foi em 2026</th></tr></thead>
 <tbody>
@@ -1491,9 +1493,9 @@ export const POSTS: Post[] = [
 
 <h2>Resumo para não esquecer</h2>
 <ul>
-<li>Faltam em 2026: 11.11, Black Friday (27/11), Cyber Monday (30/11) e 12.12.</li>
-<li>Datas duplas repetem dia e mês; o 11.11 nasceu na China em 2009.</li>
 <li>Em 2027: Dia do Consumidor em 15/03, Black Friday em 26/11, Cyber Monday em 29/11.</li>
+<li>Datas duplas repetem dia e mês; o 11.11 nasceu na China em 2009.</li>
+<li>As datas de 2026, do 11.11 ao 12.12, já passaram.</li>
 <li>Cada loja tem campanhas próprias e confirma a data perto do dia.</li>
 <li>Data de promoção não garante desconto: acompanhe o preço quatro semanas antes.</li>
 </ul>`,
@@ -2366,8 +2368,8 @@ export const POSTS: Post[] = [
   {
     slug: "gta-5-em-cada-console",
     titulo: "GTA 5 em cada console: como roda no PS5, PS4, Xbox Series e Xbox One, e qual escolher",
-    metaTitle: "GTA 5 em cada console: PS5, PS4, Xbox e qual escolher",
-    metaDescription: "No PS5 e no Xbox Series X, o GTA 5 roda em até 4K e mira 60 quadros por segundo; no Series S, 1080p a 60. Veja PS4, Xbox One, upgrade grátis e cartões.",
+    metaTitle: "GTA 5 roda em quais consoles? PS5, PS4, Xbox e qual escolher",
+    metaDescription: "Nas duas últimas gerações, o GTA 5 roda no PS5, PS4, Xbox Series X, Series S e Xbox One. Veja o que muda em cada um, o upgrade grátis e qual vale mais a pena.",
     resumo: "Como o GTA V roda em cada console, segundo a Rockstar: modos gráficos, o que muda no Xbox Series S, o upgrade grátis do PS4, o GTA Online e os cartões da PlayStation Store e do Xbox.",
     resumoRapido: [
       "No PS5 e no Xbox Series X, o GTA V roda na versão melhorada de 2022, com três modos: Fidelidade (4K nativo com ray tracing, mirando 30 quadros por segundo), Desempenho e Desempenho RT (4K reconstruído, mirando 60), segundo a Rockstar.",
@@ -2377,17 +2379,17 @@ export const POSTS: Post[] = [
     ],
     dataPublicacao: "2026-11-30",
     conferidoEm: "novembro de 2026",
-    dataRevisao: "2026-11-30",
+    dataRevisao: "2026-12-21",
     tags: ["gta 5 em cada console", "gta 5 ps5 ou ps4", "gta 5 xbox series s", "gta 5 roda no xbox series s", "gta 5 ps4 no ps5", "upgrade gta 5 ps5 grátis", "gta online precisa de ps plus", "cartão psn", "cartão xbox"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/gta-5-em-cada-console.webp",
     faq: [
+      { q: "GTA 5 roda em quais consoles?", a: "Nas duas últimas gerações de console, roda no PS5, no PS4, no Xbox Series X, no Xbox Series S e no Xbox One. No PS5 e nos dois Xbox Series, roda a versão melhorada de 2022, com modos gráficos de até 4K (no Series S, 4K reconstruído); no PS4 e no Xbox One, roda a versão original." },
       { q: "GTA 5 roda no Xbox Series S?", a: "Roda, e na versão melhorada de PS5 e Xbox Series. Segundo a Rockstar, no Series S o modo Fidelidade usa 4K reconstruído mirando 30 quadros por segundo e o modo Desempenho usa 1080p mirando 60; o modo Desempenho RT, com ray tracing a 60, existe só no PS5 e no Series X. Como o Series S não tem leitor de disco, o jogo tem de ser digital." },
       { q: "Dá para jogar GTA 5 do PS4 no PS5?", a: "Dá. O PS5 roda a grande maioria dos jogos de PS4, segundo a Sony, e desde 18 de junho de 2026 a Rockstar libera a versão de PS5 sem custo para quem tem qualquer versão de PS4 do GTA V. Com o jogo em disco, a Sony exige um PS5 com leitor, um disco do mesmo país ou região da sua conta PlayStation e o disco no leitor sempre que for jogar: confira no anúncio se o disco é da edição brasileira. A Edição Digital só roda jogo baixado; a dos modelos do grupo CFI-2000 (slim) aceita a unidade de disco vendida à parte, e a primeira Edição Digital, de 2020, não." },
       { q: "Precisa de PS Plus para jogar GTA Online?", a: "Precisa. A página do GTA V na PlayStation Store diz \"PS Plus necessário para o jogo online\". No Xbox, o multijogador online no console vem nos planos Essential, Premium e Ultimate do Game Pass. A exceção são semanas de jogo grátis que a Rockstar anuncia de vez em quando, como a de julho de 2026." },
-      { q: "GTA 5 em disco de Xbox One tem upgrade grátis para o Xbox Series?", a: "Pelo anúncio da Rockstar, não. A oferta de 18 de junho de 2026 vale para qualquer versão de PS4 e para a versão digital de Xbox One. O disco de Xbox One não aparece na oferta da Rockstar. A Microsoft tem um programa que converte disco qualificado em licença digital, mas a Rockstar não diz se isso conta para o upgrade: não confirmamos. Quem pensa em ir para o Series X|S deve comparar com a versão digital." },
-      { q: "O GTA 6 roda no PS4 ou no Xbox One?", a: "No PS4, não. A Rockstar lançou o GTA VI em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, e a Sony diz que ele não pode ser jogado no PS4. No Xbox One o jogo não é instalado, mas dá para jogar pela nuvem, com o Xbox Cloud Gaming, segundo a Rockstar, com o jogo comprado e tempo de nuvem, Game Pass com nuvem ou nuvem com anúncios, segundo a Microsoft. Quem compra console pensando também no GTA 6 precisa de um PS5 ou de um Xbox Series." }
+      { q: "GTA 5 em disco de Xbox One tem upgrade grátis para o Xbox Series?", a: "Pelo anúncio da Rockstar, não. A oferta de 18 de junho de 2026 vale para qualquer versão de PS4 e para a versão digital de Xbox One. O disco de Xbox One não aparece na oferta da Rockstar. A Microsoft tem um programa que converte disco qualificado em licença digital, mas a Rockstar não diz se isso conta para o upgrade: não confirmamos. Quem pensa em ir para o Series X|S deve comparar com a versão digital." }
     ],
     fontes: [
       { nome: "Rockstar Games Newswire: GTAV e GTA Online chegam em 15 de março para PS5 e Xbox Series X|S, com modos gráficos, DualSense e transferência de progresso (4/3/2022)", url: "https://www.rockstargames.com/newswire/article/172872k8a375k8/gtav-and-gta-online-coming-march-15-for-playstation-5-and-xbox-series" },

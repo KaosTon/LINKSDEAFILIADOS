@@ -50,7 +50,7 @@ export const SITE = {
   logoClaro: "",
   // ---- textos de SEO e de marca
   /** title da home, ate 60 caracteres */
-  tituloSeo: "Tem Descontos | Ofertas conferidas no seu WhatsApp",
+  tituloSeo: "Tem Descontos | Grupo de ofertas e cupons no WhatsApp",
   /** description da home, 140 a 160 caracteres, com o dado na frente */
   descricao:
     "Ofertas da Amazon, Mercado Livre, Shopee e Magalu com o preço conferido na loja antes de postar. Grupo de WhatsApp grátis, das 8h à meia-noite, só com link oficial.",
