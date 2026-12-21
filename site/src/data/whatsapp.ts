@@ -23,6 +23,7 @@ export const MENSAGENS_ROTA: Record<string, string> = {
   "/entrar": "anuncio",
   "/politica-de-privacidade": "privacidade",
   "/oferta-encerrada": "oferta-encerrada",
+  "/cupons/mercado-livre": "cupons:mercado-livre",
 };
 
 /** /guias/{slug}: um por guia (paginas-servico.ts) */

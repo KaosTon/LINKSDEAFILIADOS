@@ -81,6 +81,11 @@ estático" (blog vazio), com a saída da pasta privada `_post`.
 
 ## Hospedagem (Cloudflare Pages, ainda não criado)
 
+Página com dado vivo (21/12/2026): `/cupons/mercado-livre` sai estática do Next, e a função do Cloudflare Pages em
+`functions/cupons/mercado-livre.js` põe dentro dela a lista do dia (lida no encurtador, `GET /api/cupons`). Sem
+resposta do encurtador em 2,5 s, a página sai como foi gerada. As classes Tailwind dos cartões estão nessa função
+(o Tailwind 4 lê a pasta sozinho).
+
 Domínio sem www = encurtador (Railway, já no ar). `www` = este site (Pages). Passo a passo:
 1. Cloudflare → Workers e Pages → Criar aplicativo → link "Continuar para o Pages" → Importar
    repositório Git → `KaosTon/LINKSDEAFILIADOS`.

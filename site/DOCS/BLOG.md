@@ -37,6 +37,11 @@ Um item por post publicado, na ordem de publicação: o slug, de que buscas ele 
 ele NÃO deve ser confundido. As páginas de serviço também são donas de busca: o post não
 disputa com elas.
 
+Página que não é post e também é dona de busca: `/cupons/mercado-livre` (21/12/2026), dona de "cupom mercado livre
+hoje", "cupom mercado livre", "código de cupom mercado livre". Lista do dia, atualizada a cada 30 minutos (fluxo 10).
+Não confundir com /blog/cupom-shopee-e-mercado-livre-como-usar (dono de "como usar cupom" e "cupom não funciona": a
+página só resume o passo a passo e linka o post).
+
 1. `black-friday-2026-quando-e`: dono de "black friday 2026", "quando é a black friday", "como se preparar para a black friday". Não confundir com /guias/como-saber-se-a-promocao-e-verdadeira (o guia é dono de "De" inflado e promoção falsa; o post só resume em 1 frase e linka) nem com /guias/grupo-de-ofertas-no-whatsapp-e-seguro (golpe em grupo; o post só lista sinais de site falso da Senacon/Procon-SP e linka).
 2. `direito-de-arrependimento-compra-online`: dono de "direito de arrependimento", "devolver compra online", "prazo de 7 dias para devolução", "frete de devolução quem paga", "devolução de produto comprado pela internet", "prazo para devolução de produto", "arrependimento de compra", "direito de arrependimento inclui frete" (as quatro últimas entraram na melhoria de 14/12/2026; "prazo para devolução do dinheiro" é do post do estorno). Não confundir com /guias/grupo-de-ofertas-no-whatsapp-e-seguro (o guia é dono de golpe e segurança do grupo; o post só cita em 1 parágrafo e linka) nem com /blog/produto-com-defeito-comprado-online (defeito tem prazo de 30/90 dias, outro assunto).
 3. `produto-com-defeito-comprado-online`: dono de "produto com defeito comprado online", "prazo para reclamar de defeito", "garantia legal", "garantia legal e contratual". Não confundir com /guias/grupo-de-ofertas-no-whatsapp-e-seguro (segurança do grupo, só citado no fim) nem com /blog/direito-de-arrependimento-compra-online (7 dias sem motivo; aqui é defeito, 30/90 dias).
