@@ -593,8 +593,8 @@ export const POSTS: Post[] = [
   {
     slug: "cupom-shopee-e-mercado-livre-como-usar",
     titulo: "Cupom da Shopee e do Mercado Livre: como usar e por que às vezes não funciona",
-    metaTitle: "Cupom Shopee e Mercado Livre: como usar e por que falha",
-    metaDescription: "Valor mínimo, produto fora da regra, cupom esgotado ou de novo usuário: veja por que o cupom da Shopee e do Mercado Livre falha e onde resgatar cada um.",
+    metaTitle: "Cupom não funciona na Shopee ou no Mercado Livre? 6 motivos",
+    metaDescription: "Na Shopee dá para somar 1 cupom de vendedor, 1 de frete grátis e 1 de desconto. Veja os 6 motivos de cupom indisponível e onde ficam os cupons do Mercado Livre.",
     resumo: "Tipos de cupom da Shopee e do Mercado Livre, onde resgatar, como aplicar no carrinho e os motivos oficiais para aparecer cupom indisponível.",
     resumoRapido: [
       "Shopee: resgate em Eu > Meus Cupons ou na página da loja; dá para usar 1 cupom de vendedor, 1 de frete grátis e 1 de desconto por compra.",
@@ -604,7 +604,7 @@ export const POSTS: Post[] = [
     ],
     dataPublicacao: "2026-10-18",
     revisadoEm: "outubro de 2026",
-    dataRevisao: "2026-10-19",
+    dataRevisao: "2026-12-21",
     tags: ["cupom shopee", "cupom mercado livre", "cupom indisponível", "moedas shopee", "cupom primeira compra"],
     servico: "cupom-da-amazon-como-usar",
     categoria: "ofertas-e-cupons",
@@ -618,6 +618,7 @@ export const POSTS: Post[] = [
     ],
     fontes: [
       { nome: "Shopee Brasil, Central de Ajuda: Quais cupons de desconto existem (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/76177" },
+      { nome: "Shopee Brasil, Central de Ajuda: Como aplicar os cupons na finalização da compra (consulta em 21/12/2026)", url: "https://help.shopee.com.br/portal/4/article/77971" },
       { nome: "Shopee Brasil, Central de Ajuda: Onde posso encontrar os cupons (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/76217" },
       { nome: "Shopee Brasil, Central de Ajuda: Como faço para usar um código de cupom (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/76206" },
       { nome: "Shopee Brasil, Central de Ajuda: Por que meu código promocional não está funcionando (consulta em 2026)", url: "https://help.shopee.com.br/portal/4/article/76380" },
@@ -632,7 +633,9 @@ export const POSTS: Post[] = [
       { nome: "Mercado Livre, Blog: milhares de cupons para você economizar (consulta em 2026)", url: "https://www.mercadolivre.com.br/blog/milhares-de-cupons-para-voce-economizar-no-mercado-livre" },
       { nome: "Mercado Livre, página Conheça seus benefícios (consulta em 2026)", url: "https://www.mercadolivre.com.br/l/conheca-seus-beneficios" }
     ],
-    conteudo: `<h2>Por que o cupom às vezes não funciona?</h2>
+    conteudo: `<p>O cupom estava lá quando você montou o carrinho. Na hora de pagar, aparece "cupom indisponível" e o desconto some. Antes de culpar o aplicativo, vale saber que quase nunca é erro. <strong>O cupom deixa de entrar quando o pedido não cumpre uma regra dele: valor mínimo, produto ou categoria fora da campanha, forma de pagamento ou envio, validade ou cota esgotada, cupom só para primeira compra ou conta sem verificação. Na Shopee, dá para usar no máximo 1 cupom de vendedor, 1 de frete grátis e 1 de desconto por compra.</strong> Abaixo, onde pegar cada cupom na Shopee e no Mercado Livre, como aplicar e o que cada motivo quer dizer.</p>
+
+<h2>Por que o cupom às vezes não funciona?</h2>
 <p>Quase sempre porque o seu carrinho não cumpre alguma condição do cupom: valor mínimo, produto ou categoria participante, forma de pagamento, validade ou quantidade disponível. Cupom não é desconto livre; cada um tem um regulamento próprio, e o sistema da loja só aplica quando tudo bate. A boa notícia é que dá para descobrir qual regra falhou em menos de um minuto, desde que você saiba onde olhar.</p>
 <p>Este texto cobre Shopee e Mercado Livre. Cupom da Amazon tem lógica própria (cupom de clicar na página, código promocional e outros), e está explicado no guia <a href="/guias/cupom-da-amazon-como-usar">cupom da Amazon: como usar</a>.</p>
 
@@ -3064,7 +3067,7 @@ export const POSTS: Post[] = [
 <li><strong>Na loja</strong>, pelo mesmo pedido, com o protocolo do cancelamento e o artigo da lei do seu caso (49 no arrependimento, 18 no defeito, 35 na oferta não cumprida).</li>
 <li><strong>No banco do cartão</strong>, se a loja confirmou o cancelamento e o crédito não apareceu: pergunte como contestar a compra. O procedimento e o prazo de resposta variam de banco para banco.</li>
 <li><strong>No <a href="https://www.consumidor.gov.br/pages/principal/como-funciona" target="_blank" rel="noopener">consumidor.gov.br</a></strong>, se a empresa estiver cadastrada: ela tem até 10 dias para responder, e você tem até 20 dias para dizer se o problema foi resolvido.</li>
-<li><strong>No Procon da sua cidade</strong>, com todos os prints.</li>
+<li><strong>No Procon da sua cidade</strong>, com todos os prints. O caminho completo, do consumidor.gov.br ao Juizado, está em <a href="/blog/como-reclamar-de-compra-online">como reclamar de compra online</a>.</li>
 </ol>
 <p>Se a compra foi no Mercado Livre ou na Amazon, a própria plataforma tem um programa que devolve o dinheiro quando o vendedor não resolve: veja a <a href="/blog/compra-garantida-mercado-livre">Compra Garantida</a> e a <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z</a>.</p>
 
@@ -3403,6 +3406,120 @@ export const POSTS: Post[] = [
 <li>Cashback de até 3% só com o cartão de crédito Mercado Pago, em Meli Dólar, com teto de R$ 5 por compra e R$ 15 por mês.</li>
 <li>Faça a conta com as suas compras dos últimos três meses antes de assinar.</li>
 <li>Cancelamento a qualquer momento, sem reembolso proporcional; anote a data se entrar por campanha grátis.</li>
+</ul>`,
+  },
+  {
+    slug: "como-reclamar-de-compra-online",
+    titulo: "Como reclamar de compra online: loja, consumidor.gov.br, Procon e Juizado",
+    metaTitle: "Como reclamar de compra online: consumidor.gov.br e Procon",
+    metaDescription: "A loja online tem até 5 dias para responder e, no consumidor.gov.br, a empresa tem até 10. Veja a ordem certa: loja, consumidor.gov.br, Procon e Juizado.",
+    resumo: "A loja não resolveu? Veja a ordem que funciona para reclamar de uma compra online, o prazo de resposta em cada canal e quando dá para ir ao Juizado sem advogado.",
+    resumoRapido: [
+      "Comece pela loja, por escrito: o Decreto 7.962/2013 dá até 5 dias para ela responder à sua reclamação.",
+      "No consumidor.gov.br, serviço público e gratuito, a empresa cadastrada tem até 10 dias para responder e você tem até 20 dias para avaliar.",
+      "O Procon é do seu estado ou da sua cidade; no Procon-SP, a reclamação a distância é registrada em até 15 dias do recebimento.",
+      "No Juizado Especial Cível não há custas em primeiro grau e, em causa de até 20 salários mínimos, o advogado não é obrigatório (Lei 9.099/1995)."
+    ],
+    dataPublicacao: "2026-12-21",
+    conferidoEm: "dezembro de 2026",
+    tags: ["como reclamar de compra online", "consumidor.gov.br como funciona", "onde reclamar de loja online", "reclamar no procon compra online", "juizado especial sem advogado", "prazo de resposta consumidor.gov.br"],
+    servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
+    categoria: "seus-direitos",
+    imagem: "/blog/como-reclamar-de-compra-online.webp",
+    faq: [
+      { q: "Onde reclamar de uma compra online que a loja não resolveu?", a: "Depois da loja, o caminho seguinte é o consumidor.gov.br, se a empresa estiver cadastrada: ela tem até 10 dias para responder. Sem solução, ou se a empresa não participa, procure o Procon do seu estado ou da sua cidade e, por último, o Juizado Especial Cível." },
+      { q: "Quanto tempo a loja online tem para responder a uma reclamação?", a: "Até 5 dias. O Decreto 7.962/2013, que regulamenta o comércio eletrônico, manda a loja manter atendimento em meio eletrônico e encaminhar a resposta ao consumidor em até cinco dias (art. 4º, parágrafo único)." },
+      { q: "O consumidor.gov.br é pago? Dá para reclamar de qualquer empresa?", a: "É um serviço público e gratuito, mas só recebe reclamação contra empresa cadastrada, porque a adesão é voluntária. Para registrar, é preciso ter conta gov.br de nível prata ou ouro." },
+      { q: "Qual a diferença entre o consumidor.gov.br e o Procon?", a: "No consumidor.gov.br você fala direto com a empresa, pela internet, sem o poder público intermediar o seu caso. O Procon é o órgão de defesa do consumidor do estado ou do município. O consumidor.gov.br não substitui o Procon, segundo o próprio site." },
+      { q: "Preciso de advogado para entrar no Juizado Especial Cível?", a: "Em causa de até 20 salários mínimos, não: a Lei 9.099/1995 (art. 9º) diz que as partes comparecem pessoalmente e podem, se quiserem, ser assistidas por advogado. Acima disso, até o teto de 40 salários mínimos, o advogado é obrigatório, e também para recorrer da sentença." },
+    ],
+    fontes: [
+      { nome: "Decreto 7.962/2013, comércio eletrônico, art. 4º (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
+      { nome: "consumidor.gov.br: Conheça o Consumidor.gov.br, perguntas 1 a 15 (consulta em 21/12/2026)", url: "https://www.consumidor.gov.br/pages/conteudo/publico/1" },
+      { nome: "consumidor.gov.br: Empresas Participantes (consulta em 21/12/2026)", url: "https://www.consumidor.gov.br/pages/principal/empresas-participantes" },
+      { nome: "Decreto 8.573/2015, dispõe sobre o Consumidor.gov.br (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/decreto/d8573.htm" },
+      { nome: "Procon-SP: Espaço Consumidor, canais de atendimento (consulta em 21/12/2026)", url: "https://www.procon.sp.gov.br/espaco-consumidor/" },
+      { nome: "Lei 9.099/1995, Juizados Especiais Cíveis, arts. 3º, 9º, 14, 41, 51 e 54 (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 26, 35, 49 e 101, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+    ],
+    conteudo: `<p>Vários textos deste blog terminam do mesmo jeito: "sem solução, reclame no consumidor.gov.br ou no Procon". E fica a pergunta: tá, mas como? Custa alguma coisa? Precisa de advogado? Qual dos dois vem primeiro? <strong>A ordem que funciona é esta: primeiro a loja, por escrito, que tem até 5 dias para responder pelo decreto do comércio eletrônico; depois o consumidor.gov.br, onde a empresa cadastrada tem até 10 dias; depois o Procon do seu estado ou da sua cidade; e, por último, o Juizado Especial Cível, que não cobra custas em primeiro grau e dispensa advogado em causa de até 20 salários mínimos.</strong> Abaixo, o que cada canal faz, o prazo de cada um e o que levar para não ter de começar de novo.</p>
+
+<h2>Qual é a ordem certa para reclamar de uma compra online?</h2>
+<p>Do canal mais simples para o mais formal. Cada degrau deixa uma prova que serve no seguinte:</p>
+<table>
+<thead><tr><th>Degrau</th><th>Quem responde</th><th>Prazo</th><th>O detalhe que pouca gente sabe</th></tr></thead>
+<tbody>
+<tr><td>1. Loja (chat, e-mail ou a página do pedido)</td><td>A própria loja</td><td>Até 5 dias para responder (Decreto 7.962/2013, art. 4º)</td><td>Ela também tem de confirmar na hora que recebeu a sua reclamação, pelo mesmo meio que você usou</td></tr>
+<tr><td>2. consumidor.gov.br</td><td>A empresa, se estiver cadastrada</td><td>Até 10 dias para a empresa; depois, até 20 dias para você avaliar</td><td>É serviço público e gratuito, feito todo pela internet</td></tr>
+<tr><td>3. Procon</td><td>O órgão do seu estado ou da sua cidade</td><td>Varia. No Procon-SP, a reclamação a distância é registrada em até 15 dias do recebimento</td><td>Em geral, cada Procon atende quem mora na área dele</td></tr>
+<tr><td>4. Juizado Especial Cível</td><td>Conciliador e juiz</td><td>Varia de juizado para juizado</td><td>Sem custas em primeiro grau; até 20 salários mínimos, sem advogado obrigatório</td></tr>
+</tbody>
+</table>
+<p>Usar um canal não fecha os outros. O próprio consumidor.gov.br avisa que o serviço "não substitui" os órgãos de defesa do consumidor e que, sem acordo ali, você pode procurar Procon, Defensoria Pública ou Juizado.</p>
+
+<h2>Por que começar pela loja, e por escrito?</h2>
+<p>Porque a loja online é obrigada a ter atendimento e a responder. O Decreto 7.962/2013 manda o fornecedor "manter serviço adequado e eficaz de atendimento em meio eletrônico, que possibilite ao consumidor a resolução de demandas referentes a informação, dúvida, reclamação, suspensão ou cancelamento do contrato". E o parágrafo único do mesmo art. 4º dá o prazo: a resposta "será encaminhada em até cinco dias ao consumidor".</p>
+<p>O "por escrito" tem um motivo que está no Código de Defesa do Consumidor. Quem recebe produto com defeito tem 30 dias (produto não durável) ou 90 dias (durável) para reclamar, e o art. 26, § 2º, diz que esse prazo fica parado com "a reclamação comprovadamente formulada pelo consumidor perante o fornecedor de produtos e serviços até a resposta negativa correspondente, que deve ser transmitida de forma inequívoca". Leia de novo a palavra "comprovadamente": ligação sem protocolo não prova nada. Chat, e-mail e a mensagem dentro do pedido provam.</p>
+<p>Em marketplace, reclame dentro do pedido, pelo caminho da própria plataforma, antes de qualquer outro canal: é isso que abre a <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a> e a <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z da Amazon</a>.</p>
+
+<h2>Como funciona o consumidor.gov.br?</h2>
+<p>É um site do governo federal, regulado pelo Decreto 8.573/2015, em que você fala direto com a empresa. O passo a passo, segundo a página oficial:</p>
+<ol>
+<li><strong>Veja se a empresa está cadastrada.</strong> A adesão das empresas é voluntária; sem cadastro, não dá para reclamar dela ali.</li>
+<li><strong>Entre com a sua conta gov.br.</strong> O site pede conta de nível prata ou ouro para registrar e acompanhar a reclamação.</li>
+<li><strong>Registre o relato e o que você quer.</strong> A empresa tem até 10 dias para analisar e responder, e pode pedir informação complementar nesse período.</li>
+<li><strong>Avalie a resposta.</strong> Você tem até 20 dias para dizer se a reclamação foi Resolvida ou Não Resolvida e dar uma nota de 1 a 5. Depois disso ela é finalizada e não dá mais para mexer.</li>
+</ol>
+<p>Consultamos a <a href="https://www.consumidor.gov.br/pages/principal/empresas-participantes" target="_blank" rel="noopener">lista de empresas participantes</a> em 21 de dezembro de 2026: Amazon.com.br, Mercado Livre, Shopee Brasil e Magazine Luiza (loja online) estavam cadastradas. A lista muda, então confira antes de escrever.</p>
+<p>Duas observações honestas. A primeira: o site não obriga a empresa a resolver. Nas palavras da própria página, "de forma individual, não está prevista nenhuma medida ou sanção direta à empresa que não resolver a reclamação do consumidor". O que pesa é a vitrine: os índices de solução e as notas de cada empresa ficam públicos. A segunda: o texto do seu relato, a resposta da empresa e o seu comentário final também ficam públicos. Os seus dados pessoais e os anexos, não. Por isso, não escreva CPF, endereço ou telefone no corpo do relato.</p>
+
+<h2>Quando procurar o Procon?</h2>
+<p>Quando a empresa não está no consumidor.gov.br, quando ela respondeu e não resolveu, ou quando você prefere ser atendido por um órgão público. O ponto que confunde é que não existe um Procon único: ele é estadual ou municipal, e em geral cada um atende a sua área. O <a href="https://www.procon.sp.gov.br/espaco-consumidor/" target="_blank" rel="noopener">Procon-SP</a>, por exemplo, informa que atende os consumidores que moram no estado de São Paulo e que quem mora em outro estado "deverá recorrer ao órgão de defesa do consumidor do seu Estado".</p>
+<p>Também em São Paulo, o canal eletrônico recebe reclamação 24 horas por dia, nos 7 dias da semana, e a página informa que as reclamações são registradas em até 15 dias, contados do recebimento; a mesma página avisa que, para o registro da reclamação, a documentação do problema precisa estar impressa. No seu estado, o canal, os documentos pedidos e o prazo variam: procure o site do Procon estadual ou da prefeitura. Leve o que a loja respondeu e, se usou, o número da reclamação no consumidor.gov.br.</p>
+
+<h2>Juizado Especial Cível: custa? Precisa de advogado?</h2>
+<p>É o que muita gente chama de "pequenas causas", regulado pela Lei 9.099/1995. Ele julga causas de até 40 salários mínimos (art. 3º). Sobre o advogado, o art. 9º diz: "Nas causas de valor até vinte salários mínimos, as partes comparecerão pessoalmente, podendo ser assistidas por advogado; nas de valor superior, a assistência é obrigatória." Sobre o custo, o art. 54: "O acesso ao Juizado Especial independerá, em primeiro grau de jurisdição, do pagamento de custas, taxas ou despesas."</p>
+<p>O pedido é simples. Pelo art. 14, ele pode ser escrito ou oral, feito na Secretaria do Juizado, com o nome e o endereço das partes, os fatos de forma resumida e o que você pede, com o valor. E você não precisa viajar até a cidade da loja: o art. 101 do CDC diz que a ação contra o fornecedor "pode ser proposta no domicílio do autor". O jeito de dar entrada, no balcão ou pela internet, muda de tribunal para tribunal; veja no site do Tribunal de Justiça do seu estado.</p>
+<p>As observações honestas aqui são quatro:</p>
+<ul>
+<li><strong>Recorrer não é de graça nem sem advogado.</strong> Para recorrer da sentença, o advogado é obrigatório (art. 41, § 2º), e o recurso paga as despesas do processo, inclusive as dispensadas no começo, salvo para quem tem assistência judiciária gratuita (art. 54, parágrafo único).</li>
+<li><strong>Faltou à audiência, perdeu a viagem.</strong> Se o autor não comparece a qualquer audiência, o processo é extinto (art. 51, I).</li>
+<li><strong>A empresa costuma ir com advogado.</strong> Nesse caso, o art. 9º, § 1º, prevê que você pode pedir a assistência judiciária do próprio Juizado, onde a lei local tiver criado esse serviço.</li>
+<li><strong>Acima do teto, o resto fica para trás.</strong> Escolher o Juizado significa abrir mão do que passar de 40 salários mínimos, a não ser que haja acordo (art. 3º, § 3º).</li>
+</ul>
+
+<h2>O que juntar antes de reclamar?</h2>
+<p>O mesmo pacote serve nos quatro degraus. Monte uma vez só:</p>
+<ol>
+<li>Número do pedido e comprovante de pagamento.</li>
+<li>Print do anúncio, com preço, prazo de entrega e data.</li>
+<li>A conversa com a loja, com data e protocolo.</li>
+<li>Foto ou vídeo do produto e da embalagem, se o problema for defeito ou item errado.</li>
+<li>Uma frase dizendo exatamente o que você quer: o dinheiro de volta, a troca ou a entrega.</li>
+</ol>
+<p>Essa última frase fica mais forte com o artigo certo do CDC. Cada problema tem um post próprio aqui, com o passo a passo:</p>
+<table>
+<thead><tr><th>O que aconteceu</th><th>Artigo do CDC</th><th>Onde está o passo a passo</th></tr></thead>
+<tbody>
+<tr><td>Desisti da compra em até 7 dias do recebimento</td><td>Art. 49</td><td><a href="/blog/direito-de-arrependimento-compra-online">Direito de arrependimento</a></td></tr>
+<tr><td>O produto veio com defeito</td><td>Arts. 18 e 26</td><td><a href="/blog/produto-com-defeito-comprado-online">Produto com defeito comprado online</a></td></tr>
+<tr><td>O pedido não chegou</td><td>Art. 35</td><td><a href="/blog/compra-online-nao-chegou-o-que-fazer">Compra online não chegou</a></td></tr>
+<tr><td>A loja cancelou a venda ou não cumpriu o preço</td><td>Art. 35</td><td><a href="/blog/loja-cancelou-compra-preco-errado">Loja cancelou a compra</a></td></tr>
+<tr><td>Cancelei e o dinheiro não voltou</td><td>Arts. 18, 35 e 49</td><td><a href="/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar">Prazo do estorno</a></td></tr>
+</tbody>
+</table>
+
+<h2>E quando a oferta veio do grupo do Tem Descontos?</h2>
+<p>A compra acontece na loja, com as proteções dela, então a reclamação é contra a loja, pelos mesmos quatro degraus. O que fazemos é diminuir a chance de você precisar deles: o link das nossas ofertas vai sempre para a loja oficial (Amazon, Mercado Livre, Shopee ou Magalu), nunca para site intermediário; o preço é conferido na página da loja antes do envio; e produto da Shopee só sai com nota 4,5 ou mais e pelo menos 50 vendas. As quatro lojas estavam na lista do consumidor.gov.br na consulta de 21 de dezembro de 2026.</p>
+<p>Um aviso que vale para qualquer grupo: nós não pedimos dado pessoal, Pix ou código no privado. Se alguém pedir em nosso nome, é golpe, e o que fazer está no guia <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a>.</p>
+
+<h2>Resumo para não esquecer</h2>
+<ul>
+<li>Loja primeiro, por escrito: até 5 dias para responder (Decreto 7.962/2013).</li>
+<li>consumidor.gov.br: gratuito, só para empresa cadastrada, até 10 dias para a resposta.</li>
+<li>Procon: o do seu estado ou da sua cidade; prazo e canal variam.</li>
+<li>Juizado Especial Cível: sem custas em primeiro grau, sem advogado obrigatório até 20 salários mínimos, no foro do seu domicílio.</li>
+<li>Guarde pedido, prints e protocolos desde o primeiro dia.</li>
 </ul>`,
   },
 ];

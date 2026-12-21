@@ -40,6 +40,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/lista-de-material-escolar-o-que-a-escola-nao-pode-pedir", tags: ["lista de material escolar", "o que a escola não pode pedir", "material escolar de uso coletivo", "escola pode exigir marca", "selo do inmetro material escolar", "comprar material escolar online"] },
   { href: "/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia", tags: ["liquidação de janeiro", "produto em promoção tem garantia", "produto de mostruário tem garantia", "não trocamos peças em promoção", "preço da etiqueta diferente do caixa", "queima de estoque", "saldão de janeiro", "ponta de estoque"] },
   { href: "/blog/meli-mais-vale-a-pena", tags: ["meli+ vale a pena", "meli+", "o que é meli+", "planos meli+", "quanto custa o meli+", "meli+ frete grátis", "cancelar meli+", "cashback meli+"] },
+  { href: "/blog/como-reclamar-de-compra-online", tags: ["como reclamar de compra online", "consumidor.gov.br como funciona", "onde reclamar de loja online", "reclamar no procon compra online", "juizado especial sem advogado", "prazo de resposta consumidor.gov.br"] },
 ];
 
 const MAPA = new Map<string, string>();
