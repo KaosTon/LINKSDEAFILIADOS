@@ -13,6 +13,8 @@ Cabeçalho `Authorization: Bearer <chave>` (network secret do ambiente das sess�
 - `GET /item/{id}` devolve `{estado: pendente|enviando|gerando|concluido|erro, atrasado, erro, ...}`.
 - `GET /imagem/{id}` devolve o PNG (guardado 14 dias).
 - `GET /fila` mostra a máquina e os itens das últimas 24 h. `GET /saude` diz se a máquina está no ar.
+- `GET /maquina` (22/12/2026) devolve `{estado}` da máquina na AWS (`stopped`, `pending`, `running`, `stopping`), pela
+  `DescribeInstances`, sem falar com a máquina: é o jeito de conferir se ela está desligada.
 
 Os scripts prontos: `site/scripts/capas-fila.py` (blog do Tem Descontos) e `scripts/capa.py` (repositório
 ianovidades). Prompt em inglês, sem pedir texto na imagem, e olhar toda imagem antes de publicar.
