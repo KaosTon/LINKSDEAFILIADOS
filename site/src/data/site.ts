@@ -78,6 +78,7 @@ export const TEXTOS = {
 
 /** Menu do topo (e do celular). Toda rota aqui e conferida pela trava de links. */
 export const MENU = [
+  { label: "Buscar", href: "/buscar" },
   { label: "Como funciona", href: "/#como-funciona" },
   { label: "Guias", href: "/#guias" },
   { label: "Blog", href: "/blog" },
