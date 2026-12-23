@@ -15,6 +15,10 @@
 // - Fluxo avisou "limite" ou "desligada": por 1 ou 5 min nenhuma busca nova vai ao n8n.
 // - Mesmo termo ao mesmo tempo: o primeiro pedido busca, os outros esperam a resposta dele por ate 17 s.
 // - ?so=lojas devolve na hora so os botoes das lojas, sem a Shopee e sem passar pelo freio.
+// - ?so=ml&c=0 devolve os mais vendidos do Mercado Livre na categoria do termo (fluxo 12 do n8n, webhook busca-ml, com a
+//   mesma chave): foto, nome e link de afiliado, sem preco. c = 0, 1 ou 2, a posicao da categoria na lista do termo.
+//   Guardado por termo e categoria: 1 h com lista, 5 min sem lista. Freio proprio e simples, aproximado (memoria da copia
+//   e cache do data center): 40 buscas novas por minuto. Nao toca nos contadores da Shopee nem no banco.
 // - Os modelos de link das lojas ficam guardados por 7 dias: com a Shopee ou o n8n fora, os botoes continuam.
 // - Os dados vem de fora: link, foto e endereco de loja so passam com https e host conhecido; o resto e descartado.
 // - O cabecalho x-origem diz de onde a resposta saiu: guardado, n8n, freio ou espera (esperou e nao veio). O x-freio, nas
@@ -27,7 +31,11 @@ const DE_CIMA = "https://n8n-production-4226.up.railway.app/webhook/busca-site";
 // o fluxo pode levar ate 12,5 s; a funcao espera um pouco mais que isso
 const LIMITE_MS = 15000;
 const LIMITE_MODELOS_MS = 4000;
+// o fluxo dos mais vendidos do Mercado Livre pode levar ate 8 s; em geral, menos de 1 s
+const LIMITE_ML_MS = 10000;
 const MAX_ITENS = 24;
+const MAX_ITENS_ML = 10;
+const MAX_NOME_CATEGORIA = 60;
 const MAX_NOME = 140;
 
 const LOJAS = { mercadolivre: "Mercado Livre", amazon: "Amazon", magalu: "Magalu" };
@@ -41,6 +49,8 @@ const CHAVE_MODELOS = `${GUARDADO}/modelos`;
 const CHAVE_MODELOS_PEDIDOS = `${GUARDADO}/modelos-pedidos`;
 const CHAVE_FECHADA = `${GUARDADO}/fechada`;
 const chaveDoTermo = (termo) => `${GUARDADO}/termo?q=${encodeURIComponent(termo)}`;
+const chaveDoMl = (termo, c) => `${GUARDADO}/ml?q=${encodeURIComponent(termo)}&c=${c}`;
+const CHAVE_FREIO_ML = `${GUARDADO}/ml-freio`;
 const chaveDoVoo = (termo) => `${GUARDADO}/voo?q=${encodeURIComponent(termo)}`;
 const MIN = 60;
 const DIA = 24 * 60 * MIN;
@@ -60,6 +70,8 @@ const TETO_VISITA_MINUTO = 48; // 3 reservas: um visitante so nao ocupa mais que
 const TETO_VISITA_HORA = 160;
 const VISITAS_MAX = 5000; // visitantes na memoria de cada copia
 const EM_VOO_MAX = 6; // buscas novas ao mesmo tempo em cada copia da funcao: segura a rajada mesmo sem o banco
+
+const TETO_ML_MINUTO = 40; // buscas novas dos mais vendidos do Mercado Livre
 
 // Espera pela busca igual que ja saiu: passa do LIMITE_MS, para quem espera receber tambem a resposta de falha, e fica
 // abaixo dos 20 s em que a tela desiste. A marca dura mais que a espera, para ninguem repetir uma busca ainda em
@@ -100,11 +112,15 @@ const urlDaLoja = (v) => urlDe(v, (h) => HOSTS_LOJA.has(h));
 const urlDoLink = (v) => urlDe(v, (h) => HOSTS_LINK.has(h));
 const urlDaFoto = (v) => urlDe(v, (h) => h === "cf.shopee.com.br" || h.endsWith(".susercontent.com"));
 
+const urlDaFotoMl = (v) => urlDe(v, (h) => h === "http2.mlstatic.com");
+
 const numero = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+const nomeCortado = (v, max) => (typeof v === "string" ? [...v.replace(/\s+/g, " ").trim()].slice(0, max).join("").trim() : "");
 
 function limparItem(x) {
   if (!x || typeof x !== "object") return null;
-  const nome = typeof x.nome === "string" ? [...x.nome.replace(/\s+/g, " ").trim()].slice(0, MAX_NOME).join("").trim() : "";
+  const nome = nomeCortado(x.nome, MAX_NOME);
   const preco = numero(x.preco);
   const link = urlDoLink(x.link);
   const foto = urlDaFoto(x.foto);
@@ -381,10 +397,11 @@ function custoDe(dados, durou) {
   return !dados && durou < FALHA_RAPIDA_MS ? FALHA_RAPIDA : RESERVA;
 }
 
-async function perguntar(env, params, limite) {
+/** fluxo = o ultimo pedaco do endereco, quando nao e o da busca: "busca-ml" vira .../webhook/busca-ml, no mesmo host. */
+async function perguntar(env, params, limite, fluxo = "") {
   if (!env?.BUSCA_CHAVE) return null;
   try {
-    const u = new URL(env.BUSCA_URL || DE_CIMA);
+    const u = new URL(fluxo, env.BUSCA_URL || DE_CIMA);
     for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     // redirect manual: um desvio nunca leva a chave para outro endereco
     const r = await fetch(u.href, { headers: { "x-chave": env.BUSCA_CHAVE }, redirect: "manual", signal: AbortSignal.timeout(limite) });
@@ -516,6 +533,52 @@ async function modelosDasLojas(env) {
   return { modelos, origem: "n8n" };
 }
 
+function limparItemMl(x) {
+  const id = typeof x?.id === "string" && /^MLB\d{1,15}$/.test(x.id) ? x.id : null;
+  const nome = nomeCortado(x?.nome, MAX_NOME);
+  const foto = urlDaFotoMl(x?.foto);
+  // o link tem que ser o da pagina deste produto
+  const link = urlDe(x?.link, (h) => h === "www.mercadolivre.com.br");
+  return id && nome && foto && link && new URL(link).pathname === `/p/${id}` ? { id, nome, foto, link } : null;
+}
+
+/** A resposta do fluxo 12 limpa, ou null se nao ha lista que preste. A posicao da categoria vale, entao nome torto derruba tudo. */
+function limparMl(dados, termo, c) {
+  if (!Array.isArray(dados?.itens) || !Array.isArray(dados.categorias) || dados.escolhida !== c) return null;
+  const categorias = dados.categorias.slice(0, 3).map((x) => ({ nome: nomeCortado(x?.nome, MAX_NOME_CATEGORIA) }));
+  const itens = dados.itens.map(limparItemMl).filter(Boolean).slice(0, MAX_ITENS_ML);
+  if (!categorias[c] || categorias.some((x) => !x.nome) || !itens.length) return null;
+  const visto = new Date(typeof dados.visto === "string" ? dados.visto : NaN);
+  return { ok: true, termo, categorias, escolhida: c, itens, visto: (Number.isNaN(visto.getTime()) ? new Date() : visto).toISOString() };
+}
+
+// Buscas novas do Mercado Livre neste minuto, nesta copia
+let freioMl = { janela: 0, n: 0 };
+
+/** Cabe mais uma neste minuto? Vale o maior numero entre a copia e o cache: segura o uso seguido, e a rajada em cada copia. */
+async function cabeNoMl() {
+  const janela = Math.floor(Date.now() / MINUTO_MS);
+  const doCache = await ler(CHAVE_FREIO_ML);
+  // sem espera entre ler e somar a memoria: pedidos paralelos desta copia nao passam juntos
+  const n = Math.max(freioMl.janela === janela ? freioMl.n : 0, doCache?.janela === janela ? Number(doCache.n) || 0 : 0);
+  if (n >= TETO_ML_MINUTO) return false;
+  freioMl = { janela, n: n + 1 };
+  await guardar(CHAVE_FREIO_ML, freioMl, 2 * MIN);
+  return true;
+}
+
+/** Os mais vendidos do Mercado Livre para o termo, na categoria de posicao c. */
+async function maisVendidos(env, termo, c) {
+  const pronta = await ler(chaveDoMl(termo, c));
+  if (pronta) return { corpo: pronta, origem: "guardado" };
+  const sem = (motivo) => ({ ok: false, motivo, termo });
+  if (!env?.BUSCA_CHAVE) return { corpo: sem("sem_lista"), origem: "n8n" };
+  if (!(await cabeNoMl())) return { corpo: sem("limite"), origem: "freio" };
+  const corpo = limparMl(await perguntar(env, { q: termo, c }, LIMITE_ML_MS, "busca-ml"), termo, c) ?? sem("sem_lista");
+  await guardar(chaveDoMl(termo, c), corpo, corpo.ok ? 60 * MIN : 5 * MIN);
+  return { corpo, origem: "n8n" };
+}
+
 // Resposta com produto (ou com os botoes, na rota rapida) fica 5 min no navegador; o resto nao fica, para o "tentar de
 // novo" valer na hora.
 const responder = (corpo, origem, { status = 200, fica = corpo.shopee?.ok === true, modo } = {}) =>
@@ -545,6 +608,13 @@ export async function onRequestGet(context) {
     const { modelos, origem } = await ateOFim(context, modelosDasLojas(context.env));
     const lojas = montarLojas(modelos, termo);
     return responder({ ok: true, termo, lojas }, origem, { fica: lojas.length > 0 });
+  }
+
+  if (params.get("so") === "ml") {
+    const c = params.get("c") || "0";
+    if (!/^[012]$/.test(c)) return responder({ ok: false, motivo: "categoria" }, "termo", { status: 400 });
+    const { corpo, origem } = await ateOFim(context, maisVendidos(context.env, termo, Number(c)));
+    return responder(corpo, origem, { fica: corpo.ok });
   }
 
   const { pronta, cansou, cheia, ate } = await guardadaOuEmVoo(termo);

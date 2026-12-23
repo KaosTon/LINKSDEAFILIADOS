@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FormBusca from "@/components/FormBusca";
 import { IconeWhats } from "@/components/Icones";
+import MaisVendidosML, { useMaisVendidos } from "@/components/MaisVendidosML";
 import { BUSCA } from "@/data/busca";
 import { SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
@@ -117,12 +118,18 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     [buscar],
   );
 
+  const inicio = estado.fase === "inicio" || estado.fase === "termo";
+  const termo = estado.fase === "pronto" ? estado.dados.termo : estado.fase === "carregando" || estado.fase === "falha" ? estado.termo : "";
+  // sai junto com o pedido da Shopee e chega bem antes
+  const ml = useMaisVendidos(termo);
+
   function ir(texto: string) {
     const termo = normalizarTermo(texto);
     if (termo && termo !== new URLSearchParams(window.location.search).get("q")) {
       window.history.pushState(null, "", `/buscar?${new URLSearchParams({ q: termo })}`);
     } else {
       buscar(texto);
+      ml.deNovo();
     }
   }
 
@@ -130,10 +137,10 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     // o botao some junto com o aviso: o foco vai para a area do resultado, em vez de se perder
     regiao.current?.focus();
     buscar(texto, true);
+    ml.deNovo();
   }
 
-  const inicio = estado.fase === "inicio" || estado.fase === "termo";
-  const termo = estado.fase === "pronto" ? estado.dados.termo : estado.fase === "carregando" || estado.fase === "falha" ? estado.termo : "";
+  const lojas = estado.fase === "pronto" ? estado.dados.lojas : estado.fase === "carregando" || estado.fase === "falha" ? estado.lojas : [];
   const relacionadas = useMemo(() => (termo ? leiturasDoTermo(termo, leituras) : []), [termo, leituras]);
   const falha: TextoAviso | null = estado.fase === "falha" ? (estado.semInternet ? BUSCA.avisos.semInternet : BUSCA.avisos.fora) : null;
   const avisoPronto = estado.fase === "pronto" ? avisoDaShopee(estado.dados) : null;
@@ -197,15 +204,13 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
       {inicio ? null : (
         <section ref={regiao} tabIndex={-1} aria-label={BUSCA.resultado} className="bg-white border-t border-linha outline-none">
           <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-            {estado.fase === "carregando" ? <Esqueleto termo={estado.termo} lojas={estado.lojas} /> : null}
-            {estado.fase === "falha" && falha ? (
-              <>
-                {estado.lojas.length ? <Lojas termo={estado.termo} lojas={estado.lojas} /> : null}
-                <Aviso titulo={falha.titulo} texto={textoDoAviso(falha, estado.lojas.length > 0)} deNovo={() => deNovo(estado.termo)} />
-                {estado.lojas.length ? <Afiliado /> : null}
-              </>
-            ) : null}
+            {/* os botoes e o bloco do Mercado Livre ficam fora das fases da Shopee: a lista dela chega sem mexer neles */}
+            {lojas.length || estado.fase === "carregando" ? <Lojas termo={termo} lojas={lojas.length ? lojas : null} /> : null}
+            <MaisVendidosML ml={ml} />
+            {estado.fase === "carregando" ? <Esqueleto /> : null}
+            {estado.fase === "falha" && falha ? <Aviso titulo={falha.titulo} texto={textoDoAviso(falha, lojas.length > 0)} deNovo={() => deNovo(estado.termo)} /> : null}
             {estado.fase === "pronto" ? <Resultado key={`${estado.dados.termo}|${estado.dados.visto}`} dados={estado.dados} deNovo={() => deNovo(estado.dados.termo)} /> : null}
+            {lojas.length || ml.dados || (estado.fase === "pronto" && !avisoPronto) ? <Afiliado /> : null}
           </div>
         </section>
       )}
@@ -300,7 +305,7 @@ function Afiliado() {
 }
 
 function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void }) {
-  const { termo, shopee, lojas } = dados;
+  const { shopee, lojas } = dados;
   const [ordem, setOrdem] = useState<keyof typeof BUSCA.shopee.ordens>("relevancia");
   const [tudo, setTudo] = useState(false);
   const primeiroNovo = useRef<HTMLAnchorElement>(null);
@@ -320,8 +325,6 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
 
   return (
     <>
-      {lojas.length ? <Lojas termo={termo} lojas={lojas} /> : null}
-
       {aviso ? (
         // lista pausada: tentar de novo nao adianta
         <Aviso titulo={aviso.titulo} texto={textoDoAviso(aviso, lojas.length > 0)} deNovo={shopee.ok || shopee.motivo === "desligada" ? undefined : deNovo} />
@@ -370,7 +373,6 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
           <p className="mt-1.5 text-sm text-tinta-2 leading-relaxed max-w-3xl">{BUSCA.shopee.regra}</p>
         </>
       )}
-      {lojas.length || !aviso ? <Afiliado /> : null}
     </>
   );
 }
@@ -429,14 +431,10 @@ function Aviso({ titulo, texto, deNovo }: { titulo: string; texto: string; deNov
   );
 }
 
-/**
- * A tela enquanto a lista da Shopee nao chega: o desenho do resultado, vazio, para ela nao pular depois. Os botoes das
- * outras lojas entram assim que chegam e ja podem ser usados.
- */
-function Esqueleto({ termo, lojas }: { termo: string; lojas: Loja[] }) {
+/** A tela enquanto a lista da Shopee nao chega: o desenho do resultado, vazio, para ela nao pular depois. */
+function Esqueleto() {
   return (
     <>
-      <Lojas termo={termo} lojas={lojas.length ? lojas : null} />
       {/* a mesma linha do resultado: o aviso ocupa o lugar e a altura do seletor de ordem, e nada muda de lugar depois */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <h2 className="font-display text-2xl md:text-3xl font-extrabold leading-tight">{BUSCA.shopee.titulo}</h2>
@@ -453,7 +451,6 @@ function Esqueleto({ termo, lojas }: { termo: string; lojas: Loja[] }) {
           </div>
         ))}
       </div>
-      {lojas.length ? <Afiliado /> : null}
     </>
   );
 }
