@@ -58,7 +58,7 @@ function Topo() {
         <div>
           <p className="eyebrow mb-4 lg:mb-6">{hero.eyebrow}</p>
           <h1 className="font-display text-[2.3rem] sm:text-5xl lg:text-[length:clamp(2.1rem,3.4vw,2.85rem)] font-extrabold leading-[1.06] text-tinta">
-            {hero.h1}
+            {hero.h1}{" "}
             <span className="block texto-degrade pb-1">{hero.h1Destaque}</span>
           </h1>
           <p className="mt-4 lg:mt-6 text-[1.0625rem] lg:text-lg text-tinta-2 leading-relaxed text-pretty max-w-xl">{hero.lead}</p>
