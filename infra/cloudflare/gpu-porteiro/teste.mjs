@@ -2,7 +2,11 @@
 // Nada daqui fala com a AWS, com a máquina ou com o celular de verdade: tudo é simulado neste arquivo.
 //   node --no-warnings infra/cloudflare/gpu-porteiro/teste.mjs "$PWD/infra/cloudflare/gpu-porteiro/worker.mjs"
 // Com um segundo caminho (o código que está no ar, baixado antes de mexer), confere também que o caminho da capa
-// ficou igual. Precisa do Node 22.5 ou mais novo (usa node:sqlite). Leva uns 25 segundos (o caso H2 espera de verdade).
+// ficou igual, e mostra o que o código antigo faria nos casos K e L. Precisa do Node 22.5 ou mais novo (usa
+// node:sqlite). Leva uns 25 segundos (o caso H2 espera de verdade).
+// A máquina simulada responde o /saude como a de verdade desde 23/12/2026: {ok, na_fila, gerando: 0|1, livre}, com
+// "livre" true só sem fila, sem nada gerando, sem sessão do PC e sem uso nos últimos 3 minutos. E a AWS simulada recusa
+// o StopInstances (OperationNotPermitted) enquanto a máquina está ocupada, como a proteção da máquina de verdade.
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 
@@ -19,22 +23,27 @@ const NOVO = await carregar(process.argv[2]);
 const VELHO = process.argv[3] ? await carregar(process.argv[3]) : null;
 
 const xml = (status, corpo) => new Response(corpo, { status, headers: { 'content-type': 'text/xml' } });
+const PROTEGIDA = "<Response><Errors><Error><Code>OperationNotPermitted</Code><Message>The instance 'i-teste' may not be stopped. Modify its 'disableApiStop' instance attribute and try again.</Message></Error></Errors></Response>";
 const SEM_PERMISSAO = '<Response><Errors><Error><Code>UnauthorizedOperation</Code><Message>You are not authorized to perform this operation. User: arn:aws:iam::000000000000:user/porteiro-teste is not authorized to perform: ec2:StopInstances on resource: arn:aws:ec2:us-east-1:000000000000:instance/i-teste because no identity-based policy allows the ec2:StopInstances action.</Message></Error></Errors></Response>';
 
 function mundo(op = {}) {
-  const o = { permissao: true, timerFunciona: true, desligarAposSeg: 300, bootSeg: 150, jobSeg: 90, capacidadeDesde: 0, apiMortaDesde: Infinity,
-    saude: (w) => ({ ok: true, na_fila: 0, gerando: w.gerandoAgora() ? 'job' : null }), ntfy: () => true, ...op };
-  const w = { o, estado: 'stopped', ligadaEm: 0, mudaEm: 0, jobs: new Map(), seq: 0, livreDesde: 0, outroAte: 0,
-    n: { start: 0, startOk: 0, stop: 0, stopOk: 0, dry: 0, saude: 0, gerar: 0, describe: 0, status: 0, resultado: 0 },
+  // protecao: a AWS recusa o desligamento enquanto a máquina está ocupada. protecaoPresaAte: recusa até essa hora, mesmo livre.
+  const o = { permissao: true, protecao: true, protecaoPresaAte: 0, timerFunciona: true, desligarAposSeg: 300, bootSeg: 150, jobSeg: 90, capacidadeDesde: 0, apiMortaDesde: Infinity,
+    saude: (w) => ({ ok: true, na_fila: 0, gerando: w.gerandoAgora() ? 1 : 0, livre: w.livreAgora() }), ntfy: () => true, ...op };
+  // outroAte: outro chat gerando pela fila da API (aparece em "gerando"). pcAte: sessão do PC, por fora da fila (só aparece em "livre").
+  const w = { o, estado: 'stopped', ligadaEm: 0, mudaEm: 0, jobs: new Map(), seq: 0, livreDesde: 0, outroAte: 0, pcAte: 0,
+    n: { start: 0, startOk: 0, stop: 0, stopOk: 0, stopRecusado: 0, dry: 0, saude: 0, gerar: 0, describe: 0, status: 0, resultado: 0 },
     avisos: [], paradas: [], ligadas: [], gerarCorpos: [], recusados: 0 };
   w.apiNoAr = () => w.estado === 'running' && seg() - w.ligadaEm >= o.bootSeg && seg() < o.apiMortaDesde;
   w.gerandoAgora = () => [...w.jobs.values()].some(j => seg() < j.fim) || seg() < w.outroAte;
+  w.ocupada = () => w.gerandoAgora() || seg() < w.pcAte;
+  w.livreAgora = () => !w.ocupada() && w.livreDesde > 0 && seg() - w.livreDesde >= 180;
   w.avanca = () => {
     const s = seg();
     if (w.estado === 'pending' && s - w.mudaEm >= 30) w.estado = 'running';
     if (w.estado === 'stopping' && s - w.mudaEm >= 60) w.estado = 'stopped';
     if (w.estado === 'running' && s - w.ligadaEm >= o.bootSeg) {
-      if (w.gerandoAgora()) w.livreDesde = 0; else if (!w.livreDesde) w.livreDesde = s;
+      if (w.ocupada()) w.livreDesde = 0; else if (!w.livreDesde) w.livreDesde = s;
       // o temporizador de ociosidade da própria máquina
       if (o.timerFunciona && w.livreDesde && s - w.livreDesde >= o.desligarAposSeg) { w.estado = 'stopping'; w.mudaEm = s; w.jobs.clear(); w.paradas.push({ em: agoraMs, quem: 'maquina' }); }
     }
@@ -60,6 +69,7 @@ function mundo(op = {}) {
         if (ensaio) w.n.dry++; else w.n.stop++;
         if (!o.permissao) return xml(403, SEM_PERMISSAO);
         if (ensaio) return xml(412, '<Response><Errors><Error><Code>DryRunOperation</Code><Message>Request would have succeeded, but DryRun flag is set.</Message></Error></Errors></Response>');
+        if ((o.protecao && w.estado === 'running' && w.ocupada()) || s < o.protecaoPresaAte) { w.n.stopRecusado++; return xml(400, PROTEGIDA); }
         if (w.estado === 'running' || w.estado === 'pending') { w.estado = 'stopping'; w.mudaEm = s; w.jobs.clear(); w.paradas.push({ em: agoraMs, quem: 'porteiro' }); }
         w.n.stopOk++;
         return xml(200, '<StopInstancesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/"><instancesSet/></StopInstancesResponse>');
@@ -153,12 +163,14 @@ console.log('\n=== B. O dia 18/12 de novo, com a trava e com permissão ===');
   caso('memória do vigia vazia no fim e poucas escritas', (kv.get('ociosa') || '{}') === '{}' && (env.FILA.escritas.ociosa || 0) <= 8, env.FILA.escritas);
 }
 
-console.log('\n=== C. O mesmo dia sem a permissão na AWS (como está hoje) ===');
+console.log('\n=== C. O mesmo dia sem a permissão na AWS (como era até 23/12, ou se a permissão for retirada) ===');
 {
   const { w, env } = novoMundo({ timerFunciona: false, permissao: false });
   await correr(NOVO, w, env, '2026-12-18T19:40:00Z', '2026-12-19T12:30:00Z', { '2026-12-18T19:49Z': async () => { await pedir(NOVO, env, 'foto:teste'); } });
   caso('não desliga (não pode) e a máquina segue ligada', w.n.stopOk === 0 && w.estado === 'running' && w.n.stop >= 1, w.n);
-  caso('avisa uma vez que não conseguiu, uns 40 minutos depois da foto', w.avisos.filter(a => /Não consegui desligar/.test(a.titulo)).length === 1 && w.avisos[0].hora >= '17:20' && w.avisos[0].hora <= '17:40' && /ec2:StopInstances/.test(w.avisos[0].texto), horas(w.avisos));
+  // Livre desde as 17h00: tenta às 17h30 (recusa, sem aviso) e de novo às 18h00 (segunda recusa seguida: avisa).
+  caso('a primeira recusa não avisa; a segunda, meia hora depois (18h00), avisa uma vez e diz que falta a permissão', w.avisos.filter(a => /Não consegui desligar/.test(a.titulo)).length === 1 && w.avisos[0].hora === '18:00' && /ec2:StopInstances/.test(w.avisos[0].texto) && /2 vezes/.test(w.avisos[0].texto) && !/[\u2013\u2014]/.test(w.avisos[0].texto), w.avisos.slice(0, 2));
+  caso('continua tentando de meia em meia hora, sem repetir o aviso', w.n.stop >= 30 && w.n.stopOk === 0, w.n);
   // A foto fica pronta às 16h56 e o vigia vê a máquina ligada e sem fila pela primeira vez às 17h00: 3 horas depois são 20h00.
   caso('e o aviso de 3 horas continua: 20h00 e de novo às 7h (de madrugada não toca)', w.avisos.filter(a => a.titulo === 'Máquina de GPU ligada sem pedido').map(a => a.hora).join() === '20:00,07:00', horas(w.avisos));
 }
@@ -223,16 +235,122 @@ console.log('\n=== G. Máquina ligada que não responde, ou responde diferente =
   caso('sem resposta: NÃO desliga', w.n.stop === 0 && w.estado === 'running', w.n);
   caso('avisa uma vez que não sabe se está em uso (uns 40 min depois), e depois o aviso de 3 horas', w.avisos.map(a => a.titulo).join('|') === 'Máquina de GPU ligada e não sei se está em uso|Máquina de GPU ligada sem pedido' && /não responde/.test(w.avisos[0].texto) && w.avisos[0].hora <= '07:50', horas(w.avisos));
 }
-for (const [nome, forma] of [['sem os campos', { ok: true }], ['na_fila como texto', { ok: true, na_fila: '0', gerando: false }], ['gerando como objeto vazio', { ok: true, na_fila: 0, gerando: {} }], ['resposta que não é JSON', 'ok']]) {
+for (const [nome, forma] of [['sem os campos', { ok: true }], ['sem o campo livre, como era até 23/12', { ok: true, na_fila: 0, gerando: 0 }],
+  ['livre como texto', { ok: true, na_fila: 0, gerando: 0, livre: 'true' }], ['livre 1', { ok: true, na_fila: 0, gerando: 0, livre: 1 }], ['livre null', { ok: true, na_fila: 0, gerando: 0, livre: null }],
+  ['na_fila como texto', { ok: true, na_fila: '0', gerando: 0, livre: true }], ['sem na_fila', { ok: true, gerando: 0, livre: true }], ['sem gerando', { ok: true, na_fila: 0, livre: true }],
+  ['na_fila negativa', { ok: true, na_fila: -1, gerando: 0, livre: true }], ['gerando como objeto vazio', { ok: true, na_fila: 0, gerando: {}, livre: true }],
+  ['ok false', { ok: false, na_fila: 0, gerando: 0, livre: true }], ['sem ok', { na_fila: 0, gerando: 0, livre: true }], ['uma lista', [{ ok: true, na_fila: 0, gerando: 0, livre: true }]],
+  ['null', null], ['resposta que não é JSON', 'ok']]) {
   const { w, env } = novoMundo({ timerFunciona: false, saude: () => forma });
   await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T11:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); } });
   caso('resposta estranha (' + nome + '): NÃO desliga e avisa uma vez', w.n.stop === 0 && w.avisos.length === 1 && /não entendi/.test(w.avisos[0].texto), { n: w.n, avisos: horas(w.avisos) });
 }
-for (const [nome, forma, livre] of [['gerando false', { ok: true, na_fila: 0, gerando: false }, true], ['gerando null', { ok: true, na_fila: 0, gerando: null }, true], ['gerando 0', { ok: true, na_fila: 0, gerando: 0 }, true], ['gerando ""', { ok: true, na_fila: 0, gerando: '' }, true], ['gerando []', { ok: true, na_fila: 0, gerando: [] }, true],
-  ['gerando true', { ok: true, na_fila: 0, gerando: true }, false], ['gerando 1', { ok: true, na_fila: 0, gerando: 1 }, false], ['gerando com id', { ok: true, na_fila: 0, gerando: 'abc' }, false], ['gerando lista', { ok: true, na_fila: 0, gerando: ['a'] }, false], ['gerando objeto', { ok: true, na_fila: 0, gerando: { id: 'a' } }, false]]) {
+for (const [nome, forma, livre] of [['da máquina parada (livre true, na_fila 0, gerando 0)', { ok: true, na_fila: 0, gerando: 0, livre: true }, true],
+  ['livre true com gerando false', { ok: true, na_fila: 0, gerando: false, livre: true }, true], ['livre true com gerando null', { ok: true, na_fila: 0, gerando: null, livre: true }, true],
+  ['livre true com gerando ""', { ok: true, na_fila: 0, gerando: '', livre: true }, true], ['livre true com gerando []', { ok: true, na_fila: 0, gerando: [], livre: true }, true],
+  ['livre false com a fila vazia (sessão do PC, manutenção ou uso nos últimos 3 min)', { ok: true, na_fila: 0, gerando: 0, livre: false }, false],
+  ['da máquina gerando (gerando 1, livre false)', { ok: true, na_fila: 0, gerando: 1, livre: false }, false], ['da fila cheia (na_fila 4, gerando 1, livre false)', { ok: true, na_fila: 4, gerando: 1, livre: false }, false],
+  ['só com livre false', { ok: true, livre: false }, false],
+  ['contraditório: livre true com gerando 1', { ok: true, na_fila: 0, gerando: 1, livre: true }, false], ['contraditório: livre true com 2 na fila', { ok: true, na_fila: 2, gerando: 0, livre: true }, false],
+  ['livre true com gerando true', { ok: true, na_fila: 0, gerando: true, livre: true }, false], ['livre true com gerando com id', { ok: true, na_fila: 0, gerando: 'abc', livre: true }, false],
+  ['livre true com gerando lista', { ok: true, na_fila: 0, gerando: ['a'], livre: true }, false], ['livre true com gerando objeto', { ok: true, na_fila: 0, gerando: { id: 'a' }, livre: true }, false],
+  ['antigo e ocupado (sem livre, gerando 1)', { ok: true, na_fila: 0, gerando: 1 }, false]]) {
   const { w, env } = novoMundo({ timerFunciona: false, saude: () => forma });
   await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T11:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); } });
-  caso('formato ' + nome + ': ' + (livre ? 'livre, desliga' : 'ocupada, não desliga'), livre ? w.paradas.filter(x => x.quem === 'porteiro').length === 1 : (w.n.stop === 0 && w.avisos.length === 0), { n: w.n, avisos: horas(w.avisos) });
+  caso('formato ' + nome + ': ' + (livre ? 'livre, desliga' : 'ocupada, não desliga nem avisa'), livre ? (w.paradas.filter(x => x.quem === 'porteiro').length === 1 && w.n.stop === 1) : (w.n.stop === 0 && w.avisos.length === 0 && w.estado === 'running'), { n: w.n, avisos: horas(w.avisos) });
+}
+
+console.log('\n=== K. Máquina em uso por fora da fila (sessão do PC, manutenção): "livre" false ===');
+{
+  const acoes = (worker, env, w) => ({ '2026-12-23T09:52Z': async () => { await pedir(worker, env, 'capa'); }, '2026-12-23T10:02Z': async () => { w.pcAte = T('2026-12-23T11:15:00Z') / 1000; } });
+  const { w, env } = novoMundo({ timerFunciona: false });
+  let leituraNoMeio;
+  const ac = acoes(NOVO, env, w);
+  ac['2026-12-23T10:35Z'] = async () => { leituraNoMeio = await (await chama(NOVO, env, 'GET', '/maquina')).json(); };
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T12:40:00Z', ac);
+  const p = w.paradas.filter(x => x.quem === 'porteiro');
+  caso('sessão do PC das 7h02 às 8h15, com a fila da API vazia o tempo todo: não desliga nem tenta', p.length === 1 && BRT(p[0].em) > '08:15' && w.n.stop === 1 && w.n.stopRecusado === 0, { paradas: horas(w.paradas), n: w.n });
+  caso('no meio da sessão o /maquina mostra na_fila 0, gerando 0, livre false e a leitura "ocupada"', leituraNoMeio.leitura === 'ocupada' && /"na_fila":0,"gerando":0,"livre":false/.test(leituraNoMeio.fila_da_maquina) && !('livre' in leituraNoMeio.vigia), leituraNoMeio);
+  caso('desliga entre 30 e 45 minutos depois que a sessão acaba', p.length === 1 && BRT(p[0].em) >= '08:45' && BRT(p[0].em) <= '09:00', horas(w.paradas));
+  caso('um aviso só, o de que desligou', w.avisos.length === 1 && w.avisos[0].titulo === 'Desliguei a máquina de GPU', horas(w.avisos));
+  if (VELHO) {
+    // O motivo da mudança: o código antigo só olhava na_fila e gerando.
+    const a = novoMundo({ timerFunciona: false, protecao: false });
+    await correr(VELHO, a.w, a.env, '2026-12-23T09:50:00Z', '2026-12-23T12:40:00Z', acoes(VELHO, a.env, a.w));
+    const pa = a.w.paradas.filter(x => x.quem === 'porteiro');
+    caso('(código antigo, máquina sem proteção) a mesma sessão seria desligada no meio, às 7h30', pa.length >= 1 && BRT(pa[0].em) === '07:30', horas(a.w.paradas));
+    const b = novoMundo({ timerFunciona: false });
+    await correr(VELHO, b.w, b.env, '2026-12-23T09:50:00Z', '2026-12-23T12:40:00Z', acoes(VELHO, b.env, b.w));
+    caso('(código antigo, máquina com proteção) tentaria desligar no meio e mandaria um aviso errado de "Não consegui desligar"', b.w.n.stopRecusado >= 1 && b.w.avisos.some(x => /Não consegui desligar/.test(x.titulo) && x.hora < '08:15'), { n: b.w.n, avisos: horas(b.w.avisos) });
+  }
+}
+{
+  const { w, env } = novoMundo({ timerFunciona: false, saude: () => ({ ok: true, na_fila: 0, gerando: 0, livre: false }) });
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T13:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); } });
+  caso('"livre" false o tempo todo (a máquina não sabe, ou sessão esquecida aberta): nunca tenta desligar', w.n.stop === 0 && w.estado === 'running', w.n);
+  caso('nesse caso sobra o aviso de 3 horas (10h00), e nenhum outro', w.avisos.map(a => a.hora + ' ' + a.titulo).join('|') === '10:00 Máquina de GPU ligada sem pedido', horas(w.avisos));
+}
+{
+  // A máquina volta para o formato antigo no meio do caminho (sem o campo): a contagem zera e a trava fica cega.
+  let comLivre = true;
+  const { w, env } = novoMundo({ timerFunciona: false, saude: () => (comLivre ? { ok: true, na_fila: 0, gerando: 0, livre: true } : { ok: true, na_fila: 0, gerando: 0 }) });
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T11:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); }, '2026-12-23T10:25Z': async () => { comLivre = false; } });
+  caso('o campo "livre" some depois de 20 minutos de máquina livre: não desliga e avisa uma vez que não entendeu', w.n.stop === 0 && w.avisos.length === 1 && /não entendi/.test(w.avisos[0].texto) && w.avisos[0].hora === '08:00', { n: w.n, avisos: horas(w.avisos) });
+}
+
+console.log('\n=== L. A AWS recusa o desligamento (proteção da própria máquina) ===');
+{
+  // O "livre" da máquina atualiza a cada 2 minutos: aqui ele continua true enquanto uma sessão do PC começa (7h28 a 7h36).
+  const acoes = (worker, env, w) => ({ '2026-12-23T09:52Z': async () => { await pedir(worker, env, 'capa'); }, '2026-12-23T10:28Z': async () => { w.pcAte = T('2026-12-23T10:36:00Z') / 1000; } });
+  const atrasado = () => ({ ok: true, na_fila: 0, gerando: 0, livre: true });
+  const { w, env, kv } = novoMundo({ timerFunciona: false, saude: atrasado });
+  let memoria;
+  const ac = acoes(NOVO, env, w);
+  ac['2026-12-23T10:31Z'] = async () => { memoria = JSON.parse(kv.get('ociosa') || '{}'); };
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T12:00:00Z', ac);
+  const p = w.paradas.filter(x => x.quem === 'porteiro');
+  caso('tenta às 7h30, a AWS recusa (máquina ocupada) e a máquina continua ligada', w.n.stopRecusado === 1 && memoria.recusa && memoria.recusa.n === 1 && memoria.recusa.cod === 'erro_OperationNotPermitted' && !memoria.falhou, memoria);
+  caso('a contagem recomeça: só desliga 30 minutos depois da recusa (8h00), com a sessão já encerrada', p.length === 1 && BRT(p[0].em) === '08:00' && w.n.stop === 2 && w.n.stopOk === 1, { paradas: horas(w.paradas), n: w.n });
+  caso('a recusa sozinha não vira aviso: só chega o de que desligou', w.avisos.length === 1 && w.avisos[0].titulo === 'Desliguei a máquina de GPU' && (kv.get('ociosa') || '{}') === '{}', horas(w.avisos));
+  if (VELHO) {
+    const a = novoMundo({ timerFunciona: false, saude: atrasado });
+    await correr(VELHO, a.w, a.env, '2026-12-23T09:50:00Z', '2026-12-23T12:00:00Z', acoes(VELHO, a.env, a.w));
+    const pa = a.w.paradas.filter(x => x.quem === 'porteiro');
+    caso('(código antigo) avisaria "Não consegui desligar" na primeira recusa e desligaria às 7h40, 4 minutos depois do fim da sessão', a.w.avisos.some(x => /Não consegui desligar/.test(x.titulo) && x.hora === '07:30') && pa.length === 1 && BRT(pa[0].em) === '07:40', { avisos: horas(a.w.avisos), paradas: horas(a.w.paradas) });
+  }
+}
+{
+  // A proteção fica presa: a máquina diz que está livre e a AWS recusa sempre.
+  const { w, env } = novoMundo({ timerFunciona: false, protecaoPresaAte: Infinity });
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T13:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); } });
+  const nc = w.avisos.filter(a => /Não consegui desligar/.test(a.titulo));
+  caso('proteção presa: não desliga, e tenta de novo de meia em meia hora (7h30, 8h00, 8h30...)', w.n.stopOk === 0 && w.estado === 'running' && w.n.stop === 7 && w.n.stopRecusado === 7, w.n);
+  caso('avisa uma vez só, na segunda recusa seguida (8h00), e diz que é a proteção', nc.length === 1 && nc[0].hora === '08:00' && /proteção contra desligamento/.test(nc[0].texto) && /2 vezes/.test(nc[0].texto) && !/[\u2013\u2014]/.test(nc[0].texto), horas(w.avisos));
+  caso('e o aviso de 3 horas continua valendo (10h00)', w.avisos.map(a => a.hora + ' ' + a.titulo).join('|') === '08:00 Não consegui desligar a máquina de GPU|10:00 Máquina de GPU ligada sem pedido', horas(w.avisos));
+}
+{
+  // Recusa, depois a máquina diz que está ocupada, depois recusa de novo: são duas recusas separadas, nenhuma avisa.
+  let livre = true;
+  const { w, env } = novoMundo({ timerFunciona: false, protecaoPresaAte: T('2026-12-23T11:25:00Z') / 1000, saude: () => ({ ok: true, na_fila: 0, gerando: 0, livre }) });
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T12:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); },
+    '2026-12-23T10:35Z': async () => { livre = false; }, '2026-12-23T10:45Z': async () => { livre = true; } });
+  const p = w.paradas.filter(x => x.quem === 'porteiro');
+  caso('recusa às 7h30, máquina ocupada às 7h40, recusa de novo às 8h20: nenhum aviso de falha', w.n.stopRecusado === 2 && !w.avisos.some(a => /Não consegui/.test(a.titulo)), { n: w.n, avisos: horas(w.avisos) });
+  caso('e desliga às 8h50, quando a AWS deixa', p.length === 1 && BRT(p[0].em) === '08:50' && w.avisos.length === 1 && w.avisos[0].titulo === 'Desliguei a máquina de GPU', { paradas: horas(w.paradas), avisos: horas(w.avisos) });
+}
+{
+  // Erro passageiro da AWS (500) numa tentativa: não desligou, tenta de novo meia hora depois, sem aviso.
+  const { w, env } = novoMundo({ timerFunciona: false });
+  const fetchNormal = globalThis.fetch;
+  let falhas = 0;
+  globalThis.fetch = (url, init = {}) => {
+    const corpo = String((init && init.body) || '');
+    if (String(url).includes('amazonaws.com') && /Action=StopInstances/.test(corpo) && !/DryRun/.test(corpo) && falhas === 0) { falhas++; return Promise.resolve(new Response('<Response><Errors><Error><Code>InternalError</Code></Error></Errors></Response>', { status: 500 })); }
+    return fetchNormal(url, init);
+  };
+  await correr(NOVO, w, env, '2026-12-23T09:50:00Z', '2026-12-23T11:30:00Z', { '2026-12-23T09:52Z': async () => { await pedir(NOVO, env, 'capa'); } });
+  const p = w.paradas.filter(x => x.quem === 'porteiro');
+  caso('erro 500 da AWS às 7h30: não desligou, sem aviso de falha, e desliga na tentativa seguinte (8h00)', falhas === 1 && p.length === 1 && BRT(p[0].em) === '08:00' && w.avisos.length === 1 && w.avisos[0].titulo === 'Desliguei a máquina de GPU', { falhas, paradas: horas(w.paradas), avisos: horas(w.avisos) });
 }
 
 console.log('\n=== H. O ntfy recusa o aviso: ele sai depois ===');
@@ -284,6 +402,11 @@ console.log('\n=== J. Consulta de estado e chaves ===');
   w.o.permissao = true;
   caso('com a permissão dada: pode_desligar vira "pode" e o ensaio não desliga nada', (await (await chama(NOVO, env, 'GET', '/maquina')).json()).pode_desligar === 'pode' && w.estado === 'running' && w.n.stopOk === 0, w.n);
   caso('as rotas antigas continuam: /fila, /saude, /item e rota errada', (await chama(NOVO, env, 'GET', '/fila')).status === 200 && (await (await chama(NOVO, env, 'GET', '/saude')).json()).ok === true && (await chama(NOVO, env, 'GET', '/item/000000000000000000')).status === 404 && (await chama(NOVO, env, 'GET', '/nada')).status === 404);
+  w.o.saude = () => ({ ok: true, na_fila: 0, gerando: 0 });
+  const antigo = await (await chama(NOVO, env, 'GET', '/maquina')).json();
+  w.o.saude = () => ({ ok: true, na_fila: 0, gerando: 0, livre: false });
+  const emUso = await (await chama(NOVO, env, 'GET', '/maquina')).json();
+  caso('/maquina lê o formato antigo (sem "livre") como "desconhecida" e "livre" false como "ocupada"', antigo.leitura === 'desconhecida' && emUso.leitura === 'ocupada', { antigo: antigo.leitura, emUso: emUso.leitura });
   caso('a máquina nunca recebeu pedido sem as duas chaves', w.recusados === 0);
 }
 
