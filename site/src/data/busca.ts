@@ -139,6 +139,7 @@ export const BUSCA = {
   ],
   home: {
     titulo: "Procurando um produto?",
-    texto: "Busque na Shopee, no Mercado Livre, na Amazon e na Magalu de uma vez.",
+    /** diz o que a busca entrega de verdade: lista so da Shopee; as outras tres abrem na loja */
+    texto: "Veja opções da Shopee com foto e preço. Um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
   },
 };

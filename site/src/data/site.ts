@@ -57,7 +57,7 @@ export const SITE = {
   /** uma frase pro rodape e pro /links */
   descricaoCurta: "Ofertas das grandes lojas com o preço conferido antes de chegar no seu WhatsApp.",
   /** frase de marca, curta, pro /links e pra imagem de compartilhamento */
-  frase: "Oferta boa, conferida antes de chegar em você",
+  frase: "As melhores ofertas, conferidas antes de chegar em você",
   /** Aviso do rodape. A frase de associado e exigencia do Programa de Associados da Amazon
    *  (Contrato Operacional, secao de identificacao). NAO CONFIRMEI a redacao exata no portal em
    *  16/10/2026 (associados.amazon.com.br fora do alcance daqui): conferir no painel. */
@@ -84,9 +84,6 @@ export const MENU = [
   { label: "Blog", href: "/blog" },
   { label: "Sobre", href: "/sobre" },
 ];
-
-/** Lista com check no topo da home: o que o robo faz de verdade (lib/ofertas.mjs, 16/10/2026). */
-export const DESTAQUES_TOPO = ["Preço conferido na loja", "Só link oficial da loja", "Grátis, sem cadastro"];
 
 /** Lojas de onde vem as ofertas (programas de afiliado aprovados em 05/10/2026). */
 export const LOJAS = ["Amazon", "Mercado Livre", "Shopee", "Magalu"];
@@ -117,9 +114,9 @@ export const GRUPOS_SERVICO = ["Antes de comprar"];
 // Guias: as paginas donas das buscas principais (o papel das paginas de servico no modelo).
 // A rota e /guias/{slug} (no modelo, /servicos/{slug}).
 export const SERVICOS: Servico[] = [
-  { slug: "como-saber-se-a-promocao-e-verdadeira", nome: "Como saber se a promoção é verdadeira", desc: "As conferências que fazemos antes de postar, para você repetir em qualquer oferta.", grupo: "Antes de comprar", principal: true },
-  { slug: "grupo-de-ofertas-no-whatsapp-e-seguro", nome: "Grupo de ofertas no WhatsApp é seguro?", desc: "Como reconhecer link de golpe e o que um grupo sério nunca pede.", grupo: "Antes de comprar", principal: true },
-  { slug: "cupom-da-amazon-como-usar", nome: "Cupom da Amazon: como usar", desc: "Cupom de marcar na página, cupom com código e cupom de primeira compra no app.", grupo: "Antes de comprar", principal: true },
+  { slug: "como-saber-se-a-promocao-e-verdadeira", nome: "Como saber se a promoção é verdadeira", desc: "As conferências que fazemos antes de postar, para você repetir em qualquer oferta.", grupo: "Antes de comprar", principal: true, foto: "/guias/como-saber-se-a-promocao-e-verdadeira.webp" },
+  { slug: "grupo-de-ofertas-no-whatsapp-e-seguro", nome: "Grupo de ofertas no WhatsApp é seguro?", desc: "Como reconhecer link de golpe e o que um grupo sério nunca pede.", grupo: "Antes de comprar", principal: true, foto: "/guias/grupo-de-ofertas-no-whatsapp-e-seguro.webp" },
+  { slug: "cupom-da-amazon-como-usar", nome: "Cupom da Amazon: como usar", desc: "Cupom de marcar na página, cupom com código e cupom de primeira compra no app.", grupo: "Antes de comprar", principal: true, foto: "/guias/cupom-da-amazon-como-usar.webp" },
 ];
 
 export const PRINCIPAIS = SERVICOS.filter((s) => s.principal);
