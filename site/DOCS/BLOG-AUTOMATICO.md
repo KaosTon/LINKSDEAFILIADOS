@@ -23,6 +23,26 @@ Quem roda: uma sessão agendada (segunda e quinta). Segunda: 1 post novo + 1 mel
    - busca em que o site já aparece (impressão) e que **nenhum** post é dono no índice de `BLOG.md`;
    - data comercial das próximas 3 a 6 semanas que ainda não tem post (`calendario-de-promocoes...` lista e linka);
    - dúvida recorrente de quem compra online (direito do consumidor, segurança, como usar cupom, frete, pagamento).
+
+   **Quem está para comprar vem antes (23/12/2026).** O Wellington já tinha pedido essa prioridade (`BLOG.md` §4) e
+   o roteiro vinha escapando dela: dos 6 últimos posts novos, 5 foram de direito ou de problema de compra. Leitura do
+   Search Console de 22/09 a 20/12/2026: 20 cliques em 10.889 impressões; as páginas que mais aparecem ficam entre a
+   posição 5 e a 10, onde quase ninguém clica, e 3.685 dessas impressões são de uma busca em inglês ("amazon
+   warranty", zero clique) que não é público do site. Os dois posts de decisão de compra de dezembro apareceram
+   rápido: `meli-mais-vale-a-pena` teve 253 impressões e 1 clique nos 4 primeiros dias e `gta-5-em-cada-console`, 695
+   impressões em três semanas. Na hora de escolher entre os candidatos acima:
+   - **decisão de compra antes de problema de compra:** "vale a pena", "qual escolher", "X ou Y", "serve em", "roda
+     em", como funciona um programa de loja (assinatura, frete, cashback, cupom), data comercial. Post de direito ou
+     de problema (defeito, atraso, reclamação, estorno): no máximo 1 a cada 3 posts novos;
+   - **busca com recorte antes da genérica:** um produto, uma loja, um programa, uma pergunta fechada. Em termo
+     genérico o topo é de portal grande e o site fica da posição 18 para baixo ("frete grátis" 18,1; "black friday
+     2026" 28,1; "compra garantida" 44,1); em pergunta fechada ele já está na primeira página ("gta 5 roda em quais
+     consoles" 7,9; "qual a diferença entre loja oficial e indicado na shopee" 8,3);
+   - busca que já tem dono entre a posição 4 e a 15 não vira post novo: vira a melhoria da semana (§4).
+
+   São poucos cliques para tirar prova: é indício somado ao pedido do dono. Rever com o número de fevereiro de 2027.
+   Post com cards de produto e link de compra (`BLOG.md` §6) depende do fluxo 95 do n8n do Railway, que a rodada
+   agendada não alcança: esse formato é feito na sessão de conversa, não aqui.
 3. `npm run check:indice -- --tema "palavra chave"`: se já existe dono, **não** criar outro post; vira melhoria do dono.
 4. Assunto com risco (saúde, dinheiro, lei) só com fonte oficial lida inteira. Sem fonte oficial, escolher outro tema.
 
