@@ -57,7 +57,7 @@ export const SITE = {
   /** uma frase pro rodape e pro /links */
   descricaoCurta: "Ofertas das grandes lojas com o preço conferido antes de chegar no seu WhatsApp.",
   /** frase de marca, curta, pro /links e pra imagem de compartilhamento */
-  frase: "Oferta boa, conferida antes de chegar em você",
+  frase: "As melhores ofertas, conferidas antes de chegar em você",
   /** Aviso do rodape. A frase de associado e exigencia do Programa de Associados da Amazon
    *  (Contrato Operacional, secao de identificacao). NAO CONFIRMEI a redacao exata no portal em
    *  16/10/2026 (associados.amazon.com.br fora do alcance daqui): conferir no painel. */

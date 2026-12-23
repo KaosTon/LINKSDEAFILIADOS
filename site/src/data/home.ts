@@ -4,8 +4,11 @@
 export const HOME = {
   hero: {
     eyebrow: "Grupo de ofertas no WhatsApp",
-    h1: "Oferta boa, conferida",
-    h1Destaque: "antes de chegar em você",
+    /** Titulo em 3 linhas em qualquer tela: a 1a e esta frase inteira; o destaque quebra em duas.
+     *  Se mudar o texto, medir de novo: o tamanho da letra no celular (page.tsx) foi calculado para
+     *  "As melhores ofertas," caber em uma linha de 320 px para cima. */
+    h1: "As melhores ofertas,",
+    h1Destaque: "conferidas antes de chegar em você",
     /** ate 20 palavras. O "grátis, sem cadastro" fica aqui, colado no botao (antes era uma linha solta embaixo) */
     lead: "Promoções da Amazon, do Mercado Livre, da Shopee e da Magalu, com o preço conferido na loja. Grátis, sem cadastro.",
     ctaSecundario: { label: "Como conferimos", href: "/guias/como-saber-se-a-promocao-e-verdadeira" },

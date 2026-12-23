@@ -57,7 +57,7 @@ function Topo() {
       <div className="relative max-w-6xl mx-auto px-4 pt-8 pb-12 md:pt-12 lg:pt-14 lg:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-center lg:gap-x-24">
         <div>
           <p className="eyebrow mb-4 lg:mb-6">{hero.eyebrow}</p>
-          <h1 className="font-display text-[2.3rem] sm:text-5xl lg:text-[length:clamp(2.1rem,3.4vw,2.85rem)] font-extrabold leading-[1.06] text-tinta">
+          <h1 className="font-display text-[length:clamp(1.6rem,8vw,2.3rem)] sm:text-5xl lg:text-[length:clamp(2.1rem,3.4vw,2.85rem)] font-extrabold leading-[1.06] text-tinta">
             {hero.h1}{" "}
             <span className="block texto-degrade pb-1">{hero.h1Destaque}</span>
           </h1>
