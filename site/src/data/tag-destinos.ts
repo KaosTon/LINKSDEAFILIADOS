@@ -41,6 +41,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/liquidacao-de-janeiro-produto-em-promocao-tem-garantia", tags: ["liquidação de janeiro", "produto em promoção tem garantia", "produto de mostruário tem garantia", "não trocamos peças em promoção", "preço da etiqueta diferente do caixa", "queima de estoque", "saldão de janeiro", "ponta de estoque"] },
   { href: "/blog/meli-mais-vale-a-pena", tags: ["meli+ vale a pena", "meli+", "o que é meli+", "planos meli+", "quanto custa o meli+", "meli+ frete grátis", "cancelar meli+", "cashback meli+"] },
   { href: "/blog/como-reclamar-de-compra-online", tags: ["como reclamar de compra online", "consumidor.gov.br como funciona", "onde reclamar de loja online", "reclamar no procon compra online", "juizado especial sem advogado", "prazo de resposta consumidor.gov.br"] },
+  { href: "/blog/ssd-para-ps5-qual-comprar", tags: ["ssd para ps5", "qual ssd serve no ps5", "ssd compatível com ps5", "ssd para ps5 precisa de dissipador", "ps5 aceita qualquer ssd m.2", "ps5 slim aceita ssd", "tamanho máximo de ssd no ps5"] },
 ];
 
 const MAPA = new Map<string, string>();
