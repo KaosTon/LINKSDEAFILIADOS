@@ -50,6 +50,17 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   Capas tipográficas (`python scripts/capas-blog.py slug`, que agora aceita o slug para não regravar as capas do
   Gemini). Sem `revisadoEm`: ficam com `noindex` até o Wellington revisar. Travas para marcar a revisão em
   `DOCS/REVISAO-BLOG.md`, Lote 4 (painel da Anatel, post do IPTV da Casa no ar, post da Virtus corrigido).
+- 23/12/2026: busca de produtos em `/buscar` (branch `busca/produtos-no-site`; vai ao ar só depois do ok do
+  Wellington na prévia). A página é estática (`src/app/buscar/page.tsx`) e o resultado vem de `GET /api/busca?q=`
+  (`functions/api/busca.js`), que pergunta ao fluxo 11 do n8n. Da Shopee vem a lista, pela API oficial de afiliados
+  (a mesma do grupo), com a regra de loja confiável do grupo: nota 4,5 ou mais, 50 vendas ou mais e, de R$ 1.000 para
+  cima, só loja oficial ou indicada. O produto buscado aparece antes dos acessórios. Do Mercado Livre, da Amazon e da
+  Magalu sai só o botão que abre a busca na loja, com a etiqueta de afiliado: sem produto e sem preço (preço da Amazon
+  nunca entra no site). Texto em `src/data/busca.ts`, contas em `src/lib/busca.ts`, tela em
+  `src/components/BuscaProdutos.tsx` e `FormBusca.tsx` (o campo também está na home). Entraram junto: "Buscar" no
+  menu, `/buscar` no sitemap e um item novo na política de privacidade (o campo de busca é o único do site; o que se
+  digita vai ao nosso servidor e fica no endereço da página). Baterias na raiz do repo:
+  `testes/bateria/busca-site.mjs` (fluxo) e `testes/bateria/busca-funcao.mjs` (função).
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
@@ -85,6 +96,13 @@ Página com dado vivo (21/12/2026): `/cupons/mercado-livre` sai estática do Nex
 `functions/cupons/mercado-livre.js` põe dentro dela a lista do dia (lida no encurtador, `GET /api/cupons`). Sem
 resposta do encurtador em 2,5 s, a página sai como foi gerada. As classes Tailwind dos cartões estão nessa função
 (o Tailwind 4 lê a pasta sozinho).
+
+Busca (23/12/2026): `/api/busca` é função do Pages (`functions/api/busca.js`). Precisa do segredo `BUSCA_CHAVE`
+(Configurações, Variáveis e segredos, em prévia e em produção; o fluxo 11 do n8n guarda só o sha256 dele). Sem o
+segredo, a página mostra o aviso de que a Shopee não respondeu. `BUSCA_URL` (opcional) troca o endereço do fluxo. A
+função guarda a resposta de cada termo no cache do Cloudflare (30 min; 20 s quando a Shopee não respondeu) e segura
+as buscas novas em 40 por minuto e 600 por hora em cada data center. O cabeçalho `x-origem` da resposta diz de onde
+ela saiu: `guardado`, `n8n` ou `freio`.
 
 Domínio sem www = encurtador (Railway, já no ar). `www` = este site (Pages). Passo a passo:
 1. Cloudflare → Workers e Pages → Criar aplicativo → link "Continuar para o Pages" → Importar

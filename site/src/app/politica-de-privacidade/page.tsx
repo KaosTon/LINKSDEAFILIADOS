@@ -4,7 +4,8 @@ import { IconeWhats } from "@/components/Icones";
 import { SITE, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
 
-// Politica de privacidade (LGPD). Descreve o que o site FAZ: nao ha formulario; a medicao e o
+// Politica de privacidade (LGPD). Descreve o que o site FAZ: o unico campo e o da busca de produto (/buscar,
+// 23/12/2026), que nao pede dado pessoal; a medicao e o
 // Web Analytics do Cloudflare, sem cookies, e respeita o aviso; o pixel da Meta (14/11/2026) so
 // carrega com "Aceitar" (components/PixelMeta.tsx); o botao do grupo passa pelo
 // encurtador (temdescontos.com.br/grupo), que so conta o clique e a pagina de origem e, para quem veio
@@ -12,12 +13,12 @@ import { MENSAGENS_ROTA } from "@/data/whatsapp";
 // de oferta levam as lojas. Se entrar formulario, newsletter ou outra medicao, esta pagina muda.
 // PENDENTE (BRIEFING §2): revisao do Wellington e e-mail de contato.
 
-const ATUALIZADA_EM = "16 de novembro de 2026";
+const ATUALIZADA_EM = "23 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: `Política de Privacidade | ${SITE.nome}`,
   description:
-    `Como o ${SITE.nome} trata dados pessoais no site e no grupo: sem formulário, medição com o seu consentimento, links de afiliado e seus direitos pela LGPD.`,
+    `Como o ${SITE.nome} trata dados pessoais no site e no grupo: sem cadastro, medição com o seu consentimento, links de afiliado e seus direitos pela LGPD.`,
   alternates: { canonical: "/politica-de-privacidade" },
 };
 
@@ -32,7 +33,8 @@ const SECOES: { titulo: string; itens: string[] }[] = [
   {
     titulo: "2. O que este site coleta",
     itens: [
-      "O site não tem formulário e não pede nome, telefone, e-mail nem qualquer outro dado seu.",
+      "O site não tem cadastro e não pede nome, telefone, e-mail nem qualquer outro dado seu.",
+      "O único campo do site é o da busca de produto. O que você digita nele vai para o nosso servidor, que consulta a Shopee, e fica no endereço da página, para você poder compartilhar o link. Nessa consulta não vai nada que identifique você.",
       "Estatísticas de visita, sem identificar quem visita: página vista, página de origem, país aproximado, tipo de aparelho, navegador e velocidade de carregamento. Detalhes na seção 5.",
       "Quando você toca em \"Entrar no grupo\", contamos o clique e de qual página ele veio (por exemplo, a página inicial ou um guia). Nada que identifique você.",
       "Se você chegou ao site por um anúncio nosso no Facebook ou no Instagram, esse clique em \"Entrar no grupo\" também é informado à Meta, como explica a seção 5.",

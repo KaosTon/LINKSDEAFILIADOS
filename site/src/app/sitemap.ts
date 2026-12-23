@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // lista do dia, atualizada a cada 30 minutos (21/12/2026)
     { url: `${SITE.url}/cupons/mercado-livre`, changeFrequency: "daily", priority: 0.8 },
+    // busca de produtos (23/12/2026)
+    { url: `${SITE.url}/buscar`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/sobre`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/autor/${AUTOR.slug}`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.url}/blog`, changeFrequency: "weekly", priority: 0.7 },

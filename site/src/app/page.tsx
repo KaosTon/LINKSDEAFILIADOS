@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import FormBusca from "@/components/FormBusca";
 import OfertasDoGrupo from "@/components/OfertasDoGrupo";
 import Link from "next/link";
+import { BUSCA } from "@/data/busca";
 import { HOME } from "@/data/home";
 import { POSTS_ORDENADOS } from "@/data/blog";
 import { PAGINAS_SERVICO, paginaServico } from "@/data/paginas-servico";
@@ -90,6 +92,17 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Busca de produtos (23/12): o campo leva a /buscar?q= */}
+      <section className="bg-white border-t border-linha">
+        <div className="max-w-6xl mx-auto px-4 py-10 md:py-12 grid lg:grid-cols-[0.85fr_1.15fr] gap-x-14 gap-y-5 items-center">
+          <div>
+            <h2 className="font-display text-2xl md:text-3xl font-extrabold leading-tight">{BUSCA.home.titulo}</h2>
+            <p className="mt-2 text-tinta-2 leading-relaxed">{BUSCA.home.texto}</p>
+          </div>
+          <FormBusca id="busca-home" />
         </div>
       </section>
 
