@@ -776,12 +776,15 @@ console.log('\n=== Mais vendidos do Mercado Livre (so=ml) ===');
     && u.searchParams.get('q') === 'air fryer' && u.searchParams.get('c') === '0' && pedidos[0].op.headers['x-chave'] === CHAVE && pedidos[0].op.redirect === 'manual' && pedidos[0].op.signal instanceof AbortSignal && !u.href.includes(CHAVE), u.href);
   caso('devolve o formato combinado, 5 minutos no navegador', JSON.stringify(x.j) === JSON.stringify({ ok: true, termo: 'air fryer', categorias: CATS, escolhida: 0, itens: [itemMl(1), itemMl(2)], visto: '2026-12-23T18:04:00.000Z' })
     && x.r.status === 200 && x.origem === 'n8n' && x.r.headers.get('cache-control') === 'public, max-age=300' && x.r.headers.get('x-robots-tag') === 'noindex', x.j);
-  caso('com lista: guardada por 1 hora, por termo e categoria', c.m.get(`${BASE}/ml2?q=air%20fryer&c=0`)?.validade === 'public, max-age=3600', [...c.m.keys()]);
+  caso('com lista: guardada por 1 hora, por termo e categoria', c.m.get(`${BASE}/ml3?q=air%20fryer&c=0`)?.validade === 'public, max-age=3600', [...c.m.keys()]);
   x = await pedir('air fryer', env, so({ c: '0' }));
   caso('o mesmo termo e categoria sai do guardado', pedidos.length === 1 && x.origem === 'guardado' && x.j.itens.length === 2);
+  n8n(ml({ categorias: CATS.slice(0, 1), provisoria: true }));
+  x = await pedir('cafeteira', env, so());
+  caso('categoria provisória: aparece, mas fica guardada só 5 minutos, e o aviso não sai na resposta', x.j.ok === true && !('provisoria' in x.j) && c.m.get(`${BASE}/ml3?q=cafeteira&c=0`)?.validade === 'public, max-age=300', x.j);
   n8n(ml({ escolhida: 1, itens: [itemMl(7)] }));
   x = await pedir('air fryer', env, so({ c: '1' }));
-  caso('outra categoria é outra busca, guardada à parte', pedidos.length === 1 && new URL(pedidos[0].url).searchParams.get('c') === '1' && x.j.escolhida === 1 && x.j.itens[0].id === 'MLB7' && c.m.has(`${BASE}/ml2?q=air%20fryer&c=1`), x.j);
+  caso('outra categoria é outra busca, guardada à parte', pedidos.length === 1 && new URL(pedidos[0].url).searchParams.get('c') === '1' && x.j.escolhida === 1 && x.j.itens[0].id === 'MLB7' && c.m.has(`${BASE}/ml3?q=air%20fryer&c=1`), x.j);
   caso('não toca no banco nem deixa marca da busca da Shopee', env.BUSCA_DB.ler('').length === 0 && ![...c.m.keys()].some(k => /voo|\/freio|\/termo/.test(k)), [...c.m.keys()]);
 
   n8n(ml());
@@ -819,14 +822,14 @@ console.log('\n=== Mais vendidos do Mercado Livre (so=ml) ===');
     n8n(resp);
     const termo = `sem lista ${++n}`;
     x = await pedir(termo, env, so());
-    const validade = c.m.get(`${BASE}/ml2?q=${encodeURIComponent(termo)}&c=0`)?.validade;
+    const validade = c.m.get(`${BASE}/ml3?q=${encodeURIComponent(termo)}&c=0`)?.validade;
     caso(`${nome}: ok false, guardada por 5 minutos, fora do navegador`, x.r.status === 200 && JSON.stringify(x.j) === JSON.stringify({ ok: false, motivo: 'sem_lista', termo }) && validade === 'public, max-age=300' && x.r.headers.get('cache-control') === 'no-store', [x.j, validade]);
   }
   x = await pedir(`sem lista ${n}`, env, so());
   caso('dentro dos 5 minutos não pergunta de novo', pedidos.length === 1 && x.origem === 'guardado' && x.j.ok === false);
   n8n(ml());
   x = await pedir('sem chave', {}, so());
-  caso('sem BUSCA_CHAVE: não chama o n8n e não guarda', x.j.ok === false && pedidos.length === 0 && !c.m.has(`${BASE}/ml2?q=sem%20chave&c=0`), x.j);
+  caso('sem BUSCA_CHAVE: não chama o n8n e não guarda', x.j.ok === false && pedidos.length === 0 && !c.m.has(`${BASE}/ml3?q=sem%20chave&c=0`), x.j);
 
   // teto
   const noTeto = async (nome) => {
@@ -836,7 +839,7 @@ console.log('\n=== Mais vendidos do Mercado Livre (so=ml) ===');
     const xs = await comRelogio(() => Promise.all(Array.from({ length: 60 }, (_, i) => pedir(`${nome} ${i}`, env, so()))));
     const freados = xs.filter(y => y.origem === 'freio');
     caso(`rajada de 60 termos ${nome}: 40 buscas; as outras saem com "limite", sem guardar`, pedidos.length === 40 && freados.length === 20 && freados.every(y => y.j.ok === false && y.j.motivo === 'limite' && y.r.headers.get('cache-control') === 'no-store')
-      && (!c || [...c.m.keys()].filter(k => k.includes('/ml2?')).length === 40), [pedidos.length, freados.length]);
+      && (!c || [...c.m.keys()].filter(k => k.includes('/ml3?')).length === 40), [pedidos.length, freados.length]);
   };
   c = undefined; comCache(undefined);
   await noTeto('sem cache');

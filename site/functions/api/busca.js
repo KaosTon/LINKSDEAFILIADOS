@@ -49,8 +49,8 @@ const CHAVE_MODELOS = `${GUARDADO}/modelos`;
 const CHAVE_MODELOS_PEDIDOS = `${GUARDADO}/modelos-pedidos`;
 const CHAVE_FECHADA = `${GUARDADO}/fechada`;
 const chaveDoTermo = (termo) => `${GUARDADO}/termo?q=${encodeURIComponent(termo)}`;
-// ml2: a escolha da categoria mudou em 23/12/2026, e a lista guardada antes nao vale mais
-const chaveDoMl = (termo, c) => `${GUARDADO}/ml2?q=${encodeURIComponent(termo)}&c=${c}`;
+// ml3: a escolha da categoria mudou em 23/12/2026, e a lista guardada antes nao vale mais
+const chaveDoMl = (termo, c) => `${GUARDADO}/ml3?q=${encodeURIComponent(termo)}&c=${c}`;
 const CHAVE_FREIO_ML = `${GUARDADO}/ml-freio`;
 const chaveDoVoo = (termo) => `${GUARDADO}/voo?q=${encodeURIComponent(termo)}`;
 const MIN = 60;
@@ -575,8 +575,10 @@ async function maisVendidos(env, termo, c) {
   const sem = (motivo) => ({ ok: false, motivo, termo });
   if (!env?.BUSCA_CHAVE) return { corpo: sem("sem_lista"), origem: "n8n" };
   if (!(await cabeNoMl())) return { corpo: sem("limite"), origem: "freio" };
-  const corpo = limparMl(await perguntar(env, { q: termo, c }, LIMITE_ML_MS, "busca-ml"), termo, c) ?? sem("sem_lista");
-  await guardar(chaveDoMl(termo, c), corpo, corpo.ok ? 60 * MIN : 5 * MIN);
+  const dados = await perguntar(env, { q: termo, c }, LIMITE_ML_MS, "busca-ml");
+  const corpo = limparMl(dados, termo, c) ?? sem("sem_lista");
+  // provisoria: o Mercado Livre nao ajudou a escolher a categoria desta vez; daqui a pouco vale perguntar de novo
+  await guardar(chaveDoMl(termo, c), corpo, corpo.ok && dados.provisoria !== true ? 60 * MIN : 5 * MIN);
   return { corpo, origem: "n8n" };
 }
 

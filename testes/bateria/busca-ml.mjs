@@ -34,7 +34,7 @@ const redeCom = (muda = {}) => {
     throw new Error(`endereço não previsto: ${u}`);
   } };
 };
-const cfg = (extra = {}) => ({ env: ENV, relogio: () => T0, ...extra });
+const cfg = (extra = {}) => ({ env: ENV, relogio: () => T0, pausa: async () => {}, ...extra });
 
 console.log('\n=== Peças ===');
 await caso('índice da categoria: só 0, 1 ou 2; sem nada, 0; id de categoria ou outra coisa, null', async () => {
@@ -162,13 +162,28 @@ await caso('palpite sem voto e sem palavra do termo não vira botão; com a pala
   igual(await botoes('panela de pressao'), ['Panelas de cozinha', 'Jogos de panelas de cozinha'], 'sem Açúcar');
   igual(await botoes('fone bluetooth'), ['Fones de ouvido'], 'sem Caixas de som');
   igual(await botoes('mala de viagem'), ['Malas', 'Bolsas de viagem e treinamento']);
-  igual(await botoes('panela de pressao', { busca: resposta({}, 429) }), ['Panelas de cozinha', 'Açúcar', 'Jogos de panelas de cozinha'], 'sem voto para comparar, ninguém sai');
 });
-await caso('busca de produtos com 429, erro ou resposta torta: segue sem voto, só com o nome', async () => {
+await caso('busca de produtos com 429, erro ou resposta torta: só a categoria mais provável pelo nome, provisória', async () => {
   for (const busca of [resposta({}, 429), () => { throw new Error('caiu'); }, { statusCode: 200, body: '<html>' }, resposta({ results: 'x' })]) {
-    const r = await mlMaisVendidos('notebook', 0, redeMedida(MEDIDOS.notebook[1], { busca }), cfg());
-    igual([r.ok, r.categorias[0].nome], [true, 'Notebooks']);
+    const muda = { busca }, rede = redeMedida(MEDIDOS.notebook[1], muda);
+    const r = await mlMaisVendidos('notebook', 0, rede, cfg());
+    igual([r.ok, r.categorias, r.provisoria], [true, [{ nome: 'Notebooks' }], true]);
+    igual(await mlMaisVendidos('notebook', 1, redeMedida(MEDIDOS.notebook[1], muda), cfg()), { ok: false, motivo: 'categoria' }, 'sem voto, a posição 1 não vale');
   }
+});
+await caso('recusada na hora, a busca de produtos é tentada mais uma vez, depois de uma pausa; demorou, não', async () => {
+  const votos = resposta({ results: Array.from({ length: 17 }, () => ({ domain_id: 'MLB-D2' })) });
+  const vezes = (rede) => rede.chamadas.filter(c => c.url.includes('/products/search?')).length;
+  let n = 0; const pausas = [];
+  const rede = redeMedida(MEDIDOS.cafeteira[1], { busca: () => (n++ ? votos : resposta({}, 429)) });
+  const r = await mlMaisVendidos('cafeteira', 0, rede, cfg({ pausa: async (ms) => { pausas.push(ms); } }));
+  igual([r.categorias[0].nome, r.categorias.length, 'provisoria' in r, vezes(rede), pausas], ['Cafeteiras elétricas', 3, false, 2, [500]]);
+  const recusa = redeMedida(MEDIDOS.cafeteira[1], { busca: resposta({}, 429) });
+  await mlMaisVendidos('cafeteira', 0, recusa, cfg());
+  igual(vezes(recusa), 2, 'só duas');
+  let t = T0;
+  const lenta = redeMedida(MEDIDOS.cafeteira[1], { busca: () => { t += 2500; throw new Error('tempo'); } });
+  igual([(await mlMaisVendidos('cafeteira', 0, lenta, cfg({ relogio: () => t }))).ok, vezes(lenta)], [true, 1]);
 });
 await caso('categoria repetida (mesmo nome, outro id) vira uma só, a primeira', async () => {
   const rede = redeMedida([['Cadeiras de escritório', 20, 18], ['Cadeiras de escritório', 0, 16]]);
