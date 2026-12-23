@@ -496,6 +496,8 @@ console.log('\n=== ML de catalogo com a API sem mostrar o preco, e descartes por
   const neg = await ler(NEGADO), vaz = await ler(VAZIO), com = await ler(COM);
   caso('vendedores com 403: precoOculto, com o nome e a foto da API', neg.precoOculto === true && neg.preco === null && neg.aberta && neg.nome === PROD.name && neg.foto === 'https://http2.mlstatic.com/api.jpg', neg);
   caso('vendedores com 200 e lista vazia: sem precoOculto (nao tem vendedor)', vaz.preco === null && vaz.aberta && !('precoOculto' in vaz), vaz);
+  const sem = await ler({ statusCode: 404, body: '{"message":"No winners found"}' });
+  caso('vendedores com 404: produto sem vendedor, sem precoOculto', sem.preco === null && sem.aberta && !('precoOculto' in sem), sem);
   caso('vendedores com preco: retorno igual ao de antes', com.preco === 299.9 && com.precoDe === 450 && !('precoOculto' in com), com);
   caso('chamada dos vendedores caiu ou veio sem lista: precoOculto', (await ler('caiu')).precoOculto === true && (await ler({ statusCode: 200, body: '{}' })).precoOculto === true);
   const bb = await ler('caiu', { ...PROD, buy_box_winner: { price: 310 } });
@@ -529,6 +531,8 @@ console.log('\n=== ML de catalogo com a API sem mostrar o preco, e descartes por
   caso('motivo novo com nome no resumo da noite', /Mercado Livre não mostrou o preço para conferir: 1/.test(textoResumo(x.mem, AGORA)), textoResumo(x.mem, AGORA));
   x = await vai(api(VAZIO));
   caso('produto sem vendedor: descarta como hoje, mesmo com preco no cartao', so(x, 'sem_preco_na_loja'), x.r);
+  x = await vai(api({ statusCode: 404, body: '{}' }));
+  caso('404 nos vendedores: descarta como hoje, mesmo com preco no cartao', so(x, 'sem_preco_na_loja'), x.r);
   x = await vai(api(COM), { por: 305 });
   caso('API com preco: vale o da API, nao o do cartao', x.r.acao === 'postar' && x.r.preco_loja === 299.9 && /De R\$450 por R\$299,90/.test(x.r.texto), x.r);
   x = await vai(api(NEGADO, PROD, 500), { ...DIRETO, m: 45 });
