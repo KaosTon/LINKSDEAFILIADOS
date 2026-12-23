@@ -116,10 +116,12 @@ const garimpa = node({
 "    headers: { Authorization: 'Bearer ' + $env.ENCURTADOR_SEGREDO } }); oficiais = (o && o.posts) || []; } catch (e) { oficiais = []; }",
 "}",
 "let r = await garimpar({ canais, oficiais, amazonHtml, shopee, agora, cfg, mem, rede });",
-"if (r.acao !== 'postar') return [{ json: { postar: false, motivo: r.motivo, tentou: r.tentou, postados_hoje: mem.postados } }];",
+"// Descartes por loja (23/12/2026): saem também na rodada que posta, senão ficam só na memória do fluxo.",
+"const descartes = { descartes_por_loja: mem.resumo.descartesPorLoja || {}, ultimos_descartes: mem.ultimosDescartes || [] };",
+"if (r.acao !== 'postar') return [{ json: { postar: false, motivo: r.motivo, tentou: r.tentou, postados_hoje: mem.postados, ...descartes } }];",
 "// Só na rodada automática e ligada: cada foto em cena custa.",
 "if (ligado && !teste) r = await hospedarCena(await comFotoEmCena(r, mem, agora, cfg, rede), rede);",
-"return [{ json: { ...r, postar: ligado && !!$env.GRUPO_OFERTAS, ligado, teste, grupo: $env.GRUPO_OFERTAS || '', postados_hoje: mem.postados, parecido: primeiraPalavra(r.titulo || ''), eletronico: ehEletronico(r.titulo || ''), categoria: categoriaDoItem(r.titulo || ''), caro: (precoEOffDaLegenda(r.texto).preco || 0) > 1000 } }];"
+"return [{ json: { ...r, postar: ligado && !!$env.GRUPO_OFERTAS, ligado, teste, grupo: $env.GRUPO_OFERTAS || '', postados_hoje: mem.postados, parecido: primeiraPalavra(r.titulo || ''), eletronico: ehEletronico(r.titulo || ''), categoria: categoriaDoItem(r.titulo || ''), caro: (precoEOffDaLegenda(r.texto).preco || 0) > 1000, ...descartes } }];"
 ].join('\n') } },
   output: [{ postar: true, tipo: 'produto', chave: 'amazon:B0X', texto: 'Oferta', imagem: '', grupo: '120363000000000002-group' }]
 });
