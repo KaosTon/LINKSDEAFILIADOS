@@ -125,8 +125,11 @@ export function compilar(codigo, semente) {
       }
       // errorWorkflow fica de fora do JSON de propósito: o id do 00 só existe
       // depois de importado. É um clique em Settings de cada workflow (guia).
+      // Ajuste próprio de um fluxo: uma linha /*AJUSTES:{...}*/ no arquivo do SDK entra aqui (hoje, só o 11, que
+      // não guarda a execução que deu certo). No n8n o mesmo ajuste é aplicado pelo conector (setWorkflowSettings).
+      const ajustes = JSON.parse((codigo.match(/\/\*AJUSTES:(\{[^\n]*\})\*\//) || [null, '{}'])[1]);
       return { name, nodes, connections: conns, active: false,
-        settings: { executionOrder: 'v1' }, meta: { templateCredsSetupCompleted: false }, tags: [] };
+        settings: { executionOrder: 'v1', ...ajustes }, meta: { templateCredsSetupCompleted: false }, tags: [] };
     };
     return w;
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FormBusca from "@/components/FormBusca";
@@ -8,24 +8,36 @@ import { IconeWhats } from "@/components/Icones";
 import { BUSCA } from "@/data/busca";
 import { SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
-import { emReais, horaSP, leiturasDoTermo, normalizarTermo, notaEscrita, vendasEscritas, type ItemShopee, type LeituraDoSite, type RespostaBusca } from "@/lib/busca";
+import { emReais, horaSP, leiturasDoTermo, normalizarTermo, notaEscrita, vendasEscritas, type ItemShopee, type LeituraDoSite, type Loja, type RespostaBusca, type RespostaLojas } from "@/lib/busca";
 
 // A busca da pagina /buscar (23/12/2026). Quem manda e o endereco: buscar troca o ?q=, e a mudanca do ?q= dispara o
 // pedido a /api/busca. Assim o link compartilhado, o voltar do navegador e o item do menu funcionam do mesmo jeito.
 
+// lojas = os botoes das outras lojas, que chegam antes da lista da Shopee e valem mesmo se ela falhar
 type Estado =
   | { fase: "inicio" }
   | { fase: "termo" }
-  | { fase: "carregando"; termo: string }
-  | { fase: "falha"; termo: string; semInternet: boolean }
+  | { fase: "carregando"; termo: string; lojas: Loja[] }
+  | { fase: "falha"; termo: string; semInternet: boolean; lojas: Loja[] }
   | { fase: "pronto"; dados: RespostaBusca };
+
+type TextoAviso = { titulo: string; texto: string; comLojas?: string };
 
 /** cartoes na tela antes do "Mostrar mais": 24 de uma vez enterram o resto da pagina no celular */
 const PRIMEIROS = 12;
-/** a funcao desiste em 13 s; aqui, um pouco depois */
+/** a funcao espera a busca por ate 17 s; aqui, um pouco depois */
 const ESPERA_MS = 20000;
 const CLASSE_GRADE = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4";
 const CLASSE_LOJA = "flex items-center justify-center text-center rounded-full border border-tinta/25 bg-white min-h-12 px-2 text-sm font-semibold text-tinta";
+
+/** O aviso no lugar da lista da Shopee, quando ela nao veio ou veio vazia. null = ha lista. */
+function avisoDaShopee({ shopee }: RespostaBusca): TextoAviso | null {
+  const { avisos } = BUSCA;
+  if (!shopee.ok) return shopee.motivo === "limite" ? avisos.limite : shopee.motivo === "desligada" ? avisos.pausa : avisos.fora;
+  return shopee.itens.length ? null : avisos.vazio;
+}
+
+const textoDoAviso = (aviso: TextoAviso, temLojas: boolean) => (temLojas && aviso.comLojas ? aviso.comLojas : aviso.texto);
 
 /** Le o ?q=. Separado e dentro de Suspense para o resto da pagina sair pronto no HTML (export estatico). */
 function LeitorDoEndereco({ aoMudar }: { aoMudar: (q: string | null) => void }) {
@@ -40,9 +52,12 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
   const [campo, setCampo] = useState("");
   const [estado, setEstado] = useState<Estado>({ fase: "inicio" });
   const pedido = useRef<AbortController | null>(null);
+  const regiao = useRef<HTMLElement>(null);
 
   const buscar = useCallback(async (texto: string, deNovo = false) => {
     pedido.current?.abort();
+    // sem isto, o pedido cancelado acima ainda se acharia o atual e trocaria o aviso de termo por um de falha
+    pedido.current = null;
     const termo = normalizarTermo(texto);
     if (!termo) {
       setEstado({ fase: "termo" });
@@ -50,19 +65,31 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     }
     const meu = new AbortController();
     pedido.current = meu;
-    setEstado({ fase: "carregando", termo });
+    setEstado({ fase: "carregando", termo, lojas: [] });
     const limite = setTimeout(() => meu.abort(), ESPERA_MS);
+    const endereco = `/api/busca?q=${encodeURIComponent(termo)}`;
+    // Os botoes das outras lojas nao dependem da Shopee: chegam antes e ja ficam valendo, mesmo se a lista falhar.
+    fetch(`${endereco}&so=lojas`, { signal: meu.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<RespostaLojas>) : null))
+      .then((d) => {
+        const lojas = d && Array.isArray(d.lojas) ? d.lojas : [];
+        if (lojas.length && pedido.current === meu) setEstado((e) => ((e.fase === "carregando" || e.fase === "falha") && e.termo === termo ? { ...e, lojas } : e));
+      })
+      .catch(() => {
+        // sem os botoes adiantados: eles vem junto com a lista
+      });
+    const lojasDe = (e: Estado) => (e.fase === "carregando" && e.termo === termo ? e.lojas : []);
     try {
       // "Tentar de novo" nao pode receber de volta a falha que o navegador guardou
-      const r = await fetch(`/api/busca?q=${encodeURIComponent(termo)}`, { signal: meu.signal, cache: deNovo ? "reload" : "default" });
+      const r = await fetch(endereco, { signal: meu.signal, cache: deNovo ? "reload" : "default" });
       const dados = r.status === 400 ? null : ((await r.json()) as RespostaBusca);
       if (pedido.current !== meu) return;
       if (!dados) setEstado({ fase: "termo" });
       else if (dados.ok && dados.shopee && Array.isArray(dados.lojas)) setEstado({ fase: "pronto", dados });
-      else setEstado({ fase: "falha", termo, semInternet: false });
+      else setEstado((e) => ({ fase: "falha", termo, semInternet: false, lojas: lojasDe(e) }));
     } catch {
       if (pedido.current !== meu) return;
-      setEstado({ fase: "falha", termo, semInternet: navigator.onLine === false });
+      setEstado((e) => ({ fase: "falha", termo, semInternet: navigator.onLine === false, lojas: lojasDe(e) }));
     } finally {
       clearTimeout(limite);
     }
@@ -99,11 +126,27 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     }
   }
 
+  function deNovo(texto: string) {
+    // o botao some junto com o aviso: o foco vai para a area do resultado, em vez de se perder
+    regiao.current?.focus();
+    buscar(texto, true);
+  }
+
   const inicio = estado.fase === "inicio" || estado.fase === "termo";
   const termo = estado.fase === "pronto" ? estado.dados.termo : estado.fase === "carregando" || estado.fase === "falha" ? estado.termo : "";
   const relacionadas = useMemo(() => (termo ? leiturasDoTermo(termo, leituras) : []), [termo, leituras]);
+  const falha: TextoAviso | null = estado.fase === "falha" ? (estado.semInternet ? BUSCA.avisos.semInternet : BUSCA.avisos.fora) : null;
+  const avisoPronto = estado.fase === "pronto" ? avisoDaShopee(estado.dados) : null;
+  // Um lugar so fala com o leitor de tela, e ele ja esta na pagina antes da busca: aviso que nasce pronto nem sempre e
+  // lido. Do aviso vai so o titulo; o resto esta escrito logo abaixo, e repetir faria o leitor ouvir duas vezes.
   const anuncio =
-    estado.fase === "carregando" ? BUSCA.carregando(estado.termo) : estado.fase === "pronto" && estado.dados.shopee.ok ? BUSCA.achou(estado.dados.shopee.itens.length) : "";
+    estado.fase === "carregando"
+      ? BUSCA.carregando(estado.termo)
+      : estado.fase === "falha" && falha
+        ? falha.titulo
+        : estado.fase === "pronto"
+          ? (avisoPronto?.titulo ?? BUSCA.achou(estado.dados.shopee.itens.length))
+          : "";
 
   return (
     <>
@@ -152,13 +195,17 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
       <p role="status" className="sr-only">{anuncio}</p>
 
       {inicio ? null : (
-        <section className="bg-white border-t border-linha">
+        <section ref={regiao} tabIndex={-1} aria-label={BUSCA.resultado} className="bg-white border-t border-linha outline-none">
           <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-            {estado.fase === "carregando" ? <Esqueleto termo={estado.termo} /> : null}
-            {estado.fase === "falha" ? (
-              <Aviso {...(estado.semInternet ? BUSCA.avisos.semInternet : BUSCA.avisos.fora)} deNovo={() => buscar(estado.termo, true)} />
+            {estado.fase === "carregando" ? <Esqueleto termo={estado.termo} lojas={estado.lojas} /> : null}
+            {estado.fase === "falha" && falha ? (
+              <>
+                {estado.lojas.length ? <Lojas termo={estado.termo} lojas={estado.lojas} /> : null}
+                <Aviso titulo={falha.titulo} texto={textoDoAviso(falha, estado.lojas.length > 0)} deNovo={() => deNovo(estado.termo)} />
+                {estado.lojas.length ? <Afiliado /> : null}
+              </>
             ) : null}
-            {estado.fase === "pronto" ? <Resultado key={`${estado.dados.termo}|${estado.dados.visto}`} dados={estado.dados} deNovo={() => buscar(estado.dados.termo, true)} /> : null}
+            {estado.fase === "pronto" ? <Resultado key={`${estado.dados.termo}|${estado.dados.visto}`} dados={estado.dados} deNovo={() => deNovo(estado.dados.termo)} /> : null}
           </div>
         </section>
       )}
@@ -220,39 +267,64 @@ function TituloLojas({ termo }: { termo: string }) {
   );
 }
 
+/** Os botoes das outras lojas. lojas null = ainda nao chegaram: o mesmo desenho, vazio, para a tela nao pular. */
+function Lojas({ termo, lojas }: { termo: string; lojas: Loja[] | null }) {
+  return (
+    <div className="mb-9">
+      <TituloLojas termo={termo} />
+      {lojas ? (
+        <ul className="mt-3 grid grid-cols-3 gap-2 max-w-2xl">
+          {lojas.map((l) => (
+            <li key={l.id}>
+              <a href={l.url} target="_blank" rel="sponsored nofollow noopener" className={`${CLASSE_LOJA} hover:border-marca-escura hover:text-marca-escura transition-colors`}>
+                {l.nome}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div aria-hidden="true" className="mt-3 grid grid-cols-3 gap-2 max-w-2xl motion-safe:animate-pulse">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-12 rounded-full bg-fundo-2" />
+          ))}
+        </div>
+      )}
+      <p className="mt-3 text-sm text-tinta-3 text-pretty">{BUSCA.lojas.nota}</p>
+    </div>
+  );
+}
+
+/** O aviso de link de afiliado: aparece sempre que ha botao de loja ou produto na tela */
+function Afiliado() {
+  return <p className="mt-3 text-sm text-tinta-2 leading-relaxed max-w-3xl text-pretty">{BUSCA.afiliado}</p>;
+}
+
 function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void }) {
   const { termo, shopee, lojas } = dados;
   const [ordem, setOrdem] = useState<keyof typeof BUSCA.shopee.ordens>("relevancia");
   const [tudo, setTudo] = useState(false);
+  const primeiroNovo = useRef<HTMLAnchorElement>(null);
+  // "Mostrar mais" some ao ser tocado: o foco segue para o primeiro cartao novo
+  useEffect(() => {
+    if (tudo) primeiroNovo.current?.focus();
+  }, [tudo]);
   // O produto buscado vem sempre antes dos acessorios; "menor preco" ordena dentro de cada grupo.
   const itens = ordem === "preco" ? [...shopee.itens].sort((a, b) => Number(a.outro === true) - Number(b.outro === true) || a.preco - b.preco) : shopee.itens;
   const naTela = tudo ? itens : itens.slice(0, PRIMEIROS);
   const produtos = naTela.filter((x) => x.outro !== true);
   const outros = naTela.filter((x) => x.outro === true);
   const soOutros = itens.length > 0 && itens.every((x) => x.outro === true);
-  const { avisos } = BUSCA;
-  const aviso = !shopee.ok ? (shopee.motivo === "limite" ? avisos.limite : avisos.fora) : itens.length ? null : avisos.vazio;
+  const aviso = avisoDaShopee(dados);
+  // nas duas ordens o produto vem antes do acessorio: o primeiro cartao novo e sempre o de numero PRIMEIROS
+  const cartao = (x: ItemShopee) => <Cartao key={x.link} item={x} refLink={tudo && x === itens[PRIMEIROS] ? primeiroNovo : undefined} />;
 
   return (
     <>
-      {lojas.length ? (
-        <div className="mb-9">
-          <TituloLojas termo={termo} />
-          <ul className="mt-3 grid grid-cols-3 gap-2 max-w-2xl">
-            {lojas.map((l) => (
-              <li key={l.id}>
-                <a href={l.url} target="_blank" rel="sponsored nofollow noopener" className={`${CLASSE_LOJA} hover:border-marca-escura hover:text-marca-escura transition-colors`}>
-                  {l.nome}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-tinta-3 text-pretty">{BUSCA.lojas.nota}</p>
-        </div>
-      ) : null}
+      {lojas.length ? <Lojas termo={termo} lojas={lojas} /> : null}
 
       {aviso ? (
-        <Aviso titulo={aviso.titulo} texto={lojas.length ? aviso.comLojas : aviso.texto} deNovo={shopee.ok ? undefined : deNovo} />
+        // lista pausada: tentar de novo nao adianta
+        <Aviso titulo={aviso.titulo} texto={textoDoAviso(aviso, lojas.length > 0)} deNovo={shopee.ok || shopee.motivo === "desligada" ? undefined : deNovo} />
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
@@ -273,11 +345,7 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
           </div>
           {soOutros ? <p className="mt-3 text-tinta-2 leading-relaxed max-w-3xl text-pretty">{lojas.length ? BUSCA.shopee.soOutros.comLojas : BUSCA.shopee.soOutros.texto}</p> : null}
           {produtos.length ? (
-            <ul className={`mt-5 ${CLASSE_GRADE}`}>
-              {produtos.map((x) => (
-                <Cartao key={x.link} item={x} />
-              ))}
-            </ul>
+            <ul className={`mt-5 ${CLASSE_GRADE}`}>{produtos.map(cartao)}</ul>
           ) : null}
           {outros.length ? (
             <>
@@ -287,9 +355,7 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
                 </h3>
               )}
               <ul aria-labelledby={soOutros ? undefined : "busca-outros"} className={`${soOutros ? "mt-5" : "mt-4"} ${CLASSE_GRADE}`}>
-                {outros.map((x) => (
-                  <Cartao key={x.link} item={x} />
-                ))}
+                {outros.map(cartao)}
               </ul>
             </>
           ) : null}
@@ -304,12 +370,12 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
           <p className="mt-1.5 text-sm text-tinta-2 leading-relaxed max-w-3xl">{BUSCA.shopee.regra}</p>
         </>
       )}
-      {lojas.length || !aviso ? <p className="mt-3 text-sm text-tinta-2 leading-relaxed max-w-3xl text-pretty">{BUSCA.afiliado}</p> : null}
+      {lojas.length || !aviso ? <Afiliado /> : null}
     </>
   );
 }
 
-function Cartao({ item }: { item: ItemShopee }) {
+function Cartao({ item, refLink }: { item: ItemShopee; refLink?: Ref<HTMLAnchorElement> }) {
   const { shopee } = BUSCA;
   const numeros = [item.nota !== null ? `${shopee.nota} ${notaEscrita(item.nota)}` : null, item.vendas !== null ? vendasEscritas(item.vendas) : null].filter(Boolean);
   return (
@@ -334,6 +400,7 @@ function Cartao({ item }: { item: ItemShopee }) {
       ) : null}
       <div className="mt-auto pt-3">
         <a
+          ref={refLink}
           href={item.link}
           target="_blank"
           rel="sponsored nofollow noopener"
@@ -347,9 +414,10 @@ function Cartao({ item }: { item: ItemShopee }) {
   );
 }
 
+/** Quem avisa o leitor de tela e o anuncio la de cima, que ja esta na pagina; aqui e so o desenho. */
 function Aviso({ titulo, texto, deNovo }: { titulo: string; texto: string; deNovo?: () => void }) {
   return (
-    <div role="status" className="rounded-2xl border border-linha bg-fundo p-6 md:p-8">
+    <div className="rounded-2xl border border-linha bg-fundo p-6 md:p-8">
       <h2 className="font-display text-xl md:text-2xl font-extrabold leading-tight">{titulo}</h2>
       <p className="mt-2 text-tinta-2 leading-relaxed max-w-2xl">{texto}</p>
       {deNovo ? (
@@ -361,31 +429,31 @@ function Aviso({ titulo, texto, deNovo }: { titulo: string; texto: string; deNov
   );
 }
 
-/** O desenho do resultado, vazio, para a tela nao pular quando ele chega */
-function Esqueleto({ termo }: { termo: string }) {
+/**
+ * A tela enquanto a lista da Shopee nao chega: o desenho do resultado, vazio, para ela nao pular depois. Os botoes das
+ * outras lojas entram assim que chegam e ja podem ser usados.
+ */
+function Esqueleto({ termo, lojas }: { termo: string; lojas: Loja[] }) {
   return (
-    <div aria-busy="true">
-      <TituloLojas termo={termo} />
-      <div aria-hidden="true" className="motion-safe:animate-pulse">
-        <div className="mt-3 grid grid-cols-3 gap-2 max-w-2xl">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-12 rounded-full bg-fundo-2" />
-          ))}
-        </div>
-        <div className="mt-3 h-5 w-3/4 max-w-sm rounded bg-fundo-2" />
-        <div className="mt-9 h-9 w-56 rounded bg-fundo-2" />
-        <div className={`mt-5 ${CLASSE_GRADE}`}>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="rounded-2xl border border-linha p-3 md:p-4">
-              <div className="aspect-square rounded-xl bg-fundo-2" />
-              <div className="mt-3 h-4 rounded bg-fundo-2" />
-              <div className="mt-2 h-4 w-2/3 rounded bg-fundo-2" />
-              <div className="mt-4 h-6 w-1/2 rounded bg-fundo-2" />
-              <div className="mt-4 h-11 rounded-full bg-fundo-2" />
-            </div>
-          ))}
-        </div>
+    <>
+      <Lojas termo={termo} lojas={lojas.length ? lojas : null} />
+      {/* a mesma linha do resultado: o aviso ocupa o lugar e a altura do seletor de ordem, e nada muda de lugar depois */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <h2 className="font-display text-2xl md:text-3xl font-extrabold leading-tight">{BUSCA.shopee.titulo}</h2>
+        <p className="flex items-center min-h-[50px] text-tinta-2 leading-snug">{BUSCA.shopee.buscando}</p>
       </div>
-    </div>
+      <div aria-hidden="true" className={`mt-5 ${CLASSE_GRADE} motion-safe:animate-pulse`}>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-2xl border border-linha p-3 md:p-4">
+            <div className="aspect-square rounded-xl bg-fundo-2" />
+            <div className="mt-3 h-4 rounded bg-fundo-2" />
+            <div className="mt-2 h-4 w-2/3 rounded bg-fundo-2" />
+            <div className="mt-4 h-6 w-1/2 rounded bg-fundo-2" />
+            <div className="mt-4 h-11 rounded-full bg-fundo-2" />
+          </div>
+        ))}
+      </div>
+      {lojas.length ? <Afiliado /> : null}
+    </>
   );
 }

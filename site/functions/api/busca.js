@@ -4,18 +4,29 @@
 // endereco da busca, com link de afiliado, no Mercado Livre, na Amazon e na Magalu. Dessas tres nao ha produto nem preco.
 // - BUSCA_CHAVE (segredo do Pages) vai no cabecalho x-chave; nunca em log nem na resposta.
 // - Resposta pronta guardada por termo: 30 min quando a Shopee respondeu inteira, 5 min quando so uma das duas
-//   listas veio, 20 s quando ela nao respondeu (para quem tentar de novo conseguir) e 1 min quando o fluxo avisou
-//   que a busca passou do limite de chamadas.
-// - Freio: no maximo 40 buscas novas por minuto e 600 por hora em cada data center (as guardadas nao contam).
-//   Passou disso, a resposta sai sem a Shopee e com os botoes das lojas. O teto das chamadas a Shopee fica no fluxo.
+//   listas veio ou a lista esta desligada, 1 min quando o fluxo avisou que passou do limite, 8 s quando ela nao
+//   respondeu (para quem tentar de novo conseguir).
+// - Freio, contado em chamadas a Shopee: no site todo, 96 por minuto, 800 por hora e 8000 por dia; por visitante, 48 por
+//   minuto e 160 por hora (IPv6 conta pelo /64). Cada busca nova reserva 16 antes e devolve depois o que nao gastou.
+//   Passou disso, sai sem a Shopee e com os botoes das lojas. Alem disso, cada copia da funcao faz no maximo 6 buscas
+//   novas ao mesmo tempo.
+// - Os contadores do site ficam no banco BUSCA_DB (exato) ou, sem ele, no cache de cada data center (aproximado). Os do
+//   visitante ficam na memoria da copia (exato dentro dela) e o da hora tambem no cache, por 2 h; nunca no banco.
+// - Fluxo avisou "limite" ou "desligada": por 1 ou 5 min nenhuma busca nova vai ao n8n.
+// - Mesmo termo ao mesmo tempo: o primeiro pedido busca, os outros esperam a resposta dele por ate 17 s.
+// - ?so=lojas devolve na hora so os botoes das lojas, sem a Shopee e sem passar pelo freio.
 // - Os modelos de link das lojas ficam guardados por 7 dias: com a Shopee ou o n8n fora, os botoes continuam.
 // - Os dados vem de fora: link, foto e endereco de loja so passam com https e host conhecido; o resto e descartado.
-// - O cabecalho x-origem diz de onde a resposta saiu: guardado, n8n ou freio.
+// - O cabecalho x-origem diz de onde a resposta saiu: guardado, n8n, freio ou espera (esperou e nao veio). O x-freio, nas
+//   buscas novas, diz quem contou o site (banco, cache ou nada) ou quem segurou o pedido antes disso: copia (6 ao mesmo
+//   tempo ou teto do visitante) ou fluxo (aviso do fluxo).
+//   O IP do visitante e o hash dele nunca saem em resposta nem em log.
 // Bateria: testes/bateria/busca-funcao.mjs (na raiz do repo).
 
 const DE_CIMA = "https://n8n-production-4226.up.railway.app/webhook/busca-site";
-// o fluxo insiste na Shopee por ate 10,5 s; a funcao espera um pouco mais que isso
-const LIMITE_MS = 13000;
+// o fluxo pode levar ate 12,5 s; a funcao espera um pouco mais que isso
+const LIMITE_MS = 15000;
+const LIMITE_MODELOS_MS = 4000;
 const MAX_ITENS = 24;
 const MAX_NOME = 140;
 
@@ -23,14 +34,40 @@ const LOJAS = { mercadolivre: "Mercado Livre", amazon: "Amazon", magalu: "Magalu
 const HOSTS_LOJA = new Set(["lista.mercadolivre.com.br", "www.mercadolivre.com.br", "www.amazon.com.br", "www.magazinevoce.com.br"]);
 const HOSTS_LINK = new Set(["s.shopee.com.br", "shopee.com.br", "shope.ee"]);
 const SELOS = new Set(["oficial", "indicada"]);
+const MOTIVOS = new Set(["limite", "desligada"]);
 
 const GUARDADO = "https://busca.temdescontos.interno/v1";
 const CHAVE_MODELOS = `${GUARDADO}/modelos`;
+const CHAVE_MODELOS_PEDIDOS = `${GUARDADO}/modelos-pedidos`;
+const CHAVE_FECHADA = `${GUARDADO}/fechada`;
 const chaveDoTermo = (termo) => `${GUARDADO}/termo?q=${encodeURIComponent(termo)}`;
+const chaveDoVoo = (termo) => `${GUARDADO}/voo?q=${encodeURIComponent(termo)}`;
 const MIN = 60;
 const DIA = 24 * 60 * MIN;
-const NOVAS_POR_MINUTO = 40;
-const NOVAS_POR_HORA = 600;
+const MINUTO_MS = 60000;
+const HORA_MS = 60 * MINUTO_MS;
+const DIA_MS = 24 * HORA_MS;
+
+// Freio, em chamadas a Shopee
+const RESERVA = 16; // o maximo que uma busca pode gastar, somando as duas listas (maxChamadas em lib/busca-site.mjs)
+const MINIMO = 2; // custo minimo de uma busca nova, mesmo que o fluxo diga 0: limita tambem as execucoes do n8n
+const FALHA_RAPIDA = 4; // falha em menos de 1 s: nesse tempo o fluxo nao faz mais que 2 chamadas por lista
+const FALHA_RAPIDA_MS = 1000;
+const TETO_MINUTO = 96; // 6 reservas: sobra vaga no n8n para os outros fluxos
+const TETO_HORA = 800;
+const TETO_DIA = 8000;
+const TETO_VISITA_MINUTO = 48; // 3 reservas: um visitante so nao ocupa mais que metade das vagas do minuto
+const TETO_VISITA_HORA = 160;
+const VISITAS_MAX = 5000; // visitantes na memoria de cada copia
+const EM_VOO_MAX = 6; // buscas novas ao mesmo tempo em cada copia da funcao: segura a rajada mesmo sem o banco
+
+// Espera pela busca igual que ja saiu: passa do LIMITE_MS, para quem espera receber tambem a resposta de falha, e fica
+// abaixo dos 20 s em que a tela desiste. A marca dura mais que a espera, para ninguem repetir uma busca ainda em
+// andamento. O intervalo cresce porque o plano gratis do Cloudflare so deixa 50 chamadas (cache e fetch) por pedido.
+const VOO_MS = LIMITE_MS + 3000;
+const ESPERA_MS = 17000;
+const PASSO_MS = 400;
+const PASSO_MAX_MS = 2500;
 
 /** Igual ao lado do n8n e a normalizarTermo() de src/lib/busca.ts: mudou aqui, mudar nos tres. null = termo invalido. */
 export function normalizarTermo(q) {
@@ -43,7 +80,8 @@ export function normalizarTermo(q) {
     .split(" ")
     .slice(0, 8)
     .join(" ");
-  return termo.length >= 2 && termo.length <= 60 ? termo : null;
+  // pelo menos 2 letras ou numeros: ".." ou "+ +" nao e busca
+  return termo.length >= 2 && termo.length <= 60 && (termo.match(/[\p{L}\p{N}]/gu) ?? []).length >= 2 ? termo : null;
 }
 
 /** O endereco, se for https, sem usuario nem porta, e o host passar; senao null. */
@@ -89,7 +127,7 @@ function limparItem(x) {
 }
 
 function limparShopee(s) {
-  if (!s || s.ok !== true || !Array.isArray(s.itens)) return semShopee(s && s.motivo === "limite" ? "limite" : "sem_resposta");
+  if (!s || s.ok !== true || !Array.isArray(s.itens)) return semShopee(MOTIVOS.has(s?.motivo) ? s.motivo : "sem_resposta");
   const itens = s.itens.map(limparItem).filter(Boolean).slice(0, MAX_ITENS);
   const achados = numero(s.achados);
   return { ok: true, achados: achados >= itens.length && achados !== null ? Math.floor(achados) : itens.length, itens };
@@ -128,44 +166,228 @@ async function ler(chave) {
 const paraGuardar = (dados, segundos) =>
   new Response(JSON.stringify(dados), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${segundos}` } });
 
-function guardar(context, chave, dados, segundos) {
-  const c = guardados();
-  if (!c) return;
-  const p = Promise.resolve()
-    .then(() => c.put(chave, paraGuardar(dados, segundos)))
-    .catch(() => {});
-  if (typeof context.waitUntil === "function") context.waitUntil(p);
+async function guardar(chave, dados, segundos) {
+  try {
+    await guardados()?.put(chave, paraGuardar(dados, segundos));
+  } catch {
+    // sem guardar: a proxima busca pergunta de novo
+  }
+}
+
+async function apagar(chave) {
+  try {
+    await guardados()?.delete(chave);
+  } catch {
+    // a validade curta resolve
+  }
 }
 
 /**
- * Ainda cabe uma busca nova (uma que vai ate o n8n)? Conta por minuto e por hora no mesmo cache, que e de cada
- * data center: e um freio aproximado (duas buscas no mesmo instante podem contar como uma), para a pagina nao
- * virar uma fila de chamadas ao n8n. Sem cache, ou com o cache falhando, deixa passar: o teto de verdade e o do fluxo.
+ * O pedaco do IP que identifica quem pede. IPv4: inteiro. IPv6: o /64, porque uma pessoa so troca de endereco a vontade
+ * dentro dele. IPv4 escrito como IPv6 (::ffff:a.b.c.d): o IPv4. O que nao der para ler: o texto inteiro.
  */
-async function temVaga(agora) {
-  const c = guardados();
-  if (!c) return true;
-  const janelas = [
-    { chave: `${GUARDADO}/freio/minuto/${Math.floor(agora / 60000)}`, teto: NOVAS_POR_MINUTO, segundos: 2 * MIN },
-    { chave: `${GUARDADO}/freio/hora/${Math.floor(agora / 3600000)}`, teto: NOVAS_POR_HORA, segundos: 2 * 60 * MIN },
-  ];
+function redeDe(ip) {
+  if (!ip.includes(":") || !/^[0-9a-f:.]+$/i.test(ip)) return ip;
+  let host;
   try {
-    const contas = await Promise.all(janelas.map(async (j) => Number((await ler(j.chave))?.n) || 0));
-    if (contas.some((n, i) => n >= janelas[i].teto)) return false;
-    await Promise.all(janelas.map((j, i) => c.put(j.chave, paraGuardar({ n: contas[i] + 1 }, j.segundos))));
+    // o URL confere o endereco e escreve sempre do mesmo jeito
+    host = new URL(`http://[${ip}]/`).hostname.slice(1, -1);
   } catch {
-    // cache fora: segue sem o freio
+    return ip;
+  }
+  const [antes, depois] = host.split("::").map((p) => (p ? p.split(":") : []));
+  const grupos = depois ? [...antes, ...Array(8 - antes.length - depois.length).fill("0"), ...depois] : antes;
+  if (grupos.slice(0, 6).join(":") === "0:0:0:0:0:ffff") {
+    return grupos.slice(6).map((g) => parseInt(g, 16)).flatMap((n) => [n >> 8, n & 255]).join(".");
+  }
+  return `${grupos.slice(0, 4).join(":")}::/64`;
+}
+
+/** Quem pede, sem guardar o IP: 16 hex do SHA-256 dele com a chave. */
+async function visitaDe(context) {
+  const rede = redeDe(context.request.headers.get("cf-connecting-ip") || "sem-ip");
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${context.env.BUSCA_CHAVE}|${rede}`));
+  return [...new Uint8Array(h)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Os contadores desta busca: os tres do site e os dois do visitante. chave = a linha no banco, que so guarda os do site. */
+function contadores(visita, agora) {
+  const conta = (dono, letra, ms, teto) => {
+    const janela = Math.floor(agora / ms);
+    return { chave: `${dono}:${letra}:${janela}`, dono, letra, janela, teto, dura: 2 * ms };
+  };
+  return {
+    site: [conta("g", "m", MINUTO_MS, TETO_MINUTO), conta("g", "h", HORA_MS, TETO_HORA), conta("g", "d", DIA_MS, TETO_DIA)],
+    visitaMinuto: conta(`v:${visita}`, "m", MINUTO_MS, TETO_VISITA_MINUTO),
+    visitaHora: conta(`v:${visita}`, "h", HORA_MS, TETO_VISITA_HORA),
+  };
+}
+
+const SQL_CONFERE = "SELECT chave, n FROM busca_conta WHERE chave IN (?1, ?2, ?3)";
+const SQL_RESERVA =
+  "INSERT INTO busca_conta (chave, n, expira) VALUES (?1, ?2, ?3) ON CONFLICT(chave) DO UPDATE SET n = n + ?2 WHERE n + ?2 <= ?4 RETURNING n";
+const SQL_DEVOLVE = "UPDATE busca_conta SET n = MAX(0, n - ?1) WHERE chave = ?2";
+const SQL_LIMPA = "DELETE FROM busca_conta WHERE expira < ?1";
+
+async function devolverNoBanco(db, contas, quanto) {
+  try {
+    if (contas.length) await db.batch(contas.map((c) => db.prepare(SQL_DEVOLVE).bind(quanto, c.chave)));
+  } catch {
+    // nao devolveu: conta a mais, nunca a menos
+  }
+}
+
+/**
+ * Reserva exata. Primeiro so confere: sem vaga, recusa sem gravar nada (o plano gratis deixa ler muito mais do que
+ * gravar, e uma enxurrada de recusas nao pode esgotar o banco). Com vaga, cada contador soma e confere o teto de novo num
+ * comando so: e isso que garante que pedidos simultaneos nao passem juntos.
+ */
+async function reservarNoBanco(db, contas, agora) {
+  const { results } = await db.prepare(SQL_CONFERE).bind(...contas.map((c) => c.chave)).all();
+  const gasto = new Map(results.map((r) => [r.chave, r.n]));
+  if (contas.some((c) => (gasto.get(c.chave) ?? 0) + RESERVA > c.teto)) return false;
+  const comandos = contas.map((c) => db.prepare(SQL_RESERVA).bind(c.chave, RESERVA, agora + c.dura, c.teto));
+  // de vez em quando, limpa o vencido
+  if (Math.floor(agora / 1000) % 20 === 0) comandos.push(db.prepare(SQL_LIMPA).bind(agora));
+  const saidas = await db.batch(comandos);
+  const concedidos = contas.filter((_, i) => saidas[i].results.length > 0);
+  if (concedidos.length === contas.length) return true;
+  await devolverNoBanco(db, concedidos, RESERVA);
+  return false;
+}
+
+/**
+ * Contadores no cache: ler, somar e gravar. E APROXIMADO: vale por data center, e pedidos simultaneos leem o mesmo numero
+ * e passam juntos. Segura o uso seguido; a rajada quem segura e o banco e, sem ele, o limite de cada copia. Uma entrada
+ * para o site e uma para o visitante, para gastar poucas chamadas ao cache; cada numero vai com a janela dele, para nao
+ * somar minuto, hora ou dia que ja passou.
+ */
+async function abrirNoCache(contas) {
+  const chave = `${GUARDADO}/freio/${contas[0].dono}`;
+  return { chave, contas, dados: (await ler(chave)) ?? {} };
+}
+const contado = (e, c) => (e.dados[c.letra]?.janela === c.janela ? Number(e.dados[c.letra].n) || 0 : null);
+const cabe = (e) => e.contas.every((c) => (contado(e, c) ?? 0) + RESERVA <= c.teto);
+
+/** Soma na entrada, sem gravar; soma negativa devolve. */
+function somar(e, soma) {
+  for (const c of e.contas) {
+    const n = contado(e, c);
+    // na devolucao, se a janela ja e outra, nao ha de onde tirar
+    if (soma > 0 || n !== null) e.dados[c.letra] = { janela: c.janela, n: Math.max(0, (n ?? 0) + soma) };
+  }
+}
+
+async function gravarNoCache(e) {
+  await guardados()?.put(e.chave, paraGuardar(e.dados, Math.max(...e.contas.map((c) => c.dura)) / 1000));
+}
+
+async function devolverNoCache(contas, quanto) {
+  try {
+    const entrada = await abrirNoCache(contas);
+    somar(entrada, -quanto);
+    await gravarNoCache(entrada);
+  } catch {
+    // nao devolveu: conta a mais
+  }
+}
+
+/** Reserva os contadores do site no banco ou, sem ele ou com ele fora, no cache. Sem os dois, deixa passar. */
+async function reservarDoSite(db, contas, agora) {
+  if (db) {
+    try {
+      return { vaga: await reservarNoBanco(db, contas, agora), modo: "banco", devolver: (quanto) => devolverNoBanco(db, contas, quanto) };
+    } catch {
+      // banco fora: conta no cache
+    }
+  }
+  if (guardados()) {
+    try {
+      const entrada = await abrirNoCache(contas);
+      const vaga = cabe(entrada);
+      if (vaga) {
+        somar(entrada, RESERVA);
+        await gravarNoCache(entrada);
+      }
+      return { vaga, modo: "cache", devolver: (quanto) => devolverNoCache(contas, quanto) };
+    } catch {
+      // cache fora: segue sem o freio
+    }
+  }
+  return { vaga: true, modo: "nada", devolver: async () => {} };
+}
+
+// Visitantes desta copia: hash -> os numeros do minuto e da hora. Quem buscou por ultimo fica no fim do mapa.
+const visitas = new Map();
+const naMemoria = (contas) => ({ contas, dados: visitas.get(contas[0].dono) ?? {} });
+
+/**
+ * Confere e reserva os dois contadores do visitante na memoria. Sem await entre ler e somar, entao pedidos paralelos do
+ * mesmo visitante nao passam juntos. Na hora vale o maior entre a memoria e o cache, que atravessa a troca de copia.
+ */
+function reservarDaVisita(contas, doCache) {
+  const [, hora] = contas;
+  const entrada = naMemoria(contas);
+  entrada.dados.h = { janela: hora.janela, n: Math.max(contado(entrada, hora) ?? 0, contado(doCache, hora) ?? 0) };
+  if (!cabe(entrada)) return false;
+  somar(entrada, RESERVA);
+  visitas.delete(hora.dono);
+  visitas.set(hora.dono, entrada.dados);
+  // os mais antigos estao no comeco: saem os de hora vencida e o que passar do tamanho
+  for (const [dono, dados] of visitas) {
+    if (dados.h.janela >= hora.janela && visitas.size <= VISITAS_MAX) break;
+    visitas.delete(dono);
   }
   return true;
 }
 
-async function perguntar(env, termo) {
+/**
+ * Cabe mais uma busca nova? Reserva o pior caso (RESERVA) no visitante e no site, tudo ou nada. O visitante vem primeiro
+ * (sem vaga, nem toca no banco) e so vai para o cache com tudo concedido (recusa do site nao conta para ele). Devolve se
+ * ha vaga, onde contou (modo) e como devolver o que sobrar.
+ */
+async function reservar(context) {
+  const { env } = context;
+  // sem a chave o n8n nem e chamado: nao ha o que contar
+  if (!env?.BUSCA_CHAVE) return { vaga: true, modo: "nada", devolver: async () => {} };
+  const agora = Date.now();
+  const { site, visitaMinuto, visitaHora } = contadores(await visitaDe(context), agora);
+  const daVisita = [visitaMinuto, visitaHora];
+  const doCache = await abrirNoCache([visitaHora]);
+  if (!reservarDaVisita(daVisita, doCache)) return { vaga: false, modo: "copia" };
+  const doSite = await reservarDoSite(env.BUSCA_DB, site, agora);
+  if (!doSite.vaga) {
+    somar(naMemoria(daVisita), -RESERVA);
+    return doSite;
+  }
+  try {
+    // o numero da memoria ja tem os pedidos paralelos desta copia
+    const n = contado(naMemoria(daVisita), visitaHora) ?? RESERVA;
+    await gravarNoCache({ ...doCache, dados: { h: { janela: visitaHora.janela, n } } });
+  } catch {
+    // cache fora: a memoria conta
+  }
+  const devolver = (quanto) => {
+    somar(naMemoria(daVisita), -quanto);
+    return Promise.all([doSite.devolver(quanto), devolverNoCache([visitaHora], quanto)]);
+  };
+  return { ...doSite, devolver };
+}
+
+/** Quanto a busca custou. Sem um numero valido de chamadas conta o pior caso, menos na falha rapida. */
+function custoDe(dados, durou) {
+  const n = dados?.chamadas;
+  if (Number.isInteger(n) && n >= 0 && n <= RESERVA) return Math.max(MINIMO, n);
+  return !dados && durou < FALHA_RAPIDA_MS ? FALHA_RAPIDA : RESERVA;
+}
+
+async function perguntar(env, params, limite) {
   if (!env?.BUSCA_CHAVE) return null;
   try {
     const u = new URL(env.BUSCA_URL || DE_CIMA);
-    u.searchParams.set("q", termo);
+    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
     // redirect manual: um desvio nunca leva a chave para outro endereco
-    const r = await fetch(u.href, { headers: { "x-chave": env.BUSCA_CHAVE }, redirect: "manual", signal: AbortSignal.timeout(LIMITE_MS) });
+    const r = await fetch(u.href, { headers: { "x-chave": env.BUSCA_CHAVE }, redirect: "manual", signal: AbortSignal.timeout(limite) });
     if (!r.ok) return null;
     const dados = await r.json();
     return dados && dados.ok === true ? dados : null;
@@ -174,44 +396,161 @@ async function perguntar(env, termo) {
   }
 }
 
-// Busca com produto fica 5 min no navegador; sem produto nao fica, para o "tentar de novo" valer na hora.
-const responder = (corpo, origem, status = 200) =>
+// Termos que esta copia da funcao esta buscando agora (termo -> ate quando). So numeros: no Cloudflare um pedido nao
+// pode esperar a promessa de outro, entao quem espera olha o cache.
+const voando = new Map();
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Fica com a busca do termo, se esta copia ainda nao tem buscas demais em andamento. Sem espera no meio: um so pega. */
+function pegar(termo) {
+  const agora = Date.now();
+  let outras = 0;
+  for (const [t, ate] of voando) {
+    if (ate <= agora) voando.delete(t);
+    else if (t !== termo) outras++;
+  }
+  if (outras >= EM_VOO_MAX) return { cheia: true };
+  const ate = agora + VOO_MS;
+  voando.set(termo, ate);
+  return { ate };
+}
+
+/**
+ * O que fazer com o termo: { pronta } = a resposta guardada, esperando por ela se outro pedido ja foi buscar; { ate } =
+ * este pedido busca (a marca no cache quem grava e buscar()); { cheia } = buscas demais nesta copia; { cansou } = esperou
+ * ate o fim. Quem espera so assume a busca se vir, antes do fim, que a marca saiu ou venceu sem resposta.
+ * A marca no cache avisa as outras copias da funcao no mesmo data center. Entre ler e gravar a marca passam poucos
+ * milissegundos: duas copias que caiam ai buscam as duas, e isso e aceito (o freio conta as duas).
+ */
+async function guardadaOuEmVoo(termo) {
+  const fim = Date.now() + ESPERA_MS;
+  let passo = PASSO_MS;
+  let esperou = false;
+  for (;;) {
+    let pronta = await ler(chaveDoTermo(termo));
+    if (pronta) return { pronta };
+    if (!guardados()) return pegar(termo);
+    const marca = Number((await ler(chaveDoVoo(termo)))?.ate) || 0;
+    // a marca pode ter saido logo depois de a resposta entrar: confere de novo
+    if (esperou && !marca) pronta = await ler(chaveDoTermo(termo));
+    if (pronta) return { pronta };
+    const agora = Date.now();
+    if (agora >= fim) return { cansou: true };
+    if (Math.max(marca, voando.get(termo) ?? 0) <= agora) return pegar(termo);
+    await dormir(Math.min(passo, fim - agora));
+    esperou = true;
+    passo = Math.min(passo * 1.3, PASSO_MAX_MS);
+  }
+}
+
+const TEMPO_DO_MOTIVO = { desligada: 5 * MIN, limite: MIN, sem_resposta: 8 };
+function tempoGuardado(shopee, parcial) {
+  if (shopee.ok) return parcial ? 5 * MIN : 30 * MIN;
+  return TEMPO_DO_MOTIVO[shopee.motivo];
+}
+
+const montarCorpo = (termo, shopee, modelos, visto = new Date()) => ({ ok: true, termo, shopee, lojas: montarLojas(modelos, termo), visto: visto.toISOString() });
+
+/** A resposta de quem nao foi ao n8n: sem a Shopee, com os botoes das lojas. Nao fica guardada. */
+const corpoSem = async (termo, motivo) => montarCorpo(termo, semShopee(motivo), limparModelos(await ler(CHAVE_MODELOS)));
+
+/** A busca nova. Com a lista fechada pelo fluxo, responde o motivo sem reservar e sem chamar o n8n. */
+async function buscar(context, termo, ate) {
+  try {
+    const fechada = (await ler(CHAVE_FECHADA))?.motivo;
+    if (MOTIVOS.has(fechada)) return { corpo: await corpoSem(termo, fechada), origem: "freio", modo: "fluxo" };
+    await guardar(chaveDoVoo(termo), { ate }, VOO_MS / 1000);
+    try {
+      return await buscarNoFluxo(context, termo);
+    } finally {
+      // so depois de a resposta estar guardada
+      await apagar(chaveDoVoo(termo));
+    }
+  } finally {
+    if (voando.get(termo) === ate) voando.delete(termo);
+  }
+}
+
+/** Reserva, pergunta ao n8n, acerta a conta e guarda a resposta. */
+async function buscarNoFluxo(context, termo) {
+  const { vaga, modo, devolver } = await reservar(context);
+  // o que o freio segurou nao fica guardado: assim que houver vaga, o mesmo termo e buscado de verdade
+  if (!vaga) return { corpo: await corpoSem(termo, "limite"), origem: "freio", modo };
+
+  const saiu = Date.now();
+  const dados = await perguntar(context.env, { q: termo }, LIMITE_MS);
+  const sobra = RESERVA - custoDe(dados, Date.now() - saiu);
+  const acerto = sobra > 0 ? devolver(sobra) : null;
+
+  const novos = limparModelos(dados?.modelos);
+  const shopee = limparShopee(dados?.shopee);
+  const visto = new Date(typeof dados?.visto === "string" ? dados.visto : NaN);
+  const corpo = montarCorpo(termo, shopee, novos ?? limparModelos(await ler(CHAVE_MODELOS)), Number.isNaN(visto.getTime()) ? undefined : visto);
+  await Promise.all([
+    acerto,
+    novos && guardar(CHAVE_MODELOS, novos, 7 * DIA),
+    guardar(chaveDoTermo(termo), corpo, tempoGuardado(shopee, dados?.shopee?.parcial === true)),
+    // o aviso vale para a busca toda, nao so para este termo
+    MOTIVOS.has(shopee.motivo) && guardar(CHAVE_FECHADA, { motivo: shopee.motivo }, TEMPO_DO_MOTIVO[shopee.motivo]),
+  ]);
+  return { corpo, origem: "n8n", modo };
+}
+
+// Ate quando esta copia nao pergunta os modelos de novo
+let modelosPedidosAte = 0;
+
+/**
+ * Os modelos das lojas para a rota rapida: guardados ou, na falta, perguntados ao n8n (que nao chama a Shopee). A marca de
+ * 1 minuto vem antes da pergunta: numa rajada so um pergunta, e na falha ninguem insiste. Os outros saem sem as lojas.
+ */
+async function modelosDasLojas(env) {
+  const prontos = limparModelos(await ler(CHAVE_MODELOS));
+  if (prontos || (await ler(CHAVE_MODELOS_PEDIDOS)) || modelosPedidosAte > Date.now()) return { modelos: prontos, origem: "guardado" };
+  modelosPedidosAte = Date.now() + MINUTO_MS;
+  await guardar(CHAVE_MODELOS_PEDIDOS, { pedidos: true }, MIN);
+  const modelos = limparModelos((await perguntar(env, { so: "modelos" }, LIMITE_MODELOS_MS))?.modelos);
+  if (modelos) {
+    await guardar(CHAVE_MODELOS, modelos, 7 * DIA);
+    modelosPedidosAte = 0;
+  }
+  return { modelos, origem: "n8n" };
+}
+
+// Resposta com produto (ou com os botoes, na rota rapida) fica 5 min no navegador; o resto nao fica, para o "tentar de
+// novo" valer na hora.
+const responder = (corpo, origem, { status = 200, fica = corpo.shopee?.ok === true, modo } = {}) =>
   new Response(JSON.stringify(corpo), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": corpo.ok === true && corpo.shopee?.ok === true ? "public, max-age=300" : "no-store",
+      "cache-control": fica ? "public, max-age=300" : "no-store",
       "x-robots-tag": "noindex",
       "x-origem": origem,
+      ...(modo ? { "x-freio": modo } : {}),
     },
   });
 
+/** O trabalho termina mesmo se o visitante fechar a pagina. */
+function ateOFim(context, trabalho) {
+  if (typeof context.waitUntil === "function") context.waitUntil(trabalho);
+  return trabalho;
+}
+
 export async function onRequestGet(context) {
-  const termo = normalizarTermo(new URL(context.request.url).searchParams.get("q"));
-  if (!termo) return responder({ ok: false, motivo: "termo" }, "termo", 400);
+  const params = new URL(context.request.url).searchParams;
+  const termo = normalizarTermo(params.get("q"));
+  if (!termo) return responder({ ok: false, motivo: "termo" }, "termo", { status: 400 });
 
-  const pronta = await ler(chaveDoTermo(termo));
-  if (pronta) return responder(pronta, "guardado");
-
-  const vaga = await temVaga(Date.now());
-  const dados = vaga ? await perguntar(context.env, termo) : null;
-  let modelos = limparModelos(dados?.modelos);
-  if (modelos) guardar(context, CHAVE_MODELOS, modelos, 7 * DIA);
-  else modelos = limparModelos(await ler(CHAVE_MODELOS));
-
-  const shopee = vaga ? limparShopee(dados?.shopee) : semShopee("limite");
-  const visto = new Date(typeof dados?.visto === "string" ? dados.visto : NaN);
-  const corpo = {
-    ok: true,
-    termo,
-    shopee,
-    lojas: montarLojas(modelos, termo),
-    visto: (Number.isNaN(visto.getTime()) ? new Date() : visto).toISOString(),
-  };
-  // o que o freio segurou nao fica guardado: assim que houver vaga, o mesmo termo e buscado de verdade
-  if (vaga) {
-    const inteira = shopee.ok && dados?.shopee?.parcial !== true;
-    guardar(context, chaveDoTermo(termo), corpo, inteira ? 30 * MIN : shopee.ok ? 5 * MIN : shopee.motivo === "limite" ? MIN : 20);
+  if (params.get("so") === "lojas") {
+    const { modelos, origem } = await ateOFim(context, modelosDasLojas(context.env));
+    const lojas = montarLojas(modelos, termo);
+    return responder({ ok: true, termo, lojas }, origem, { fica: lojas.length > 0 });
   }
-  return responder(corpo, vaga ? "n8n" : "freio");
+
+  const { pronta, cansou, cheia, ate } = await guardadaOuEmVoo(termo);
+  if (pronta) return responder(pronta, "guardado");
+  if (cansou) return responder(await corpoSem(termo, "sem_resposta"), "espera");
+  if (cheia) return responder(await corpoSem(termo, "limite"), "freio", { modo: "copia" });
+  const { corpo, origem, modo } = await ateOFim(context, buscar(context, termo, ate));
+  return responder(corpo, origem, { modo });
 }

@@ -13,6 +13,8 @@ export const BUSCA = {
   /** ate 155 caracteres */
   descricao: "Digite um produto e veja opções da Shopee com foto e preço. Um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
   trilha: "Buscar",
+  /** nome da area do resultado, para leitor de tela */
+  resultado: "Resultado da busca",
   eyebrow: "Busca de produtos",
   h1: "Busque um produto",
   h1Destaque: "em quatro lojas de uma vez",
@@ -30,6 +32,8 @@ export const BUSCA = {
   },
   shopee: {
     titulo: "Na Shopee agora",
+    /** enquanto a lista nao chega */
+    buscando: "Buscando os anúncios. Leva alguns segundos.",
     ordenar: "Ordenar por",
     /** relevancia = a ordem que a busca devolve: o produto buscado, pelos mais vendidos, e depois os acessorios */
     ordens: { relevancia: "Mais relevantes", preco: "Menor preço" },
@@ -59,13 +63,19 @@ export const BUSCA = {
     },
     fora: {
       titulo: "A Shopee não respondeu agora",
-      texto: "Espere um minuto e tente de novo.",
-      comLojas: "Espere um minuto e tente de novo. Os botões das outras lojas, aqui em cima, continuam funcionando.",
+      texto: "Tente de novo daqui a pouco.",
+      comLojas: "Tente de novo daqui a pouco. Os botões das outras lojas, aqui em cima, continuam funcionando.",
     },
     limite: {
       titulo: "Muita busca ao mesmo tempo",
-      texto: "Espere um minuto e tente de novo.",
-      comLojas: "Espere um minuto e tente de novo. Os botões das outras lojas, aqui em cima, continuam funcionando.",
+      texto: "Tente de novo daqui a pouco.",
+      comLojas: "Tente de novo daqui a pouco. Os botões das outras lojas, aqui em cima, continuam funcionando.",
+    },
+    /** a lista da Shopee foi pausada por nos (variavel BUSCA_SITE_LIGADO do fluxo): tentar de novo nao adianta */
+    pausa: {
+      titulo: "A lista da Shopee está em pausa",
+      texto: "Volte mais tarde.",
+      comLojas: "Volte mais tarde. Os botões das outras lojas, aqui em cima, continuam funcionando.",
     },
     semInternet: {
       titulo: "Você está sem internet",

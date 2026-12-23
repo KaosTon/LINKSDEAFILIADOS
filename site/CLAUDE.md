@@ -58,8 +58,10 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   Magalu sai só o botão que abre a busca na loja, com a etiqueta de afiliado: sem produto e sem preço (preço da Amazon
   nunca entra no site). Texto em `src/data/busca.ts`, contas em `src/lib/busca.ts`, tela em
   `src/components/BuscaProdutos.tsx` e `FormBusca.tsx` (o campo também está na home). Entraram junto: "Buscar" no
-  menu, `/buscar` no sitemap e um item novo na política de privacidade (o campo de busca é o único do site; o que se
-  digita vai ao nosso servidor e fica no endereço da página). Baterias na raiz do repo:
+  menu, `/buscar` no sitemap e dois itens novos na política de privacidade (o campo de busca é o único do site, e o
+  que se digita vai ao nosso servidor e fica no endereço da página; o servidor conta as buscas por conexão com um
+  código derivado do IP, guardado por pouco tempo). Os botões das lojas chegam antes da lista
+  (`/api/busca?q=...&so=lojas`) e ficam na tela mesmo se a Shopee falhar. Baterias na raiz do repo:
   `testes/bateria/busca-site.mjs` (fluxo) e `testes/bateria/busca-funcao.mjs` (função).
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
@@ -100,9 +102,30 @@ resposta do encurtador em 2,5 s, a página sai como foi gerada. As classes Tailw
 Busca (23/12/2026): `/api/busca` é função do Pages (`functions/api/busca.js`). Precisa do segredo `BUSCA_CHAVE`
 (Configurações, Variáveis e segredos, em prévia e em produção; o fluxo 11 do n8n guarda só o sha256 dele). Sem o
 segredo, a página mostra o aviso de que a Shopee não respondeu. `BUSCA_URL` (opcional) troca o endereço do fluxo. A
-função guarda a resposta de cada termo no cache do Cloudflare (30 min; 20 s quando a Shopee não respondeu) e segura
-as buscas novas em 40 por minuto e 600 por hora em cada data center. O cabeçalho `x-origem` da resposta diz de onde
-ela saiu: `guardado`, `n8n` ou `freio`.
+função guarda a resposta de cada termo no cache do Cloudflare (30 min; 5 min quando só uma das duas listas veio; 8 s
+quando a Shopee não respondeu). Mesmo termo ao mesmo tempo: o primeiro pedido busca e os outros esperam a resposta
+dele (até 17 s). `?q=...&so=lojas` devolve na hora só os botões das lojas, sem a Shopee.
+
+Freio da busca, contado em chamadas à Shopee (cada busca nova reserva 16, o máximo que o fluxo gasta, e devolve o
+que sobrou): no site todo, 96 por minuto, 800 por hora e 8000 por dia; por visitante, 48 por minuto e 160 por hora;
+e no máximo 6 buscas novas ao mesmo tempo em cada cópia da função. Passou disso, a resposta sai sem a Shopee e com
+os botões das lojas (`motivo: limite`). Onde a conta fica:
+- **Site todo:** no banco D1 ligado ao projeto com o nome `BUSCA_DB` (conta exata; tabela em
+  `infra/cloudflare/busca/esquema.sql`, na raiz do repo). Sem o banco, fica no cache de cada data center, e aí é
+  aproximada: pedidos simultâneos podem passar juntos. Em 23/12/2026 o banco ainda não existe (criar recurso na
+  conta do Cloudflare depende do ok do Wellington).
+- **Visitante:** na memória de cada cópia da função e, o da hora, também no cache, por 2 h. Nunca no banco. O
+  visitante é um código de 16 letras tirado do IP com a `BUSCA_CHAVE` (IPv6 conta pelo /64); o IP não é guardado, e
+  nem ele nem o código saem em resposta ou log.
+- Limites conhecidos: na virada do minuto podem sair até 12 buscas juntas; cinco conexões diferentes esgotam a hora
+  (5 x 160 = 800); quem divide o mesmo IPv4 com muita gente (operadora com CGNAT) divide também os 160 por hora.
+  Uma regra de limite de requisições no domínio (Cloudflare, Segurança) fecharia o resto; não foi criada.
+
+Cabeçalhos da resposta, para conferir de fora: `x-origem` diz de onde ela saiu (`guardado`, `n8n`, `freio`, `espera`
+ou `termo`) e `x-freio`, nas buscas novas, quem contou o site (`banco`, `cache` ou `nada`) ou quem segurou o pedido
+antes disso (`copia`: 6 ao mesmo tempo ou teto do visitante; `fluxo`: o fluxo avisou limite ou lista desligada, e
+por 1 ou 5 min nenhuma busca nova vai ao n8n). Para desligar a lista da Shopee sem mexer no site:
+`BUSCA_SITE_LIGADO=nao` no Railway (a busca volta em até 10 min depois de religar).
 
 Domínio sem www = encurtador (Railway, já no ar). `www` = este site (Pages). Passo a passo:
 1. Cloudflare → Workers e Pages → Criar aplicativo → link "Continuar para o Pages" → Importar

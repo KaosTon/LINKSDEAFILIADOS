@@ -5,7 +5,8 @@ import { SITE, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
 
 // Politica de privacidade (LGPD). Descreve o que o site FAZ: o unico campo e o da busca de produto (/buscar,
-// 23/12/2026), que nao pede dado pessoal; a medicao e o
+// 23/12/2026), que nao pede dado pessoal (o freio da busca conta as buscas por conexao com um codigo derivado do IP,
+// guardado por pouco tempo: functions/api/busca.js); a medicao e o
 // Web Analytics do Cloudflare, sem cookies, e respeita o aviso; o pixel da Meta (14/11/2026) so
 // carrega com "Aceitar" (components/PixelMeta.tsx); o botao do grupo passa pelo
 // encurtador (temdescontos.com.br/grupo), que so conta o clique e a pagina de origem e, para quem veio
@@ -35,6 +36,7 @@ const SECOES: { titulo: string; itens: string[] }[] = [
     itens: [
       "O site não tem cadastro e não pede nome, telefone, e-mail nem qualquer outro dado seu.",
       "O único campo do site é o da busca de produto. O que você digita nele vai para o nosso servidor, que consulta a Shopee, e fica no endereço da página, para você poder compartilhar o link. Nessa consulta não vai nada que identifique você.",
+      "Para a busca não ser usada em excesso, o servidor conta quantas buscas vieram da mesma conexão em cada hora. Para isso ele usa um código gerado a partir do endereço de internet (IP), que fica guardado por pouco tempo, em geral até duas horas. O endereço em si nós não guardamos.",
       "Estatísticas de visita, sem identificar quem visita: página vista, página de origem, país aproximado, tipo de aparelho, navegador e velocidade de carregamento. Detalhes na seção 5.",
       "Quando você toca em \"Entrar no grupo\", contamos o clique e de qual página ele veio (por exemplo, a página inicial ou um guia). Nada que identifique você.",
       "Se você chegou ao site por um anúncio nosso no Facebook ou no Instagram, esse clique em \"Entrar no grupo\" também é informado à Meta, como explica a seção 5.",

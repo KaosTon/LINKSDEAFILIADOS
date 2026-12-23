@@ -15,14 +15,23 @@ export type ItemShopee = {
   outro: boolean;
 };
 
+/** Botao que abre a mesma busca dentro de outra loja */
+export type Loja = { id: string; nome: string; url: string };
+
 export type RespostaBusca = {
   ok: true;
   termo: string;
-  /** motivo, quando ok e false: "sem_resposta" (a Shopee nao respondeu) ou "limite" (busca demais ao mesmo tempo) */
+  /**
+   * motivo, quando ok e false: "sem_resposta" (a Shopee nao respondeu), "limite" (busca demais ao mesmo tempo) ou
+   * "desligada" (a lista da Shopee foi pausada por nos)
+   */
   shopee: { ok: boolean; motivo?: string; achados: number; itens: ItemShopee[] };
-  lojas: { id: string; nome: string; url: string }[];
+  lojas: Loja[];
   visto: string;
 };
+
+/** Resposta de /api/busca?q=...&so=lojas: so os botoes das outras lojas, que chegam antes da lista da Shopee */
+export type RespostaLojas = { ok: true; termo: string; lojas: Loja[] };
 
 /** Guia ou post do site que pode aparecer junto do resultado */
 export type LeituraDoSite = { href: string; titulo: string; tipo: string; palavras: string[] };
@@ -38,7 +47,8 @@ export function normalizarTermo(q: string | null): string | null {
     .split(" ")
     .slice(0, 8)
     .join(" ");
-  return termo.length >= 2 && termo.length <= 60 ? termo : null;
+  // pelo menos 2 letras ou numeros: ".." ou "+ +" nao e busca
+  return termo.length >= 2 && termo.length <= 60 && (termo.match(/[\p{L}\p{N}]/gu) ?? []).length >= 2 ? termo : null;
 }
 
 const REAL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
