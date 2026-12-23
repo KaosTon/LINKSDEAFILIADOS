@@ -2623,7 +2623,7 @@ export const POSTS: Post[] = [
 <p>Um detalhe para quem gosta de disco: a Sony avisa na página do PS5 que, a partir de janeiro de 2028, os jogos novos de PlayStation serão vendidos só em formato digital. Os discos lançados antes disso continuam funcionando no console.</p>
 
 <h2>E o GTA 6?</h2>
-<p>Já saiu. A Rockstar anunciou em 19 de novembro de 2026 que o Grand Theft Auto VI está disponível no mundo todo para PlayStation 5 e Xbox Series X|S. Não há versão para PS4 nem para Xbox One; no Xbox One, a Rockstar oferece o jogo só pela nuvem, com o Xbox Cloud Gaming. Quem está escolhendo console hoje e pensa em jogar o GTA 6 precisa de um dos três: PS5, Series X ou Series S. Como o GTA 6 roda em cada um, o tamanho do download e as edições estão em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>.</p>
+<p>Já saiu. A Rockstar anunciou em 19 de novembro de 2026 que o Grand Theft Auto VI está disponível no mundo todo para PlayStation 5 e Xbox Series X|S. Não há versão para PS4 nem para Xbox One; no Xbox One, a Rockstar oferece o jogo só pela nuvem, com o Xbox Cloud Gaming. Quem está escolhendo console hoje e pensa em jogar o GTA 6 precisa de um dos três: PS5, Series X ou Series S. Como o GTA 6 roda em cada um, o tamanho do download e as edições estão em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>. Se faltar espaço no PS5, veja <a href="/blog/ssd-para-ps5-qual-comprar">qual SSD serve no console</a>.</p>
 
 <h2>Como comprar console e jogo com segurança?</h2>
 <ul>
@@ -2840,7 +2840,7 @@ export const POSTS: Post[] = [
 <!--produtos:xbox-->
 
 <h2>Qual é o tamanho do GTA 6?</h2>
-<p>A Rockstar avisou, antes do lançamento, que o arquivo do pré-download pediria "até 212 GB, dependendo do aparelho". Na loja do Xbox, o tamanho aproximado informado em 30 de novembro de 2026 é de 209,86 GB. A página da PlayStation Store na web não mostra o tamanho. Antes de comprar, abra espaço: no PS5 Edição Digital, de 825 GB, e no Series S, de 512 GB, o GTA VI ocupa uma parte grande do total.</p>
+<p>A Rockstar avisou, antes do lançamento, que o arquivo do pré-download pediria "até 212 GB, dependendo do aparelho". Na loja do Xbox, o tamanho aproximado informado em 30 de novembro de 2026 é de 209,86 GB. A página da PlayStation Store na web não mostra o tamanho. Antes de comprar, abra espaço: no PS5 Edição Digital, de 825 GB, e no Series S, de 512 GB, o GTA VI ocupa uma parte grande do total. No PS5 dá para aumentar o espaço com um SSD interno, e o que serve está em <a href="/blog/ssd-para-ps5-qual-comprar">SSD para PS5: qual comprar</a>.</p>
 
 <h2>Edição padrão ou Ultimate: o que muda?</h2>
 <p>São duas edições. A padrão traz o jogo e é vendida em versão digital ou em caixa com código. A Ultimate é só digital e traz o jogo mais a Melhoria Ultimate Edition, uma coleção de itens que, segundo a loja do Xbox, aparecem em todos os capítulos da história:</p>
@@ -3521,6 +3521,220 @@ export const POSTS: Post[] = [
 <li>Juizado Especial Cível: sem custas em primeiro grau, sem advogado obrigatório até 20 salários mínimos, no foro do seu domicílio.</li>
 <li>Guarde pedido, prints e protocolos desde o primeiro dia.</li>
 </ul>`,
+  },
+  {
+    slug: "ssd-para-ps5-qual-comprar",
+    titulo: "SSD para PS5: qual serve, se precisa de dissipador e que capacidade comprar",
+    metaTitle: "SSD para PS5: qual serve e se precisa de dissipador",
+    metaDescription: "O PS5 aceita SSD M.2 NVMe PCIe 4.0 de 250 GB a 8 TB, sempre com dissipador. Veja as medidas da Sony, os modelos que servem e os populares que não servem.",
+    resumo: "O que a Sony exige de um SSD para o PS5, quais dos mais vendidos do Mercado Livre atendem, como resolver o dissipador e quais SSDs populares não servem no console.",
+    resumoRapido: [
+      "Serve no PS5 o SSD M.2 NVMe PCIe 4.0 x4 (chave M), de 250 GB a 8 TB, segundo a Sony. A leitura recomendada é de 5.500 MB/s ou mais.",
+      "Dissipador é obrigatório: a Sony manda não usar SSD M.2 sem ele. Pode vir colado no SSD ou ser comprado à parte, com o conjunto em até 25 mm de largura e 11,25 mm de espessura.",
+      "SSD SATA não serve, nem no formato M.2. É o caso do Kingston A400, que aparece três vezes entre os 20 mais vendidos de HDs e SSDs do Mercado Livre.",
+      "Dos SSDs mais vendidos que conferimos na ficha do fabricante, atendem à tabela da Sony o Kingston NV3 de 1, 2 e 4 TB e o Samsung 990 PRO de 1 TB, todos com dissipador à parte. O NV3 usa HMB, recurso que o PS5 não suporta, e pode ficar mais lento que o anunciado; o 990 PRO tem memória própria."
+    ],
+    dataPublicacao: "2026-12-23",
+    conferidoEm: "dezembro de 2026",
+    tags: ["ssd para ps5", "qual ssd serve no ps5", "ssd compatível com ps5", "ssd para ps5 precisa de dissipador", "ps5 aceita qualquer ssd m.2", "ps5 slim aceita ssd", "tamanho máximo de ssd no ps5"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/ssd-para-ps5-qual-comprar.webp",
+    faq: [
+      { q: "PS5 aceita qualquer SSD M.2?", a: "Não. A Sony pede SSD M.2 NVMe com interface PCIe Gen4 x4 e chave M, de 250 GB a 8 TB, nos tamanhos 2230, 2242, 2260, 2280 ou 22110, com dissipador. SSD M.2 do tipo SATA não é compatível. E a própria Sony avisa que não garante o funcionamento de todo modelo que atende à lista." },
+      { q: "SSD para PS5 precisa de dissipador?", a: "Precisa. A Sony escreve para não usar um SSD M.2 sem um mecanismo de dissipação de calor. Ele pode vir integrado ao SSD ou ser comprado separado. Com o dissipador montado, o conjunto pode ter até 25 mm de largura e 11,25 mm de espessura, sendo até 8 mm acima da placa e até 2,45 mm abaixo." },
+      { q: "PS5 Slim aceita SSD?", a: "Aceita. A página da Sony traz o passo a passo de instalação para o grupo de modelos CFI-2000, que é o PS5 slim, e também para o CFI-1000. O mesmo passo a passo do slim vale para o grupo CFI-7000, que a Sony chama de Pro. O PS5 Edição Digital também aceita. A tabela de requisitos do SSD é a mesma para todos." },
+      { q: "Qual o tamanho máximo de SSD no PS5?", a: "Em capacidade, 8 TB; o mínimo é 250 GB, segundo a Sony. Em medida, o SSD pode ter até 110 mm de comprimento (formato 22110). O 2280, formato dos modelos deste post, tem 80 mm e cabe." },
+      { q: "O Kingston NV3 serve no PS5?", a: "Pela ficha da Kingston, o NV3 de 1, 2 ou 4 TB atende ao que a Sony pede: M.2 2280, NVMe PCIe 4.0 x4 e leitura de até 6.000 MB/s. Falta o dissipador, que é comprado à parte. O de 500 GB lê até 5.000 MB/s, abaixo dos 5.500 recomendados. A Kingston não cita o PS5 na ficha. O ponto fraco: ele não tem memória DRAM e usa HMB, recurso que o PS5 não suporta, e por isso pode ficar mais lento que o anunciado, segundo o aviso da Sony." }
+    ],
+    fontes: [
+      { nome: "PlayStation Brasil: como adicionar um SSD M.2 a um console PS5, requisitos, instalação e perguntas frequentes (consultada em 23/12/2026)", url: "https://www.playstation.com/pt-br/support/hardware/ps5-install-m2-ssd/" },
+      { nome: "PlayStation Brasil: página do PS5, modelos com disco (1 TB) e Edição Digital (825 GB), grupo CFI-2000 slim (consultada em 23/12/2026)", url: "https://www.playstation.com/pt-br/ps5/" },
+      { nome: "PlayStation Brasil: página do PS5 Pro, 2 TB de armazenamento (consultada em 23/12/2026)", url: "https://www.playstation.com/pt-br/ps5/ps5-pro/" },
+      { nome: "Kingston: ficha técnica do SSD NV3 (PDF, consultada em 23/12/2026)", url: "https://www.kingston.com/datasheets/SNV3S_br.pdf" },
+      { nome: "Canaltech: review do SSD Kingston NV3, modelo sem DRAM que usa HMB (consultada em 23/12/2026)", url: "https://canaltech.com.br/hardware/review-ssd-kingston-nv3/" },
+      { nome: "Samsung: ficha técnica do SSD 990 PRO (PDF em inglês, consultada em 23/12/2026)", url: "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf" },
+      { nome: "Samsung: ficha técnica do SSD 990 PRO com dissipador (PDF em inglês, consultada em 23/12/2026)", url: "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_with_heatsink_datasheet_rev.3.0.pdf" },
+      { nome: "Jonsbo: dissipador M.2-3, medidas e SSD compatível (em inglês, consultada em 23/12/2026)", url: "https://www.jonsbo.com/en/products/M.23Gray.html" },
+      { nome: "Kingston: ficha técnica do SSD A400, SATA (PDF, consultada em 23/12/2026)", url: "https://www.kingston.com/datasheets/SA400_br.pdf" },
+      { nome: "Western Digital: ficha do SSD WD Green SN350, PCIe Gen3 (PDF em inglês, consultada em 23/12/2026)", url: "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-green-ssd/product-brief-wd-green-sn350-nvme-ssd.pdf" },
+      { nome: "Rockstar Games Newswire: GTA VI pede até 212 GB no pré-download (3/11/2026)", url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10" },
+      { nome: "Mercado Livre: mais vendidos em HDs e SSDs (ranking consultado em 23/12/2026, 11h24; a lista só da marca Kingston, lida às 11h26, é o mesmo ranking com o filtro de marca)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB1672" },
+      { nome: "Mercado Livre: mais vendidos em HDs e SSDs de Componentes para PC (ranking consultado em 23/12/2026, 11h25)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB430802" },
+      { nome: "Mercado Livre: mais vendidos em Dissipadores (ranking consultado em 23/12/2026, 11h28)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB270348" }
+    ],
+    ordemProdutos: "Os produtos estão separados em SSD e dissipador, não pela comissão.",
+    produtos: [
+      {
+        grupo: "ssd",
+        nome: "SSD Kingston NV3 1 TB (SNV3S/1000G)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ssd-kingston-nv3-1tb.webp",
+        link: "https://temdescontos.com.br/3vwn9",
+        posicao: "1º em HDs e SSDs",
+        destaques: [
+          "M.2 2280, NVMe PCIe 4.0 x4: a interface que a Sony pede",
+          "Leitura de até 6.000 MB/s e gravação de até 4.000 MB/s, segundo a Kingston",
+          "22 x 80 x 2,3 mm, com componentes de um lado só",
+          "Garantia limitada de 5 anos na ficha atual da Kingston, com limite de 320 TB gravados"
+        ],
+        paraQuem: "quem tem o PS5 cheio e quer espaço para mais alguns jogos grandes sem passar de 1 TB.",
+        atencao: "vem sem dissipador, e a Sony exige um. Não tem memória DRAM e usa HMB, recurso que o PS5 não suporta: a Sony avisa que SSD assim pode ficar mais lento que o esperado. A ficha da Kingston não cita o PS5. A embalagem da foto traz selo de 3 anos de garantia e a ficha atual fala em 5: pergunte ao vendedor qual vale."
+      },
+      {
+        grupo: "ssd",
+        nome: "SSD Kingston NV3 2 TB (SNV3S/2000G)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ssd-kingston-nv3-2tb.webp",
+        link: "https://temdescontos.com.br/h72m4",
+        posicao: "10º entre os Kingston",
+        destaques: [
+          "Mesmo formato do de 1 TB: M.2 2280, NVMe PCIe 4.0 x4",
+          "Leitura de até 6.000 MB/s e gravação de até 5.000 MB/s, segundo a Kingston",
+          "Garantia limitada de 5 anos na ficha atual da Kingston, com limite de 640 TB gravados"
+        ],
+        paraQuem: "quem mantém vários jogos grandes instalados e não quer ficar apagando e baixando de novo.",
+        atencao: "também vem sem dissipador e usa HMB, que o PS5 não suporta: pode ficar mais lento que o anunciado. No anúncio, confira se a opção marcada é a de 2 TB antes de pagar. A ficha atual fala em 5 anos de garantia, mas o NV3 já foi vendido com 3: pergunte ao vendedor qual vale."
+      },
+      {
+        grupo: "ssd",
+        nome: "SSD Kingston NV3 4 TB (SNV3S/4000G)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ssd-kingston-nv3-4tb.webp",
+        link: "https://temdescontos.com.br/32s6d",
+        posicao: "20º entre os Kingston",
+        destaques: [
+          "Metade do limite de 8 TB que a Sony aceita",
+          "Leitura de até 6.000 MB/s e gravação de até 5.000 MB/s, segundo a Kingston",
+          "Garantia limitada de 5 anos na ficha atual da Kingston, com limite de 1.280 TB gravados"
+        ],
+        paraQuem: "quem divide o console com a família ou tem biblioteca digital grande.",
+        atencao: "é capacidade demais para quem joga dois ou três títulos por vez. Também precisa de dissipador à parte e usa HMB, que o PS5 não suporta. A ficha atual fala em 5 anos de garantia, mas o NV3 já foi vendido com 3: pergunte ao vendedor qual vale."
+      },
+      {
+        grupo: "ssd",
+        nome: "SSD Samsung 990 PRO 1 TB (MZ-V9P1T0B/AM)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/ssd-samsung-990-pro-1tb.webp",
+        link: "https://temdescontos.com.br/ganwf",
+        posicao: "9º em SSDs para PC",
+        destaques: [
+          "A ficha da Samsung cita o PlayStation 5 entre os usos do produto",
+          "Leitura de até 7.450 MB/s e gravação de até 6.900 MB/s, segundo a Samsung",
+          "Memória DRAM própria de 1 GB, segundo a Samsung",
+          "Garantia de 5 anos ou 600 TB gravados"
+        ],
+        paraQuem: "quem quer um SSD com o PS5 escrito na ficha do fabricante, memória própria e folga na velocidade recomendada.",
+        atencao: "este código (MZ-V9P1T0B) é o da versão sem dissipador. A Samsung vende outra, com dissipador de fábrica, de código MZ-V9P1T0CW ou GW: compare o código do anúncio."
+      },
+      {
+        grupo: "dissipador",
+        nome: "Dissipador Jonsbo M.2-3 para SSD M.2 2280",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/dissipador-jonsbo-m2-3.webp",
+        link: "https://temdescontos.com.br/nnvfk",
+        posicao: "2º em Dissipadores",
+        destaques: [
+          "Feito para SSD M.2 2280, o formato dos quatro modelos acima",
+          "73 x 24,4 x 9,6 mm, segundo a Jonsbo: cabe na largura e na espessura total que a Sony aceita; falta confirmar a divisão acima e abaixo da placa",
+          "Base e tampa: o SSD fica no meio, com almofada térmica"
+        ],
+        paraQuem: "quem comprou SSD 2280 sem dissipador e topa montar a peça em casa.",
+        atencao: "a Jonsbo não cita o PS5 e não informa quanto da peça fica acima e abaixo da placa (a Sony limita a 8 mm e 2,45 mm). A largura também passa perto do limite. Confirme com o vendedor que serve no PS5 antes de pagar. Vêm duas almofadas térmicas: a branca, de 1 mm, é a indicada para SSD de um lado só, como o NV3, segundo o manual da Jonsbo. Para não ter essa dúvida, prefira um SSD com dissipador de fábrica que cite o PS5."
+      }
+    ],
+    conteudo: `<p>A busca por "SSD" no Mercado Livre mostra SSD de notebook, HD de câmera de segurança e disco externo na mesma lista. Encher o carrinho pelo mais vendido, sem ler a ficha, é o jeito mais fácil de comprar um que nem encaixa no console. <strong>No PS5 serve SSD M.2 NVMe PCIe 4.0 x4, de 250 GB a 8 TB, e sempre com dissipador: sem ele, a Sony manda não usar.</strong> Abaixo estão as medidas oficiais, os modelos do ranking que atendem e os populares que ficam de fora.</p>
+<p>Como engenheiro, prefiro começar pela conta e pela ficha. Os requisitos são os da página de suporte da PlayStation, e os números de cada SSD são os do fabricante, não os do anúncio. Os produtos saíram do ranking oficial de mais vendidos do Mercado Livre em 23/12/2026. Não testamos nenhum deles em um PS5: o que fizemos foi comparar ficha com requisito. E não há preço escrito aqui, porque ele muda; o botão de cada produto abre o preço de hoje.</p>
+
+<h2>Qual SSD serve no PS5?</h2>
+<p>A Sony publica uma lista curta. O SSD tem de cumprir todas as linhas, não só a do formato:</p>
+<table>
+<thead><tr><th>Requisito</th><th>O que a Sony pede</th><th>Como aparece no anúncio</th></tr></thead>
+<tbody>
+<tr><td>Interface</td><td>PCIe Gen4 x4, M.2 NVMe, chave M</td><td>"NVMe PCIe 4.0" ou "Gen 4"</td></tr>
+<tr><td>Capacidade</td><td>De 250 GB a 8 TB</td><td>500 GB, 1 TB, 2 TB, 4 TB</td></tr>
+<tr><td>Formato</td><td>2230, 2242, 2260, 2280 ou 22110</td><td>"M.2 2280" (22 mm por 80 mm)</td></tr>
+<tr><td>Velocidade de leitura</td><td>5.500 MB/s ou mais (recomendado)</td><td>"Leitura até 6.000 MB/s"</td></tr>
+<tr><td>Largura com dissipador</td><td>Até 25 mm</td><td>Procure na ficha do fabricante</td></tr>
+<tr><td>Espessura com dissipador</td><td>Até 11,25 mm: até 8 mm acima da placa e até 2,45 mm abaixo</td><td>Procure na ficha do fabricante</td></tr>
+</tbody>
+</table>
+<p>Fonte: PlayStation Brasil, página "Como adicionar um SSD M.2 a um console PS5", consultada em 23 de dezembro de 2026.</p>
+<p>Repare na palavra "recomendado" na linha da velocidade. Os outros itens são requisito; os 5.500 MB/s são recomendação. E a Sony faz duas ressalvas honestas: não garante que todo SSD que atende à lista funcione, e diz que nem todo jogo roda com o mesmo desempenho do SSD interno, mesmo acima dessa velocidade. Se um jogo der problema, a orientação dela é mover o jogo para o armazenamento do console.</p>
+
+<h2>SSD para PS5 precisa de dissipador?</h2>
+<p>Precisa. O texto da Sony não deixa margem: "Não use um SSD M.2 sem um mecanismo de dissipação de calor". Há dois caminhos:</p>
+<ul>
+<li><strong>SSD com dissipador de fábrica.</strong> É o mais simples: você confere uma medida só, a do conjunto. A Samsung, por exemplo, tem o 990 PRO com dissipador, de 80,15 x 25 x 8,88 mm, e cita o PS5 na ficha. Nesse tipo, não coloque outro dissipador por cima: a Sony recomenda não somar.</li>
+<li><strong>SSD sem dissipador, com a peça comprada à parte.</strong> A Sony aceita dissipador de um lado ou dos dois lados e diz que o de um lado é mais fácil de encaixar. Aqui a medida que vale é a do SSD já montado.</li>
+</ul>
+<p>Nos rankings que lemos, nenhum SSD que atende à tabela da Sony vem com dissipador de fábrica. Os poucos anunciados com dissipador são PCIe Gen3 ou da mesma linha de um modelo Gen3, pelo que os anúncios informam, e Gen3 não serve (alguns itens da lista vêm sem ficha e não deu para identificar). Por isso, todos os SSDs abaixo precisam da peça separada. Se você preferir o modelo pronto, procure "com dissipador" ou "heatsink" no título e confira o código no site do fabricante.</p>
+<p>Um sinal na hora da montagem: se a tampa do compartimento não fechar direito, é provável que o dissipador passe do tamanho permitido, segundo a Sony. Não force.</p>
+
+<h2>Quais dos mais vendidos servem no PS5?</h2>
+<p>Quatro SSDs do ranking atendem à tabela da Sony na conferência com a ficha do fabricante, três deles com uma ressalva sobre a memória, explicada logo abaixo. São poucos, e preferimos dizer isso a completar a lista com modelo que não confirmamos.</p>
+<table>
+<thead><tr><th>SSD</th><th>Leitura até</th><th>Gravação até</th><th>Memória DRAM própria?</th><th>Fabricante cita o PS5?</th></tr></thead>
+<tbody>
+<tr><td>Kingston NV3 1 TB</td><td>6.000 MB/s</td><td>4.000 MB/s</td><td>Não (usa HMB)</td><td>Não</td></tr>
+<tr><td>Kingston NV3 2 TB</td><td>6.000 MB/s</td><td>5.000 MB/s</td><td>Não (usa HMB)</td><td>Não</td></tr>
+<tr><td>Kingston NV3 4 TB</td><td>6.000 MB/s</td><td>5.000 MB/s</td><td>Não (usa HMB)</td><td>Não</td></tr>
+<tr><td>Samsung 990 PRO 1 TB</td><td>7.450 MB/s</td><td>6.900 MB/s</td><td>Sim, 1 GB</td><td>Sim</td></tr>
+</tbody>
+</table>
+<p>Fontes: fichas técnicas da Kingston e da Samsung. A ficha da Kingston não trata da memória do NV3: a falta de DRAM e o uso de HMB estão no teste do Canaltech. As velocidades são as máximas de fábrica, não medidas no console. Os quatro são do formato 2280 e medem 22 x 80 x 2,3 mm sem dissipador.</p>
+<p>Sobre as posições: o NV3 de 1 TB é o 1º da lista geral de HDs e SSDs. O 990 PRO é o 9º da lista de HDs e SSDs para PC. Os NV3 de 2 TB e de 4 TB aparecem na lista filtrada só com produtos Kingston, em 10º e 20º, e não estão entre os 20 primeiros da lista geral.</p>
+<p>A ressalva da memória: alguns SSDs não têm memória DRAM própria e usam parte da memória do aparelho como apoio, recurso chamado HMB. A Sony responde na página dela que o PS5 não suporta HMB e que esses SSDs "podem apresentar um desempenho mais lento do que o esperado". O 990 PRO tem DRAM própria, segundo a Samsung. O NV3 não tem: é um modelo sem DRAM, que usa HMB, como mostra o teste do Canaltech. Ele atende à tabela da Sony, só que é justamente o tipo de SSD desse aviso: no PS5, pode render menos que os 6.000 MB/s da embalagem. Quem quer fugir dessa dúvida tem o 990 PRO.</p>
+<!--produtos:ssd-->
+
+<h2>Qual dissipador comprar para o SSD do PS5?</h2>
+<p>Se o SSD vier sem dissipador, a regra é medir o conjunto montado: até 25 mm de largura e 11,25 mm de espessura. O modelo abaixo é o 2º do ranking de Dissipadores e o único da lista cujas medidas conseguimos confirmar no site do fabricante. Ele cabe na largura e na espessura total, mas leia o "Atenção": falta uma informação que só o vendedor ou a Jonsbo podem dar.</p>
+<!--produtos:dissipador-->
+<p>Na dúvida sobre o tamanho, a recomendação da própria Sony é procurar outro produto ou perguntar ao fornecedor ou fabricante. É uma pergunta de uma linha: "com SSD 2280 montado, quantos milímetros ficam acima e abaixo da placa?".</p>
+<p>Na montagem, não arranque a etiqueta do SSD para encostar o dissipador: na do NV3 está escrito, em inglês, que a garantia perde a validade se ela for removida.</p>
+
+<h2>Quais SSDs populares não servem no PS5?</h2>
+<p>Estes estão entre os 20 mais vendidos de HDs e SSDs e não servem para ampliar o espaço interno do PS5:</p>
+<table>
+<thead><tr><th>Produto</th><th>Posição</th><th>Por que não</th></tr></thead>
+<tbody>
+<tr><td>Kingston A400</td><td>11º, 14º e 15º</td><td>É SATA de 2,5 polegadas (100 x 69,9 x 7 mm) e lê até 500 MB/s. Não encaixa no compartimento M.2</td></tr>
+<tr><td>WD Green SN350 500 GB</td><td>17º</td><td>É M.2 NVMe e engana pelo formato, mas a interface é PCIe Gen3. A Sony pede Gen4</td></tr>
+<tr><td>HD e SSD externos USB</td><td>Várias</td><td>Não entram no compartimento. Guardam jogo de PS5, mas é preciso copiar de volta para jogar, segundo a Sony</td></tr>
+</tbody>
+</table>
+<p>Um caso de limite na mesma lista é o Kingston NV3 de 500 GB, em 6º: ele é Gen4 e atende aos requisitos, mas lê até 5.000 MB/s, abaixo dos 5.500 recomendados pela Sony. Não é proibido; nós preferimos o de 1 TB. A lista também tem um SSD M.2 (o 16º, um Samsung de 512 GB em formato 2242) que não conseguimos conferir no fabricante: para ele vale a mesma tabela da Sony, linha por linha.</p>
+<p>A regra que resolve quase tudo: se o anúncio diz "SATA", não é para o PS5. Isso vale até para o SSD no formato M.2, que a Sony cita pelo nome como incompatível.</p>
+
+<h2>Como escolher a capacidade do SSD?</h2>
+<p>Pense em quantos jogos grandes você quer manter instalados ao mesmo tempo. O GTA VI serve de régua: a Rockstar informou até 212 GB. Quatro jogos desse tamanho somam 848 GB.</p>
+<ul>
+<li><strong>250 GB ou 500 GB:</strong> são aceitos, mas um único jogo de 212 GB toma quase todo o de 250 GB, e o de 500 GB leva dois.</li>
+<li><strong>1 TB:</strong> cabem quatro jogos do porte do GTA VI. Nos modelos à venda hoje, o PS5 com leitor vem com 1 TB e a Edição Digital com 825 GB (o primeiro PS5, de antes do slim, vem com menos de 1 TB). Um SSD de 1 TB, então, mais ou menos dobra o espaço.</li>
+<li><strong>2 TB:</strong> faz sentido para quem compra digital e alterna entre muitos jogos.</li>
+<li><strong>4 TB ou mais:</strong> só com biblioteca grande ou várias pessoas no mesmo console. O limite é 8 TB.</li>
+</ul>
+<p>As contas usam a capacidade da embalagem; o espaço livre na tela é um pouco menor. O PS5 Pro já sai de fábrica com 2 TB, segundo a Sony. Quanto cada console guarda e o tamanho do jogo estão em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>. Se você ainda está no GTA V, veja <a href="/blog/gta-5-em-cada-console">GTA 5 em cada console</a>.</p>
+
+<h2>PS5 Slim, Edição Digital e PS5 Pro aceitam SSD?</h2>
+<p>Aceitam. A Sony usa uma tabela só de requisitos e cita também o PS5 Edição Digital. O que muda é a abertura do console: há um passo a passo para o grupo de modelos CFI-1000 e outro para os grupos CFI-2000 e CFI-7000. O CFI-2000 é o slim, segundo a página do PS5, e o vídeo de instalação que a Sony publica na mesma página de suporte chama o CFI-7000 de Pro. O código fica no próprio aparelho.</p>
+<p>Antes de abrir, três avisos que estão na página oficial:</p>
+<ul>
+<li><strong>Atualize o software do console</strong> antes de instalar o SSD.</li>
+<li><strong>O SSD será formatado</strong> no primeiro uso, e tudo o que estiver nele é apagado.</li>
+<li><strong>Não ligue o PS5 sem a tampa.</strong> A ferramenta é uma chave Phillips nº 1.</li>
+</ul>
+<p>E a garantia? A Sony diz que, em geral, ela não é afetada quando o SSD atende às especificações e a instalação segue as instruções. Dano causado por instalação errada não é coberto.</p>
+
+<h2>Como comprar o SSD com segurança?</h2>
+<ul>
+<li><strong>Compare o código, não só o nome.</strong> NV3 de 1 TB é SNV3S/1000G; 990 PRO sem dissipador é MZ-V9P1T0B. O código do anúncio tem de bater com o da ficha.</li>
+<li><strong>Olhe a opção marcada.</strong> O mesmo anúncio pode juntar várias capacidades.</li>
+<li><strong>Pergunte antes sobre o PS5.</strong> Principalmente sobre a medida do dissipador, que quase nunca está no título.</li>
+<li><strong>Pague dentro do Mercado Livre.</strong> É o que dá direito à <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>, com prazo para reclamar.</li>
+<li><strong>Desconfie do desconto grande demais.</strong> Veja como checar em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</li>
+</ul>
+<p>Resumindo a compra: SSD M.2 2280, NVMe PCIe 4.0, 5.500 MB/s ou mais, de preferência com memória DRAM própria, 1 TB para a maioria, e um dissipador que caiba. Se faltar qualquer um desses itens na ficha, pergunte antes de pagar.</p>`,
   },
 ];
 

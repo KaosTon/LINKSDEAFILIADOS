@@ -66,6 +66,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "liquidacao-de-janeiro-produto-em-promocao-tem-garantia": "post:liquidacao-janeiro",
   "meli-mais-vale-a-pena": "post:meli-mais",
   "como-reclamar-de-compra-online": "post:como-reclamar",
+  "ssd-para-ps5-qual-comprar": "post:ssd-ps5",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */
