@@ -576,6 +576,15 @@ console.log('\n=== Propaganda do canal e Amazon que nao e produto (21/10) ===');
   const pub = post('canalum/90', min(5), '#publi · você me paga um café sem custo extra!\n\nPor R$ 194,92 no Pix\nFrete grátis\n\n🛒 https://www.amazon.com.br/gp/goldbox?tag=outro-20', 'https://cdn1.telesco.pe/file/f90');
   const r = await garimpar({ canais: { canalum: pagina(pub) }, agora: AGORA, cfg: CFG, mem: memNova(), rede });
   caso('#publi com link /gp/goldbox: nao posta, motivo no resumo', r.acao !== 'postar' && JSON.stringify(r.tentou).includes('amazon_sem_produto'), r);
+  caso('desconto, "Mais na Amazon" e "Vendido por" em linha solta nao sao nome; "100% Whey" e',
+    ['33% de desconto', 'Até 50% OFF', '10 % desconto', 'Mais na Amazon', 'Vendido por Loja Oficial no ML', 'Vendido e entregue por Loja X'].every(nomeFraco)
+    && !['100% Whey Protein Concentrado 900g', 'Creme 50% Ureia Hidratante', 'Mais Leite Integral em Pó 400g'].some(nomeFraco));
+  {
+    // formato do canal em 23/12/2026: chamada, "De", "Por" e o desconto sozinho numa linha
+    const post = (chamada) => lerPost(`💥 ${chamada}\n\n❌ De: R$99,00\n✅ Por: R$54,00\n🔻 45% de desconto\n\n🏪 Loja: #MercadoLivre\n\n🔗 PEGAR OFERTA: 👇\nhttps://meli.la/2AbCdEf\n\nVendido por Loja Oficial no ML\nMais na Amazon`);
+    caso('desconto sozinho na linha: fica sem nome (vale o da loja), com preco e link certos',
+      ['Chinelo Marca Teste Masculino - R$54,99', 'PRESENTE PRO SEU PAI'].every(c => { const l = post(c); return l.nome === '' && l.preco === 54 && l.precoAntes === 99 && l.link === 'https://meli.la/2AbCdEf'; }));
+  }
   caso('"#publi ... cafe" nao e nome de produto', nomeFraco('#publi · você me paga um café sem custo extra!') && !nomeFraco('Cafeteira Expresso Oster Teste'));
 }
 
