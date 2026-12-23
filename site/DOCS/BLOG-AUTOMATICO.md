@@ -1,11 +1,12 @@
 # Blog automático: escrever, revisar e publicar sem o Wellington no meio (30/11/2026)
 
 Decisão do Wellington em 30/11/2026: o blog publica sozinho, **com revisão do mesmo nível da que é feita na
-sessão**. Ritmo: **2 posts novos + 1 melhoria por semana até 28/02/2027**; a partir de 01/03/2027, **1 novo + 1
-melhoria**. "O Google pune porcaria, não blog bom": o que segura o padrão é este roteiro, não a pressa.
+sessão**. Ritmo: **2 posts novos + 2 melhorias por semana até 28/02/2027** (a melhoria de quinta entrou em
+23/12/2026, a pedido do Wellington); a partir de 01/03/2027, **1 novo + 1 melhoria**. "O Google pune porcaria, não
+blog bom": o que segura o padrão é este roteiro, não a pressa.
 
-Quem roda: uma sessão agendada (segunda e quinta). Segunda: 1 post novo + 1 melhoria. Quinta: 1 post novo
-(a partir de 01/03/2027 a quinta não faz nada).
+Quem roda: uma sessão agendada (segunda e quinta). Segunda: 1 post novo + 1 melhoria. Quinta: 1 post novo + 1
+melhoria (a partir de 01/03/2027 a quinta não faz nada).
 
 ## 0. Antes de tudo
 
@@ -81,11 +82,15 @@ Um agente novo (ferramenta Agent), **sem ver o raciocínio do A**, recebe só o 
 O A corrige e o B revisa de novo. **No máximo 2 voltas**: se o B não aprovar, o post **não sai** (PR aberto sem
 mesclar, com o motivo) e a sessão avisa no resumo final.
 
-## 4. Melhoria da semana (segunda)
+## 4. Melhoria (segunda e quinta)
 
 Escolher pelo Search Console **1 página** com muita impressão e pouco clique (100+ impressões e 0 clique, ou
 posição 4 a 15). Mexer em: `metaTitle` e `metaDescription` (mais específicos, com a resposta), abertura do post,
 FAQ com a pergunta exata da busca; atualizar `dataRevisao`. Mesma revisão do agente B (§3). Nunca mudar o slug.
+
+**Uma página diferente a cada rodada (23/12/2026).** Não escolher página com `dataRevisao` nos últimos 28 dias: o
+Google leva de 3 a 4 semanas para mostrar o efeito de uma mudança, e mexer de novo antes disso apaga a medida. Se
+todas as candidatas foram mexidas há menos de 28 dias, a rodada não faz melhoria e diz isso no resumo.
 
 ## 5. Travas e publicação
 
