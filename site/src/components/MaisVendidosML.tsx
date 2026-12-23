@@ -13,7 +13,7 @@ import type { ItemMl, RespostaMl } from "@/lib/busca";
 const ESPERA_ML_MS = 12000;
 const CLASSE_QUADRO = "mb-10 rounded-2xl border border-linha bg-fundo p-4 md:p-6 overflow-hidden";
 /** a largura dos cartoes deixa sempre o ultimo cortado, para mostrar que a fileira anda */
-const CLASSE_CARTAO = "snap-start shrink-0 w-[40%] sm:w-[27%] md:w-[22%] lg:w-[17.5%]";
+const CLASSE_CARTAO = "snap-start shrink-0 w-[44%] sm:w-[27%] md:w-[22%] lg:w-[17.5%]";
 const CLASSE_FILEIRA = "-mx-4 px-4 md:-mx-6 md:px-6 py-1 flex gap-3 md:gap-4";
 const CLASSE_RODAPE = "mt-3 md:min-h-11 flex items-center justify-between gap-6";
 const CLASSE_FOCO = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-escura";
@@ -178,7 +178,8 @@ function Fileira({ itens, ocupada }: { itens: ItemMl[]; ocupada: boolean }) {
               {/* a foto repete o nome que vem logo abaixo: alt vazio. referrerPolicy: a loja nao precisa saber a busca. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={x.foto} alt="" width={320} height={320} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full aspect-square object-contain rounded-xl bg-white" />
-              <span className="mt-3 text-sm font-semibold leading-snug line-clamp-2 min-h-[2.75em] [overflow-wrap:anywhere]">{x.nome}</span>
+              {/* sem preco, o nome e a informacao do cartao: no celular, mais estreito, ele ganha uma linha */}
+              <span className="mt-3 text-sm font-semibold leading-snug line-clamp-3 min-h-[4.125em] sm:line-clamp-2 sm:min-h-[2.75em] [overflow-wrap:anywhere]">{x.nome}</span>
               <span className="mt-2 text-xs font-semibold text-marca-escura group-hover:underline underline-offset-2">{BUSCA.ml.ver}</span>
             </a>
           </li>
@@ -210,7 +211,7 @@ function EsqueletoML() {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <div key={i} className={`${CLASSE_CARTAO} rounded-2xl border border-linha bg-white p-3`}>
             <div className="aspect-square rounded-xl bg-fundo-2" />
-            <div className="mt-3 h-[2.4rem] rounded bg-fundo-2" />
+            <div className="mt-3 h-[3.6rem] sm:h-[2.4rem] rounded bg-fundo-2" />
             <div className="mt-2 h-4 w-2/3 rounded bg-fundo-2" />
           </div>
         ))}
