@@ -45,3 +45,4 @@ next-env.d.ts
 
 # simulador do Cloudflare (wrangler pages dev)
 /.wrangler/
+capas-fila.json.tmp

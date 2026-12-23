@@ -41,8 +41,8 @@ Seguir `BLOG.md` §1 e §2 à risca:
   cena nova em `CENAS` de `scripts/capas-gemini.py`, gerar a capa tipográfica provisória (`capas-blog.py`) e rodar
   `python3 scripts/capas-fila.py <slug>`: ele pede a foto ao porteiro da máquina de GPU e espera até 12 minutos.
   Saiu: olhar a imagem; com texto, logo ou defeito, rodar de novo (pede outra). Não saiu (máquina ligando ou AWS
-  sem vaga): o post sai com a tipográfica, o pedido fica em `capas-fila.json` e a próxima rodada coleta. Precisa
-  de Pillow (`python3 -m venv /tmp/v && /tmp/v/bin/pip install pillow`).
+  sem vaga): o post sai com a tipográfica e, depois de publicar, a rodada **continua tentando** (§5, passo 6); o
+  pedido fica em `capas-fila.json`. Precisa de Pillow (`python3 -m venv /tmp/v && /tmp/v/bin/pip install pillow`).
   Post de lista com produtos: `node scripts/capas-produtos.mjs <slug>`, sem fila;
 - **no começo de toda rodada:** `python3 scripts/capas-fila.py --coletar` instala as capas pedidas antes que já
   ficaram prontas; olhar cada uma e incluir no PR do dia, junto com o `capas-fila.json`;
@@ -78,9 +78,17 @@ FAQ com a pergunta exata da busca; atualizar `dataRevisao`. Mesma revisão do ag
    (`gh api -X PUT repos/KaosTon/LINKSDEAFILIADOS/pulls/<n>/merge -f merge_method=merge`).
 5. Depois do deploy (uns 3 minutos), abrir `https://www.temdescontos.com.br/blog/<slug>`: tem que responder 200,
    sem `noindex`, e aparecer no `sitemap.xml`.
-6. Resumo final da sessão (vai para o celular do Wellington): o que saiu, link, tema e motivo, e o que ficou
-   de fora e por quê. Sempre com o bloco **"Para indexar"**: o link completo de cada página nova ou melhorada,
-   um por linha, e o lembrete: Search Console, "Inspeção de URL" no topo, colar o link, "Solicitar indexação".
+6. **Capa na fila: a rodada não termina aqui** (23/12/2026). Se o `site/capas-fila.json` do `main` não estiver
+   vazio depois de publicar, voltar ao `main` atualizado, abrir a branch `capas/AAAA-MM-DD` e rodar, em `site/`,
+   `python3 scripts/capas-fila.py --coletar --esperar 9` (com o limite do comando em 10 minutos), repetindo até a
+   fila esvaziar ou completar 60 minutos. A cada "capa pronta": olhar a imagem, repetir os passos 1 e 2, commit, PR
+   só com a capa e o `capas-fila.json`, checks verdes, merge e conferir que o post mostra a foto. Imagem ruim:
+   ajustar a cena em `CENAS`, pedir outra com `capas-fila.py <slug>` e não publicar a ruim. Passou dos 60 minutos:
+   encerrar; o pedido continua na fila e a próxima rodada coleta no começo dela. Motivo: em 23/12 uma capa do IA
+   Novidades ficou pronta 16 minutos depois da publicação e ficou parada até ser instalada à mão.
+7. Resumo final da sessão (vai para o celular do Wellington): o que saiu, link, tema e motivo, se a capa saiu em
+   foto ou ficou na fila, e o que ficou de fora e por quê. Sempre com o bloco **"Para indexar"**: o link completo
+   de cada página nova ou melhorada, um por linha, e o lembrete: Search Console, "Inspeção de URL" no topo, colar o link, "Solicitar indexação".
    O post entra no `sitemap.xml` sozinho; pedir a indexação só acelera (o Google não deixa fazer isso pela API).
 
 ## 6. Quando parar e não publicar

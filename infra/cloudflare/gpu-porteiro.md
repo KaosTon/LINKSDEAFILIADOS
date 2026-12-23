@@ -27,6 +27,15 @@ Cabeçalho `Authorization: Bearer <chave>` (network secret do ambiente das sess�
 Os scripts prontos: `site/scripts/capas-fila.py` (blog do Tem Descontos) e `scripts/capa.py` (repositório
 ianovidades). Prompt em inglês, sem pedir texto na imagem, e olhar toda imagem antes de publicar.
 
+**Quem coleta a capa que não saiu na hora** (23/12/2026): a própria rodada que pediu, que continua por até 60
+minutos depois de publicar com a capa provisória (`--coletar --esperar 9`, repetido), e toda rodada seguinte, no
+começo. Não existe coletor avulso funcionando. Uma rotina agendada só para coletar precisa de duas coisas ao mesmo
+tempo: rodar no ambiente **Default** (é o que tem a chave do porteiro) e ter os repositórios anexados à rotina pelo
+Wellington, na página da rotina (rotina criada pelo chat nasce sem repositório, e o `add_repo` não funciona em
+rodada sem ninguém olhando). O coletor de 2 em 2 horas criado em 18/12 rodava no ambiente "Tem Descontos", que não
+alcança o porteiro: lia a fila, mas nunca conseguiria buscar uma foto. Ele e o substituto estão desligados. Só
+religar um coletor depois de ver, numa rodada de verdade, ele ler a fila e falar com o porteiro.
+
 ## Como funciona por dentro
 
 - O pedido vira linha na tabela `itens` do D1 `gpu-fila`. Um Cron Trigger roda a cada minuto.
