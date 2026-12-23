@@ -2,7 +2,7 @@
 // e produtos inventados. O que não pode: responder sem a chave, mostrar o que não é produto de catálogo, aceitar um
 // id de categoria vindo de fora, sair link sem a etiqueta, ou contar o acesso (token) ou o erro cru na resposta.
 import crypto from 'node:crypto';
-import { mlIndice, mlTexto, mlCategorias, mlRanking, mlFoto, mlLink, mlItem, mlMaisVendidos } from '../../lib/busca-ml.mjs';
+import { mlIndice, mlTexto, mlPalavras, mlCategorias, mlEscolher, mlOrdenar, mlRanking, mlFoto, mlLink, mlItem, mlMaisVendidos } from '../../lib/busca-ml.mjs';
 import { buscaModelos } from '../../lib/busca-site.mjs';
 import { chaveInterna } from '../../lib/mercadolivre.mjs';
 import { rodar, pegarCodigo, caso, igual, verdade, placar } from './executar.mjs';
@@ -11,12 +11,12 @@ const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const ENV = { ML_SECRET: 'segredo-do-ml', ML_ETIQUETA: 'etiquetateste', ML_MATT_TOOL: '123456', AMAZON_TAG: 'tagteste-20', MAGALU_LOJA: 'lojateste' };
 const T0 = Date.parse('2026-12-23T18:00:00Z');
 const TOKEN = 'token-de-mentira';
-const CATEGORIAS = [{ domain_id: 'MLB-A', domain_name: 'Air fryers', category_id: 'MLB111', category_name: 'De Ar' }, { domain_name: 'Fornos', category_id: 'MLB222', category_name: 'Outros' }, { category_id: 'MLB333', category_name: 'Panelas' }];
+const CATEGORIAS = [{ domain_id: 'MLB-A', domain_name: 'Air fryers', category_id: 'MLB111', category_name: 'De Ar' }, { domain_id: 'MLB-B', domain_name: 'Fornos', category_id: 'MLB222', category_name: 'Outros' }, { category_id: 'MLB333', category_name: 'Panelas' }];
 const produto = (id, extra = {}) => ({ id, name: `Produto ${id}`, pictures: [{ url: `http://http2.mlstatic.com/D_${id}-F.jpg` }], ...extra });
 const lista = (n, tipo = 'PRODUCT', de = 1) => Array.from({ length: n }, (_, i) => ({ id: `MLB${de + i}`, position: i + 1, type: tipo }));
 const resposta = (body, statusCode = 200) => ({ statusCode, body: JSON.stringify(body) });
 
-// A API de mentira. muda: { categorias, ranking, produto, token } troca a resposta de cada etapa (valor ou função).
+// A API de mentira. muda: { categorias, busca, ranking, produto, token } troca a resposta de cada etapa (valor ou função).
 const redeCom = (muda = {}) => {
   const chamadas = [];
   const usar = (v, padrao, ...a) => (v === undefined ? padrao() : typeof v === 'function' ? v(...a) : v);
@@ -25,6 +25,7 @@ const redeCom = (muda = {}) => {
     const u = op.url;
     if (u.endsWith('/webhook/ml-token')) return usar(muda.token, () => ({ token: TOKEN }));
     if (u.includes('/domain_discovery/search?')) return usar(muda.categorias, () => resposta(CATEGORIAS), op);
+    if (u.includes('/products/search?')) return usar(muda.busca, () => resposta({ results: [] }), op);
     if (u.includes('/highlights/MLB/category/')) return usar(muda.ranking, () => resposta({ content: lista(20) }), op);
     const p = u.match(/\/products\/(.+)$/);
     if (p) return usar(muda.produto, () => resposta(produto(p[1])), p[1], op);
@@ -37,9 +38,10 @@ console.log('\n=== Peças ===');
 await caso('índice da categoria: só 0, 1 ou 2; sem nada, 0; id de categoria ou outra coisa, null', async () => {
   for (const [c, e] of [[undefined, 0], [null, 0], ['', 0], ['0', 0], ['1', 1], [2, 2], ['3', null], ['-1', null], ['MLB222', null], ['1.5', null], [['1', '2'], null], ['01', null]]) igual(mlIndice(c), e, JSON.stringify(c));
 });
-await caso('categorias: até 3, na ordem, sem repetir, só com id no formato e nome (o do domínio; sem ele, o da categoria)', async () => {
-  igual(mlCategorias(CATEGORIAS), [{ id: 'MLB111', nome: 'Air fryers' }, { id: 'MLB222', nome: 'Fornos' }, { id: 'MLB333', nome: 'Panelas' }]);
-  igual(mlCategorias([{ category_id: 'MLA1', category_name: 'x' }, { category_id: 'MLB1/../x', category_name: 'x' }, { category_id: 'MLB1' }, null, CATEGORIAS[0], CATEGORIAS[0], { category_id: 'MLB9', category_name: 'Air fryers' }]), [{ id: 'MLB111', nome: 'Air fryers' }]);
+await caso('categorias: até 4, na ordem, sem repetir, só com id no formato e nome (o do domínio; sem ele, o da categoria)', async () => {
+  igual(mlCategorias(CATEGORIAS), [{ id: 'MLB111', nome: 'Air fryers', dominio: 'MLB-A' }, { id: 'MLB222', nome: 'Fornos', dominio: 'MLB-B' }, { id: 'MLB333', nome: 'Panelas', dominio: '' }]);
+  igual(mlCategorias(Array.from({ length: 8 }, (_, i) => ({ category_id: `MLB${i}`, domain_name: `C${i}` }))).length, 4);
+  igual(mlCategorias([{ category_id: 'MLA1', category_name: 'x' }, { category_id: 'MLB1/../x', category_name: 'x' }, { category_id: 'MLB1' }, null, CATEGORIAS[0], CATEGORIAS[0], { category_id: 'MLB9', category_name: 'Air fryers' }]), [{ id: 'MLB111', nome: 'Air fryers', dominio: 'MLB-A' }]);
   for (const r of [null, undefined, {}, 'x', { vazio: true }]) igual(mlCategorias(r), []);
 });
 await caso('ranking: só PRODUCT com MLB e números, na ordem, sem repetir', async () => {
@@ -71,9 +73,10 @@ await caso('categoria, ranking e produtos: 10 itens na ordem do Mercado Livre, n
   igual([r.ok, r.termo, r.categorias, r.escolhida, r.visto], [true, 'air fryer', [{ nome: 'Air fryers' }, { nome: 'Fornos' }, { nome: 'Panelas' }], 0, '2026-12-23T18:00:00.000Z']);
   igual(r.itens.map(i => i.id), lista(10).map(x => x.id));
   igual(r.itens[0], { id: 'MLB1', nome: 'Produto MLB1', foto: 'https://http2.mlstatic.com/D_MLB1-F.jpg', link: 'https://www.mercadolivre.com.br/p/MLB1?matt_word=etiquetateste&matt_tool=123456' });
-  igual(rede.chamadas.length, 1 + 1 + 1 + 14, 'token, categoria, ranking e 14 produtos');
-  igual(rede.chamadas[1].url, 'https://api.mercadolibre.com/sites/MLB/domain_discovery/search?limit=3&q=air%20fryer');
-  igual(rede.chamadas[2].url, 'https://api.mercadolibre.com/highlights/MLB/category/MLB111');
+  igual(rede.chamadas.length, 1 + 2 + 3 + 20, 'token, categorias, busca de produtos, 3 rankings e 20 produtos');
+  igual(rede.chamadas[1].url, 'https://api.mercadolibre.com/sites/MLB/domain_discovery/search?limit=8&q=air%20fryer');
+  igual(rede.chamadas[2].url, 'https://api.mercadolibre.com/products/search?status=active&site_id=MLB&limit=20&q=air%20fryer');
+  igual(rede.chamadas.slice(3, 6).map(c => c.url.split('/').pop()), ['MLB111', 'MLB222', 'MLB333']);
 });
 await caso('o acesso vem do fluxo 04, com a chave derivada do ML_SECRET, e vai só para a API', async () => {
   const rede = redeCom();
@@ -87,15 +90,15 @@ await caso('o acesso vem do fluxo 04, com a chave derivada do ML_SECRET, e vai s
 });
 await caso('c escolhe a categoria da lista do termo', async () => {
   for (const [c, id] of [['0', 'MLB111'], ['1', 'MLB222'], ['2', 'MLB333']]) {
-    const rede = redeCom();
+    const rede = redeCom({ ranking: (op) => resposta({ content: lista(5, 'PRODUCT', Number(op.url.split('/MLB').pop()) * 100) }) });
     const r = await mlMaisVendidos('air fryer', c, rede, cfg());
-    igual([r.ok, r.escolhida, rede.chamadas[2].url.split('/').pop()], [true, Number(c), id]);
+    igual([r.ok, r.escolhida, r.itens[0].id], [true, Number(c), `${id}00`]);
   }
 });
 await caso('c fora da lista: motivo "categoria"; id de categoria vindo de fora nem é consultado', async () => {
   const rede = redeCom({ categorias: resposta(CATEGORIAS.slice(0, 1)) });
   igual(await mlMaisVendidos('air fryer', '1', rede, cfg()), { ok: false, motivo: 'categoria' });
-  igual(rede.chamadas.length, 2);
+  igual(rede.chamadas.length, 4, 'nenhum produto pedido');
   const nada = redeCom();
   igual(await mlMaisVendidos('air fryer', 'MLB999', nada, cfg()), { ok: false, motivo: 'categoria' });
   igual(nada.chamadas.length, 0);
@@ -106,9 +109,78 @@ await caso('produto sem foto, sem nome ou que não abre sai, e o próximo da lis
   igual(r.itens.map(i => i.id), lista(10, 'PRODUCT', 5).map(x => x.id));
 });
 await caso('entrada que não é produto de catálogo não vira pedido', async () => {
-  const rede = redeCom({ ranking: resposta({ content: [...lista(3, 'ITEM'), ...lista(3, 'USER_PRODUCT', 10), ...lista(2, 'PRODUCT', 20)] }) });
+  const rede = redeCom({ ranking: resposta({ content: [...lista(3, 'ITEM'), ...lista(3, 'USER_PRODUCT', 10), ...lista(4, 'PRODUCT', 20)] }) });
   const r = await mlMaisVendidos('air fryer', 0, rede, cfg());
-  igual([r.itens.map(i => i.id), rede.chamadas.length], [['MLB20', 'MLB21'], 5]);
+  igual([r.itens.map(i => i.id), rede.chamadas.length], [['MLB20', 'MLB21', 'MLB22', 'MLB23'], 1 + 2 + 3 + 4]);
+});
+
+console.log('\n=== A escolha da categoria (termos medidos em 23/12/2026) ===');
+// [nome, votos entre os 20 da busca de produtos, PRODUCT no ranking; null = 404], na ordem do Mercado Livre
+const MEDIDOS = {
+  notebook: ['Notebooks', [['Cadernos e cadernetas', 2, 9], ['Agendas e diários pessoais', 0, 5], ['Notebooks', 13, 20]]],
+  fralda: ['Fraldas descartáveis para bebês', [['Fraldas ecológicas para bebês', 1, 3], ['Calcinhas higiênicas para cães e gatos', 0, 0], ['Fraldas descartáveis para bebês', 3, 20], ['Fraldas para animais de estimação', 1, 8], ['Fraldas para adultos', 5, 20]]],
+  ventilador: ['Ventiladores', [['Ventiladores portáteis', 9, null], ['Ventiladores', 9, 20], ['Eletroventiladores completos para veículos', 0, 0]]],
+  'tenis masculino': [null, [['Tênis', 20, 1], ['Shorts y bermudas esportivas', 0, 0]]],
+  cafeteira: ['Cafeteiras elétricas', [['Cafeteiras manuais', 3, 13], ['Jarras de reposição para cafeteiras', 0, 8], ['Cafeteiras elétricas', 17, 20], ['Cafeteiras industriais', 0, null]]],
+  'ssd 1tb': ['HDs e SSDs', [['HDs e SSDs', 17, 19], ['Caddies para HDs e SSDs', 0, 6]]],
+  'celular samsung': ['Celulares', [['Celulares', 20, 20]]],
+  'tv 50 polegadas': ['Televisores', [['Televisores', 0, 20], ['Produtos eletrônicos', 0, null]]],
+  'perfume masculino': ['Perfumes', [['Perfumes', 20, 13], ['Perfumes eróticos', 0, null]]],
+  furadeira: ['Furadeiras elétricas', [['Furadores de papel', 0, 11], ['Brocas', 10, 13], ['Furadeiras elétricas', 5, 18], ['Furadeiras a combustão', 0, 5]]],
+  'panela de pressao': ['Panelas de cozinha', [['Açúcar', 0, 17], ['Artigos de cozinha', 0, null], ['Panelas de cozinha', 15, 20], ['Jogos de panelas de cozinha', 1, 14]]],
+  'iphone 13': ['Celulares', [['Celulares', 4, 20]]],
+  'whey protein': ['Suplementos', [['Suplementos', 20, 20], ['Batidos e smoothies', 0, null]]],
+  'mala de viagem': ['Malas', [['Malas', 14, 9], ['Bolsas de viagem e treinamento', 0, 10]]],
+  geladeira: ['Geladeiras', [['Geladeiras', 19, 19], ['Geladeiras de brinquedo', 0, 8]]],
+  'air fryer': ['Air fryers', [['Air fryers', 0, 20], ['Fritadeiras de óleo', 0, 20]]],
+  'fone bluetooth': ['Fones de ouvido', [['Fones de ouvido', 0, 20], ['Caixas de som', 0, 20]]],
+};
+const redeMedida = (cats, muda = {}) => redeCom({
+  categorias: resposta(cats.map(([nome], i) => ({ domain_id: `MLB-D${i}`, domain_name: nome, category_id: `MLB${i + 1}` }))),
+  busca: resposta({ results: cats.flatMap(([, votos], i) => Array.from({ length: votos }, () => ({ id: 'MLB777', name: 'Só vota', domain_id: `MLB-D${i}` }))) }),
+  ranking: (op) => { const n = cats[Number(op.url.split('/MLB').pop()) - 1][2]; return n === null ? resposta({}, 404) : resposta({ content: lista(n) }); },
+  ...muda,
+});
+for (const [termo, [certa, cats]] of Object.entries(MEDIDOS)) await caso(`${termo}: ${certa || 'nenhuma, o bloco não aparece'}`, async () => {
+  const r = await mlMaisVendidos(termo, 0, redeMedida(cats), cfg());
+  if (!certa) return igual(r, { ok: false, motivo: 'vazio' });
+  igual([r.ok, r.categorias[0].nome, r.itens.some(i => i.id === 'MLB777')], [true, certa, false]);
+  const fora = cats.filter(x => x[2] === null || x[2] < 4).map(x => x[0]);
+  verdade(r.categorias.length <= 3 && !r.categorias.some(x => fora.includes(x.nome)), 'botão de categoria sem lista');
+});
+await caso('os botões saem na ordem da nota, e c é a posição nela', async () => {
+  const r = await mlMaisVendidos('cafeteira', 1, redeMedida(MEDIDOS.cafeteira[1]), cfg());
+  igual([r.categorias.map(x => x.nome), r.escolhida], [['Cafeteiras elétricas', 'Cafeteiras manuais', 'Jarras de reposição para cafeteiras'], 1]);
+});
+await caso('busca de produtos com 429, erro ou resposta torta: segue sem voto, só com o nome', async () => {
+  for (const busca of [resposta({}, 429), () => { throw new Error('caiu'); }, { statusCode: 200, body: '<html>' }, resposta({ results: 'x' })]) {
+    const r = await mlMaisVendidos('notebook', 0, redeMedida(MEDIDOS.notebook[1], { busca }), cfg());
+    igual([r.ok, r.categorias[0].nome], [true, 'Notebooks']);
+  }
+});
+await caso('categoria repetida (mesmo nome, outro id) vira uma só, a primeira', async () => {
+  const rede = redeMedida([['Cadeiras de escritório', 20, 18], ['Cadeiras de escritório', 0, 16]]);
+  const r = await mlMaisVendidos('cadeira gamer', 0, rede, cfg());
+  igual([r.categorias, rede.chamadas.filter(c => c.url.includes('/highlights/')).length], [[{ nome: 'Cadeiras de escritório' }], 1]);
+});
+await caso('ranking de uma categoria com erro: ela sai e as outras ficam', async () => {
+  const r = await mlMaisVendidos('air fryer', 0, redeCom({ ranking: (op) => (op.url.endsWith('MLB111') ? resposta({}, 500) : resposta({ content: lista(5) })) }), cfg());
+  igual(r.categorias, [{ nome: 'Fornos' }, { nome: 'Panelas' }]);
+});
+await caso('menos de 4 itens com nome, foto e link: vazio', async () => {
+  igual(await mlMaisVendidos('air fryer', 0, redeCom({ produto: (id) => resposta(produto(id, Number(id.slice(3)) > 3 ? { pictures: [] } : {})) }), cfg()), { ok: false, motivo: 'vazio' });
+});
+await caso('palavras: sem acento, sem plural, sem ligação, com a medida junta', async () => {
+  igual(mlPalavras('Panelas de Pressão'), mlPalavras('panela pressao'));
+  for (const [a, b] of [['ventiladores', 'ventilador'], ['torres', 'torre'], ['televisões', 'televisao'], ['papéis', 'papel'], ['1 TB', '1tb'], ['HDs', 'hd'], ['fones', 'fone']]) igual(mlPalavras(a), mlPalavras(b), a);
+  verdade(mlPalavras('Furadores')[0] !== mlPalavras('furadeira')[0], 'furador não é furadeira');
+  igual(mlEscolher('', [{ id: 'MLB1', nome: 'De', dominio: '' }], { results: [{}] })[0].nota, 0);
+});
+await caso('itens: primeiro os que têm mais palavras do termo; empate na ordem do ranking; corta em 10 depois de ordenar', async () => {
+  const nomes = ['SSD 240GB', 'HD Externo 1TB', 'Ssd Kingston 1 Tb', 'HD 2TB', 'SSD 1TB Nvme'];
+  igual(mlOrdenar('ssd 1tb', nomes.map(nome => ({ nome }))).map(i => i.nome), ['Ssd Kingston 1 Tb', 'SSD 1TB Nvme', 'SSD 240GB', 'HD Externo 1TB', 'HD 2TB']);
+  const r = await mlMaisVendidos('ssd 1tb', 0, redeCom({ produto: (id) => resposta(produto(id, id === 'MLB19' ? { name: 'SSD 1TB' } : {})) }), cfg());
+  igual(r.itens.map(i => i.id), ['MLB19', ...lista(9).map(x => x.id)]);
 });
 
 console.log('\n=== Quando não dá ===');
@@ -124,8 +196,8 @@ await caso('interruptores: BUSCA_SITE_LIGADO=nao ou BUSCA_ML_LIGADO=nao desligam
   for (const extra of [{}, { BUSCA_ML_LIGADO: '' }, { BUSCA_ML_LIGADO: 'sim', BUSCA_SITE_LIGADO: 'sim' }]) verdade((await mlMaisVendidos('mochila', 0, redeCom(), cfg({ env: { ...ENV, ...extra } }))).ok, JSON.stringify(extra));
 });
 await caso('nada achado: categoria vazia, ranking vazio, 404 ou só anúncio comum', async () => {
-  igual(await mlMaisVendidos('xqzv', 0, redeCom({ categorias: resposta([]) }), cfg()), { ok: false, motivo: 'categoria' });
-  for (const ranking of [resposta({ content: [] }), resposta({ message: 'x' }, 404), resposta({ content: lista(20, 'ITEM') })]) igual(await mlMaisVendidos('mochila', 0, redeCom({ ranking }), cfg()), { ok: false, motivo: 'vazio' });
+  igual(await mlMaisVendidos('xqzv', 0, redeCom({ categorias: resposta([]) }), cfg()), { ok: false, motivo: 'vazio' });
+  for (const ranking of [resposta({ content: [] }), resposta({ message: 'x' }, 404), resposta({ content: lista(20, 'ITEM') }), resposta({ content: [...lista(3), ...lista(17, 'ITEM', 50)] })]) igual(await mlMaisVendidos('mochila', 0, redeCom({ ranking }), cfg()), { ok: false, motivo: 'vazio' });
 });
 await caso('erro em qualquer etapa: sem_resposta, sem estourar e sem o erro cru', async () => {
   const cai = () => { throw new Error('detalhe interno com token-de-mentira'); };
@@ -143,9 +215,9 @@ await caso('tempo esgotado: para de chamar, e o limite de cada chamada nunca pas
   let t = T0;
   const lenta = redeCom({ categorias: () => { t += 3900; return resposta(CATEGORIAS); }, ranking: () => { t += 3900; return resposta({ content: lista(20) }); } });
   igual(await mlMaisVendidos('mochila', 0, lenta, cfg({ relogio: () => t })), { ok: false, motivo: 'sem_resposta' });
-  igual(lenta.chamadas.map(c => c.timeout), [4000, 4000, 4000], 'nenhum produto pedido com 0,2 s de sobra');
+  igual(lenta.chamadas.map(c => c.timeout), [4000, 4000, 2500, 4000], 'nenhum produto pedido com 0,2 s de sobra');
   t = T0;
-  const quase = redeCom({ categorias: () => { t += 3000; return resposta(CATEGORIAS); }, ranking: () => { t += 3000; return resposta({ content: lista(2) }); } });
+  const quase = redeCom({ categorias: () => { t += 3000; return resposta(CATEGORIAS.slice(0, 1)); }, ranking: () => { t += 3000; return resposta({ content: lista(4) }); } });
   verdade((await mlMaisVendidos('mochila', 0, quase, cfg({ relogio: () => t }))).ok, 'ainda dava tempo');
   igual(quase.chamadas.at(-1).timeout, 2000);
 });
@@ -172,7 +244,7 @@ await caso('com a chave certa: a lista da categoria pedida, sem memória e sem s
   const memoria = {};
   const { saida, chamadas } = await rodar(CODIGO, { itens: pedido({ q: 'Mochila', c: '1' }, CHAVE), env: ENV, http: HTTP, memoria });
   const d = saida[0].json.dados;
-  igual([saida.length, d.ok, d.termo, d.escolhida, d.itens.length, chamadas.length, memoria], [1, true, 'mochila', 1, 10, 17, {}]);
+  igual([saida.length, d.ok, d.termo, d.escolhida, d.itens.length, chamadas.length, memoria], [1, true, 'mochila', 1, 10, 26, {}]);
   verdade(!/segredo-do-ml|token-de-mentira|chave-de-teste/.test(JSON.stringify(saida)), 'saiu segredo na resposta');
 });
 await caso('sem crypto liberado no n8n: nenhuma chave confere', async () => {
@@ -183,7 +255,7 @@ await caso('sem crypto liberado no n8n: nenhuma chave confere', async () => {
   const { saida } = await rodar(ORIGINAL, { itens: [{ json: {} }], env: ENV, http: HTTP });
   await caso('ensaio (Rodar na mão): resumo de cada termo, sem mostrar a etiqueta', async () => {
     const d = saida[0].json.dados;
-    igual([d.ensaio, d.resumo.length, d.resumo[0].quantos, d.resumo[0].comEtiqueta, d.resumo[0].categorias[0]], [true, 9, 10, 10, 'Air fryers']);
+    igual([d.ensaio, d.resumo.length, d.resumo[0].quantos, d.resumo[0].comEtiqueta, d.resumo[0].categorias[0]], [true, 19, 10, 10, 'Air fryers']);
     verdade(!/etiquetateste|123456|segredo-do-ml|token-de-mentira/.test(JSON.stringify(saida)), 'o ensaio mostrou etiqueta ou segredo');
   });
   // É o que o ensaio do n8n tem que mostrar depois de subir o fluxo.

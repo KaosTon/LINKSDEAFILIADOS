@@ -49,7 +49,8 @@ const CHAVE_MODELOS = `${GUARDADO}/modelos`;
 const CHAVE_MODELOS_PEDIDOS = `${GUARDADO}/modelos-pedidos`;
 const CHAVE_FECHADA = `${GUARDADO}/fechada`;
 const chaveDoTermo = (termo) => `${GUARDADO}/termo?q=${encodeURIComponent(termo)}`;
-const chaveDoMl = (termo, c) => `${GUARDADO}/ml?q=${encodeURIComponent(termo)}&c=${c}`;
+// ml2: a escolha da categoria mudou em 23/12/2026, e a lista guardada antes nao vale mais
+const chaveDoMl = (termo, c) => `${GUARDADO}/ml2?q=${encodeURIComponent(termo)}&c=${c}`;
 const CHAVE_FREIO_ML = `${GUARDADO}/ml-freio`;
 const chaveDoVoo = (termo) => `${GUARDADO}/voo?q=${encodeURIComponent(termo)}`;
 const MIN = 60;

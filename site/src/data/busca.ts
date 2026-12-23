@@ -22,7 +22,7 @@ export const BUSCA = {
   eyebrow: "Busca de produtos",
   h1: "Busque um produto",
   h1Destaque: "e veja preços e mais vendidos",
-  lead: "Da Shopee, você vê aqui a foto, o preço e a nota. Do Mercado Livre, os mais vendidos da categoria, com foto e sem preço. E um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
+  lead: "Da Shopee, foto, preço e nota. Do Mercado Livre, os mais vendidos, sem preço. E um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
   campo: { rotulo: "Qual produto você procura?", exemplo: "Ex.: air fryer", botao: "Buscar" },
   sugestoes: {
     titulo: "Experimente",
@@ -46,7 +46,7 @@ export const BUSCA = {
     /** a troca de categoria falhou; a lista que estava na tela continua */
     falhou: "Essa categoria não abriu agora. Tente de novo daqui a pouco.",
     /** 1 hora = o tempo que functions/api/busca.js guarda a lista */
-    nota: "A lista é do próprio Mercado Livre e é atualizada a cada 1 hora. O preço aparece na página do produto.",
+    nota: "A lista é do próprio Mercado Livre, atualizada a cada 1 hora, e começa pelos que têm no nome o que você digitou. O preço aparece na página do produto.",
   },
   shopee: {
     titulo: "Na Shopee agora",
@@ -123,7 +123,7 @@ export const BUSCA = {
       },
       {
         titulo: "De onde vêm os mais vendidos do Mercado Livre",
-        texto: "O Mercado Livre diz em qual categoria o seu produto se encaixa e quais são os mais vendidos dela. Se a categoria não for a que você queria e houver outra, dá para trocar. O preço não vem nessa lista: você vê na página do produto.",
+        texto: "O Mercado Livre sugere as categorias do que você digitou e diz quais são os mais vendidos de cada uma. A gente abre a que mais combina e mostra primeiro os produtos que têm no nome o que você digitou. Se não for a categoria que você queria e houver outra, dá para trocar. O preço não vem nessa lista: você vê na página do produto.",
       },
       {
         titulo: "Quais anúncios da Shopee entram",

@@ -7,9 +7,10 @@ import { workflow, node, trigger } from '@n8n/workflow-sdk';
  * Cloudflare): aqui fica só o sha256 dela, igual ao fluxo 11. Trocar a chave: trocar o HASH nos dois fluxos,
  * compilar e publicar os dois.
  *
- * O que faz: pede ao Mercado Livre a categoria provável do termo (até 3), os 20 mais vendidos da categoria escolhida
- * por c (0, 1 ou 2: posição na lista dele, nunca um id vindo de fora) e o nome e a foto de cada produto. Devolve até
- * 10, com o link da página do produto e a etiqueta de afiliado (ML_ETIQUETA, ML_MATT_TOOL, as do botão da busca).
+ * O que faz: pede ao Mercado Livre os palpites de categoria do termo e, ao mesmo tempo, a busca de produtos do
+ * catálogo, que só serve de voto (nada dela aparece). Dá nota a 4 categorias, lê o ranking das 4 e fica com até 3 que
+ * tenham pelo menos 4 produtos. Da escolhida por c (0, 1 ou 2: posição nessa lista, nunca um id vindo de fora) lê até 20
+ * produtos e põe na frente os que têm no nome o que a pessoa digitou. Devolve até 10, com o link da página do produto e a etiqueta de afiliado (ML_ETIQUETA, ML_MATT_TOOL, as do botão da busca).
  * Só entra produto de catálogo. A API não entrega preço ao nosso acesso, então não vai preço.
  *
  * O acesso à API é o do fluxo 04 (webhook ml-token, com ML_SECRET). Nada novo para configurar.
@@ -44,7 +45,8 @@ const busca = node({
 "// porque a trava de telefone (testes/bateria/sem-dado-real.mjs) lê dez dígitos seguidos como telefone.",
 "const HASH = '52f27db76d7d7909' + '15424653c690e99a24f3a36dff500b8b27919e6b737d79a9';",
 "// Os casos do ensaio (Rodar na mão): termo e posição da categoria.",
-"const ENSAIO = [['air fryer', 0], ['fone bluetooth', 0], ['ssd 1tb', 0], ['cafeteira', 0], ['cafeteira', 1], ['cafeteira', 2], ['mochila', 0], ['smartwatch', 0], ['xqzv wkjp', 0]];",
+"const ENSAIO = ['notebook', 'fralda', 'ventilador', 'tenis masculino', 'cafeteira', 'ssd 1tb', 'celular samsung', 'tv 50 polegadas', 'perfume masculino', 'furadeira',",
+"  'panela de pressao', 'cadeira gamer', 'iphone 13', 'whey protein', 'mala de viagem', 'geladeira', 'air fryer', 'fone bluetooth', 'xqzv wkjp'].map(t => [t, 0]);",
 "const e = ($input.first() && $input.first().json) || {};",
 "// O webhook sempre entrega headers e webhookUrl; o gatilho manual entrega um item vazio (igual ao fluxo 11).",
 "const doSite = !!(e.headers || e.webhookUrl);",
@@ -53,19 +55,20 @@ const busca = node({
 "const cfg = { env: $env };",
 "if (doSite) return [{ json: { dados: await mlMaisVendidos((e.query || {}).q, (e.query || {}).c, rede, cfg) } }];",
 "// Ensaio. A impressão digital é o sha256 do código que está rodando; a bateria (testes/bateria/busca-ml.mjs) imprime",
-"// a mesma conta feita no export. No resumo não vai a etiqueta: do link, só o endereço antes do ponto de interrogação.",
+"// a mesma conta feita no export. No resumo não vai o link, por causa da etiqueta.",
 "const impressao = cryptoMl ? cryptoMl.createHash('sha256').update([buscaTermo, buscaChaveConfere, buscaLojaMagalu, buscaModelos, mlIndice, mlTexto,",
-"  mlCategorias, mlRanking, mlFoto, mlLink, mlItem, mlAcesso, mlMaisVendidos].map(String).join('\\n')",
-"  + JSON.stringify([ML_API, ML_TOKEN, ML_MAX_ITENS, ML_PEDIDOS, HASH, ENSAIO])).digest('hex') : null;",
+"  mlPalavras, mlCategorias, mlEscolher, mlOrdenar, mlRanking, mlFoto, mlLink, mlItem, mlAcesso, mlMaisVendidos].map(String).join('\\n')",
+"  + JSON.stringify([ML_API, ML_TOKEN, ML_MAX_ITENS, ML_MIN_ITENS, ML_PEDIDOS, ML_CANDIDATAS, ML_ESPERA_VOTO, HASH, ENSAIO])).digest('hex') : null;",
 "const resumo = [], comeco = Date.now();",
 "for (const [t, c] of ENSAIO) {",
 "  // depois de 40 s o ensaio não começa outro termo, para caber no tempo de um nó do n8n",
 "  if (Date.now() - comeco > 40000) { resumo.push({ termo: t, c, ok: false, motivo: 'sem tempo no ensaio' }); continue; }",
 "  const t0 = Date.now();",
-"  const r = await mlMaisVendidos(t, c, rede, cfg);",
-"  resumo.push({ termo: t, c, ok: r.ok, motivo: r.motivo || null, ms: Date.now() - t0, categorias: (r.categorias || []).map(x => x.nome), escolhida: r.ok ? r.escolhida : null,",
+"  let notas = null;",
+"  const r = await mlMaisVendidos(t, c, rede, { ...cfg, anotar: (n) => { notas = n; } });",
+"  resumo.push({ termo: t, c, ok: r.ok, motivo: r.motivo || null, ms: Date.now() - t0, notas, categorias: (r.categorias || []).map(x => x.nome), escolhida: r.ok ? r.escolhida : null,",
 "    quantos: (r.itens || []).length, comEtiqueta: (r.itens || []).filter(i => /\\?matt_word=[^&]+&matt_tool=[^&]+$/.test(i.link)).length,",
-"    itens: (r.itens || []).map(i => [i.link.split('?')[0], i.foto, i.nome].join(' | ')) });",
+"    itens: (r.itens || []).map(i => [i.id, i.nome].join(' | ')) });",
 "}",
 "return [{ json: { dados: { ensaio: true, impressao, resumo } } }];"
 ].join('\n') } },
