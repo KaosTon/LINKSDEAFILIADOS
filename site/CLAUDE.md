@@ -50,8 +50,8 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   Capas tipográficas (`python scripts/capas-blog.py slug`, que agora aceita o slug para não regravar as capas do
   Gemini). Sem `revisadoEm`: ficam com `noindex` até o Wellington revisar. Travas para marcar a revisão em
   `DOCS/REVISAO-BLOG.md`, Lote 4 (painel da Anatel, post do IPTV da Casa no ar, post da Virtus corrigido).
-- 23/12/2026: busca de produtos em `/buscar` (branch `busca/produtos-no-site`; vai ao ar só depois do ok do
-  Wellington na prévia). A página é estática (`src/app/buscar/page.tsx`) e o resultado vem de `GET /api/busca?q=`
+- 23/12/2026: busca de produtos em `/buscar` (no ar no mesmo dia, com o ok do Wellington depois de ver a
+  prévia). A página é estática (`src/app/buscar/page.tsx`) e o resultado vem de `GET /api/busca?q=`
   (`functions/api/busca.js`), que pergunta ao fluxo 11 do n8n. Da Shopee vem a lista, pela API oficial de afiliados
   (a mesma do grupo), com a regra de loja confiável do grupo: nota 4,5 ou mais, 50 vendas ou mais e, de R$ 1.000 para
   cima, só loja oficial ou indicada. O produto buscado aparece antes dos acessórios. Do Mercado Livre, da Amazon e da
@@ -112,8 +112,10 @@ e no máximo 6 buscas novas ao mesmo tempo em cada cópia da função. Passou di
 os botões das lojas (`motivo: limite`). Onde a conta fica:
 - **Site todo:** no banco D1 ligado ao projeto com o nome `BUSCA_DB` (conta exata; tabela em
   `infra/cloudflare/busca/esquema.sql`, na raiz do repo). Sem o banco, fica no cache de cada data center, e aí é
-  aproximada: pedidos simultâneos podem passar juntos. Em 23/12/2026 o banco ainda não existe (criar recurso na
-  conta do Cloudflare depende do ok do Wellington).
+  aproximada: pedidos simultâneos podem passar juntos. O banco se chama `busca-temdescontos` (criado em 23/12/2026
+  com o ok do Wellington) e está ligado à prévia e à produção. Para refazer: criar o banco D1, rodar o
+  `esquema.sql` nele e ligar ao projeto em Configurações, Vinculações, com o nome `BUSCA_DB`; a ligação só vale
+  a partir da publicação seguinte.
 - **Visitante:** na memória de cada cópia da função e, o da hora, também no cache, por 2 h. Nunca no banco. O
   visitante é um código de 16 letras tirado do IP com a `BUSCA_CHAVE` (IPv6 conta pelo /64); o IP não é guardado, e
   nem ele nem o código saem em resposta ou log.
