@@ -63,6 +63,20 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   código derivado do IP, guardado por pouco tempo). Os botões das lojas chegam antes da lista
   (`/api/busca?q=...&so=lojas`) e ficam na tela mesmo se a Shopee falhar. Baterias na raiz do repo:
   `testes/bateria/busca-site.mjs` (fluxo) e `testes/bateria/busca-funcao.mjs` (função).
+- 23/12/2026: página inicial redesenhada (pedido do Wellington: estava simples demais e sem imagem). Só vai para o
+  `main` com o ok dele depois de ver a prévia do branch `home/pagina-inicial-nova`. O texto mora em `src/data/home.ts`
+  e o desenho em `src/app/page.tsx`; o CSS novo fica todo dentro de `.pagina-home` (`globals.css`). Ordem da página:
+  topo com foto e, por cima dela, a ficha das conferências; faixa de números; ofertas do grupo (trilho no celular,
+  grade de 5 no computador, em `OfertasHome.tsx`, que é só da home: o `/entrar` segue com `OfertasDoGrupo.tsx` e não
+  mudou); busca e cupons; como funciona, com foto; os 3 guias com foto (campo `foto` em `SERVICOS`, arquivo em
+  `public/guias/<slug>.webp`); blog com o post mais novo em destaque e atalhos por tema (`/blog#tema`); dúvidas; chamada
+  final. As 5 fotos (`public/home/` e `public/guias/`) foram feitas na máquina de GPU pelo porteiro, sem logotipo e sem
+  texto, e mostradas ao Wellington antes do commit. Regras que o desenho segue: um rótulo em maiúsculas na página
+  inteira (o do topo), tema claro, nada de logotipo de loja, botão principal sempre "Entrar no grupo". A linha
+  "Preço conferido na loja / Só link oficial / Grátis, sem cadastro" saiu do topo (`DESTAQUES_TOPO` não existe mais):
+  o "grátis, sem cadastro" foi para a frase de abertura, colado no botão. O texto do bloco de busca da home passou a
+  dizer o que a busca entrega (lista da Shopee; as outras três lojas abrem na loja). Conferido em 360, 390, 768, 1024
+  e 1280: console sem erro, nenhum pedido para fora do site, sem rolagem lateral.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

@@ -1,7 +1,7 @@
 import { ENTRAR } from "@/data/entrar";
 
 // Ofertas reais que já passaram no grupo (15/11), com a foto em cena e o dia do post. Usada na página
-// /entrar e na home. No celular os cards rolam para o lado; no computador ficam em grade.
+// /entrar (a home tem o desenho dela em OfertasHome.tsx, com os mesmos dados). No celular os cards rolam para o lado; no computador ficam em grade.
 // titulo vazio: sem titulo (na /entrar os cards vem logo depois do botao). primeiraSemEspera: a primeira
 // foto carrega junto com a pagina (fica na primeira tela da /entrar); as outras so quando chegam perto.
 export default function OfertasDoGrupo({ titulo = ENTRAR.provas.titulo, primeiraSemEspera = false }: { titulo?: string; primeiraSemEspera?: boolean }) {
