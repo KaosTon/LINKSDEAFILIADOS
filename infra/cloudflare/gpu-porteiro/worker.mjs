@@ -59,10 +59,13 @@ const muda = (env, id, campos) => { const ks = Object.keys(campos); return env.D
 // 1. Aviso: ligada há 3 horas sem pedido do porteiro, aviso no celular (ntfy), repetido a cada 6 horas, nunca das 23h
 //    às 7h.
 // 2. Trava (aprovada pelo Wellington em 22/12): só vale quando o porteiro usou a máquina desde que ela foi ligada.
-//    Depois do último pedido dele, pergunta à máquina se a fila dela está vazia (/saude: na_fila 0 e gerando vazio).
-//    Vazia em checagens seguidas por 30 minutos: desliga a instância (StopInstances) e avisa. Ocupada com trabalho de
-//    outro chat: não desliga. Sem resposta, ou resposta que ele não entende: NÃO desliga, só avisa. POST /manter segura
-//    o desligamento durante manutenção fora da fila. Sem permissão na AWS para desligar: avisa.
+//    Depois do último pedido dele, pergunta à máquina se ela está livre (/saude). Desde 23/12, a pedido do chat da
+//    máquina, só vale como livre a resposta com "livre": true (e a fila vazia): na_fila e gerando só enxergam o que
+//    entra pelo POST /gerar, e a máquina também trabalha por fora da fila (sessão do PC, manutenção).
+//    Livre em checagens seguidas por 30 minutos: desliga a instância (StopInstances) e avisa. Ocupada, ou "livre"
+//    false: não desliga. Sem resposta, sem o campo "livre" ou resposta que ele não entende: NÃO desliga, só avisa.
+//    A AWS recusa o desligamento (a própria máquina se protege quando está ocupada; ou falta permissão): não desligou.
+//    A contagem dos 30 minutos recomeça, e só a segunda recusa seguida vira aviso. POST /manter segura a trava.
 // Aviso que o ntfy recusa não se perde: sai na checagem seguinte.
 const OCIOSA_AVISO = 3 * 3600, OCIOSA_REPETE = 6 * 3600, TRAVA_LIVRE = 30 * 60, MANTER_MAX = 240;
 const horaSP = () => (new Date().getUTCHours() + 21) % 24;
@@ -87,15 +90,20 @@ async function podeDesligar(env) {
   if (/UnauthorizedOperation/.test(r.texto)) return { pode: 'sem_permissao', usuario: (r.texto.match(/:user\/([A-Za-z0-9+=,.@_-]+)/) || [])[1] || null };
   return { pode: erroAws(r) };
 }
-// O que a máquina diz da própria fila. Só é "livre" com os dois campos presentes e vazios: na dúvida, não é livre.
+// O que a máquina diz de si mesma no /saude: {"ok":true,"na_fila":N,"gerando":0|1,"livre":true|false}.
+// "livre" (23/12/2026) só vem true com fila vazia, nada gerando, placa parada, sem sessão do PC, sem manutenção e sem
+// uso nos últimos 3 minutos; quando a máquina não sabe, manda false. na_fila e gerando sozinhos não provam nada: só
+// enxergam o que entra pelo POST /gerar.
+// Só é "livre" com ok true, livre true (booleano), na_fila 0 e gerando vazio, tudo junto. "livre" false, fila com
+// item ou algo gerando: ocupada. Campo ausente, de outro tipo ou resposta diferente: desconhecida. Na dúvida, não é livre.
 function filaDaMaquina(s) {
-  if (!s || typeof s !== 'object' || typeof s.na_fila !== 'number' || !('gerando' in s)) return 'desconhecida';
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return 'desconhecida';
   const g = s.gerando;
   const vazio = g === false || g === null || g === 0 || g === '' || (Array.isArray(g) && g.length === 0);
   const cheio = g === true || (typeof g === 'string' && g !== '') || (typeof g === 'number' && g > 0)
     || (Array.isArray(g) ? g.length > 0 : (!!g && typeof g === 'object' && Object.keys(g).length > 0));
-  if (s.na_fila > 0 || cheio) return 'ocupada';
-  return s.na_fila === 0 && vazio ? 'livre' : 'desconhecida';
+  if (s.livre === false || (typeof s.na_fila === 'number' && s.na_fila > 0) || cheio) return 'ocupada';
+  return s.ok === true && s.livre === true && s.na_fila === 0 && vazio ? 'livre' : 'desconhecida';
 }
 // Aviso no celular que diz se saiu. De madrugada (23h às 7h) vai sem som. Espera o ntfy por 8 segundos, no máximo:
 // ele recusa parte dos pedidos que saem da Cloudflare (limite diário por IP) e às vezes nem responde. Quem chama só
@@ -133,7 +141,7 @@ async function vigiarOciosa(env) {
     const r = await origem(env, '/saude', { limite: 8000 });
     const fila = r && r.status === 200 ? filaDaMaquina(await r.json().catch(() => null)) : 'sem_resposta';
     trava = fila;
-    if (fila === 'livre') { if (!v.livre) v.livre = agora(); } else delete v.livre;
+    if (fila === 'livre') { if (!v.livre) v.livre = agora(); } else { delete v.livre; delete v.recusa; }
     if (fila === 'livre' || fila === 'ocupada') { delete v.cega; delete v.avisoCega; } else if (!v.cega) v.cega = agora();
     const livreHa = v.livre ? agora() - Math.max(v.livre, ultimo) : 0;
     if (fila === 'livre' && livreHa >= TRAVA_LIVRE) {
@@ -146,13 +154,19 @@ async function vigiarOciosa(env) {
           await guarda();
           return { nada: true, maquina: e, trava: 'desligou' };
         }
+        // A AWS recusou: não desligou. Pode ser a proteção da própria máquina (ela trava o desligamento quando está
+        // ocupada, e o "livre" dela pode estar até 2 minutos atrasado), falta de permissão ou erro passageiro. A
+        // contagem dos 30 minutos recomeça daqui. Uma recusa sozinha não vira aviso; a segunda seguida, com a máquina
+        // dizendo "livre" em todas as checagens entre as duas, vira (uma vez só por vez que ela é ligada).
         trava = res;
-        if (!v.falhou && await avisarVigia(env, 'Não consegui desligar a máquina de GPU', 'Ela está ligada sem trabalho há ' + Math.round(livreHa / 60) + ' minutos e não se desligou sozinha. Tentei desligar pela AWS e não deu (' + (res === 'sem_permissao' ? 'a chave do porteiro não tem a permissão ec2:StopInstances' : res) + '). Desligue pelo painel da AWS ou peça ao chat da máquina.')) v.falhou = agora();
+        v.recusa = { n: ((v.recusa && v.recusa.n) || 0) + 1, cod: res };
+        v.livre = agora();
+        if (v.recusa.n >= 2 && !v.falhou && await avisarVigia(env, 'Não consegui desligar a máquina de GPU', 'Ela diz que está livre e não se desligou sozinha. Tentei desligar pela AWS ' + v.recusa.n + ' vezes, com meia hora entre uma e outra, e a AWS recusou (' + (res === 'sem_permissao' ? 'a chave do porteiro não tem a permissão ec2:StopInstances' : res === 'erro_OperationNotPermitted' ? 'a proteção contra desligamento da máquina está ligada' : res) + '). Se ninguém está usando, peça ao chat da máquina para desligar ou desligue pelo painel da AWS.')) v.falhou = agora();
       }
     } else if (v.cega && agora() - v.cega >= TRAVA_LIVRE && !v.avisoCega) {
-      if (await avisarVigia(env, 'Máquina de GPU ligada e não sei se está em uso', 'Ela está ligada há ' + Math.round((agora() - v.cega) / 60) + ' minutos depois do último pedido do porteiro e ' + (fila === 'sem_resposta' ? 'não responde' : 'respondeu de um jeito que não entendi') + '. Não desliguei, porque não consigo ver a fila dela. Se ninguém está usando, desligue pelo painel da AWS ou peça ao chat da máquina.')) v.avisoCega = agora();
+      if (await avisarVigia(env, 'Máquina de GPU ligada e não sei se está em uso', 'Ela está ligada há ' + Math.round((agora() - v.cega) / 60) + ' minutos depois do último pedido do porteiro e ' + (fila === 'sem_resposta' ? 'não responde' : 'respondeu de um jeito que não entendi') + '. Não desliguei, porque não consigo ver se ela está livre. Se ninguém está usando, desligue pelo painel da AWS ou peça ao chat da máquina.')) v.avisoCega = agora();
     }
-  } else { delete v.livre; delete v.cega; delete v.avisoCega; }
+  } else { delete v.livre; delete v.cega; delete v.avisoCega; delete v.recusa; }
   const h = horaSP();
   if (parada >= OCIOSA_AVISO && (!v.avisado || agora() - v.avisado >= OCIOSA_REPETE) && h >= 7 && h < 23
     && await avisarVigia(env, 'Máquina de GPU ligada sem pedido', 'Ligada há ' + Math.floor(parada / 3600) + 'h sem nenhum pedido de imagem do porteiro. Se nenhum outro chat está usando a máquina, ela não se desligou sozinha: confira.')) v.avisado = agora();
