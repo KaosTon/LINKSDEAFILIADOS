@@ -11,7 +11,9 @@ const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
 const ENV = { ML_SECRET: 'segredo-do-ml', ML_ETIQUETA: 'etiquetateste', ML_MATT_TOOL: '123456', AMAZON_TAG: 'tagteste-20', MAGALU_LOJA: 'lojateste' };
 const T0 = Date.parse('2026-12-23T18:00:00Z');
 const TOKEN = 'token-de-mentira';
-const CATEGORIAS = [{ domain_id: 'MLB-A', domain_name: 'Air fryers', category_id: 'MLB111', category_name: 'De Ar' }, { domain_id: 'MLB-B', domain_name: 'Fornos', category_id: 'MLB222', category_name: 'Outros' }, { category_id: 'MLB333', category_name: 'Panelas' }];
+const CATEGORIAS = [{ domain_id: 'MLB-A', domain_name: 'Air fryers', category_id: 'MLB111', category_name: 'De Ar' }, { domain_id: 'MLB-B', domain_name: 'Fornos', category_id: 'MLB222', category_name: 'Outros' }, { domain_id: 'MLB-C', category_id: 'MLB333', category_name: 'Panelas' }];
+// 3 votos para a primeira categoria, 2 para a segunda e 1 para a terceira: a ordem fica a do Mercado Livre
+const VOTOS = ['MLB-A', 'MLB-A', 'MLB-A', 'MLB-B', 'MLB-B', 'MLB-C'].map(domain_id => ({ id: 'MLB777', name: 'Só vota', domain_id }));
 const produto = (id, extra = {}) => ({ id, name: `Produto ${id}`, pictures: [{ url: `http://http2.mlstatic.com/D_${id}-F.jpg` }], ...extra });
 const lista = (n, tipo = 'PRODUCT', de = 1) => Array.from({ length: n }, (_, i) => ({ id: `MLB${de + i}`, position: i + 1, type: tipo }));
 const resposta = (body, statusCode = 200) => ({ statusCode, body: JSON.stringify(body) });
@@ -25,7 +27,7 @@ const redeCom = (muda = {}) => {
     const u = op.url;
     if (u.endsWith('/webhook/ml-token')) return usar(muda.token, () => ({ token: TOKEN }));
     if (u.includes('/domain_discovery/search?')) return usar(muda.categorias, () => resposta(CATEGORIAS), op);
-    if (u.includes('/products/search?')) return usar(muda.busca, () => resposta({ results: [] }), op);
+    if (u.includes('/products/search?')) return usar(muda.busca, () => resposta({ results: VOTOS }), op);
     if (u.includes('/highlights/MLB/category/')) return usar(muda.ranking, () => resposta({ content: lista(20) }), op);
     const p = u.match(/\/products\/(.+)$/);
     if (p) return usar(muda.produto, () => resposta(produto(p[1])), p[1], op);
@@ -39,7 +41,8 @@ await caso('índice da categoria: só 0, 1 ou 2; sem nada, 0; id de categoria ou
   for (const [c, e] of [[undefined, 0], [null, 0], ['', 0], ['0', 0], ['1', 1], [2, 2], ['3', null], ['-1', null], ['MLB222', null], ['1.5', null], [['1', '2'], null], ['01', null]]) igual(mlIndice(c), e, JSON.stringify(c));
 });
 await caso('categorias: até 4, na ordem, sem repetir, só com id no formato e nome (o do domínio; sem ele, o da categoria)', async () => {
-  igual(mlCategorias(CATEGORIAS), [{ id: 'MLB111', nome: 'Air fryers', dominio: 'MLB-A' }, { id: 'MLB222', nome: 'Fornos', dominio: 'MLB-B' }, { id: 'MLB333', nome: 'Panelas', dominio: '' }]);
+  igual(mlCategorias(CATEGORIAS), [{ id: 'MLB111', nome: 'Air fryers', dominio: 'MLB-A' }, { id: 'MLB222', nome: 'Fornos', dominio: 'MLB-B' }, { id: 'MLB333', nome: 'Panelas', dominio: 'MLB-C' }]);
+  igual(mlCategorias([{ category_id: 'MLB1', category_name: 'x' }]), [{ id: 'MLB1', nome: 'x', dominio: '' }]);
   igual(mlCategorias(Array.from({ length: 8 }, (_, i) => ({ category_id: `MLB${i}`, domain_name: `C${i}` }))).length, 4);
   igual(mlCategorias([{ category_id: 'MLA1', category_name: 'x' }, { category_id: 'MLB1/../x', category_name: 'x' }, { category_id: 'MLB1' }, null, CATEGORIAS[0], CATEGORIAS[0], { category_id: 'MLB9', category_name: 'Air fryers' }]), [{ id: 'MLB111', nome: 'Air fryers', dominio: 'MLB-A' }]);
   for (const r of [null, undefined, {}, 'x', { vazio: true }]) igual(mlCategorias(r), []);
@@ -124,16 +127,18 @@ const MEDIDOS = {
   cafeteira: ['Cafeteiras elétricas', [['Cafeteiras manuais', 3, 13], ['Jarras de reposição para cafeteiras', 0, 8], ['Cafeteiras elétricas', 17, 20], ['Cafeteiras industriais', 0, null]]],
   'ssd 1tb': ['HDs e SSDs', [['HDs e SSDs', 17, 19], ['Caddies para HDs e SSDs', 0, 6]]],
   'celular samsung': ['Celulares', [['Celulares', 20, 20]]],
-  'tv 50 polegadas': ['Televisores', [['Televisores', 0, 20], ['Produtos eletrônicos', 0, null]]],
+  'tv 50 polegadas': ['Televisores', [['Televisores', 1, 20], ['Produtos eletrônicos', 0, null]]],
   'perfume masculino': ['Perfumes', [['Perfumes', 20, 13], ['Perfumes eróticos', 0, null]]],
   furadeira: ['Furadeiras elétricas', [['Furadores de papel', 0, 11], ['Brocas', 10, 13], ['Furadeiras elétricas', 5, 18], ['Furadeiras a combustão', 0, 5]]],
   'panela de pressao': ['Panelas de cozinha', [['Açúcar', 0, 17], ['Artigos de cozinha', 0, null], ['Panelas de cozinha', 15, 20], ['Jogos de panelas de cozinha', 1, 14]]],
   'iphone 13': ['Celulares', [['Celulares', 4, 20]]],
   'whey protein': ['Suplementos', [['Suplementos', 20, 20], ['Batidos e smoothies', 0, null]]],
   'mala de viagem': ['Malas', [['Malas', 14, 9], ['Bolsas de viagem e treinamento', 0, 10]]],
-  geladeira: ['Geladeiras', [['Geladeiras', 19, 19], ['Geladeiras de brinquedo', 0, 8]]],
-  'air fryer': ['Air fryers', [['Air fryers', 0, 20], ['Fritadeiras de óleo', 0, 20]]],
-  'fone bluetooth': ['Fones de ouvido', [['Fones de ouvido', 0, 20], ['Caixas de som', 0, 20]]],
+  'cadeira gamer': ['Cadeiras de escritório', [['Cadeiras de escritório', 20, 18]]],
+  geladeira: ['Geladeiras', [['Geladeiras', 19, 19], ['Geladeiras de brinquedo', 0, 8], ['Geladeiras eléctricas para veículos', 0, 5], ['Motores de geladeiras e freezers', 0, 13]]],
+  'air fryer': ['Air fryers', [['Air fryers', 20, 20], ['Acessórios e peças de reposição para eletrodomésticos', 0, 0], ['Fritadeiras de óleo', 0, 14]]],
+  'fone bluetooth': ['Fones de ouvido', [['Fones de ouvido', 16, 19], ['Caixas de som', 0, 17]]],
+  'xqzv wkjp': [null, [['Luminárias de mesa e escritório', 0, 8], ['Camisetas', 0, 0]]],
 };
 const redeMedida = (cats, muda = {}) => redeCom({
   categorias: resposta(cats.map(([nome], i) => ({ domain_id: `MLB-D${i}`, domain_name: nome, category_id: `MLB${i + 1}` }))),
@@ -151,6 +156,13 @@ for (const [termo, [certa, cats]] of Object.entries(MEDIDOS)) await caso(`${term
 await caso('os botões saem na ordem da nota, e c é a posição nela', async () => {
   const r = await mlMaisVendidos('cafeteira', 1, redeMedida(MEDIDOS.cafeteira[1]), cfg());
   igual([r.categorias.map(x => x.nome), r.escolhida], [['Cafeteiras elétricas', 'Cafeteiras manuais', 'Jarras de reposição para cafeteiras'], 1]);
+});
+await caso('palpite sem voto e sem palavra do termo não vira botão; com a palavra no nome, vira', async () => {
+  const botoes = async (termo, muda) => (await mlMaisVendidos(termo, 0, redeMedida(MEDIDOS[termo][1], muda), cfg())).categorias.map(x => x.nome);
+  igual(await botoes('panela de pressao'), ['Panelas de cozinha', 'Jogos de panelas de cozinha'], 'sem Açúcar');
+  igual(await botoes('fone bluetooth'), ['Fones de ouvido'], 'sem Caixas de som');
+  igual(await botoes('mala de viagem'), ['Malas', 'Bolsas de viagem e treinamento']);
+  igual(await botoes('panela de pressao', { busca: resposta({}, 429) }), ['Panelas de cozinha', 'Açúcar', 'Jogos de panelas de cozinha'], 'sem voto para comparar, ninguém sai');
 });
 await caso('busca de produtos com 429, erro ou resposta torta: segue sem voto, só com o nome', async () => {
   for (const busca of [resposta({}, 429), () => { throw new Error('caiu'); }, { statusCode: 200, body: '<html>' }, resposta({ results: 'x' })]) {
@@ -174,7 +186,7 @@ await caso('palavras: sem acento, sem plural, sem ligação, com a medida junta'
   igual(mlPalavras('Panelas de Pressão'), mlPalavras('panela pressao'));
   for (const [a, b] of [['ventiladores', 'ventilador'], ['torres', 'torre'], ['televisões', 'televisao'], ['papéis', 'papel'], ['1 TB', '1tb'], ['HDs', 'hd'], ['fones', 'fone']]) igual(mlPalavras(a), mlPalavras(b), a);
   verdade(mlPalavras('Furadores')[0] !== mlPalavras('furadeira')[0], 'furador não é furadeira');
-  igual(mlEscolher('', [{ id: 'MLB1', nome: 'De', dominio: '' }], { results: [{}] })[0].nota, 0);
+  igual([mlEscolher('', [{ id: 'MLB1', nome: 'De', dominio: '' }], null)[0].nota, mlEscolher('', [{ id: 'MLB1', nome: 'De', dominio: '' }], { results: [{}] })], [0, []]);
 });
 await caso('itens: primeiro os que têm mais palavras do termo; empate na ordem do ranking; corta em 10 depois de ordenar', async () => {
   const nomes = ['SSD 240GB', 'HD Externo 1TB', 'Ssd Kingston 1 Tb', 'HD 2TB', 'SSD 1TB Nvme'];

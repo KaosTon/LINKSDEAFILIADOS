@@ -22,7 +22,7 @@ export const BUSCA = {
   eyebrow: "Busca de produtos",
   h1: "Busque um produto",
   h1Destaque: "e veja preços e mais vendidos",
-  lead: "Da Shopee, foto, preço e nota. Do Mercado Livre, os mais vendidos, sem preço. E um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
+  lead: "Preço e nota na Shopee, os mais vendidos do Mercado Livre e a mesma busca na Amazon e na Magalu.",
   campo: { rotulo: "Qual produto você procura?", exemplo: "Ex.: air fryer", botao: "Buscar" },
   sugestoes: {
     titulo: "Experimente",

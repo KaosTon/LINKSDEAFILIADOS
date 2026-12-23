@@ -8,10 +8,11 @@ import { workflow, node, trigger } from '@n8n/workflow-sdk';
  * compilar e publicar os dois.
  *
  * O que faz: pede ao Mercado Livre os palpites de categoria do termo e, ao mesmo tempo, a busca de produtos do
- * catálogo, que só serve de voto (nada dela aparece). Dá nota a 4 categorias, lê o ranking das 4 e fica com até 3 que
- * tenham pelo menos 4 produtos. Da escolhida por c (0, 1 ou 2: posição nessa lista, nunca um id vindo de fora) lê até 20
- * produtos e põe na frente os que têm no nome o que a pessoa digitou. Devolve até 10, com o link da página do produto e a etiqueta de afiliado (ML_ETIQUETA, ML_MATT_TOOL, as do botão da busca).
- * Só entra produto de catálogo. A API não entrega preço ao nosso acesso, então não vai preço.
+ * catálogo, que só serve de voto (nada dela aparece). Dá nota a até 4 categorias, tira a que não tem nada a ver com o
+ * termo, lê o ranking das que ficam e guarda até 3 com pelo menos 4 produtos. Da escolhida por c (0, 1 ou 2: posição
+ * nessa lista, nunca um id vindo de fora) lê até 20 produtos e põe na frente os que têm no nome o que a pessoa digitou.
+ * Devolve até 10, com o link da página do produto e a etiqueta de afiliado (ML_ETIQUETA e ML_MATT_TOOL, as mesmas do
+ * botão da busca). Só entra produto de catálogo. A API não entrega preço ao nosso acesso, então não vai preço.
  *
  * O acesso à API é o do fluxo 04 (webhook ml-token, com ML_SECRET). Nada novo para configurar.
  * BUSCA_SITE_LIGADO=nao desliga este bloco junto com a lista da Shopee; BUSCA_ML_LIGADO=nao (opcional) desliga só ele.
