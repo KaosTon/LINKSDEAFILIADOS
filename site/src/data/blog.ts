@@ -214,7 +214,7 @@ export const POSTS: Post[] = [
 <tr><td>Preço "De" com mais de 70% de desconto</td><td>Se a loja não confirma, o "De" sai do post</td></tr>
 <tr><td>Shopee: nota e vendas do produto</td><td>Só posta com nota 4,5 ou mais e 50 vendas ou mais; de R$ 1.000 para cima, só de Loja Oficial ou loja indicada</td></tr>
 <tr><td>Mercado Livre que não dá para conferir</td><td>Só sai se a oferta tem até 30 minutos</td></tr>
-<tr><td>Destino do link</td><td>Sempre a página da loja. O do Mercado Livre passa antes pelo nosso link curto (temdescontos.com.br/...), que só abre loja da nossa lista</td></tr>
+<tr><td>Destino do link</td><td>Sempre a página da loja. O do Mercado Livre passa antes pelo nosso link curto (temdescontos<wbr>.com.br/...), que só abre loja da nossa lista</td></tr>
 </tbody>
 </table>
 <p>E uma regra que vale o ano todo: o grupo não pede dado pessoal, Pix ou código no privado. Se alguém fizer isso usando o nosso nome, não é a gente. As ofertas saem das 8h à meia-noite. Mais sobre quem somos em <a href="/sobre">sobre o Tem Descontos</a>.</p>
