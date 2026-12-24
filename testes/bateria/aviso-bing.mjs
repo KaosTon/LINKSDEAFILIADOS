@@ -1,6 +1,6 @@
 // Bateria do aviso ao Bing (fluxo 13), sem rede: os mapas dos sites e o IndexNow são simulados. O que não pode: avisar o
-// site inteiro a cada hora, perder uma página nova porque o buscador falhou, tomar erro de publicação por página
-// retirada, ou mandar endereço de outro site.
+// site inteiro a cada hora, perder uma página nova porque o buscador falhou ou ainda não conferiu a chave (202), tomar
+// erro de publicação por página retirada, ou mandar endereço de outro site.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,7 @@ const rede = (muda = {}) => {
     { quando: new RegExp(`^https://${IA.host}/sitemap-index\\.xml$`), responde: () => resp(undefined, indice(IA.host, ['/sitemap-0.xml'])) },
     { quando: new RegExp(`^https://${IA.host}/sitemap-0\\.xml$`), responde: () => resp(muda.ia, mapa(IA.host, PAG_IA)) },
     { quando: new RegExp(`^https://${IA.host}/${IA.chave}\\.txt$`), responde: () => resp(muda.chaveIA, IA.chave) },
-    { quando: /^https:\/\/api\.indexnow\.org\/indexnow$/, metodo: 'POST', responde: (op) => (typeof muda.index === 'function' ? muda.index(op) : { statusCode: muda.index || 202, body: '' }) },
+    { quando: /^https:\/\/api\.indexnow\.org\/indexnow$/, metodo: 'POST', responde: (op) => (typeof muda.index === 'function' ? muda.index(op) : { statusCode: muda.index || 200, body: '' }) },
     { quando: /^https:\/\/ntfy\.sh\/$/, metodo: 'POST', responde: () => ({ id: 'x' }) },
   ];
 };
@@ -76,9 +76,17 @@ await caso('avisa só o que mudou de 24/12 em diante, um pedido por site, e guar
   const r = await vez(null);
   igual([r.td.avisadas, r.ia.avisadas], [['/blog/mudou-hoje'], ['/guias/revisto', '/noticias/de-hoje']]);
   igual(r.envios.map((e) => e.body.host), [TD.host, IA.host]);
-  igual([r.td.codigo, r.td.paginas, r.ia.paginas, r.push], [202, 4, 4, null]);
+  igual([r.td.codigo, r.td.paginas, r.ia.paginas, r.push], [200, 4, 4, null]);
   guardado = r.memJson;
   igual(Object.keys(JSON.parse(guardado).sites[TD.host].paginas), Object.keys(PAG_TD));
+});
+
+await caso('primeira vez com a chave ainda por conferir (202): o mesmo lote vai de novo na hora seguinte, e só uma vez', async () => {
+  const r = await vez(null, { index: 202 });
+  verdade(/202, chave por conferir/.test(r.td.erro) && r.envios.length === 2, JSON.stringify(r.sites));
+  const depois = await vez(r.memJson);
+  igual([depois.td.avisadas, depois.ia.avisadas], [['/blog/mudou-hoje'], ['/guias/revisto', '/noticias/de-hoje']]);
+  igual((await vez(depois.memJson)).envios.length, 0, 'envios depois do 200');
 });
 
 console.log('\n=== Toda hora ===');
@@ -90,7 +98,7 @@ await caso('nada mudou: não chama o IndexNow nem abre o arquivo da chave', asyn
 await caso('notícia nova e página retirada: avisa as duas, e só o site que mudou', async () => {
   const ia = { ...PAG_IA, '/noticias/amanha': '2026-12-25T10:00:00.000Z' };
   delete ia['/guias/velho'];
-  const r = await vez(guardado, { ia: mapa(IA.host, ia), index: 200 });
+  const r = await vez(guardado, { ia: mapa(IA.host, ia) });
   igual([r.td.avisadas, r.ia.avisadas, r.ia.codigo, r.envios.length], [[], ['/noticias/amanha', '/guias/velho'], 200, 1]);
   igual((await vez(r.memJson, { ia: mapa(IA.host, ia) })).envios.length, 0, 'envios na hora seguinte');
 });
@@ -100,6 +108,7 @@ const NOVA = mapa(TD.host, { ...PAG_TD, '/blog/novo': '2026-12-28' });
 for (const [nome, muda, motivo] of [
   ['o IndexNow recusa (429)', { index: 429 }, /IndexNow respondeu 429/],
   ['o IndexNow não acha a chave (403)', { index: 403 }, /IndexNow respondeu 403/],
+  ['o IndexNow recebe, mas ainda não conferiu a chave (202)', { index: 202 }, /IndexNow respondeu 202, chave por conferir/],
   ['o IndexNow não responde', { index: () => { throw new Error('timeout'); } }, /timeout/],
   ['o arquivo da chave sumiu do site', { chaveTD: 404 }, /arquivo da chave/],
 ]) {
