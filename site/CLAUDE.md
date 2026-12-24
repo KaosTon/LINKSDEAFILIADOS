@@ -96,6 +96,21 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   topo ou a ordem dos blocos, medir de novo com o JavaScript atrasado.
   Falta conferir com gente de verdade: se a página do produto abre no celular (o Mercado Livre bloqueia o nosso servidor
   de teste) e se a comissão entra no painel de afiliado. Bateria: `testes/bateria/busca-ml.mjs`.
+- 24/12/2026: o que a fábrica tinha de novo (versão d740cd5) e servia para este site, trazido com o ok do Wellington:
+  - **`/llms.txt`** (`src/app/llms.txt/route.ts`): índice do site para assistentes de IA (ChatGPT, Claude, Gemini).
+    Gerado no build a partir do sitemap e de `src/data/*`; URL do sitemap sem rótulo quebra o build. O link do grupo
+    sai com origem própria (`assistente-ia`), então o resumo da noite mostra quanta gente chega por esse caminho.
+  - **Dados estruturados** sempre por `jsonLd()` (`src/lib/json-ld.ts`, motor): `JSON.stringify` puro deixava passar um
+    `</script>` vindo de título ou resposta.
+  - **E-mail legível** (`src/components/Email.tsx`): o Cloudflare trocava o endereço do rodapé e da política de
+    privacidade por um link quebrado (`/cdn-cgi/l/email-protection`) para quem lê sem JavaScript, inclusive o Google. O
+    comentário `email_off` em volta do endereço desliga isso só ali, sem mexer na conta. Usar sempre o componente.
+  - **Regras do blog**: resposta nunca começa com "Não." sozinho, faixa de 1.200 a 3.000 palavras com trava
+    (`scripts/check-posts.mjs`, deste site), ano novo no título desde a segunda quinzena de dezembro e melhoria da semana
+    começando pelo que o Google recusou (`DOCS/QUALIDADE.md` §2 e `DOCS/BLOG-AUTOMATICO.md` §4).
+  Ficaram de fora por não servirem agora: publicação agendada de post (o blog já publica sozinho), GA4 e as versões da
+  fábrica de `medicao.ts`, `Medicao.tsx`, `AvisoCookies.tsx`, `WhatsFlutuante.tsx`, `fontes-og.ts` e
+  `check-links-internos.mjs`, que aqui têm mudança própria: **não rodar `atualizar-motor` sem conferir esses seis**.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
@@ -109,9 +124,11 @@ Antes de fechar uma entrega, responder: **"isso serve para outros sites?"**
 | Hospedagem, domínio, DNS, Cloudflare | PR na fábrica: `metodo/HOSPEDAGEM.md`. |
 | Texto, foto, cor, página ou dado só deste site | Fica aqui. |
 
-Para subir (não feito ainda, 16/10/2026): as duas alterações de motor acima como opção; a linha
-"afiliado" em SEGMENTOS (§4 do BRIEFING); e a lição "rota dinâmica sem página quebra o export
-estático" (blog vazio), com a saída da pasta privada `_post`.
+Para subir (atualizado em 24/12/2026): as duas alterações de motor acima como opção; a linha "afiliado" em SEGMENTOS
+(§4 do BRIEFING); a lição "rota dinâmica sem página quebra o export estático" (blog vazio), com a saída da pasta
+privada `_post`; o pulo de tela em página estática que lê `?q=` (busca, 23/12); o e-mail legível por `email_off` no
+código, sem mexer na conta do Cloudflare; origem própria para o link do `/llms.txt`, que mede quem chega por assistente
+de IA; a inspeção de URL do Search Console para achar post recusado; e o aviso de post esquecido com `noindex`.
 
 ## Regras de trabalho
 - Sem "robô" no site: fala da conferência, não da automação (decisão de 18/10/2026; trava

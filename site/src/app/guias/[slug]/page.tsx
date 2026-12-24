@@ -8,6 +8,7 @@ import { POSTS_ORDENADOS } from "@/data/blog";
 import { PAGINAS_SERVICO, paginaServico } from "@/data/paginas-servico";
 import { AUTOR, PRINCIPAIS, SERVICOS, SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_SERVICO } from "@/data/whatsapp";
+import { jsonLd } from "@/lib/json-ld";
 
 // Guia (o papel da pagina de servico do site-modelo, METODO §2): pergunta no h1, resposta
 // direta, CTA sem rolar no celular, tabela com dado real, passo a passo, FAQ, autoria e fontes.
@@ -70,7 +71,7 @@ export default async function PaginaGuia(props: PageProps<"/guias/[slug]">) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Breadcrumb items={[{ name: "Início", href: "/" }, { name: "Guias", href: "/#guias" }, { name: guia.nome, href: url }]} />
 
       {/* Abertura: pergunta, resposta direta e CTA sem rolar no celular */}

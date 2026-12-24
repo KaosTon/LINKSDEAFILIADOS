@@ -77,6 +77,8 @@ export const MENSAGENS_CTA = {
   naoEncontrada: "nao-encontrada",
   /** balao que aparece ao lado do botao flutuante depois de um tempo lendo (15/11) */
   balao: "balao",
+  /** link do grupo no /llms.txt: quem chegou por um assistente de IA (24/12/2026) */
+  assistentes: "assistente-ia",
 };
 
 /** origem certa pra qualquer rota do site; cai na padrao se a rota nao tiver uma propria */

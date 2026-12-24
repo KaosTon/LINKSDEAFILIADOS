@@ -54,6 +54,11 @@ Seguir `BLOG.md` §1 e §2 à risca:
   órgão público no gov.br). Número e prazo só com fonte e ano. O que não confirmar: "varia", ou fica de fora;
 - corpo em HTML no `src/data/blog.ts`: parágrafo de gancho na voz do autor e a resposta em `<strong>` antes do
   primeiro `<h2>`; tabela com dado real quando houver; pelo menos 2 links internos; `servico` dono do assunto;
+- **1.200 a 3.000 palavras no corpo** (alvo até 2.500; a trava `check-posts` barra post novo fora da faixa). Faltou
+  texto: responder outra dúvida real do tema com fonte, nunca repetir com outras palavras;
+- nenhuma resposta começa com "Não.", "Sim." ou "Depende." sozinho: a primeira frase já diz do que é o não ou o sim
+  (QUALIDADE.md §2). A `metaDescription` responde a pergunta principal logo no começo;
+- ano no título só quando é o ano corrente, e já com o ano seguinte a partir de 15 de dezembro (QUALIDADE.md §2);
 - `resumoRapido` (2 a 4 tópicos), FAQ de 3 a 5, `fontes` com link, `tags`, `metaTitle` (até 60) e
   `metaDescription` (140 a 160), `dataPublicacao` de hoje;
 - mensagem de WhatsApp do post em `MENSAGENS_POST` (`src/data/whatsapp.ts`);
@@ -74,7 +79,8 @@ Seguir `BLOG.md` §1 e §2 à risca:
 
 Um agente novo (ferramenta Agent), **sem ver o raciocínio do A**, recebe só o slug e este roteiro. Ele:
 1. abre **cada** fonte citada e confere **cada** afirmação factual, número, prazo e nome de lei/artigo do texto;
-2. confere tom (voz do autor, sem exagero, sem promessa), gancho, resposta direta no começo, FAQ útil;
+2. confere tom (voz do autor, sem exagero, sem promessa), gancho, resposta direta no começo, FAQ útil, nenhuma
+   resposta que comece com "Não." ou "Sim." sozinho e ano do título certo;
 3. confere canibalização contra o índice e as páginas de guia;
 4. confere links internos e externos (abrem, apontam para o que dizem);
 5. devolve uma lista objetiva: APROVADO, ou cada problema com a frase e a correção.
@@ -84,9 +90,28 @@ mesclar, com o motivo) e a sessão avisa no resumo final.
 
 ## 4. Melhoria (segunda e quinta)
 
-Escolher pelo Search Console **1 página** com muita impressão e pouco clique (100+ impressões e 0 clique, ou
-posição 4 a 15). Mexer em: `metaTitle` e `metaDescription` (mais específicos, com a resposta), abertura do post,
-FAQ com a pergunta exata da busca; atualizar `dataRevisao`. Mesma revisão do agente B (§3). Nunca mudar o slug.
+Escolher **1 página**, nesta ordem (24/12/2026):
+
+1. **Post escondido.** O build avisa (`check-posts`) quando existe post sem `revisadoEm` e sem `conferidoEm`: ele está
+   com `noindex`. A melhoria da rodada é passar esse post pelo agente B (§3) e preencher `conferidoEm` se for aprovado.
+   Três posts prontos ficaram 40 dias escondidos até 24/12 porque ninguém voltou neles.
+2. **De 15/12 a 31/01, post com data comercial que já passou** (Black Friday, Cyber Monday, calendário): virar para a
+   próxima edição no mesmo slug, com a data conferida em calendário e o que aconteceu na edição passada como histórico.
+3. **Página que o Google leu e recusou.** Mesmo webhook do §1, body `{acao:"inspecionar", site:"temdescontos.com.br",
+   url:"<url completa>"}`, uma chamada por URL do `sitemap.xml` (no máximo 6 ao mesmo tempo); a resposta vem em
+   `inspecao.coverageState`. "Rastreada, mas não indexada no momento" = leu e não quis. Melhorar de verdade: responder
+   mais dúvidas do tema com fonte oficial, dado próprio, tabela, e um link de entrada novo a partir de página que está
+   no Google. Leitura de 24/12/2026: `produto-com-defeito-comprado-online`, `pix-ou-cartao-compra-online`,
+   `link-de-afiliado-o-preco-muda`, `como-saber-se-um-site-e-confiavel`, `compra-online-nao-chegou-o-que-fazer`,
+   `esquenta-black-friday-comprar-antes-ou-esperar`, `cyber-monday-2026-quando-e`, `gta-6-em-qual-console-jogar` e
+   `direito-de-arrependimento-compra-online` (este foi mexido em 14/12: esperar os 28 dias).
+4. **Página com muita impressão e pouco clique** no Search Console (100+ impressões e 0 clique, ou posição 4 a 15).
+   Mexer em: `metaTitle` e `metaDescription` (mais específicos, com a resposta), abertura do post e FAQ com a pergunta
+   exata da busca.
+
+Sempre: atualizar `dataRevisao`, mesma revisão do agente B (§3), nunca mudar o slug e nunca mexer só no tamanho de post
+que já tem clique. Posts em que ainda há resposta começando com "Não." sozinho, para trocar quando forem mexidos:
+`compra-garantida-mercado-livre`, `frete-gratis-amazon-mercado-livre-shopee` e `direito-de-arrependimento-compra-online`.
 
 **Uma página diferente a cada rodada (23/12/2026).** Não escolher página com `dataRevisao` nos últimos 28 dias: o
 Google leva de 3 a 4 semanas para mostrar o efeito de uma mudança, e mexer de novo antes disso apaga a medida. Se
@@ -95,14 +120,15 @@ todas as candidatas foram mexidas há menos de 28 dias, a rodada não faz melhor
 ## 5. Travas e publicação
 
 1. `cd site && npm ci && npm run lint && npm run build` (o build roda todas as travas: copy, robô, links internos,
-   markdown, índice, WhatsApp, páginas). Erro: corrigir; não dá para corrigir: não publica.
+   markdown, índice, tamanho dos posts, WhatsApp, páginas). Erro: corrigir; não dá para corrigir: não publica.
 2. Na raiz do repo: `node testes/bateria/todas.mjs` (sem travessão e sem dado real no repositório).
 3. Commit (com a linha `Co-Authored-By` e `Claude-Session` combinadas), push da branch, PR com: tema e por que
    foi escolhido (número do Search Console), fontes abertas, resultado da revisão do B, travas.
 4. Esperar os checks do PR (Cloudflare Pages) ficarem verdes e **mesclar** pela API
    (`gh api -X PUT repos/KaosTon/LINKSDEAFILIADOS/pulls/<n>/merge -f merge_method=merge`).
 5. Depois do deploy (uns 3 minutos), abrir `https://www.temdescontos.com.br/blog/<slug>`: tem que responder 200,
-   sem `noindex`, e aparecer no `sitemap.xml`.
+   sem `noindex`, e aparecer no `sitemap.xml` e no `https://www.temdescontos.com.br/llms.txt` (o índice do site para
+   assistentes de IA, gerado no build a partir do sitemap).
 6. **Capa na fila: a rodada não termina aqui** (23/12/2026). Se o `site/capas-fila.json` do `main` não estiver
    vazio depois de publicar, voltar ao `main` atualizado, abrir a branch `capas/AAAA-MM-DD` e rodar, em `site/`,
    `python3 scripts/capas-fila.py --coletar --esperar 9` (com o limite do comando em 10 minutos), repetindo até a

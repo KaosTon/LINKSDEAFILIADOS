@@ -3,8 +3,10 @@ import Link from "next/link";
 import Breadcrumb, { urlAbsoluta } from "@/components/Breadcrumb";
 import { IconeWhats } from "@/components/Icones";
 import { ID_ORGANIZACAO } from "@/components/Schemas";
+import { CUPONS_ML } from "@/data/cupons";
 import { SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
+import { jsonLd } from "@/lib/json-ld";
 
 // Cupons do Mercado Livre de hoje (21/12/2026). O HTML daqui e estatico; a lista do dia entra no lugar de
 // #cupons-lista pela funcao do Cloudflare Pages em functions/cupons/mercado-livre.js, que le o encurtador
@@ -13,9 +15,7 @@ import { MENSAGENS_ROTA } from "@/data/whatsapp";
 // do ML la): mudou a regra do ML, mudar nos dois lugares.
 
 const URL_PAGINA = "/cupons/mercado-livre";
-const TITULO = "Cupom Mercado Livre hoje: códigos do dia e como usar";
-const DESCRICAO =
-  "Cupons do Mercado Livre de hoje, com o desconto, a compra mínima e o limite de cada código. A lista se atualiza a cada 30 minutos e o carrinho confirma.";
+const { titulo: TITULO, descricao: DESCRICAO } = CUPONS_ML;
 
 // A lista e a hora entram pela funcao do Pages no HTML ja pronto. Com dangerouslySetInnerHTML, o React nao compara
 // nem refaz o que esta dentro desses dois elementos ao hidratar: sem isso, ele trocava a lista de volta pelo aviso
@@ -78,7 +78,7 @@ export default function CuponsMercadoLivre() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Breadcrumb items={[{ name: "Início", href: "/" }, { name: "Cupons do Mercado Livre", href: URL_PAGINA }]} />
 
       <section className="grao">

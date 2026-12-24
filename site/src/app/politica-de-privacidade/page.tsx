@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Breadcrumb from "@/components/Breadcrumb";
+import Email from "@/components/Email";
 import { IconeWhats } from "@/components/Icones";
 import { SITE, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
@@ -23,12 +25,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/politica-de-privacidade" },
 };
 
-const SECOES: { titulo: string; itens: string[] }[] = [
+const SECOES: { titulo: string; itens: ReactNode[] }[] = [
   {
     titulo: "1. Quem é o responsável pelos dados",
     itens: [
-      `${SITE.nome}, ${SITE.titulo.toLowerCase()}.`,
-      SITE.email ? `Contato: ${SITE.email}.` : "Contato: pelo próprio grupo, com os administradores.",
+      `${SITE.nome}, ${SITE.titulo[0].toLowerCase()}${SITE.titulo.slice(1)}.`,
+      SITE.email ? <>Contato: <Email />.</> : "Contato: pelo próprio grupo, com os administradores.",
     ],
   },
   {
@@ -109,8 +111,8 @@ export default function PoliticaPrivacidade() {
             <div key={s.titulo}>
               <h2 className="font-display text-2xl font-extrabold">{s.titulo}</h2>
               <ul className="mt-3 space-y-2 text-tinta-2 leading-relaxed list-disc pl-5 marker:text-marca">
-                {s.itens.map((i) => (
-                  <li key={i}>{i}</li>
+                {s.itens.map((item, n) => (
+                  <li key={n}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -119,7 +121,7 @@ export default function PoliticaPrivacidade() {
         <div className="mt-12 rounded-2xl bg-marca-clara/60 border border-marca/25 p-6">
           <p className="text-tinta">
             Para exercer seus direitos ou tirar dúvidas sobre os seus dados, fale com os administradores no grupo
-            {SITE.email ? <> ou escreva para {SITE.email}</> : null}.
+            {SITE.email ? <> ou escreva para <Email /></> : null}.
           </p>
           <a
             href={linkWhats(MENSAGENS_ROTA["/politica-de-privacidade"])}

@@ -7,6 +7,7 @@ import { POSTS_ORDENADOS } from "@/data/blog";
 import { BUSCA } from "@/data/busca";
 import { PRINCIPAIS, SITE } from "@/data/site";
 import { palavrasDe, type LeituraDoSite } from "@/lib/busca";
+import { jsonLd } from "@/lib/json-ld";
 
 // Busca de produtos (23/12/2026). Da Shopee, produto e preco; do Mercado Livre, os mais vendidos da categoria, sem preco;
 // e o botao que abre a busca no Mercado Livre, na Amazon e na Magalu. O HTML daqui e estatico; o resultado vem de /api/busca (functions/api/busca.js). Texto: BUSCA.
@@ -59,7 +60,7 @@ export default function Buscar() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Breadcrumb items={[{ name: "Início", href: "/" }, { name: BUSCA.trilha, href: URL_PAGINA }]} />
 
       <BuscaProdutos leituras={LEITURAS} />

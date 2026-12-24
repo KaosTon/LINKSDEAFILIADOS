@@ -35,6 +35,13 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
 - **Lei citada entre aspas, com o artigo**, e explicada logo depois ("Leia de novo a parte em
   destaque..."). Uma "observação honesta" quando a regra tem limite.
 - Heading em pergunta e resposta objetiva no primeiro parágrafo da seção (answer-first: IA cita).
+- **Quem escolhe o trecho mostrado na busca é o Google, não a descrição** (fábrica, METODO §2.7, medido na Virtus em
+  23/12/2026: para "azos é confiável" ele mostrava "Não. O seguro...", que era a resposta de outra pergunta). Por isso:
+  - resposta (de FAQ, de heading ou de tópico) nunca começa com "Não.", "Sim." ou "Depende." sozinho: a primeira frase
+    já diz do que é o não ou o sim ("O Meli+ não dá frete grátis em tudo: ...");
+  - a `metaDescription` responde a pergunta principal na primeira palavra ou no primeiro número, em vez de repeti-la;
+  - nada de rótulo visível "Resposta direta:": responder direto, sem anunciar;
+  - usar no título e no começo a mesma palavra que os primeiros da busca usam.
 - **Dado próprio obrigatório** em todo post (o Google premia quem origina dado): aqui, as regras
   reais de conferência (nota 4,5 e 50 vendas na Shopee, preço conferido na loja, etc.).
 
@@ -52,8 +59,17 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
   de 140 a 160 com o dado na frente; sem frase repetida entre páginas.
 - Tabela com dado real (é o formato que mais ganha clique, medido na Virtus).
 - FAQ de 3 a 5, resposta na primeira frase.
-- **Gate de profundidade medido:** alvo = mediana dos 3 melhores do tema; piso 600 (800 em guia).
-  Engordar só com substância. A Virtus já soltou lote "premium" de 485 palavras sem medir.
+- **Tamanho: faixa fixa de 1.200 a 3.000 palavras no corpo do post** (24/12/2026; guia, 800 ou mais). O alvo é até
+  2.500; acima disso, só post de lista com produtos. Trava `scripts/check-posts.mjs`, que barra post novo fora da faixa.
+  De onde saiu: a fábrica trocou a regra antiga (mediana dos 3 melhores, piso 600) pela faixa fixa por site, medida na
+  Virtus (93 posts: abaixo de 1.200 palavras, 11% a 19% passam de 10 cliques; de 1.600 a 3.000, 80% a 100%; acima disso
+  não melhora), e aqui o Google leu e não indexou 4 dos 6 posts com menos de 1.200 palavras, contra 5 dos 22 maiores
+  (inspeção do Search Console, 24/12/2026; amostra pequena, remedir em junho de 2027). Engordar só com substância. Post
+  antigo não se mexe por causa de tamanho, e menos ainda o que já tem clique.
+- **Ano no título (fábrica, METODO §2.7).** O ano novo começa a valer na segunda quinzena de dezembro: quem já tem o ano
+  seguinte no título aparece na frente até na busca com o ano velho. Virar só o que é "ano atual" (calendário, "quando
+  é", "melhores de"). Data de coleta, lei, norma, vigência e evento que já aconteceu ficam com o ano deles. O slug com
+  ano **nunca** muda.
 - Pelo menos 2 links de saída para os guias e **pelo menos 1 link de entrada** de página que já
   existe (o post mais caro da Virtus nasceu órfão).
 - Página do autor (`/autor/wellington-santos`) com schema `Person`; selo "revisado por" só com a
@@ -86,10 +102,11 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
 
 ## 4. Checklist antes do PR
 
-- [ ] `npm run build` passou (travas: modelo, tema, copy, robô, links, markdown, índice, WhatsApp, páginas).
+- [ ] `npm run build` passou (travas: modelo, tema, copy, robô, links, markdown, índice, posts, WhatsApp, páginas).
 - [ ] Fonte de cada número aberta e conferida; vigência da lei conferida; NÃO CONFIRMEI anotado.
 - [ ] Abertura com gancho e resposta em negrito; lei entre aspas; dado próprio no texto.
-- [ ] Palavras medidas contra o alvo do tema.
+- [ ] Corpo entre 1.200 e 3.000 palavras (trava `check-posts`); nenhuma resposta começa com "Não." ou "Sim." sozinho.
+- [ ] Página nova listada em `out/llms.txt` (sai sozinha do sitemap; URL sem rótulo quebra o build).
 - [ ] Link de entrada e 2 de saída; índice anti-canibalização; mensagem de WhatsApp do post.
 - [ ] Imagem própria mostrada no chat antes do commit.
 - [ ] Visto no celular (390) e no computador (1280), sem rolagem lateral e sem erro no console.

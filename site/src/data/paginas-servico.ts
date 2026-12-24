@@ -85,7 +85,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
       },
       {
         q: "Anunciar um preço e cobrar outro é permitido?",
-        a: "Não. Pelo Código de Defesa do Consumidor, a oferta anunciada obriga quem anuncia, e a publicidade enganosa é proibida. Se a loja mostrou um preço e cobrou outro, guarde o print e fale com a loja.",
+        a: "Não é permitido: pelo Código de Defesa do Consumidor, a oferta anunciada obriga quem anuncia, e a publicidade enganosa é proibida. Se a loja mostrou um preço e cobrou outro, guarde o print e fale com a loja.",
       },
       {
         q: "Cupom que não funcionou: a oferta era falsa?",
@@ -133,7 +133,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
     faq: [
       {
         q: "Vocês têm acesso aos meus dados?",
-        a: "Não. A compra é feita na loja, com o seu login de lá. Nós não vemos nome, endereço nem cartão de quem compra.",
+        a: "Não temos acesso: a compra é feita na loja, com o seu login de lá. Nós não vemos nome, endereço nem cartão de quem compra.",
       },
       {
         q: "Por que o link às vezes é temdescontos.com.br?",

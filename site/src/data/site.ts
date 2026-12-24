@@ -174,15 +174,15 @@ export const CREDENCIAIS = {
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "Precisa pagar para entrar no grupo?",
-    a: "Não. O grupo é grátis e não tem cadastro: você entra pelo convite e sai quando quiser. Quem paga a comissão é a loja, quando alguém compra pelo link.",
+    a: "Não precisa pagar: o grupo é grátis e não tem cadastro. Você entra pelo convite e sai quando quiser. Quem paga a comissão é a loja, quando alguém compra pelo link.",
   },
   {
     q: "O preço é o mesmo da loja?",
-    a: "Sim. O link leva para a página da própria loja, e o preço que vale é o que aparece lá na hora da compra. Antes de postar, conferimos o preço na loja; se ele mudar depois, vale o da loja.",
+    a: "O preço é o da loja: o link leva para a página dela, e o preço que vale é o que aparece lá na hora da compra. Antes de postar, conferimos o preço na loja; se ele mudar depois, vale o da loja.",
   },
   {
     q: "Vocês vendem os produtos?",
-    a: "Não. Nós só mostramos a oferta. A compra, o pagamento, a entrega e a troca são com a loja, do jeito que seriam se você entrasse direto no site dela.",
+    a: "Não vendemos nada, só mostramos a oferta. A compra, o pagamento, a entrega e a troca são com a loja, do jeito que seriam se você entrasse direto no site dela.",
   },
   {
     q: "Quantas mensagens o grupo manda por dia?",
@@ -190,6 +190,6 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Vocês mandam mensagem no privado?",
-    a: "Não. As ofertas saem só no grupo. Se alguém falar em nome do Tem Descontos no seu privado pedindo dados, Pix ou código, é golpe.",
+    a: "Não mandamos nada no privado: as ofertas saem só no grupo. Se alguém falar em nome do Tem Descontos no seu privado pedindo dados, Pix ou código, é golpe.",
   },
 ];

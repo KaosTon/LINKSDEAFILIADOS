@@ -7,6 +7,7 @@ import { ID_PESSOA, pessoaNode } from "@/components/Schemas";
 import { POSTS_ORDENADOS } from "@/data/blog";
 import { AUTOR, CREDENCIAIS, PRINCIPAIS, SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
+import { jsonLd } from "@/lib/json-ld";
 
 // Pagina do autor (E-E-A-T, METODO §2.5), no padrao da Virtus (/autor/wellington-santos la):
 // quem escreve, formacao, anos de experiencia, redes e tudo o que ele assinou. Dados em site.ts.
@@ -32,7 +33,7 @@ export default function Autor() {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Breadcrumb items={[{ name: "Início", href: "/" }, { name: "Sobre", href: "/sobre" }, { name: AUTOR.nome, href: ROTA }]} />
 
       <section className="grao">
