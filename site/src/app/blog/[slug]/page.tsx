@@ -105,7 +105,10 @@ export default async function PaginaPost(props: Props) {
         <header className="grao">
           <div className="max-w-3xl mx-auto px-4 pt-12 pb-10 md:pt-16">
             <p className="eyebrow mb-5">{CATEGORIAS[p.categoria].nome}</p>
-            <h1 className="font-display text-4xl md:text-5xl font-extrabold leading-[1.05]">{p.titulo}</h1>
+            {/* encolhe so abaixo de 390 de largura: palavra comprida ("consumidor.gov.br") fazia a pagina rolar pro lado */}
+            <h1 className="font-display text-[clamp(1.8rem,9.2vw,2.25rem)] md:text-5xl font-extrabold leading-[1.05] break-words">
+              {p.titulo}
+            </h1>
             <p className="mt-5 text-sm text-tinta-3">
               Por <Link href={`/autor/${AUTOR.slug}`} className="text-tinta hover:text-marca-escura">{AUTOR.nome}</Link>
               {AUTOR.registro ? `, ${AUTOR.registro}` : ""} · <time dateTime={p.dataPublicacao}>{dataPorExtenso(p.dataPublicacao)}</time> · {tempoLeitura(p)} min de leitura

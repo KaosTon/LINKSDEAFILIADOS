@@ -147,11 +147,20 @@ h3 {
   padding-left: 1.25rem;
   list-style: disc;
 }
+/* o Tailwind tira o numero de toda lista: sem esta regra o passo a passo saia sem 1, 2, 3 (24/12/2026) */
+.prosa ol {
+  padding-left: 1.6rem;
+  list-style: decimal;
+}
 .prosa li + li {
   margin-top: 0.4em;
 }
 .prosa li::marker {
   color: var(--marca);
+}
+.prosa ol > li::marker {
+  color: var(--marca-escura);
+  font-weight: 700;
 }
 .prosa strong {
   color: var(--tinta);
@@ -218,6 +227,22 @@ h3 {
   .prosa table {
     display: block;
     overflow-x: auto;
+  }
+  /* 3 colunas cabem inteiras no celular: com a largura minima de cima, as 29 tabelas assim do blog ficavam
+     com a ultima coluna cortada (medido em 24/12/2026) */
+  .prosa tr > :first-child:nth-last-child(3),
+  .prosa tr > :first-child:nth-last-child(3) ~ * {
+    min-width: 5.5rem;
+    padding: 0.65rem 0.7rem;
+  }
+}
+/* 360 de largura, o Android mais comum: um pouco mais apertado, senao 7 delas ainda cortavam */
+@media (max-width: 380px) {
+  .prosa tr > :first-child:nth-last-child(3),
+  .prosa tr > :first-child:nth-last-child(3) ~ * {
+    min-width: 4.5rem;
+    padding: 0.6rem 0.45rem;
+    font-size: 0.875rem;
   }
 }
 
