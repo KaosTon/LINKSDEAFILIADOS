@@ -125,6 +125,10 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   - palavra comprida no título ("consumidor.gov.br") fazia a página inteira rolar de lado em 2 posts.
   Post novo com tabela ou título comprido: medir em 360 (`scrollWidth` menos `clientWidth`, na tabela e na página). O
   olho não pega: na foto o corte parece borda.
+- 24/12/2026: os 3 posts de ponte de 13/11 (TV box e Anatel, garantia estendida, whey e Anvisa) saíram do `noindex`
+  depois de revisão independente, com correções grandes no passo a passo das consultas (registro em
+  `DOCS/REVISAO-BLOG.md`, fim do Lote 4). Entraram com `conferidoEm`, no sitemap e no `/llms.txt`. Junto nasceu a tabela
+  "Fatos com data marcada" em `DOCS/BLOG-AUTOMATICO.md` §4: o que muda em data certa e em qual post corrigir.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

@@ -92,6 +92,9 @@ mesclar, com o motivo) e a sessão avisa no resumo final.
 
 ## 4. Melhoria (segunda e quinta)
 
+Antes de escolher, olhar a tabela "Fatos com data marcada" (fim desta seção): data que já passou é corrigida na mesma
+rodada, em poucas linhas e com a fonte aberta, e **não conta** como a melhoria.
+
 Escolher **1 página**, nesta ordem (24/12/2026):
 
 1. **Post escondido.** O build avisa (`check-posts`) quando existe post sem `revisadoEm` e sem `conferidoEm`: ele está
@@ -101,6 +104,8 @@ Escolher **1 página**, nesta ordem (24/12/2026):
    próxima edição no mesmo slug, com a data conferida em calendário e o que aconteceu na edição passada como histórico.
    Black Friday e Cyber Monday já viraram para 2027 (24/12/2026). Falta `esquenta-black-friday-comprar-antes-ou-esperar`,
    que ainda fala só de 2026, tem menos de 1.200 palavras e foi recusado pelo Google: é o primeiro da fila.
+   Atenção nele: abre com "Faltam poucos dias para a Black Friday" e dá R$ 4,76 bilhões para a sexta de 2025, número que
+   não combina com os R$ 5,46 bilhões (+3%) de 2026 da Confi Neotrust. Usar uma fonte só para comparar os dois anos.
 3. **Página que o Google leu e recusou.** Mesmo webhook do §1, body `{acao:"inspecionar", site:"temdescontos.com.br",
    url:"<url completa>"}`, uma chamada por URL do `sitemap.xml` (no máximo 6 ao mesmo tempo); a resposta vem em
    `inspecao.coverageState`. "Rastreada, mas não indexada no momento" = leu e não quis. Melhorar de verdade: responder
@@ -121,6 +126,17 @@ que já tem clique. Posts em que ainda há resposta começando com "Não." sozin
 **Uma página diferente a cada rodada (23/12/2026).** Não escolher página com `dataRevisao` nos últimos 28 dias: o
 Google leva de 3 a 4 semanas para mostrar o efeito de uma mudança, e mexer de novo antes disso apaga a medida. Se
 todas as candidatas foram mexidas há menos de 28 dias, a rodada não faz melhoria e diz isso no resumo.
+
+**Fatos com data marcada (24/12/2026).** Passou a data: conferir na fonte, trocar o texto e apagar a linha. Post novo que
+cite algo que vai mudar em data certa ganha uma linha aqui. Correção desta tabela pode ser feita mesmo em post mexido há
+menos de 28 dias: fato errado não espera medida.
+
+| A partir de | O que muda | Post |
+|---|---|---|
+| 05/01/2027 | Resolução CNSP 496/2026 passa a valer para contratos novos de seguro: conferir se muda algo da garantia estendida (Resolução CNSP 436/2022 e Circular SUSEP 659/2022) | `garantia-estendida-vale-a-pena` |
+| 01/03/2027 | Acaba o prazo de 180 dias dos rótulos sem "Alimento notificado na Anvisa": trocar a frase que diz que um pote regular ainda pode chegar sem ela | `whey-e-creatina-como-saber-se-e-original` |
+| 01/03/2027 | PL 5229/2025, sobre suplementos, foi da Câmara ao Senado em dezembro de 2026: se virou lei, revisar o post | `whey-e-creatina-como-saber-se-e-original` |
+| 01/06/2027 | Situação dos aparelhos citados na base da Anatel (S3L46N, E4GE9R, MW50230 e 3940X2), lida em 23/12/2026: consultar de novo e trocar a data | `tv-box-homologado-anatel-como-saber` |
 
 ## 5. Travas e publicação
 
