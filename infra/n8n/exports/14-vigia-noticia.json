@@ -1,0 +1,67 @@
+{
+  "name": "[Ofertas] 14 Vigia da notícia do dia (avisa se o IA Novidades não publicar)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "e3e72a5a-966e-591f-93e1-363b88ee0948",
+      "name": "Todo dia às 9h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "\n\nconst MAPA_NOTICIAS = 'https://ianovidades.com.br/news-sitemap.xml';\n\nconst vigiaDia = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(ms));\nconst vigiaHora = (ms) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(new Date(ms)));\n\nfunction lerNoticias(xml) {\n  const t = String(xml || '').trim();\n  if (!/<urlset[\\s>]/.test(t) || !t.endsWith('</urlset>')) return null;\n  const limpa = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&amp;/g, '&').trim();\n  return [...t.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map((m) => ({\n    dia: (m[1].match(/<news:publication_date>\\s*(\\d{4}-\\d{2}-\\d{2})/) || [])[1] || '',\n    titulo: limpa((m[1].match(/<news:title>([\\s\\S]*?)<\\/news:title>/) || [])[1] || ''),\n  })).filter((n) => n.dia).sort((a, b) => (a.dia < b.dia ? 1 : a.dia > b.dia ? -1 : 0));\n}\n\nasync function abrirNoticias(http) {\n  for (let i = 0; i < 3; i++) {\n    if (i && typeof setTimeout === 'function') await new Promise((ok) => setTimeout(ok, 20000));\n    try {\n      const r = await http({ method: 'GET', url: MAPA_NOTICIAS, json: false, returnFullResponse: true, ignoreHttpStatusErrors: true, timeout: 20000 });\n      const lista = r && r.statusCode === 200 ? lerNoticias(r.body) : null;\n      if (lista) return lista;\n    } catch (e) { /* tenta de novo */ }\n  }\n  return null;\n}\n\nfunction avisoDaNoticia(noticias, agoraMs) {\n  const hoje = vigiaDia(agoraMs), br = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);\n  if (!noticias) {\n    return { tag: 'warning', titulo: 'IA Novidades: o site não respondeu',\n      texto: 'Tentei 3 vezes conferir a notícia do dia e o site não abriu. Veja se ianovidades.com.br abre no seu celular. Se não abrir, mostre esta mensagem ao chat que cuida do site.' };\n  }\n  if (noticias.some((n) => n.dia === hoje)) return null;\n  const ultima = noticias.length ? `A última é de ${br(noticias[0].dia)}: ${noticias[0].titulo}.` : 'Não saiu nenhuma nos últimos 2 dias.';\n  return { tag: 'warning', titulo: `IA Novidades sem a notícia de hoje (${br(hoje)})`,\n    texto: `São ${vigiaHora(agoraMs)}h e ela ainda não está no site. ${ultima} Se a rotina já te mandou o motivo, pode ignorar. Se não, mostre esta mensagem ao chat que cuida do site.` };\n}\n\nfunction avisoDeTeste(noticias, agoraMs) {\n  const falta = avisoDaNoticia(noticias, agoraMs);\n  return { tag: 'white_check_mark', titulo: 'Teste do aviso do IA Novidades',\n    texto: `É só um teste, não precisa fazer nada. ${falta ? 'Agora, a notícia de hoje ainda não está no site.' : `A notícia de hoje já está no ar: ${noticias[0].titulo}.`} Um aviso parecido com este chega às 9h nos dias em que ela não sair.` };\n}\n\nfunction pedidoNtfy(topico, aviso) {\n  const t = String(topico || '').trim();\n  if (!aviso || !/^[A-Za-z0-9_-]{8,64}$/.test(t)) return null;\n  return { method: 'POST', url: 'https://ntfy.sh/', json: true, timeout: 15000,\n    body: { topic: t, title: aviso.titulo, message: aviso.texto, priority: aviso.prioridade || 3, tags: [aviso.prioridade >= 5 ? 'rotating_light' : 'white_check_mark'] } };\n}\nconst teste = typeof $execution !== 'undefined' && /^(test|manual)$/.test($execution.mode);\nconst agora = Date.now();\nconst noticias = await abrirNoticias((op) => this.helpers.httpRequest(op));\nconst aviso = teste ? avisoDeTeste(noticias, agora) : avisoDaNoticia(noticias, agora);\nif (!aviso) return [{ json: { avisou: false, noticia: noticias[0].titulo } }];\nconst p = pedidoNtfy($env.AVISO_NTFY_TOPICO, aviso);\nif (!p) throw new Error('Falta o tópico do ntfy (AVISO_NTFY_TOPICO)');\np.body.tags = [aviso.tag];\nawait this.helpers.httpRequest(p);\nreturn [{ json: { avisou: true, teste, titulo: aviso.titulo, texto: aviso.texto } }];"
+      },
+      "id": "336fb003-6191-57b6-a30e-235f56c05ad0",
+      "name": "Confere e avisa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Todo dia às 9h": {
+      "main": [
+        [
+          {
+            "node": "Confere e avisa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
