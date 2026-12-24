@@ -35,7 +35,7 @@ const SECOES: { titulo: string; itens: string[] }[] = [
     titulo: "2. O que este site coleta",
     itens: [
       "O site não tem cadastro e não pede nome, telefone, e-mail nem qualquer outro dado seu.",
-      "O único campo do site é o da busca de produto. O que você digita nele vai para o nosso servidor, que consulta a Shopee, e fica no endereço da página, para você poder compartilhar o link. Nessa consulta não vai nada que identifique você.",
+      "O único campo do site é o da busca de produto. O que você digita nele vai para o nosso servidor, que consulta a Shopee e o Mercado Livre, e fica no endereço da página, para você poder compartilhar o link. Nessas consultas não vai nada que identifique você.",
       "Para a busca não ser usada em excesso, o servidor conta quantas buscas vieram da mesma conexão em cada hora. Para isso ele usa um código gerado a partir do endereço de internet (IP), que fica guardado por pouco tempo, em geral até duas horas. O endereço em si nós não guardamos.",
       "Estatísticas de visita, sem identificar quem visita: página vista, página de origem, país aproximado, tipo de aparelho, navegador e velocidade de carregamento. Detalhes na seção 5.",
       "Quando você toca em \"Entrar no grupo\", contamos o clique e de qual página ele veio (por exemplo, a página inicial ou um guia). Nada que identifique você.",

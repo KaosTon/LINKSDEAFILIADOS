@@ -81,6 +81,21 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   boa" ao ver a prévia). A mesma frase vale para `SITE.frase`, usada na imagem de compartilhamento e no `/links`.
   O título cai em 3 linhas em qualquer tela (a primeira é "As melhores ofertas," inteira): no celular a letra é
   `clamp(1.6rem, 8vw, 2.3rem)`, medida para essa linha caber de 320 px para cima. Mudou o texto, medir de novo.
+- 23/12/2026: mais vendidos do Mercado Livre na busca (`/buscar`), no ar no mesmo dia, com o ok do Wellington depois de
+  ver a prévia do branch `busca/ml-mais-vendidos`. O bloco fica entre os botões das lojas e a lista da Shopee
+  (`src/components/MaisVendidosML.tsx`; textos em `BUSCA.ml`, `src/data/busca.ts`) e vem de `GET /api/busca?q=&so=ml&c=`
+  (`functions/api/busca.js`), que pergunta ao fluxo 12 do n8n. É a lista de mais vendidos do próprio Mercado Livre, com
+  foto, nome e link de afiliado, sem preço, porque a API não libera. Regras do Mercado Livre que o bloco segue: separado das outras lojas, com o nome dele no título, e com a lista
+  renovada a cada 1 hora, dita no texto (o limite dele é 6 horas). As fotos vêm direto de `http2.mlstatic.com`. Sem
+  lista no Mercado Livre, o bloco não aparece (caso de "tênis masculino").
+  Na mesma entrega: o título da página dizia que ela buscava em quatro lojas, o que não era verdade, e virou "Busque um
+  produto e veja preços e mais vendidos"; a política de privacidade passou a citar a consulta ao Mercado Livre.
+  Pulo da tela: quem buscava pela home via a apresentação encolher quando o React lia o `?q=` (0,33 no celular; o limite
+  bom é 0,1). Um script curto, primeiro filho do topo, põe `data-compacta` antes do primeiro desenho, e o esqueleto do
+  resultado já vem no HTML, escondido até lá; dali em diante quem cuida do atributo é o React. Ficou em 0,01. Mudou o
+  topo ou a ordem dos blocos, medir de novo com o JavaScript atrasado.
+  Falta conferir com gente de verdade: se a página do produto abre no celular (o Mercado Livre bloqueia o nosso servidor
+  de teste) e se a comissão entra no painel de afiliado. Bateria: `testes/bateria/busca-ml.mjs`.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

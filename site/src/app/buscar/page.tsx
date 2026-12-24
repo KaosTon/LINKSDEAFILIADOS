@@ -8,8 +8,8 @@ import { BUSCA } from "@/data/busca";
 import { PRINCIPAIS, SITE } from "@/data/site";
 import { palavrasDe, type LeituraDoSite } from "@/lib/busca";
 
-// Busca de produtos (23/12/2026). Da Shopee, produto e preco; do Mercado Livre, da Amazon e da Magalu, so o botao que
-// abre a busca da loja. O HTML daqui e estatico; o resultado vem de /api/busca (functions/api/busca.js). Texto: BUSCA.
+// Busca de produtos (23/12/2026). Da Shopee, produto e preco; do Mercado Livre, os mais vendidos da categoria, sem preco;
+// e o botao que abre a busca no Mercado Livre, na Amazon e na Magalu. O HTML daqui e estatico; o resultado vem de /api/busca (functions/api/busca.js). Texto: BUSCA.
 
 const URL_PAGINA = "/buscar";
 
