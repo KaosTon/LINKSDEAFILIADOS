@@ -57,6 +57,7 @@ CENAS = {
     "meli-mais-vale-a-pena": "A smiling Brazilian man in his thirties sitting on the front step of a simple house with three plain unbranded cardboard delivery boxes of different sizes stacked beside him, holding a smartphone in one hand and a small pocket calculator in the other, doing the math with a thoughtful amused look, potted plants by the door, soft morning daylight.",
     "como-reclamar-de-compra-online": "At a wooden desk in a bright Brazilian home office corner, a calm focused woman in her forties types on a plain unbranded laptop whose screen is turned away from the camera and not visible, an opened brown cardboard shipping box with a plain white kettle inside beside her, a few printed sheets of paper turned face down and a smartphone lying face down on the desk, a potted plant, soft afternoon daylight from the window.",
     "whey-e-creatina-como-saber-se-e-original": "On a kitchen counter, a person's hands turning a plain unlabeled protein powder tub to read the back, a measuring scoop with white powder and a smartphone lying beside it.",
+    "hd-externo-ou-cartao-de-expansao-xbox-series": "A smiling Brazilian teenager kneeling beside a wooden TV stand in a lived-in Brazilian living room, plugging a tiny plain unbranded black memory module into the back of a small plain white game console box with no logo, a simple portable external hard drive with a short cable resting on the wood next to it, no game controller visible, soft afternoon window light.",
 }
 
 

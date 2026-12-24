@@ -982,116 +982,141 @@ export const POSTS: Post[] = [
   },
   {
     slug: "esquenta-black-friday-comprar-antes-ou-esperar",
-    titulo: "Esquenta Black Friday: comprar antes ou esperar o dia?",
-    metaTitle: "Esquenta Black Friday: comprar antes ou esperar o dia?",
-    metaDescription: "A Black Friday 2026 é em 27 de novembro, mas as ofertas já começaram. Veja quando vale comprar no esquenta, quando esperar e o que fazer se o preço cair.",
-    resumo: "As lojas começaram as ofertas semanas antes de 27 de novembro. Veja a regra para decidir entre comprar no esquenta ou esperar, e o que a lei garante se o preço cair depois.",
+    titulo: "Esquenta Black Friday 2027: comprar antes ou esperar o dia?",
+    metaTitle: "Esquenta Black Friday 2027: comprar antes ou esperar?",
+    metaDescription: "Em 2026, menos da metade de 74 produtos tinha caído de preço no 11.11; na Black Friday, 58%. Veja quando comprar no esquenta de 2027 e quando esperar.",
+    resumo: "O que os preços de novembro de 2026 mostraram sobre comprar no esquenta ou esperar a sexta, a regra para decidir em 2027 e o que fazer se o preço cair depois da compra.",
     resumoRapido: [
-      "Esquenta é a antecipação de ofertas antes da Black Friday, que em 2026 cai em 27 de novembro. Não existe regra de data: cada loja decide.",
-      "Compre antes se o preço de hoje é o menor do seu histórico e você precisa do produto; se não, espere.",
-      "A lei não obriga a loja a devolver a diferença se o preço cair depois.",
-      "Em compra online, o art. 49 do CDC dá 7 dias, contados do recebimento, para desistir sem dar motivo."
+      "Na Black Friday de 2026, 43 de 74 produtos acompanhados pelo Guia de Compras (58%) estavam abaixo da média dos meses anteriores. No 11.11, eram menos da metade.",
+      "Mesmo na sexta, 25 dos 74 estavam mais caros que a média, e só 13 tinham caído 10% ou mais. A data não garante o desconto.",
+      "Em 2027 a Black Friday é em 26 de novembro. Compre antes se o preço já é o menor que você anotou e você precisa do produto; se não, espere.",
+      "A lei não obriga a loja a devolver a diferença se o preço cair depois. Em compra online, há 7 dias para desistir, contados do recebimento."
     ],
     dataPublicacao: "2026-11-10",
     revisadoEm: "novembro de 2026",
-    tags: ["esquenta black friday", "esquenta black friday vale a pena", "black november", "comprar antes da black friday", "preço caiu depois da compra"],
+    conferidoEm: "dezembro de 2026",
+    dataRevisao: "2026-12-24",
+    tags: ["esquenta black friday", "esquenta black friday 2027", "esquenta black friday vale a pena", "black november", "comprar antes da black friday", "preço caiu depois da compra", "agora ou nunca black friday"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/esquenta-black-friday-comprar-antes-ou-esperar.webp",
     faq: [
-      { q: "O que é o esquenta Black Friday?", a: "É o período em que as lojas antecipam ofertas nas semanas antes da Black Friday. Em 2026 a data oficial é sexta-feira, 27 de novembro, mas não existe regra que diga quando as promoções começam: cada loja define." },
-      { q: "Vale a pena comprar no esquenta?", a: "Vale quando o preço de hoje é o menor do histórico que você acompanhou e você precisa do produto. Se o preço está igual ou acima do que era semanas atrás, é melhor esperar e continuar acompanhando." },
-      { q: "Se o preço cair depois que eu comprar, a loja devolve a diferença?", a: "A lei não obriga. A Amazon informa na central de ajuda que não oferece equiparação de preço. Nas outras lojas não encontramos política de devolução de diferença. O que a lei garante é o arrependimento em 7 dias na compra online." },
-      { q: "A Black Friday ainda concentra as vendas de novembro?", a: "Cada vez menos. Segundo a Confi Neotrust, só 23,5% do faturamento do e-commerce em novembro de 2025 ficou nos quatro dias da Black Friday. Mesmo assim, a sexta continuou sendo o maior dia de vendas." },
+      { q: "Quando começa o esquenta da Black Friday 2027?", a: "Cada loja define a sua data, e as de 2027 ainda não foram anunciadas. Em 2026, a Shopee começou a campanha do 11.11 em 28 de outubro e a da Black Friday em 13 de novembro. A Black Friday de 2027 é na sexta-feira, 26 de novembro." },
+      { q: "Vale a pena comprar no esquenta da Black Friday?", a: "Vale quando o preço de hoje já é o menor que você anotou e você precisa do produto. Em 2026, esperar deu mais chance de preço baixo: de 74 produtos acompanhados, menos da metade tinha caído de preço no 11.11, contra 58% na sexta-feira da Black Friday." },
+      { q: "O preço cai mais no dia da Black Friday ou antes?", a: "Em 2026, caiu em mais produtos na semana da Black Friday. O Guia de Compras contou 45 de 74 produtos abaixo da média na quinta-feira e 43 na sexta. É uma amostra pequena, de celulares, televisores, eletrodomésticos, eletroportáteis e videogames." },
+      { q: "Se o preço cair depois que eu comprar, a loja devolve a diferença?", a: "Nenhuma lei obriga a loja a devolver a diferença, então depende da regra de cada oferta. O que a lei garante, em compra pela internet, é desistir em 7 dias contados do recebimento, com o dinheiro de volta." },
+      { q: "O que quer dizer a oferta \"Agora ou Nunca\"?", a: "É um selo de algumas lojas que promete que aquele preço não vai cair mais na Black Friday. No regulamento de 2026 da KaBuM!, ele também garantia o menor preço dos últimos 60 dias. Cada loja escreve a própria regra: leia antes de contar com ela." },
     ],
     fontes: [
-      { nome: "Senacon, Ministério da Justiça: Black Friday 2025, orientações (2025)", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/black-friday-2025-senacon-orienta-consumidores-a-evitar-golpes-e-comprar-com-seguranca" },
-      { nome: "Procon-SP: Black Friday, orientações", url: "https://www.procon.sp.gov.br/black-friday-procon-sp-orienta/" },
-      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
-      { nome: "Amazon, central de ajuda: equiparação de preço", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G9EAYKPV5YYDB8P7" },
-      { nome: "Amazon, central de ajuda: pré-venda com Preço Mais Baixo Garantido", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G4BRP7LCB9DSDNCR" },
-      { nome: "Magazine Luiza, relações com investidores: comunicado de 25/11/2025", url: "https://ri.magazineluiza.com.br/Download.aspx?Arquivo=0CCMAFtkSMACp8HoEgGP4A%3D%3D" },
-      { nome: "CNN Brasil: Black Friday 2026 deve movimentar R$ 13,3 bi, projeção Confi Neotrust (2026)", url: "https://www.cnnbrasil.com.br/economia/money/macroeconomia/black-friday-2026-deve-movimentar-r-133-bi-no-e-commerce-diz-pesquisa/" },
-      { nome: "CNN Brasil: faturamento do e-commerce na Black Friday 2025, Confi Neotrust (2025)", url: "https://www.cnnbrasil.com.br/economia/macroeconomia/faturamento-do-e-commerce-atinge-r-476-bi-na-black-friday-diz-pesquisa/" },
-      { nome: "E-Commerce Brasil: véspera da Black Friday 2025, Confi Neotrust (2025)", url: "https://www.ecommercebrasil.com.br/noticias/vespera-da-black-friday-registra-aumento-de-34-no-faturamento-do-e-commerce-mostra-confi-neotrust" },
-      { nome: "E-Commerce Brasil: Black November 2024, Confi Neotrust (2024)", url: "https://www.ecommercebrasil.com.br/noticias/black-november-faturamento-total-no-mes-foi-de-r-367-bilhoes-mostra-confi-neotrust" },
-      { nome: "Magazine Luiza: página da Black Friday 2026", url: "https://www.magazineluiza.com.br/lp/black-friday" },
-      { nome: "InvestNews: quando é a Black Friday 2026 e quando começam as ofertas (2026)", url: "https://investnews.com.br/economia/quando-black-friday-2026-ofertas/" },
-      { nome: "Exame: Mercado Livre na Black Friday 2026 (2026)", url: "https://exame.com/invest/mercados/mercado-livre-tera-24x-sem-juros-e-mais-de-r-100-mi-em-cupons-na-black-friday-2026/" },
+      { nome: "Mix Vale: levantamento do Guia de Compras com 74 produtos na Black Friday 2026 (27/11/2026)", url: "https://www.mixvale.com.br/2026/11/27/black-friday-2026-levantamento-mostra-58-dos-produtos-com-desconto-real-e-33/" },
+      { nome: "E-Commerce Brasil: resultado da Black Friday 2026, dados da Confi Neotrust (30/11/2026)", url: "https://www.ecommercebrasil.com.br/noticias/black-friday-movimenta-r-1166-bilhoes-no-e-commerce-alta-de-44-segundo-confi" },
+      { nome: "E-Commerce Brasil: fechamento de novembro de 2026 e preços contra outubro, dados da Confi Neotrust (3/12/2026)", url: "https://www.ecommercebrasil.com.br/noticias/cyber-monday-cresce-232-e-avanca-mais-que-a-black-friday-aponta-neotrust" },
+      { nome: "InvestNews: quando começam as ofertas da Black Friday 2026 (5/11/2026)", url: "https://investnews.com.br/economia/quando-black-friday-2026-ofertas/" },
+      { nome: "Exame: Mercado Livre na Black Friday 2026 (28/10/2026)", url: "https://exame.com/invest/mercados/mercado-livre-tera-24x-sem-juros-e-mais-de-r-100-mi-em-cupons-na-black-friday-2026/" },
+      { nome: "KaBuM!: regulamento da Black Friday 2026, em PDF", url: "https://www.kabum.com.br/hotsite/blackfriday/regulamento-black-friday-kabum-2026.pdf" },
+      { nome: "Overdrive: campanha do 11.11 do Magalu e o selo Agora ou Nunca (10/11/2026)", url: "https://gameoverdrive.com.br/magalu-11-11-cupons-ofertas-descontos-2026/" },
+      { nome: "Procon-SP: consulta sobre o consumidor na Black Friday, 585 respostas (2026)", url: "https://www.procon.sp.gov.br/black-friday-consumidor-esta-mais-atento-e-desconfiado-das-ofertas-avalia-procon-sp/" },
+      { nome: "Procon-SP: monitoramento de preços desde setembro (2026)", url: "https://www.procon.sp.gov.br/black-friday-procon-sp-monitora-precos-e-orienta-consumidores-nesta-semana/" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 30 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
     ],
-    conteudo: `<p>Faltam poucos dias para a Black Friday e as lojas já estão em promoção há semanas. A dúvida de quem tem uma compra planejada é sempre a mesma: levo agora ou espero a sexta? <strong>Compre no esquenta se o preço de hoje é o menor do histórico que você acompanhou e você precisa do produto; se o preço está igual ou acima do que era semanas atrás, espere.</strong> E se comprar online e o preço cair depois, a lei não garante a diferença, mas garante 7 dias para desistir.</p>
+    conteudo: `<p>Todo novembro a dúvida se repete: a loja já está em promoção, a sexta ainda está longe e ninguém quer pagar mais caro por ter comprado cedo. Em 2026 deu para medir. <strong>Esperar deu mais chance de preço baixo: no 11.11, menos da metade de 74 produtos acompanhados tinha caído de preço; na sexta da Black Friday, 58% estavam abaixo da média. Mas um terço estava mais caro até no dia. Por isso, em 2027, compre no esquenta só se o preço já for o menor que você anotou e você precisar do produto; se não, espere 26 de novembro.</strong> A seguir, os números de 2026 e como usar cada um para decidir.</p>
 
 <h2>O que é o esquenta Black Friday?</h2>
-<p>É a antecipação das ofertas nas semanas antes da data oficial, que em 2026 é sexta-feira, 27 de novembro. O mês inteiro de promoção ganhou até apelido no comércio: Black November.</p>
-<p>Não existe regra que diga quando a promoção começa ou termina. Cada loja define o próprio calendário, e algumas começaram em outubro. O que cada uma anunciou para 2026:</p>
+<p>É a antecipação das ofertas nas semanas antes da data oficial, que em 2027 é sexta-feira, 26 de novembro. O mês inteiro de promoção também é chamado de Black November.</p>
+<p>Nenhuma regra diz quando o esquenta começa ou termina. As datas de 2027 ainda não saíram, mas as de 2026 dão uma ideia da época:</p>
 <table>
-<thead><tr><th>Loja</th><th>O que foi anunciado para 2026</th><th>De onde vem a informação</th></tr></thead>
+<thead><tr><th>Loja</th><th>O que foi anunciado em 2026</th><th>De onde vem a informação</th></tr></thead>
 <tbody>
-<tr><td>Amazon</td><td>Ofertas antecipadas de 3 a 19 de novembro</td><td>InvestNews</td></tr>
-<tr><td>Mercado Livre</td><td>Mais de R$ 100 milhões em cupons e parcelamento em até 24 vezes sem juros no cartão Mercado Pago, em produtos selecionados, a partir de 11 de novembro</td><td>Exame</td></tr>
-<tr><td>Shopee</td><td>Campanha do 11.11 de 28 de outubro a 12 de novembro e Black Friday de 13 a 29 de novembro</td><td>InvestNews</td></tr>
-<tr><td>Magalu</td><td>Dia principal em 27 de novembro, com ofertas ao longo do mês</td><td>Página da Black Friday do Magalu</td></tr>
+<tr><td>Shopee</td><td>11.11 de 28 de outubro a 12 de novembro; Black Friday de 13 a 29 de novembro</td><td>InvestNews</td></tr>
+<tr><td>Amazon</td><td>Ofertas antecipadas de 3 a 19 de novembro</td><td>InvestNews, que cita levantamento de site especializado</td></tr>
+<tr><td>Mercado Livre</td><td>Mais de R$ 100 milhões em cupons na temporada e até 24 vezes sem juros no cartão Mercado Pago, em compras elegíveis, a partir de 11 de novembro</td><td>Exame</td></tr>
+<tr><td>Magalu</td><td>Promoções distribuídas por novembro, com campanha no 11.11</td><td>InvestNews</td></tr>
 </tbody>
 </table>
-<p>Datas de campanha mudam. Antes de se programar, confira na página da loja. O calendário das outras datas está em <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a>.</p>
+<p>As outras datas do ano estão no <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções 2027</a>, e a preparação mês a mês está em <a href="/blog/black-friday-2026-quando-e">Black Friday 2027: quando é e como se preparar</a>.</p>
 
-<h2>O esquenta já vende mais que a sexta?</h2>
-<p>Somado, sim. A sexta-feira ainda é o maior dia isolado, mas a maior parte das vendas de novembro acontece fora dela. Os números são da Confi Neotrust, que mede o e-commerce brasileiro:</p>
+<h2>O preço foi melhor antes ou no dia em 2026?</h2>
+<p>Foi melhor perto do dia, na amostra que conseguimos encontrar. O Guia de Compras acompanhou 74 produtos desde agosto e comparou o preço de cada um com a própria média. O resultado, publicado pelo Mix Vale em 27 de novembro de 2026:</p>
+<table>
+<thead><tr><th>Quando</th><th>Produtos abaixo da média</th><th>O que isso diz</th></tr></thead>
+<tbody>
+<tr><td>11.11</td><td>Menos da metade dos 74</td><td>Naquele dia, a maioria não estava abaixo da própria média</td></tr>
+<tr><td>Quinta, 26 de novembro</td><td>45 de 74 (61%)</td><td>A véspera teve quase o mesmo número de produtos em queda que a sexta</td></tr>
+<tr><td>Sexta, 27 de novembro</td><td>43 de 74 (58%)</td><td>Melhor que o 11.11, mas longe de ser tudo</td></tr>
+</tbody>
+</table>
+<p>Agora a parte que o anúncio não mostra. Na mesma sexta-feira, 25 dos 74 produtos estavam acima da média. E, dos 43 que caíram, só 13 caíram 10% ou mais; 18 tinham menos de 5% de diferença. Ou seja, desconto grande de verdade apareceu em 13 de 74 produtos, cerca de um em cada seis.</p>
+<p>O limite dessa conta: são 74 produtos de cinco categorias (celulares, televisores, eletrodomésticos, eletroportáteis e videogames), com o preço no cartão. Não serve para roupa, perfume ou mercado. Não abrimos a lista completa dos produtos, só a matéria. E a contagem esconde o caso individual: o seu produto pode ter batido o menor preço justamente no 11.11.</p>
+<p>Outro número ajuda a calibrar a expectativa, mas não separa o esquenta da sexta. A Confi Neotrust comparou os mesmos produtos nas mesmas lojas e achou novembro 3,5% mais barato que outubro, no mês inteiro. Nos eletrônicos, 3,4%; em moda e acessórios, 9,9%; em esporte e lazer, 11,8%. São médias: há desconto maior em produto isolado, mas metade do preço não é o comum.</p>
+
+<h2>Por que tanta gente compra antes da sexta?</h2>
+<p>Porque a promoção se espalhou, e a procura foi junto. Em 2026, segundo a Confi Neotrust:</p>
 <ul>
-<li>Em novembro de 2024, a Black Friday respondeu por 24,6% do faturamento do mês.</li>
-<li>Em novembro de 2025, só 23,5% do faturamento ficou nos quatro dias da Black Friday, de quinta a domingo.</li>
-<li>Na sexta, 28 de novembro de 2025, o e-commerce faturou R$ 4,76 bilhões, alta de 11,2% sobre 2024. Na véspera, quinta-feira, foram R$ 2,28 bilhões, alta de 34,1%.</li>
-<li>Para 2026, a projeção é de R$ 13,3 bilhões entre 26 e 29 de novembro.</li>
+<li>o 11.11 vendeu R$ 3,79 bilhões em um dia, alta de 44,6% sobre 2025;</li>
+<li>a sexta da Black Friday vendeu R$ 5,46 bilhões, alta de 3%;</li>
+<li>os quatro dias da Black Friday ficaram com 21,5% das vendas online de novembro, contra 23,7% um ano antes.</li>
 </ul>
-<p>O que esses números dizem: tem muita gente comprando antes. O que eles não dizem: se o preço de antes é melhor que o do dia. Não encontramos dado confiável que compare o desconto médio do esquenta com o da sexta. Por isso a decisão precisa ser por produto, com o seu histórico.</p>
+<p>Vender mais cedo não quer dizer vender mais barato: esses números medem quanto as pessoas compraram, não o desconto. Há um detalhe que ajuda a decidir, porém. O valor médio do pedido na sexta foi 49,9% maior que o da quinta. Para a Neotrust, é sinal de que muita gente ainda guarda a data para a compra mais cara.</p>
 
-<h2>Como decidir entre comprar agora ou esperar?</h2>
-<p>Com três perguntas, nessa ordem.</p>
+<h2>Quais compras valem no esquenta e quais valem esperar?</h2>
+<p>Depende de três coisas: do preço que você já anotou, da pressa e do risco de ficar sem. O quadro abaixo é a nossa leitura dos números de 2026, não uma regra de loja:</p>
+<table>
+<thead><tr><th>Sua situação</th><th>O que fazer</th><th>Por quê</th></tr></thead>
+<tbody>
+<tr><td>O preço de hoje é o menor que você anotou, e você precisa do produto</td><td>Compre</td><td>Esperar só acrescenta o risco de acabar ou subir</td></tr>
+<tr><td>O preço está igual ao das últimas semanas, com etiqueta de esquenta</td><td>Espere</td><td>No 11.11 de 2026, a maioria dos produtos não tinha caído</td></tr>
+<tr><td>Eletrônico ou eletrodoméstico caro, sem pressa</td><td>Espere a semana da sexta</td><td>Foi quando mais produtos ficaram abaixo da média</td></tr>
+<tr><td>Produto que quebrou e faz falta em casa</td><td>Compre no menor preço que achar</td><td>Ficar semanas sem ele pode custar mais que a diferença</td></tr>
+<tr><td>Você não anotou preço nenhum</td><td>Consulte o gráfico antes</td><td>Sem comparação, não dá para saber se é desconto</td></tr>
+</tbody>
+</table>
+<p>Para consultar o gráfico ou montar o seu próprio registro, veja <a href="/blog/historico-de-preco-como-consultar">histórico de preço: como consultar e ler</a>. O Procon-SP faz esse acompanhamento desde setembro, dois meses antes da data, para flagrar a maquiagem de preço. Copie o prazo: quem começa a anotar em setembro de 2027 chega ao 11.11 com dois meses de comparação.</p>
+
+<h2>Como aproveitar o esquenta de 2027 sem se arrepender?</h2>
+<p>Siga esta ordem. Leva poucos minutos por semana:</p>
 <ol>
-<li><strong>O preço de hoje é o menor do meu histórico?</strong> Se você anotou o preço nas últimas semanas ou consultou o gráfico em um comparador, a resposta está ali. Explicamos como em <a href="/blog/historico-de-preco-como-consultar">histórico de preço: como consultar e ler</a>.</li>
-<li><strong>Eu preciso disso antes do dia 27?</strong> Se precisa, o risco de esperar é ficar sem estoque ou receber depois. Se não precisa, esperar custa pouco.</li>
-<li><strong>A loja promete alguma coisa sobre o preço do dia?</strong> Algumas ofertas vêm com promessa de que o preço não vai baixar. Leia a regra antes de contar com ela.</li>
+<li><strong>Setembro:</strong> escreva o modelo exato de cada item e o preço de hoje, com a data.</li>
+<li><strong>Outubro:</strong> anote de novo uma vez por semana. O menor valor da lista é o seu preço de referência.</li>
+<li><strong>11 de novembro, quinta-feira:</strong> compare com a referência. Bateu ou ficou abaixo, e você precisa do produto? Compre.</li>
+<li><strong>De 12 a 24 de novembro:</strong> cuidado com aumento de véspera. O levantamento de 2026 achou produto que dobrou de preço em 24 horas. Se o preço sobe e depois "cai" para o valor antigo, não houve desconto.</li>
+<li><strong>25 e 26 de novembro:</strong> olhe já na quinta. Em 2026, a véspera teve até mais produtos em queda que a sexta.</li>
 </ol>
-<p>A regra prática: preço no menor valor do histórico e produto necessário, compre. Preço no patamar de sempre com uma etiqueta de esquenta, espere e continue anotando. A Senacon alerta que, em alguns casos, os valores são aumentados dias antes da Black Friday para parecerem grandes promoções. O sinal disso é o preço riscado inflado, que mostramos como checar no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
+<p>Some sempre o frete e compare o preço na forma de pagamento que você vai usar. No Pix e no cartão ele costuma mudar.</p>
+<p>E desconfie da pressa. Na consulta do Procon-SP com 585 pessoas em 2026, 69,85% dos que costumam comprar na Black Friday disseram já ter se sentido enganados em alguma compra na data. As respostas são de quem quis participar, então valem como sinal, não como retrato do país. O jeito de checar o preço riscado está no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
 
 <h2>Se o preço cair depois, a loja devolve a diferença?</h2>
-<p>Não existe lei que obrigue. Depende da política de cada loja, e o que encontramos foi isto:</p>
-<table>
-<thead><tr><th>Loja</th><th>O que encontramos sobre queda de preço depois da compra</th></tr></thead>
-<tbody>
-<tr><td>Amazon</td><td>A central de ajuda informa que a loja não oferece equiparação de preço. A exceção é a pré-venda com "Preço Mais Baixo Garantido", em que a diferença até a data de lançamento é reembolsada automaticamente. A ajuda também avisa que colocar o item no carrinho não reserva o preço</td></tr>
-<tr><td>Mercado Livre</td><td>Não encontramos política de devolução de diferença de preço</td></tr>
-<tr><td>Shopee</td><td>Não encontramos política de devolução de diferença de preço</td></tr>
-<tr><td>Magalu</td><td>Na campanha de 2025, o comunicado da empresa falava em ofertas "Agora ou Nunca", com "preços que não voltam mais baratos" no dia da Black Friday. Não encontramos o regulamento. Em 2026, confira a regra da oferta na página da loja</td></tr>
-</tbody>
-</table>
-<p>"Não encontramos" quer dizer isso mesmo: procuramos nas páginas oficiais e não achamos. Se a loja tiver uma regra nova, vale o que está escrito na oferta. Promessa de preço anunciada obriga a loja a cumprir (CDC, art. 30), então guarde o print.</p>
+<p>Nenhuma lei obriga. O que pode existir é uma promessa da própria loja, e aí ela vale. O art. 30 do Código de Defesa do Consumidor (Lei 8.078/1990) diz que "toda informação ou publicidade, suficientemente precisa", obriga o fornecedor que a fizer "e integra o contrato que vier a ser celebrado". Em outras palavras: prometeu, cumpre.</p>
+<p>A promessa mais comum no esquenta é o selo "Agora ou Nunca". Veja como ele apareceu em 2026:</p>
+<ul>
+<li><strong>KaBuM!:</strong> o regulamento diz que os produtos com o selo têm "garantia de menor preço dos últimos 60 (sessenta) dias" e "não estarão mais baratos no período da Black Friday". O mesmo texto avisa que a loja não garante a duração nem a volta do preço. Ele não fala, nesse trecho, em devolver diferença.</li>
+<li><strong>Magalu:</strong> segundo o site Overdrive, o selo era um preço promocional com compromisso de não voltar mais barato até a "Black das Blacks", a Black Friday da loja, conforme as condições da campanha. Não encontramos o regulamento para conferir.</li>
+</ul>
+<p>Repare na diferença: prometer que o preço não cai é uma coisa, pagar a diferença se cair é outra. Se você comprar por causa do selo, guarde o print da oferta e o regulamento do dia. Se o preço cair mesmo assim, é a sua prova para reclamar.</p>
 
-<h2>O que a lei garante se eu me arrepender?</h2>
-<p>Em compra pela internet, você pode desistir em 7 dias sem explicar o motivo. O art. 49 do Código de Defesa do Consumidor diz: "O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio."</p>
-<p>A Senacon explica que o prazo conta do recebimento, vale independentemente do motivo, e que o reembolso deve ser integral, incluindo o frete. Isso não vale para compra feita dentro da loja física.</p>
-<p>Na prática: se você comprou no esquenta, o produto chegou e o preço caiu de forma relevante dentro dos 7 dias, desistir é um direito seu. Pese o trabalho de devolver e o risco de o estoque acabar antes de recomprar. O passo a passo está em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+<h2>E se eu me arrepender da compra do esquenta?</h2>
+<p>Em compra pela internet, você tem 7 dias para desistir, sem explicar o motivo. O art. 49 do CDC diz: "O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio."</p>
+<p>O prazo que interessa aqui é o do recebimento. Um pedido do 11.11 de 2027 que chegue em 19 de novembro pode ser devolvido até 26 de novembro, o próprio dia da Black Friday. Um que chegue no dia 16 já não alcança a data. Então, se você compra no esquenta, anote o dia da entrega.</p>
+<p>Pese também o outro lado: devolver dá trabalho, e o produto pode acabar antes de você comprar de novo. Na loja física, esse prazo não existe por lei. Os detalhes, inclusive quem paga o frete, estão em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
 
-<h2>O que o Tem Descontos confere nas ofertas de esquenta?</h2>
-<p>As mesmas coisas que confere o ano todo. Em novembro o volume de ofertas sobe, a régua não muda:</p>
+<h2>O que conferimos nas ofertas de esquenta?</h2>
+<p>O mesmo que no ano todo. A régua das ofertas que garimpamos não muda porque o volume aumentou:</p>
 <table>
 <thead><tr><th>O que conferimos</th><th>O que acontece se falhar</th></tr></thead>
 <tbody>
-<tr><td>Preço anunciado contra o preço na própria loja</td><td>Mais de 3% abaixo do preço da loja sem cupom que explique: oferta descartada</td></tr>
+<tr><td>Preço anunciado contra o da loja, quando a página ou os dados da Amazon, da Shopee ou do Mercado Livre respondem</td><td>Mais de 3% abaixo do preço da loja, sem cupom que explique: oferta descartada</td></tr>
 <tr><td>Preço riscado com mais de 70% de desconto</td><td>Se a loja não confirma, o preço riscado sai do post</td></tr>
 <tr><td>Produto do link contra o produto do texto</td><td>Nome ou quantidade diferente: oferta descartada</td></tr>
-<tr><td>Destino do link</td><td>Sempre a loja oficial, nunca site intermediário</td></tr>
 </tbody>
 </table>
-<p>Nós conferimos se o preço do post é o da loja naquele momento. Se ele é o melhor do mês, quem responde é o seu histórico.</p>
+<p>Quando a loja responde, essa conferência mostra se o preço do post é o dela naquele momento. Ela não diz se é o melhor do mês: isso quem responde é a sua lista de preços.</p>
 
 <h2>Resumo para não esquecer</h2>
 <ul>
-<li>Esquenta é oferta antecipada; cada loja define as datas.</li>
-<li>Menor preço do seu histórico e produto necessário: compre. Preço de sempre com etiqueta nova: espere.</li>
-<li>A lei não garante a diferença se o preço cair; a Amazon informa que não faz equiparação.</li>
-<li>Compra online tem 7 dias para arrependimento, contados do recebimento (CDC, art. 49).</li>
-<li>Guarde print de toda promessa de preço.</li>
+<li>Black Friday 2027: sexta, 26 de novembro. 11.11: quinta, 11 de novembro.</li>
+<li>Em 2026, mais produtos caíram na semana da sexta (58% a 61%) do que no 11.11 (menos da metade).</li>
+<li>Desconto de 10% ou mais apareceu em 13 de 74 produtos. A data não garante nada.</li>
+<li>Menor preço da sua lista e produto necessário: compre. Preço de sempre com etiqueta nova: espere.</li>
+<li>Compra online: 7 dias para desistir, contados do recebimento.</li>
 </ul>`,
   },
   {
@@ -2948,7 +2973,7 @@ export const POSTS: Post[] = [
 
 <h2>Xbox Series X ou Series S: o GTA 6 roda nos dois?</h2>
 <p>Roda, e a Rockstar trata os dois juntos: "mirando 30 quadros por segundo" no Xbox Series X|S. Ela não publicou resolução de nenhum deles. O único sinal de diferença está no anúncio da nuvem, em que a Rockstar diz que o Xbox Cloud Gaming usa as "configurações gráficas do Xbox Series S": ou seja, o Series S tem um ajuste próprio, mas os números não foram divulgados. A Microsoft descreve o Series S como feito para jogar em 1440p, com possibilidade de ampliar para 4K, e o Series X como o modelo de 4K nativo, com leitor de discos Blu-ray UHD.</p>
-<p>No Series S, o ponto que mais pesa é o espaço. A loja do Xbox informa cerca de 210 GB para o GTA VI, e o Series S de entrada tem SSD de 512 GB. O jogo cabe, mas sobra pouco para outros jogos grandes. A Microsoft vende cartão de expansão de armazenamento à parte.</p>
+<p>No Series S, o ponto que mais pesa é o espaço. A loja do Xbox informa cerca de 210 GB para o GTA VI, e o Series S de entrada tem SSD de 512 GB. O jogo cabe, mas sobra pouco para outros jogos grandes. A Microsoft indica um cartão de expansão, vendido à parte; o que o HD externo faz e o que só o cartão resolve está em <a href="/blog/hd-externo-ou-cartao-de-expansao-xbox-series">HD externo ou cartão de expansão no Xbox Series</a>.</p>
 <p>Não há link do console Series X abaixo: no ranking de mais vendidos em Consoles do Mercado Livre consultado em 30 de novembro de 2026, às 16h13, ele não estava entre os 20 primeiros. Se você quer o melhor do Xbox ou jogo em disco de outros títulos, é ele que você procura, com "Series X" no título do anúncio.</p>
 <p>E quem tem Xbox One? Dá para jogar pela nuvem. A Rockstar confirma o GTA VI no Xbox Cloud Gaming para Xbox One, e para isso é preciso tempo de nuvem comprado, um plano do Game Pass com nuvem ou a nuvem com anúncios, além de comprar o jogo, segundo a Microsoft, com limites de sessão. A própria Rockstar avisa que a velocidade da internet pode afetar o desempenho.</p>
 <!--produtos:xbox-->
@@ -3849,6 +3874,150 @@ export const POSTS: Post[] = [
 <li><strong>Desconfie do desconto grande demais.</strong> Veja como checar em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</li>
 </ul>
 <p>Resumindo a compra: SSD M.2 2280, NVMe PCIe 4.0, 5.500 MB/s ou mais, de preferência com memória DRAM própria, 1 TB para a maioria, e um dissipador que caiba. Se faltar qualquer um desses itens na ficha, pergunte antes de pagar.</p>`,
+  },
+  {
+    slug: "hd-externo-ou-cartao-de-expansao-xbox-series",
+    titulo: "HD externo ou cartão de expansão no Xbox Series S e X: qual comprar",
+    metaTitle: "HD externo no Xbox Series S roda jogo? O que comprar",
+    metaDescription: "HD externo no Xbox Series S e X roda jogo de Xbox One e só guarda os de nova geração. Veja quando o cartão de expansão vale a pena e que tamanho escolher.",
+    resumo: "O que o HD externo faz e o que não faz no Xbox Series S e no Series X, quando só o cartão de expansão resolve e como escolher o tamanho sem pagar à toa.",
+    resumoRapido: [
+      "Jogo otimizado para Xbox Series X|S só roda no SSD interno ou no cartão de expansão. No HD ou SSD externo USB ele fica guardado, segundo o suporte do Xbox.",
+      "Jogo de Xbox One, Xbox 360 e Xbox original roda direto do HD externo. Para quem joga mais esses, o HD basta.",
+      "O HD externo precisa ter 128 GB ou mais e ligar por USB 3.0 ou 3.1. O console aceita até 3 unidades USB ao mesmo tempo e apaga o que houver nelas ao formatar.",
+      "O cartão de expansão existe em 512 GB, 1 TB e 2 TB, segundo o suporte do Xbox; a Seagate também lista um de 4 TB. O mesmo cartão serve no Series S e no Series X, e não serve no Xbox One nem no PC."
+    ],
+    dataPublicacao: "2026-12-24",
+    conferidoEm: "dezembro de 2026",
+    tags: ["cartão de expansão xbox series s", "hd externo xbox series s", "hd externo xbox series x", "ssd para xbox series s", "xbox series s 512 gb é suficiente", "como aumentar a memória do xbox series s", "cartão de expansão xbox vale a pena"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/hd-externo-ou-cartao-de-expansao-xbox-series.webp",
+    faq: [
+      { q: "HD externo funciona no Xbox Series S?", a: "Funciona, com um limite: ele roda jogos de Xbox One, Xbox 360 e Xbox original, mas só guarda os jogos otimizados para Series X|S. Para jogar um desses, é preciso mover o jogo para o SSD interno ou para o cartão de expansão. O HD deve ter 128 GB ou mais e ligação USB 3.0 ou 3.1." },
+      { q: "SSD externo USB roda jogo de Xbox Series X|S?", a: "O SSD externo USB não roda jogo otimizado para Series X|S. Na tabela publicada pelo Xbox, HD e SSD USB aparecem na mesma coluna: guardam qualquer jogo, mas não rodam os otimizados. Pagar mais por um SSD USB não muda essa regra." },
+      { q: "O cartão de expansão do Series X serve no Series S?", a: "Serve. O Xbox informa que os dois consoles têm a mesma porta e que o mesmo cartão funciona em ambos. Ele não funciona no Xbox One nem em computador com Windows, segundo o suporte." },
+      { q: "Preciso formatar o HD externo para usar no Xbox?", a: "Precisa, e a formatação apaga tudo o que estiver nele. O console pede isso na primeira vez que você conecta a unidade. Copie antes as fotos e os arquivos que quiser guardar, ou use um HD só para o Xbox." },
+      { q: "Se eu apagar o jogo do console, perco o progresso?", a: "O progresso fica salvo na nuvem quando o console está conectado à rede do Xbox, e a licença do jogo continua na conta. O suporte do Xbox avisa que jogar offline pode deixar os dados fora de sincronia, então conecte o console antes de apagar." }
+    ],
+    fontes: [
+      { nome: "Suporte do Xbox: gerenciar o armazenamento no console, requisitos do HD externo e limites (consultada em 24/12/2026)", url: "https://support.xbox.com/pt-BR/help/hardware-network/storage/manage-storage" },
+      { nome: "Suporte do Xbox: usar a Placa de Expansão de Armazenamento, configuração e perguntas (consultada em 24/12/2026)", url: "https://support.xbox.com/pt-BR/help/hardware-network/storage/use-storage-expansion-card-xbox-series-x-s" },
+      { nome: "Xbox Wire: opções de armazenamento do Series X e do Series S, com a tabela do que roda em cada um, em inglês (2020)", url: "https://news.xbox.com/en-us/2020/09/24/xbox-series-x-and-xbox-series-s-custom-storage-solution-primer/" },
+      { nome: "Xbox Brasil: Xbox Series S, modelos de 512 GB e 1 TB (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-s" },
+      { nome: "Xbox Brasil: Xbox Series X, especificações (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-x" },
+      { nome: "Microsoft: especificações do Series X e do Series S para desenvolvedores, portas USB, em inglês (consultada em 24/12/2026)", url: "https://docs.xbox.com/home/setup-install/devkits/console-comparison" },
+      { nome: "Loja do Xbox: Grand Theft Auto VI, marca Otimizado para Xbox Series X|S (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/games/store/grand-theft-auto-vi/9NL3WWNZLZZN" },
+      { nome: "Seagate: cartão de expansão para Xbox Series X|S, capacidades e garantia, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/products/gaming-drives/xbox-gaming/storage-expansion-for-xbox-series-x/" },
+      { nome: "Seagate: guia de instalação do cartão de expansão, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/manuals/xbox-expansion/installation/" },
+      { nome: "Sandisk: armazenamento para Xbox, cartão Optimus GX C50 (consultada em 24/12/2026)", url: "https://www.sandisk.com/pt-br/solutions/gaming/xbox-gaming-console-storage" },
+      { nome: "Rockstar Games Newswire: GTA VI pede até 212 GB no pré-download (3/11/2026)", url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10" }
+    ],
+    conteudo: `<p>O console avisa que não há espaço, você procura "HD externo para Xbox" e aparece um monte de opção barata. Do lado, um cartãozinho que custa bem mais e promete a mesma coisa: espaço. Os dois não fazem a mesma coisa. <strong>No Xbox Series S e no Series X, o HD externo roda jogos de Xbox One, Xbox 360 e Xbox original, mas os jogos feitos para Series X|S ele só guarda: para jogar, é preciso mover o jogo para o SSD do console ou ter o cartão de expansão. Compre o HD se você joga mais títulos antigos ou só quer evitar baixar tudo de novo; compre o cartão se quer mais jogos novos prontos para abrir.</strong> Abaixo está o que cada um faz, com a regra do próprio Xbox, e como escolher o tamanho.</p>
+
+<h2>HD externo roda jogo no Xbox Series S e X?</h2>
+<p>Roda os jogos das gerações anteriores. Os otimizados para Series X|S, não. O suporte do Xbox escreve assim:</p>
+<p>"[...] para reproduzir títulos Otimizados para XBOX Series X|S, os jogos devem ser instalados no SSD interno do console (o local de instalação padrão) ou na Placa de Expansão de Armazenamento do XBOX Series X|S (vendida separadamente)."</p>
+<p>Dos jogos de Xbox 360 e do Xbox original, rodam os que estão na lista de compatíveis. "Placa de expansão" e "cartão de expansão" são a mesma peça: o site do Xbox usa os dois nomes. O quadro abaixo junta a tabela que o Xbox publicou no lançamento dos consoles com o que o suporte diz hoje:</p>
+<table>
+<thead><tr><th>O que você quer fazer</th><th>HD ou SSD externo USB</th><th>Cartão de expansão</th></tr></thead>
+<tbody>
+<tr><td>Guardar qualquer jogo de Xbox</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Jogar títulos de Xbox One, Xbox 360 e Xbox original</td><td>Sim</td><td>Sim, com carregamento mais rápido</td></tr>
+<tr><td>Jogar títulos otimizados para Series X|S</td><td>Não roda, só guarda</td><td>Sim</td></tr>
+<tr><td>Ter o mesmo desempenho do SSD interno</td><td>Não tem</td><td>Sim</td></tr>
+</tbody>
+</table>
+<p>Repare que HD e SSD externos estão na mesma coluna. Um SSD USB é mais rápido que um HD comum, mas para a regra do Xbox os dois são "externo USB". Trocar o HD por um SSD USB não libera os jogos novos.</p>
+<p>O motivo é a velocidade. O Xbox informa que o SSD do console entrega 2,4 GB por segundo, mais de 40 vezes o que o Xbox One alcançava, e que os jogos da geração são feitos contando com isso. O cartão foi desenhado para repetir esse número.</p>
+
+<h2>Como saber se o jogo é otimizado para Series X|S?</h2>
+<p>Pela página do jogo na loja do Xbox: quando é o caso, ela mostra "Otimizado para XBOX Series X|S". O GTA VI, por exemplo, traz essa marca. Nesse caso, conte com o espaço do SSD interno ou do cartão.</p>
+<p>Faça esse teste antes de comprar qualquer coisa. Liste os cinco jogos que você mais abre e veja a marca de cada um:</p>
+<ul>
+<li><strong>A maioria tem a marca:</strong> o HD externo vai servir de depósito, não de lugar para jogar.</li>
+<li><strong>A maioria não tem:</strong> passe esses para o HD externo e deixe o SSD do console para os novos. Pode ser tudo de que você precisa.</li>
+</ul>
+
+<h2>O Xbox Series S de 512 GB é suficiente?</h2>
+<p>É suficiente para quem joga um ou dois títulos grandes por vez; aperta para quem alterna entre vários. A página do Xbox no Brasil mostra o Series S em duas versões, de 512 GB e de 1 TB, e o Series X com 1 TB.</p>
+<p>O número da caixa não é o espaço livre. O suporte explica que parte é "reservada para jogos salvos, software de console e outras funções do sistema" e que, por isso, mesmo sem nenhum jogo você não vê o total livre. A página não diz quanto é essa parte. Para saber no seu, abra Perfil e sistema, Configurações, Sistema, Dispositivos de armazenamento: a tela mostra o usado e o livre de cada unidade.</p>
+<p>Para ter uma régua, pegue o GTA VI. A Rockstar informou até 212 GB para baixar o jogo. Só ele já ocupa cerca de 41% de um SSD de 512 GB, e dois jogos desse porte somariam 424 GB antes de descontar o espaço do sistema. Jogo desse tamanho é exceção, mas mostra por que o modelo de 512 GB enche rápido. O que muda entre os consoles está em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>.</p>
+<p>Se você ainda não comprou o console, faça essa conta antes: some o preço do Series S de 512 GB com o de um cartão e compare com o do Series S de 1 TB, se ele estiver à venda. Pode sair mais barato já levar o maior.</p>
+
+<h2>O que o HD externo precisa ter para funcionar?</h2>
+<p>Duas coisas, segundo o suporte do Xbox: 128 GB ou mais e conexão USB 3.0 ou 3.1. Abaixo disso, o console trata a unidade como armazenamento de mídia, para foto, música e vídeo, e não instala jogo nela.</p>
+<p>Outros pontos da mesma página que pouca gente lê antes de comprar:</p>
+<ul>
+<li><strong>Formatar apaga tudo.</strong> Na primeira conexão o Xbox pede para formatar, e isso elimina o que estiver no HD. Copie as suas fotos antes.</li>
+<li><strong>Até 3 unidades USB de uma vez.</strong> O Series S e o Series X têm três portas USB.</li>
+<li><strong>Mais de 16 TB é dividido.</strong> O console separa a unidade em partes de até 16 TB. Para um HD de uso comum, isso não faz diferença.</li>
+<li><strong>Uma escolha na configuração.</strong> Se você disser que vai usar a unidade em vários consoles, os jogos dela param de atualizar sozinhos. Para uso em casa, escolha o console principal. Dá para mudar depois.</li>
+</ul>
+<p>HD que já era usado no Xbox One também serve: o Xbox diz que basta tirar de um console e ligar no outro, e os jogos aparecem.</p>
+
+<h2>Quando o HD externo vale a pena para quem joga títulos novos?</h2>
+<p>Quando a sua internet é lenta ou tem limite de dados. Guardar um jogo novo no HD evita baixar tudo outra vez: na hora de jogar, você move de volta para o SSD. O próprio suporte cita esse uso para quem tem plano de internet limitado.</p>
+<p>O caminho no console é este:</p>
+<ol>
+<li>Aperte o botão Xbox e abra Meus jogos e aplicativos, Ver todos, Jogos.</li>
+<li>Realce o jogo, aperte o botão Menu e escolha Gerenciar jogo e complementos.</li>
+<li>Selecione o jogo e escolha Mover ou copiar.</li>
+<li>Marque os itens, escolha a unidade de destino e confirme em Mover selecionados.</li>
+</ol>
+<p>Conte com alguma espera, porque são arquivos grandes. Quem troca de jogo uma vez por mês nem sente. Quem quer pular de um jogo novo para outro na mesma noite vai se cansar, e é aí que o cartão começa a fazer sentido.</p>
+
+<h2>Quando o cartão de expansão vale a pena?</h2>
+<p>Quando falta espaço para jogos novos e você não quer ficar movendo arquivo. Ele entra na porta própria, na parte de trás do console, e o suporte do Xbox diz que tem "desempenho idêntico ao SSD interno". Os jogos rodam direto dele.</p>
+<p>As capacidades que encontramos nas páginas oficiais em 24 de dezembro de 2026:</p>
+<table>
+<thead><tr><th>Onde consultamos</th><th>Capacidades citadas</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Suporte do Xbox</td><td>512 GB, 1 TB e 2 TB</td><td>Serve no Series S e no Series X. Não funciona no Xbox One nem no Windows</td></tr>
+<tr><td>Seagate</td><td>1 TB, 2 TB e 4 TB</td><td>A marca informa garantia limitada de três anos, na página em inglês. No Brasil, confira a garantia no anúncio</td></tr>
+<tr><td>Sandisk (Optimus GX C50)</td><td>De 512 GB a 2 TB</td><td>Informa ser licenciado oficialmente pelo Xbox</td></tr>
+</tbody>
+</table>
+<p>Nem toda capacidade aparece à venda no Brasil o tempo todo. E "SSD NVMe" no título não basta: a porta do Xbox pede o cartão feito para ela, diferente do PlayStation, que aceita SSD comum dentro de certas medidas. Se o seu console é o da Sony, a regra é outra e está em <a href="/blog/ssd-para-ps5-qual-comprar">SSD para PS5: qual comprar</a>.</p>
+<p>Um detalhe do guia de instalação da Seagate evita susto: depois de encaixar o cartão, os jogos não passam a ser instalados nele sozinhos. Para mudar isso, abra Dispositivos de armazenamento e use a opção Alterar locais de instalação. E faça a primeira atualização do console antes de conectar o cartão, como o suporte recomenda.</p>
+
+<h2>Que tamanho de cartão ou de HD escolher?</h2>
+<p>Escolha pela quantidade de jogos que você quer ter prontos ao mesmo tempo, não pela biblioteca inteira. O que está guardado na nuvem ou no HD não precisa caber no cartão.</p>
+<ul>
+<li><strong>Cartão de 512 GB:</strong> para quem tem o Series S de 512 GB e só precisa de folga para mais um ou dois jogos grandes. Compare o preço por GB com o de 1 TB antes de fechar.</li>
+<li><strong>Cartão de 1 TB:</strong> triplica o espaço bruto do Series S de 512 GB e dobra o do Series X de 1 TB. Quatro jogos do porte do GTA VI somam 848 GB.</li>
+<li><strong>Cartão de 2 TB ou mais:</strong> para casa com mais de um jogador e muitos jogos novos instalados.</li>
+<li><strong>HD externo:</strong> aqui o tamanho pesa menos no bolso. Vale olhar o preço por TB, já que ele vai guardar muita coisa.</li>
+</ul>
+<p>A conta do preço por GB é simples: divida o preço pela capacidade. Um cartão de R$ 900 com 1.000 GB sai a R$ 0,90 por GB; um de R$ 600 com 500 GB sai a R$ 1,20. Os valores são só exemplo da conta, não preço de loja. Como engenheiro, é a primeira divisão que eu faço, porque o menor preço da tela nem sempre é o mais barato.</p>
+
+<h2>Antes de gastar: dá para liberar espaço de graça?</h2>
+<p>Dá, e vale tentar primeiro. O suporte do Xbox mostra três caminhos:</p>
+<ul>
+<li><strong>Tela Liberar espaço.</strong> Em Meus jogos e aplicativos, Gerenciar, o console sugere o que remover, como complemento de jogo que não está instalado ou título que saiu do Game Pass.</li>
+<li><strong>Remover o que você não abre.</strong> Desinstalar não tira a licença: o jogo continua na sua conta e pode ser baixado de novo.</li>
+<li><strong>Tirar partes do jogo.</strong> Em Gerenciar jogo e complementos, dá para desmarcar complementos que você não usa.</li>
+</ul>
+<p>O progresso fica salvo na nuvem quando o console está conectado. Entre na rede do Xbox antes de apagar, para garantir que o último jogo salvo subiu.</p>
+
+<h2>Como comprar sem errar?</h2>
+<ol>
+<li><strong>Leia a compatibilidade no anúncio.</strong> O cartão precisa dizer "Xbox Series X|S". Se disser só "SSD NVMe M.2", é outra peça.</li>
+<li><strong>No HD, procure "USB 3.0" ou mais novo.</strong> E 128 GB no mínimo.</li>
+<li><strong>Confira a opção marcada.</strong> O mesmo anúncio pode juntar várias capacidades, e o preço que aparece na busca costuma ser o da menor.</li>
+<li><strong>Olhe quem vende.</strong> Nas ofertas da Shopee que vão para o nosso grupo, o produto precisa ter nota 4,5 ou mais e pelo menos 50 vendas, e de R$ 1.000 para cima só entra loja oficial ou indicada. Dá para usar a mesma régua por conta própria: veja <a href="/blog/como-saber-se-loja-da-shopee-e-confiavel">como saber se a loja da Shopee é confiável</a>.</li>
+<li><strong>Desconfie do desconto enorme.</strong> Compare com o preço das últimas semanas. O passo a passo está em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</li>
+</ol>
+<p>Comprou pela internet e não era o que esperava? Vale o prazo de 7 dias para desistir, contado do recebimento, explicado em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento</a>.</p>
+
+<h2>Resumo para decidir</h2>
+<ul>
+<li>Joga mais títulos de Xbox One para trás: HD externo USB 3.0, de 128 GB para cima.</li>
+<li>Joga os novos, um ou dois por vez: libere espaço e use um HD para guardar o resto.</li>
+<li>Quer vários jogos novos prontos: cartão de expansão, comparando o preço por GB.</li>
+<li>SSD externo USB não muda a regra: também só guarda os jogos otimizados.</li>
+<li>Ainda vai comprar o console: compare o Series S de 1 TB com o de 512 GB mais o cartão.</li>
+</ul>`,
   },
 ];
 
