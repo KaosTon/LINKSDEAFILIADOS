@@ -3,22 +3,26 @@
 //
 // A regra da lista (nota 4,5, 50 vendas, loja oficial ou indicada de R$ 1.000 para cima) e aplicada no fluxo da busca
 // no n8n. Mudou la, mudar aqui (REGRA). Preco so da Shopee: da Amazon, nunca (BRIEFING §4).
+//
+// O que a busca entrega, e o texto tem que dizer assim: lista com foto e preco so da Shopee; do Mercado Livre, os mais
+// vendidos da categoria, com foto e sem preco; e botoes que abrem a mesma busca no Mercado Livre, na Amazon e na Magalu.
+// Nunca dizer que ela procura nas quatro lojas: o Wellington leu isso no texto anterior, e nao era verdade.
 
 /** o que so entra na lista da Shopee */
 const REGRA = "Só entram anúncios com nota 4,5 ou mais e pelo menos 50 vendas. De R$ 1.000 para cima, só de loja oficial ou indicada pela Shopee.";
 
 export const BUSCA = {
   /** ate 60 caracteres */
-  titulo: "Buscar produto na Shopee, Mercado Livre, Amazon e Magalu",
+  titulo: "Busca de produtos: Shopee e mais vendidos do Mercado Livre",
   /** ate 155 caracteres */
-  descricao: "Digite um produto e veja opções da Shopee com foto e preço. Um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
+  descricao: "Digite um produto e veja opções da Shopee com foto e preço, os mais vendidos do Mercado Livre e botões para buscar também na Amazon e na Magalu.",
   trilha: "Buscar",
   /** nome da area do resultado, para leitor de tela */
   resultado: "Resultado da busca",
   eyebrow: "Busca de produtos",
   h1: "Busque um produto",
-  h1Destaque: "em quatro lojas de uma vez",
-  lead: "Da Shopee, você vê aqui a foto, o preço e a nota. No Mercado Livre, na Amazon e na Magalu, um toque abre a mesma busca dentro da loja.",
+  h1Destaque: "e veja preços e mais vendidos",
+  lead: "Preço e nota na Shopee, os mais vendidos do Mercado Livre e a mesma busca na Amazon e na Magalu.",
   campo: { rotulo: "Qual produto você procura?", exemplo: "Ex.: air fryer", botao: "Buscar" },
   sugestoes: {
     titulo: "Experimente",
@@ -29,6 +33,20 @@ export const BUSCA = {
     antes: "Buscar",
     depois: "em",
     nota: "O botão abre a busca na própria loja, e o preço aparece lá.",
+  },
+  /** bloco dos mais vendidos do Mercado Livre (src/components/MaisVendidosML.tsx) */
+  ml: {
+    titulo: "Mais vendidos no Mercado Livre",
+    /** o nome da categoria vem do Mercado Livre: "em Air fryers" */
+    em: (categoria: string) => `em ${categoria}`,
+    categorias: "Trocar de categoria",
+    ver: "Ver preço na loja",
+    anteriores: "Produtos anteriores",
+    proximos: "Próximos produtos",
+    /** a troca de categoria falhou; a lista que estava na tela continua */
+    falhou: "Essa categoria não abriu agora. Tente de novo daqui a pouco.",
+    /** 1 hora = o tempo que functions/api/busca.js guarda a lista */
+    nota: "A lista é do próprio Mercado Livre, atualizada a cada 1 hora, e começa pelos que têm no nome o que você digitou. O preço aparece na página do produto.",
   },
   shopee: {
     titulo: "Na Shopee agora",
@@ -100,12 +118,12 @@ export const BUSCA = {
     titulo: "O que acontece quando você busca",
     itens: [
       {
-        titulo: "Uma busca, quatro lojas",
-        texto: "Você digita o produto uma vez. A lista da Shopee aparece aqui, com foto, preço, nota e vendas. Para as outras três lojas, o botão já abre a busca com o que você digitou.",
+        titulo: "O que aparece aqui e o que abre na loja",
+        texto: "Aqui aparecem os anúncios da Shopee, com foto, preço, nota e vendas, e os mais vendidos do Mercado Livre, com foto e nome. Os botões do Mercado Livre, da Amazon e da Magalu abrem a loja já com o que você digitou.",
       },
       {
-        titulo: "Por que três lojas aparecem só como botão",
-        texto: "Aqui só entra preço da Shopee, com a hora em que foi visto. No Mercado Livre, na Amazon e na Magalu, você vê o preço direto na loja.",
+        titulo: "De onde vêm os mais vendidos do Mercado Livre",
+        texto: "O Mercado Livre sugere as categorias do que você digitou e diz quais são os mais vendidos de cada uma. A gente abre a que mais combina e mostra primeiro os produtos que têm no nome o que você digitou. Se não for a categoria que você queria e houver outra, dá para trocar. O preço não vem nessa lista: você vê na página do produto.",
       },
       {
         titulo: "Quais anúncios da Shopee entram",
@@ -139,7 +157,7 @@ export const BUSCA = {
   ],
   home: {
     titulo: "Procurando um produto?",
-    /** diz o que a busca entrega de verdade: lista so da Shopee; as outras tres abrem na loja */
-    texto: "Veja opções da Shopee com foto e preço. Um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
+    /** diz o que a busca entrega de verdade: ver o comeco deste arquivo */
+    texto: "Veja opções da Shopee com foto e preço e os mais vendidos do Mercado Livre. Um toque abre a mesma busca no Mercado Livre, na Amazon e na Magalu.",
   },
 };

@@ -33,6 +33,12 @@ export type RespostaBusca = {
 /** Resposta de /api/busca?q=...&so=lojas: so os botoes das outras lojas, que chegam antes da lista da Shopee */
 export type RespostaLojas = { ok: true; termo: string; lojas: Loja[] };
 
+/** Produto do bloco "Mais vendidos no Mercado Livre": sem preco, que a API deles nao entrega */
+export type ItemMl = { id: string; nome: string; foto: string; link: string };
+
+/** Resposta de /api/busca?q=...&so=ml&c=0 quando ha lista; escolhida = a posicao da categoria da lista */
+export type RespostaMl = { ok: true; termo: string; categorias: { nome: string }[]; escolhida: number; itens: ItemMl[]; visto: string };
+
 /** Guia ou post do site que pode aparecer junto do resultado */
 export type LeituraDoSite = { href: string; titulo: string; tipo: string; palavras: string[] };
 

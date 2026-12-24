@@ -143,14 +143,28 @@ export function compilar(codigo, semente) {
 // Assim o código que roda no n8n é o mesmo que as baterias testam, e não uma
 // cópia que alguém esqueceu de atualizar. import vira require, export some.
 const raiz = path.resolve(aqui, '..', '..');
+
+// /*LIB:nome:funcaoA,funcaoB*/ cola só essas funções (e os imports de módulo do Node), para um nó que usa pouco de
+// uma lib grande. A função vai da linha "export function" até a chave que fecha no começo da linha.
+function soFuncoes(texto, so, onde) {
+  if (!so) return texto;
+  const imports = texto.match(/^import \w+ from 'node:\w+';$/gm) || [];
+  const funcoes = so.split(',').map((f) => {
+    const m = texto.match(new RegExp(`^export (?:async )?function ${f}\\([\\s\\S]*?^\\}$`, 'm'));
+    if (!m) throw new Error(`${onde}: não achei a função ${f}`);
+    return m[0];
+  });
+  return [...imports, ...funcoes].join('\n\n');
+}
+
 export function colarLib(wf) {
   for (const n of wf.nodes) {
     const p = n.parameters;
     if (!p || typeof p.jsCode !== 'string') continue;
-    p.jsCode = p.jsCode.replace(/\/\*LIB:([a-z0-9-]+)\*\//g, (_, nome) => {
+    p.jsCode = p.jsCode.replace(/\/\*LIB:([a-z0-9-]+)(?::([\w,]+))?\*\//g, (_, nome, so) => {
       const arq = path.join(raiz, 'lib', nome + '.mjs');
       if (!fs.existsSync(arq)) throw new Error(`${wf.name}: não achei lib/${nome}.mjs`);
-      return fs.readFileSync(arq, 'utf8')
+      return soFuncoes(fs.readFileSync(arq, 'utf8'), so, `${wf.name}: lib/${nome}.mjs`)
         // Opcional: sem NODE_FUNCTION_ALLOW_BUILTIN o require estoura, e só a
         // parte que usa o módulo (assinatura da Shopee) deve falhar, não o nó.
         .replace(/^import (\w+) from 'node:(\w+)';$/gm, "let $1 = null; try { $1 = require('$2'); } catch (e) { $1 = null; }")

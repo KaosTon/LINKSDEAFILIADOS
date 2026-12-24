@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type Ref } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import FormBusca from "@/components/FormBusca";
 import { IconeWhats } from "@/components/Icones";
+import MaisVendidosML, { useMaisVendidos } from "@/components/MaisVendidosML";
 import { BUSCA } from "@/data/busca";
 import { SITE, TEXTOS, linkWhats } from "@/data/site";
 import { MENSAGENS_ROTA } from "@/data/whatsapp";
@@ -27,6 +28,10 @@ type TextoAviso = { titulo: string; texto: string; comLojas?: string };
 const PRIMEIROS = 12;
 /** a funcao espera a busca por ate 17 s; aqui, um pouco depois */
 const ESPERA_MS = 20000;
+// Busca feita na home abre /buscar?q= do zero, e o HTML e um so para qualquer endereco: a apresentacao aparecia inteira e
+// encolhia quando o React lia o ?q=. Este script roda antes do primeiro desenho e deixa a tela ja compacta, com o
+// esqueleto no lugar do resultado. Dali em diante quem cuida do atributo e o React.
+const COMPACTA_ANTES_DO_REACT = `if(new URLSearchParams(location.search).get("q"))document.currentScript.parentElement.setAttribute("data-compacta","")`;
 const CLASSE_GRADE = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4";
 const CLASSE_LOJA = "flex items-center justify-center text-center rounded-full border border-tinta/25 bg-white min-h-12 px-2 text-sm font-semibold text-tinta";
 
@@ -42,7 +47,8 @@ const textoDoAviso = (aviso: TextoAviso, temLojas: boolean) => (temLojas && avis
 /** Le o ?q=. Separado e dentro de Suspense para o resto da pagina sair pronto no HTML (export estatico). */
 function LeitorDoEndereco({ aoMudar }: { aoMudar: (q: string | null) => void }) {
   const q = useSearchParams().get("q");
-  useEffect(() => {
+  // antes de desenhar: quem chega por um link do site nao ve a apresentacao piscar
+  useLayoutEffect(() => {
     aoMudar(q);
   }, [q, aoMudar]);
   return null;
@@ -53,6 +59,7 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
   const [estado, setEstado] = useState<Estado>({ fase: "inicio" });
   const pedido = useRef<AbortController | null>(null);
   const regiao = useRef<HTMLElement>(null);
+  const topo = useRef<HTMLElement>(null);
 
   const buscar = useCallback(async (texto: string, deNovo = false) => {
     pedido.current?.abort();
@@ -117,12 +124,24 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     [buscar],
   );
 
+  const inicio = estado.fase === "inicio" || estado.fase === "termo";
+  // no inicio o esqueleto ja esta no HTML, escondido: ele aparece se a pagina abrir com uma busca
+  const esperando = inicio || estado.fase === "carregando";
+  useLayoutEffect(() => {
+    // o endereco trouxe um termo que nao da para buscar: volta a apresentacao
+    if (estado.fase === "termo") topo.current?.removeAttribute("data-compacta");
+  }, [estado.fase]);
+  const termo = estado.fase === "pronto" ? estado.dados.termo : estado.fase === "carregando" || estado.fase === "falha" ? estado.termo : "";
+  // sai junto com o pedido da Shopee e chega bem antes
+  const ml = useMaisVendidos(termo);
+
   function ir(texto: string) {
     const termo = normalizarTermo(texto);
     if (termo && termo !== new URLSearchParams(window.location.search).get("q")) {
       window.history.pushState(null, "", `/buscar?${new URLSearchParams({ q: termo })}`);
     } else {
       buscar(texto);
+      ml.deNovo();
     }
   }
 
@@ -130,10 +149,10 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
     // o botao some junto com o aviso: o foco vai para a area do resultado, em vez de se perder
     regiao.current?.focus();
     buscar(texto, true);
+    ml.deNovo();
   }
 
-  const inicio = estado.fase === "inicio" || estado.fase === "termo";
-  const termo = estado.fase === "pronto" ? estado.dados.termo : estado.fase === "carregando" || estado.fase === "falha" ? estado.termo : "";
+  const lojas = estado.fase === "pronto" ? estado.dados.lojas : estado.fase === "carregando" || estado.fase === "falha" ? estado.lojas : [];
   const relacionadas = useMemo(() => (termo ? leiturasDoTermo(termo, leituras) : []), [termo, leituras]);
   const falha: TextoAviso | null = estado.fase === "falha" ? (estado.semInternet ? BUSCA.avisos.semInternet : BUSCA.avisos.fora) : null;
   const avisoPronto = estado.fase === "pronto" ? avisoDaShopee(estado.dados) : null;
@@ -154,14 +173,16 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
         <LeitorDoEndereco aoMudar={aoMudarEndereco} />
       </Suspense>
 
-      <section className="grao">
-        <div className={`max-w-6xl mx-auto px-4 ${inicio ? "pt-10 pb-12 md:pt-20 md:pb-16" : "pt-7 pb-8 md:pt-12 md:pb-10"}`}>
+      {/* o atributo pode ter vindo do script: o React nao o conhece no primeiro desenho */}
+      <section ref={topo} data-compacta={inicio ? undefined : ""} suppressHydrationWarning className="grao group/topo peer/topo">
+        <script dangerouslySetInnerHTML={{ __html: COMPACTA_ANTES_DO_REACT }} />
+        <div className="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-20 md:pb-16 group-data-[compacta]/topo:pt-7 group-data-[compacta]/topo:pb-8 md:group-data-[compacta]/topo:pt-12 md:group-data-[compacta]/topo:pb-10">
           <p className="eyebrow mb-4">{BUSCA.eyebrow}</p>
-          <h1 className={`font-display font-extrabold leading-[1.06] ${inicio ? "text-[2.05rem] sm:text-5xl md:text-6xl" : "text-[1.7rem] sm:text-4xl"}`}>
+          <h1 className="font-display font-extrabold leading-[1.06] text-[2.05rem] sm:text-5xl md:text-6xl group-data-[compacta]/topo:text-[1.7rem] sm:group-data-[compacta]/topo:text-4xl">
             {BUSCA.h1} <span className="block texto-degrade pb-1">{BUSCA.h1Destaque}</span>
           </h1>
-          {inicio ? <p className="mt-5 text-lg text-tinta-2 leading-relaxed max-w-2xl">{BUSCA.lead}</p> : null}
-          <div className={`max-w-2xl ${inicio ? "mt-7" : "mt-5"}`}>
+          <p className="mt-5 text-lg text-tinta-2 leading-relaxed max-w-2xl group-data-[compacta]/topo:hidden">{BUSCA.lead}</p>
+          <div className="max-w-2xl mt-7 group-data-[compacta]/topo:mt-5">
             <FormBusca
               id="busca"
               valor={campo}
@@ -175,40 +196,34 @@ export default function BuscaProdutos({ leituras }: { leituras: LeituraDoSite[] 
               }}
             />
           </div>
-          {inicio ? (
-            <div className="mt-6 max-w-2xl">
-              <p id="busca-sugestoes" className="text-sm text-tinta-3">{BUSCA.sugestoes.titulo}:</p>
-              <ul aria-labelledby="busca-sugestoes" className="mt-3 flex flex-wrap gap-2">
-                {BUSCA.sugestoes.termos.map((t) => (
-                  <li key={t}>
-                    <button type="button" onClick={() => ir(t)} className="cursor-pointer rounded-full border border-linha bg-white min-h-11 px-4 text-sm font-semibold text-tinta hover:border-marca-escura hover:text-marca-escura transition-colors">
-                      {t}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <div className="mt-6 max-w-2xl group-data-[compacta]/topo:hidden">
+            <p id="busca-sugestoes" className="text-sm text-tinta-3">{BUSCA.sugestoes.titulo}:</p>
+            <ul aria-labelledby="busca-sugestoes" className="mt-3 flex flex-wrap gap-2">
+              {BUSCA.sugestoes.termos.map((t) => (
+                <li key={t}>
+                  <button type="button" onClick={() => ir(t)} className="cursor-pointer rounded-full border border-linha bg-white min-h-11 px-4 text-sm font-semibold text-tinta hover:border-marca-escura hover:text-marca-escura transition-colors">
+                    {t}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <p role="status" className="sr-only">{anuncio}</p>
 
-      {inicio ? null : (
-        <section ref={regiao} tabIndex={-1} aria-label={BUSCA.resultado} className="bg-white border-t border-linha outline-none">
-          <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
-            {estado.fase === "carregando" ? <Esqueleto termo={estado.termo} lojas={estado.lojas} /> : null}
-            {estado.fase === "falha" && falha ? (
-              <>
-                {estado.lojas.length ? <Lojas termo={estado.termo} lojas={estado.lojas} /> : null}
-                <Aviso titulo={falha.titulo} texto={textoDoAviso(falha, estado.lojas.length > 0)} deNovo={() => deNovo(estado.termo)} />
-                {estado.lojas.length ? <Afiliado /> : null}
-              </>
-            ) : null}
-            {estado.fase === "pronto" ? <Resultado key={`${estado.dados.termo}|${estado.dados.visto}`} dados={estado.dados} deNovo={() => deNovo(estado.dados.termo)} /> : null}
-          </div>
-        </section>
-      )}
+      <section ref={regiao} tabIndex={-1} aria-label={BUSCA.resultado} className="hidden peer-data-[compacta]/topo:block bg-white border-t border-linha outline-none">
+        <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
+          {/* os botoes e o bloco do Mercado Livre ficam fora das fases da Shopee: a lista dela chega sem mexer neles */}
+          {lojas.length || esperando ? <Lojas termo={termo} lojas={lojas.length ? lojas : null} /> : null}
+          <MaisVendidosML ml={ml} />
+          {esperando ? <Esqueleto /> : null}
+          {estado.fase === "falha" && falha ? <Aviso titulo={falha.titulo} texto={textoDoAviso(falha, lojas.length > 0)} deNovo={() => deNovo(estado.termo)} /> : null}
+          {estado.fase === "pronto" ? <Resultado key={`${estado.dados.termo}|${estado.dados.visto}`} dados={estado.dados} deNovo={() => deNovo(estado.dados.termo)} /> : null}
+          {lojas.length || ml.dados || (estado.fase === "pronto" && !avisoPronto) ? <Afiliado /> : null}
+        </div>
+      </section>
 
       <section className="bg-white border-y border-linha">
         <div className="max-w-6xl mx-auto px-4 py-10 md:py-12 grid gap-5 md:grid-cols-2">
@@ -300,7 +315,7 @@ function Afiliado() {
 }
 
 function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void }) {
-  const { termo, shopee, lojas } = dados;
+  const { shopee, lojas } = dados;
   const [ordem, setOrdem] = useState<keyof typeof BUSCA.shopee.ordens>("relevancia");
   const [tudo, setTudo] = useState(false);
   const primeiroNovo = useRef<HTMLAnchorElement>(null);
@@ -320,8 +335,6 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
 
   return (
     <>
-      {lojas.length ? <Lojas termo={termo} lojas={lojas} /> : null}
-
       {aviso ? (
         // lista pausada: tentar de novo nao adianta
         <Aviso titulo={aviso.titulo} texto={textoDoAviso(aviso, lojas.length > 0)} deNovo={shopee.ok || shopee.motivo === "desligada" ? undefined : deNovo} />
@@ -370,7 +383,6 @@ function Resultado({ dados, deNovo }: { dados: RespostaBusca; deNovo: () => void
           <p className="mt-1.5 text-sm text-tinta-2 leading-relaxed max-w-3xl">{BUSCA.shopee.regra}</p>
         </>
       )}
-      {lojas.length || !aviso ? <Afiliado /> : null}
     </>
   );
 }
@@ -429,14 +441,10 @@ function Aviso({ titulo, texto, deNovo }: { titulo: string; texto: string; deNov
   );
 }
 
-/**
- * A tela enquanto a lista da Shopee nao chega: o desenho do resultado, vazio, para ela nao pular depois. Os botoes das
- * outras lojas entram assim que chegam e ja podem ser usados.
- */
-function Esqueleto({ termo, lojas }: { termo: string; lojas: Loja[] }) {
+/** A tela enquanto a lista da Shopee nao chega: o desenho do resultado, vazio, para ela nao pular depois. */
+function Esqueleto() {
   return (
     <>
-      <Lojas termo={termo} lojas={lojas.length ? lojas : null} />
       {/* a mesma linha do resultado: o aviso ocupa o lugar e a altura do seletor de ordem, e nada muda de lugar depois */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <h2 className="font-display text-2xl md:text-3xl font-extrabold leading-tight">{BUSCA.shopee.titulo}</h2>
@@ -453,7 +461,6 @@ function Esqueleto({ termo, lojas }: { termo: string; lojas: Loja[] }) {
           </div>
         ))}
       </div>
-      {lojas.length ? <Afiliado /> : null}
     </>
   );
 }

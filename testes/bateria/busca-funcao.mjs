@@ -86,11 +86,12 @@ let padrao = onRequestGet;
 let visitante = 0;
 const novoIp = () => `2001:db8:ffff:${(++visitante).toString(16)}::1`;
 
-async function pedir(q, env = { BUSCA_CHAVE: CHAVE }, { ip = novoIp(), so, funcao = padrao } = {}) {
+async function pedir(q, env = { BUSCA_CHAVE: CHAVE }, { ip = novoIp(), so, c, funcao = padrao } = {}) {
   const espera = [];
   const u = new URL('https://www.temdescontos.com.br/api/busca');
   if (q !== null) u.searchParams.set('q', q);
   if (so) u.searchParams.set('so', so);
+  if (c !== undefined) u.searchParams.set('c', c);
   const r = await funcao({ request: new Request(u, { headers: ip ? { 'cf-connecting-ip': ip } : {} }), env, waitUntil: (p) => espera.push(p) });
   await Promise.all(espera);
   const texto = await r.text();
@@ -756,6 +757,123 @@ console.log('\n=== Só os botões das lojas (so=lojas) ===');
   caso('com a marca (no cache ou na memória) não pergunta de novo', pedidos.length === 1);
   x = await pedir('..', env, so);
   caso('termo inválido: 400, sem chamar o n8n', x.r.status === 400 && x.j.motivo === 'termo' && pedidos.length === 1, x.j);
+}
+
+console.log('\n=== Mais vendidos do Mercado Livre (so=ml) ===');
+{
+  const env = { BUSCA_CHAVE: CHAVE, BUSCA_DB: bancoDeMentira() };
+  const itemMl = (i, extra = {}) => ({ id: `MLB${i}`, nome: `Produto ${i}`, foto: `https://http2.mlstatic.com/D_${i}-F.jpg`, link: `https://www.mercadolivre.com.br/p/MLB${i}?matt_word=teste&matt_tool=11112222`, ...extra });
+  const CATS = [{ nome: 'Air fryers' }, { nome: 'Fornos' }, { nome: 'Panelas' }];
+  const ml = (extra = {}) => ({ ok: true, termo: 'x', categorias: CATS, escolhida: 0, itens: [itemMl(1), itemMl(2)], visto: '2026-12-23T18:04:00.000Z', ...extra });
+  let c = cacheDeMentira();
+  comCache(c);
+  let funcao = await novaCopia();
+  const so = (mais) => ({ so: 'ml', funcao, ...mais });
+  n8n(ml());
+  let x = await pedir('  Air   FRYER ', env, so());
+  let u = new URL(pedidos[0].url);
+  caso('chama o webhook busca-ml no mesmo host, com termo limpo, c e a chave no cabeçalho', pedidos.length === 1 && u.origin === 'https://n8n-production-4226.up.railway.app' && u.pathname === '/webhook/busca-ml'
+    && u.searchParams.get('q') === 'air fryer' && u.searchParams.get('c') === '0' && pedidos[0].op.headers['x-chave'] === CHAVE && pedidos[0].op.redirect === 'manual' && pedidos[0].op.signal instanceof AbortSignal && !u.href.includes(CHAVE), u.href);
+  caso('devolve o formato combinado, 5 minutos no navegador', JSON.stringify(x.j) === JSON.stringify({ ok: true, termo: 'air fryer', categorias: CATS, escolhida: 0, itens: [itemMl(1), itemMl(2)], visto: '2026-12-23T18:04:00.000Z' })
+    && x.r.status === 200 && x.origem === 'n8n' && x.r.headers.get('cache-control') === 'public, max-age=300' && x.r.headers.get('x-robots-tag') === 'noindex', x.j);
+  caso('com lista: guardada por 1 hora, por termo e categoria', c.m.get(`${BASE}/ml3?q=air%20fryer&c=0`)?.validade === 'public, max-age=3600', [...c.m.keys()]);
+  x = await pedir('air fryer', env, so({ c: '0' }));
+  caso('o mesmo termo e categoria sai do guardado', pedidos.length === 1 && x.origem === 'guardado' && x.j.itens.length === 2);
+  n8n(ml({ categorias: CATS.slice(0, 1), provisoria: true }));
+  x = await pedir('cafeteira', env, so());
+  caso('categoria provisória: aparece, mas fica guardada só 5 minutos, e o aviso não sai na resposta', x.j.ok === true && !('provisoria' in x.j) && c.m.get(`${BASE}/ml3?q=cafeteira&c=0`)?.validade === 'public, max-age=300', x.j);
+  n8n(ml({ escolhida: 1, itens: [itemMl(7)] }));
+  x = await pedir('air fryer', env, so({ c: '1' }));
+  caso('outra categoria é outra busca, guardada à parte', pedidos.length === 1 && new URL(pedidos[0].url).searchParams.get('c') === '1' && x.j.escolhida === 1 && x.j.itens[0].id === 'MLB7' && c.m.has(`${BASE}/ml3?q=air%20fryer&c=1`), x.j);
+  caso('não toca no banco nem deixa marca da busca da Shopee', env.BUSCA_DB.ler('').length === 0 && ![...c.m.keys()].some(k => /voo|\/freio|\/termo/.test(k)), [...c.m.keys()]);
+
+  n8n(ml());
+  for (const ruim of ['3', '-1', 'MLB111', '01', '0,1']) {
+    x = await pedir('air fryer', env, so({ c: ruim }));
+    caso(`c=${ruim}: 400, sem chamar o n8n`, x.r.status === 400 && x.j.motivo === 'categoria' && pedidos.length === 0, x.j);
+  }
+  x = await pedir('..', env, so());
+  caso('termo inválido: 400, sem chamar o n8n', x.r.status === 400 && x.j.motivo === 'termo' && pedidos.length === 0);
+  await pedir('fone', { ...env, BUSCA_URL: 'https://n8n.example/webhook/x' }, so());
+  caso('com BUSCA_URL, o webhook é o vizinho dele', pedidos[0].url.startsWith('https://n8n.example/webhook/busca-ml?'), pedidos[0].url);
+
+  // higiene
+  const ruins = {
+    'id torto': { id: 'MLBU3' }, 'id com caminho': { id: 'MLB3/../x' }, 'sem nome': { nome: ' ' }, 'nome que não é texto': { nome: { a: 1 } },
+    'foto http': { foto: 'http://http2.mlstatic.com/a.jpg' }, 'foto de outro host': { foto: 'https://golpe.example/a.jpg' }, 'foto de host parecido': { foto: 'https://http2.mlstatic.com.golpe.example/a.jpg' },
+    'link http': { link: 'http://www.mercadolivre.com.br/p/MLB3' }, 'link de outro host': { link: 'https://golpe.example/p/MLB3' }, 'link javascript:': { link: 'javascript:alert(1)' },
+    'link de outro produto': { link: 'https://www.mercadolivre.com.br/p/MLB4' }, 'link de vitrine': { link: 'https://www.mercadolivre.com.br/social/alguem' }, 'link com usuário na frente': { link: 'https://a:b@www.mercadolivre.com.br/p/MLB3' },
+  };
+  n8n(ml({ itens: [itemMl(1), ...Object.values(ruins).map(r => itemMl(3, r)), null, 'x'] }));
+  x = await pedir('higiene', env, so());
+  caso(`descarta: ${Object.keys(ruins).join(', ')}`, x.j.itens?.length === 1 && x.j.itens[0].id === 'MLB1', x.j);
+  n8n(ml({ categorias: [{ nome: 'c'.repeat(90), id: 'MLB9' }, ...CATS], itens: Array.from({ length: 15 }, (_, i) => itemMl(i + 1, { nome: 'n'.repeat(300), preco: 10 })), chave: CHAVE }));
+  x = await pedir('muitos', env, so());
+  caso('no máximo 10 itens e 3 categorias, nomes cortados (140 e 60), sem campo a mais', x.j.itens.length === 10 && x.j.categorias.length === 3 && x.j.itens[0].nome.length === 140 && x.j.categorias[0].nome.length === 60
+    && Object.keys(x.j.itens[0]).join() === 'id,nome,foto,link' && Object.keys(x.j.categorias[0]).join() === 'nome' && !x.texto.includes(CHAVE), x.j.categorias);
+
+  // sem lista
+  const semLista = {
+    'fluxo sem lista': { ok: false, motivo: CHAVE }, 'erro de rede': new Error(CHAVE), 'erro 500': new Response('x', { status: 500 }), 'resposta que não é JSON': new Response('<html>'), 'lista vazia': ml({ itens: [] }),
+    'só item ruim': ml({ itens: [itemMl(1, { foto: null })] }), 'sem categorias': ml({ categorias: [] }), 'categoria sem nome': ml({ categorias: [CATS[0], { nome: '' }] }), 'outra categoria que não a pedida': ml({ escolhida: 2 }),
+  };
+  let n = 0;
+  for (const [nome, resp] of Object.entries(semLista)) {
+    n8n(resp);
+    const termo = `sem lista ${++n}`;
+    x = await pedir(termo, env, so());
+    const validade = c.m.get(`${BASE}/ml3?q=${encodeURIComponent(termo)}&c=0`)?.validade;
+    caso(`${nome}: ok false, guardada por 5 minutos, fora do navegador`, x.r.status === 200 && JSON.stringify(x.j) === JSON.stringify({ ok: false, motivo: 'sem_lista', termo }) && validade === 'public, max-age=300' && x.r.headers.get('cache-control') === 'no-store', [x.j, validade]);
+  }
+  x = await pedir(`sem lista ${n}`, env, so());
+  caso('dentro dos 5 minutos não pergunta de novo', pedidos.length === 1 && x.origem === 'guardado' && x.j.ok === false);
+  n8n(ml());
+  x = await pedir('sem chave', {}, so());
+  caso('sem BUSCA_CHAVE: não chama o n8n e não guarda', x.j.ok === false && pedidos.length === 0 && !c.m.has(`${BASE}/ml3?q=sem%20chave&c=0`), x.j);
+
+  // teto
+  const noTeto = async (nome) => {
+    // com o relógio de mentira, o minuto não vira no meio da rajada
+    funcao = await novaCopia();
+    n8n(ml());
+    const xs = await comRelogio(() => Promise.all(Array.from({ length: 60 }, (_, i) => pedir(`${nome} ${i}`, env, so()))));
+    const freados = xs.filter(y => y.origem === 'freio');
+    caso(`rajada de 60 termos ${nome}: 40 buscas; as outras saem com "limite", sem guardar`, pedidos.length === 40 && freados.length === 20 && freados.every(y => y.j.ok === false && y.j.motivo === 'limite' && y.r.headers.get('cache-control') === 'no-store')
+      && (!c || [...c.m.keys()].filter(k => k.includes('/ml3?')).length === 40), [pedidos.length, freados.length]);
+  };
+  c = undefined; comCache(undefined);
+  await noTeto('sem cache');
+  c = cacheDeMentira(); comCache(c);
+  await noTeto('com cache');
+  c = cacheDeMentira(); comCache(c);
+  await comRelogio(async () => {
+    const agora = Date.now();
+    c.m.set(`${BASE}/ml-freio`, { texto: JSON.stringify({ janela: Math.floor(agora / MINUTO), n: 40 }) });
+    funcao = await novaCopia();
+    n8n(ml());
+    x = await pedir('outra copia', env, so());
+    caso('o teto do cache vale para outra cópia', x.origem === 'freio' && pedidos.length === 0, x.j);
+    c.m.set(`${BASE}/ml-freio`, { texto: JSON.stringify({ janela: Math.floor(agora / MINUTO) - 1, n: 40 }) });
+    x = await pedir('outra copia', env, so());
+    caso('e zera no minuto seguinte', x.j.ok === true && pedidos.length === 1, x.j);
+  });
+  caso('no teto do Mercado Livre, a busca da Shopee e os botões seguem', await (async () => {
+    funcao = await novaCopia();
+    c.m.set(`${BASE}/ml-freio`, { texto: JSON.stringify({ janela: Math.floor(Date.now() / MINUTO), n: 40 }) });
+    n8n(deCima());
+    const lista = await pedir('mochila', env, { funcao }), lojas = await pedir('mochila', env, { so: 'lojas', funcao });
+    return lista.j.shopee.ok === true && lista.origem === 'n8n' && lojas.j.lojas.length === 3 && !('itens' in lista.j) && new URL(pedidos[0].url).pathname === '/webhook/busca-site';
+  })());
+
+  // nada de chave nem de IP
+  const logs = [], originais = { log: console.log, error: console.error, warn: console.warn };
+  for (const k of Object.keys(originais)) console[k] = (...a) => logs.push(a.join(' '));
+  const saidas = [];
+  comCache(undefined);
+  funcao = await novaCopia();
+  for (const resp of [ml({ chave: CHAVE }), new Error(CHAVE), { ok: false, motivo: CHAVE }]) { n8n(resp); const y = await pedir('teste', env, so({ ip: IP })); saidas.push(y.texto + JSON.stringify([...y.r.headers])); }
+  Object.assign(console, originais);
+  caso('nem a chave, nem o IP, nem o hash aparecem na resposta ou em log', ![...saidas, ...logs].some(s => [CHAVE, IP, hashDe(IP)].some(z => s.includes(z))));
 }
 
 console.log('\n=== O visitante fecha a página ===');

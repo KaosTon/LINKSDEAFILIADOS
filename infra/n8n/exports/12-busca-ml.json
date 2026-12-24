@@ -1,0 +1,84 @@
+{
+  "name": "[Ofertas] 12 Busca do site: mais vendidos do Mercado Livre",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "busca-ml",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {
+          "responsePropertyName": "dados"
+        }
+      },
+      "id": "f544b96e-d06d-59a4-bedf-1a8b8ec541e9",
+      "name": "Pedido do site",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "12aad8d8-e172-598e-9435-ede67e74e3d5"
+    },
+    {
+      "parameters": {},
+      "id": "d23d1274-d265-5500-9243-4a9f507d3ec7",
+      "name": "Rodar na mão",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "let cryptoBusca = null; try { cryptoBusca = require('crypto'); } catch (e) { cryptoBusca = null; }\n\nfunction buscaTermo(q) {\n  const t = String(q == null ? '' : q).normalize('NFKC').toLowerCase()\n    .replace(/[^\\p{L}\\p{N} .,+-]/gu, ' ').replace(/\\s+/g, ' ').trim()\n    .split(' ').slice(0, 8).join(' ');\n  return t.length >= 2 && t.length <= 60 && (t.match(/[\\p{L}\\p{N}]/gu) || []).length >= 2 ? t : null;\n}\n\nfunction buscaChaveConfere(recebida, hashHex) {\n  const esperado = String(hashHex || '').toLowerCase();\n  if (!cryptoBusca || !recebida || !/^[a-f0-9]{64}$/.test(esperado)) return false;\n  const veio = cryptoBusca.createHash('sha256').update(String(recebida)).digest('hex');\n  let dif = 0;\n  for (let i = 0; i < 64; i++) dif |= veio.charCodeAt(i) ^ esperado.charCodeAt(i);\n  return dif === 0;\n}\n\nfunction buscaLojaMagalu(loja) {\n  const l = String(loja || '').trim().replace(/^\\/+|\\/+$/g, '').toLowerCase();\n  if (!l) return '';\n  return l.startsWith('magazine') ? l : `magazine${l}`;\n}\n\nfunction buscaModelos(env) {\n  const e = env || {}, m = {};\n  const etiqueta = String(e.ML_ETIQUETA || '').trim(), tool = String(e.ML_MATT_TOOL || '').trim();\n  if (etiqueta && tool) m.mercadolivre = `https://lista.mercadolivre.com.br/{h}?matt_word=${encodeURIComponent(etiqueta)}&matt_tool=${encodeURIComponent(tool)}`;\n  const tag = String(e.AMAZON_TAG || '').trim();\n  if (tag) m.amazon = `https://www.amazon.com.br/s?k={m}&tag=${encodeURIComponent(tag)}`;\n  const loja = buscaLojaMagalu(e.MAGALU_LOJA);\n  if (loja) m.magalu = `https://www.magazinevoce.com.br/${encodeURIComponent(loja)}/busca/{m}/`;\n  return m;\n}\n\n\nlet cryptoMl = null; try { cryptoMl = require('crypto'); } catch (e) { cryptoMl = null; }\n\nconst ML_API = 'https://api.mercadolibre.com';\nconst ML_TOKEN = 'https://n8n-production-4226.up.railway.app/webhook/ml-token';\nconst ML_MAX_ITENS = 10;\n\nconst ML_MIN_ITENS = 4;\n\nconst ML_PEDIDOS = 20;\n\nconst ML_CANDIDATAS = 4;\n\nconst ML_ESPERA_VOTO = 2500;\n\nconst ML_PAUSA_VOTO = 500;\nconst mlPausa = (ms) => new Promise(ok => (typeof setTimeout === 'function' ? setTimeout(ok, ms) : ok()));\n\nfunction mlIndice(c) {\n  const t = String(c == null ? '' : c).trim();\n  return t === '' ? 0 : (/^[012]$/.test(t) ? Number(t) : null);\n}\n\nfunction mlTexto(t, max) {\n  const limpo = String(t == null ? '' : t).replace(/[\\u2012-\\u2015]/g, ' - ').replace(/\\s+/g, ' ').trim();\n  return [...limpo].slice(0, max).join('').trim();\n}\n\nfunction mlPalavras(t) {\n  const limpo = String(t == null ? '' : t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()\n    .replace(/(\\d)\\s+(tb|gb|mb|ml|l|kg|g|w|v|hz|cm|mm)\\b/g, '$1$2');\n  return (limpo.match(/[a-z0-9]+/g) || []).filter(p => !/^(a|o|as|os|e|de|da|do|das|dos|para|com|em)$/.test(p)).map(p => {\n    if (p.length < 3 || /\\d/.test(p)) return p;\n    const um = p.replace(/(oes|aes)$/, 'ao').replace(/ns$/, 'm').replace(/([aeo])is$/, '$1l').replace(/s$/, '');\n\n    return um.length > 3 ? um.replace(/e$/, '') : um;\n  });\n}\n\nfunction mlCategorias(resposta) {\n  const saida = [];\n  for (const d of (Array.isArray(resposta) ? resposta : [])) {\n    const id = String((d && d.category_id) || ''), nome = mlTexto(d && (d.domain_name || d.category_name), 60);\n    if (!/^MLB\\d+$/.test(id) || !nome || saida.some(x => x.id === id || x.nome === nome)) continue;\n    saida.push({ id, nome, dominio: String(d.domain_id || '') });\n  }\n  return saida.slice(0, ML_CANDIDATAS);\n}\n\nfunction mlEscolher(termo, categorias, busca) {\n  const votos = busca && Array.isArray(busca.results) ? busca.results : null;\n  const pedido = mlPalavras(termo);\n  const saida = [];\n  for (const x of categorias) {\n    const nome = mlPalavras(x.nome);\n    const nota = (votos && x.dominio ? votos.filter(v => v && v.domain_id === x.dominio).length : 0)\n      + (pedido.length && nome[0] === pedido[0] ? 10 : 0) + (pedido.length && nome.join(' ') === pedido.join(' ') ? 5 : 0);\n    if (!votos || nota || nome.some(p => pedido.includes(p))) saida.push({ ...x, nota });\n  }\n  return saida.sort((a, b) => b.nota - a.nota);\n}\n\nfunction mlOrdenar(termo, itens) {\n  const pedido = [...new Set(mlPalavras(termo))];\n  const achadas = new Map(itens.map(i => { const nome = new Set(mlPalavras(i.nome)); return [i, pedido.filter(p => nome.has(p)).length]; }));\n  return [...itens].sort((a, b) => achadas.get(b) - achadas.get(a));\n}\n\nfunction mlRanking(resposta) {\n  const lista = resposta && Array.isArray(resposta.content) ? resposta.content : [];\n  const ids = lista.filter(x => x && x.type === 'PRODUCT' && /^MLB\\d+$/.test(String(x.id))).map(x => String(x.id));\n  return [...new Set(ids)];\n}\n\nfunction mlFoto(produto) {\n  for (const f of ((produto && Array.isArray(produto.pictures)) ? produto.pictures : [])) {\n    const u = String((f && (f.secure_url || f.url)) || '').replace(/^http:/i, 'https:');\n    if (/^https:\\/\\/http2\\.mlstatic\\.com\\/[^\\s\"'<>\\\\]+$/.test(u)) return u;\n  }\n  return null;\n}\n\nfunction mlLink(id, env) {\n  const modelo = buscaModelos(env).mercadolivre;\n  if (!modelo || !/^MLB\\d+$/.test(String(id))) return null;\n  return `https://www.mercadolivre.com.br/p/${id}${modelo.slice(modelo.indexOf('?'))}`;\n}\n\nfunction mlItem(id, produto, env) {\n  const nome = mlTexto(produto && produto.name, 140), foto = mlFoto(produto), link = mlLink(id, env);\n  return nome && foto && link ? { id, nome, foto, link } : null;\n}\n\nasync function mlAcesso(rede, env, timeout) {\n  if (!cryptoMl || !env.ML_SECRET) return null;\n  try {\n    const t = await rede.http({ method: 'GET', url: env.ML_TOKEN_URL || ML_TOKEN, json: true, timeout,\n      headers: { 'x-chave': cryptoMl.createHash('sha256').update('ml-token:' + env.ML_SECRET).digest('hex') } });\n    return (t && t.token) || null;\n  } catch (e) { return null; }\n}\n\nasync function mlMaisVendidos(q, c, rede, cfg = {}) {\n  const nao = (motivo) => ({ ok: false, motivo });\n  const env = cfg.env || {}, relogio = cfg.relogio || (() => Date.now());\n  const termo = buscaTermo(q), escolhida = mlIndice(c);\n  if (!termo) return nao('termo');\n  if (escolhida === null) return nao('categoria');\n  const desligado = (v) => String(v || '').trim().toLowerCase() === 'nao';\n  if (desligado(env.BUSCA_SITE_LIGADO) || desligado(env.BUSCA_ML_LIGADO)) return nao('desligada');\n\n  if (!mlLink('MLB1', env)) return nao('sem_resposta');\n\n  const inicio = relogio(), fim = inicio + (cfg.prazoMs || 8000);\n  const tempo = () => Math.min(4000, fim - relogio());\n  if (!rede || typeof rede.http !== 'function') return nao('sem_resposta');\n  const token = await mlAcesso(rede, env, tempo());\n  if (!token) return nao('sem_resposta');\n\n  const api = async (caminho, espera = 4000) => {\n    const timeout = Math.min(espera, tempo());\n    if (timeout < 300) return null;\n    try {\n      const r = await rede.http({ method: 'GET', url: ML_API + caminho, json: false, returnFullResponse: true, ignoreHttpStatusErrors: true,\n        timeout, headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });\n      if (r.statusCode === 404) return { vazio: true };\n      if (r.statusCode !== 200) return null;\n      return typeof r.body === 'string' ? JSON.parse(r.body) : r.body;\n    } catch (e) { return null; }\n  };\n\n  const q1 = encodeURIComponent(termo);\n  const votar = () => api(`/products/search?status=active&site_id=MLB&limit=20&q=${q1}`, ML_ESPERA_VOTO);\n  const [achadas, primeira] = await Promise.all([api(`/sites/MLB/domain_discovery/search?limit=8&q=${q1}`), votar()]);\n  if (!achadas) return nao('sem_resposta');\n  let busca = primeira;\n  if (!busca && relogio() - inicio < 1500) {\n    await (cfg.pausa || mlPausa)(ML_PAUSA_VOTO);\n    busca = await votar();\n  }\n  const votou = !!(busca && Array.isArray(busca.results));\n  const candidatas = mlEscolher(termo, mlCategorias(achadas), busca);\n  const rankings = await Promise.all(candidatas.map(x => api(`/highlights/MLB/category/${x.id}`)));\n\n  if (cfg.anotar) cfg.anotar({ votou, candidatas: candidatas.map((x, i) => ({ nome: x.nome, nota: x.nota, ranking: rankings[i] ? mlRanking(rankings[i]).length : null })) });\n  const categorias = candidatas.map((x, i) => ({ nome: x.nome, ids: mlRanking(rankings[i]) })).filter(x => x.ids.length >= ML_MIN_ITENS).slice(0, votou ? 3 : 1);\n  if (!categorias.length) return nao(rankings.some(r => !r) ? 'sem_resposta' : 'vazio');\n  if (!categorias[escolhida]) return nao('categoria');\n  const ids = categorias[escolhida].ids.slice(0, ML_PEDIDOS);\n  const produtos = await Promise.all(ids.map(id => api(`/products/${id}`)));\n  const itens = mlOrdenar(termo, ids.map((id, i) => mlItem(id, produtos[i], env)).filter(Boolean)).slice(0, ML_MAX_ITENS);\n  if (itens.length < ML_MIN_ITENS) return nao(produtos.some(Boolean) ? 'vazio' : 'sem_resposta');\n  return { ok: true, termo, categorias: categorias.map(x => ({ nome: x.nome })), escolhida, itens, visto: new Date(inicio).toISOString(), ...(votou ? {} : { provisoria: true }) };\n}\n\n// sha256 da chave que a função do Pages manda em x-chave, o mesmo do fluxo 11 (a bateria confere). Em dois pedaços\n// porque a trava de telefone (testes/bateria/sem-dado-real.mjs) lê dez dígitos seguidos como telefone.\nconst HASH = '52f27db76d7d7909' + '15424653c690e99a24f3a36dff500b8b27919e6b737d79a9';\n// Os casos do ensaio (Rodar na mão): termo e posição da categoria.\nconst ENSAIO = ['notebook', 'fralda', 'ventilador', 'tenis masculino', 'cafeteira', 'ssd 1tb', 'celular samsung', 'tv 50 polegadas', 'perfume masculino', 'furadeira',\n  'panela de pressao', 'cadeira gamer', 'iphone 13', 'whey protein', 'mala de viagem', 'geladeira', 'air fryer', 'fone bluetooth', 'xqzv wkjp'].map(t => [t, 0]);\nconst e = ($input.first() && $input.first().json) || {};\n// O webhook sempre entrega headers e webhookUrl; o gatilho manual entrega um item vazio (igual ao fluxo 11).\nconst doSite = !!(e.headers || e.webhookUrl);\nif (doSite && !buscaChaveConfere((e.headers || {})['x-chave'], HASH)) return [{ json: { dados: { ok: false, motivo: 'chave' } } }];\nconst rede = { http: (op) => this.helpers.httpRequest(op) };\nconst cfg = { env: $env };\nif (doSite) return [{ json: { dados: await mlMaisVendidos((e.query || {}).q, (e.query || {}).c, rede, cfg) } }];\n// Ensaio. A impressão digital é o sha256 do código que está rodando; a bateria (testes/bateria/busca-ml.mjs) imprime\n// a mesma conta feita no export. No resumo não vai o link, por causa da etiqueta.\nconst impressao = cryptoMl ? cryptoMl.createHash('sha256').update([buscaTermo, buscaChaveConfere, buscaLojaMagalu, buscaModelos, mlIndice, mlTexto,\n  mlPalavras, mlCategorias, mlEscolher, mlOrdenar, mlRanking, mlFoto, mlLink, mlItem, mlAcesso, mlPausa, mlMaisVendidos].map(String).join('\\n')\n  + JSON.stringify([ML_API, ML_TOKEN, ML_MAX_ITENS, ML_MIN_ITENS, ML_PEDIDOS, ML_CANDIDATAS, ML_ESPERA_VOTO, ML_PAUSA_VOTO, HASH, ENSAIO])).digest('hex') : null;\nconst resumo = [], comeco = Date.now();\nfor (const [t, c] of ENSAIO) {\n  // depois de 40 s o ensaio não começa outro termo, para caber no tempo de um nó do n8n\n  if (Date.now() - comeco > 40000) { resumo.push({ termo: t, c, ok: false, motivo: 'sem tempo no ensaio' }); continue; }\n  const t0 = Date.now();\n  let notas = null;\n  const r = await mlMaisVendidos(t, c, rede, { ...cfg, anotar: (n) => { notas = n; } });\n  resumo.push({ termo: t, c, ok: r.ok, motivo: r.motivo || null, ms: Date.now() - t0, notas, categorias: (r.categorias || []).map(x => x.nome), escolhida: r.ok ? r.escolhida : null,\n    quantos: (r.itens || []).length, comEtiqueta: (r.itens || []).filter(i => /\\?matt_word=[^&]+&matt_tool=[^&]+$/.test(i.link)).length,\n    itens: (r.itens || []).map(i => [i.id, i.nome].join(' | ')) });\n}\nreturn [{ json: { dados: { ensaio: true, impressao, resumo } } }];"
+      },
+      "id": "ba77d205-0cf2-57df-9469-074f34088b54",
+      "name": "Mais vendidos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Pedido do site": {
+      "main": [
+        [
+          {
+            "node": "Mais vendidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rodar na mão": {
+      "main": [
+        [
+          {
+            "node": "Mais vendidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
