@@ -7,7 +7,7 @@ import { postDoCanalOficial, CANAIS_OFICIAIS } from '../../lib/aviso-entrada.mjs
 import { comEtiquetaShopee, categoriaDoItem, faltaNoMix, caroDemais, anotarMix, MIX_PADRAO } from '../../lib/ofertas.mjs';
 import { pedidoGaleria, escolhaDaGaleria, quantidade, lerVitrineML, lerCupomAmazon, lerProdutoML, mlAfiliado, escolherProdutoML, fotoLimpaDaResposta, pedidoFoto, nomeFraco, lerPaginaAmazon, chaveProduto, primeiraPalavra } from '../../lib/ofertas.mjs';
 import { pedidosStoryIG, chamadaDoRascunho, lerCanalTelegram, lerPost, lerPreco, legendaAchado, gancho, reaisCurto, limparChamada, pedidoChamada, MODELO_CHAMADA, proibido, lerAmazonDeals, garimpar, arrumarMemoria, podeAgora, lerOfertasShopee, conferirPreco,
-         registrarPostado, ehEletronico, lojaConfiavel, converterLink, legendaCupom, textoResumo, condicaoCupom, colherCupons, melhorCupom, lojaDoCupom, horaDoResumo, deCrivel, coletarPainel, guardarPainel, somarVendasShopee, idDoMembro, dadosDoStatus, ehAltoValor, ehDestaque, podeCena, comFotoEmCena, pedidoCena, imagemDaResposta, conferenciaDaResposta, precoEOffDaLegenda, MODELO_CENA, textosDaResposta, problemaNoTexto, pedidoTextos, cenaEmTudo, hospedarCena, ofertasDoReel, linkDoReel, legendaDoReel, passoDoReel, vendasPorPeriodo, pedidoMarcaNova, marcaNovaDaResposta, nomeCurto, ofertasDosAchados, linksDosAchados, legendaDosAchados, passoDosAchados } from '../../lib/ofertas.mjs';
+         registrarPostado, ehEletronico, lojaConfiavel, converterLink, legendaCupom, textoResumo, condicaoCupom, colherCupons, melhorCupom, lojaDoCupom, horaDoResumo, deCrivel, coletarPainel, guardarPainel, somarVendasShopee, idDoMembro, dadosDoStatus, ehAltoValor, ehDestaque, podeCena, comFotoEmCena, pedidoCena, imagemDaResposta, conferenciaDaResposta, precoEOffDaLegenda, MODELO_CENA, textosDaResposta, problemaNoTexto, pedidoTextos, cenaEmTudo, hospedarCena, ofertasDoReel, linkDoReel, legendaDoReel, passoDoReel, vendasPorPeriodo, pedidoMarcaNova, marcaNovaDaResposta, nomeCurto, ofertasDosAchados, linksDosAchados, legendaDosAchados, passoDosAchados, redeN8n, anotarDescarte } from '../../lib/ofertas.mjs';
 
 let ok = 0, mau = 0;
 const caso = (nome, cond, extra) => {
@@ -478,11 +478,113 @@ console.log('\n=== Mercado Livre de catalogo pela API (16/10) ===');
   caso('galeria: IA fora do ar, fica a principal e posta igual', erro.acao === 'postar' && erro.imagem === GAL[0], erro.imagem);
 }
 
+console.log('\n=== ML de catalogo com a API sem mostrar o preco, e descartes por loja (23/12) ===');
+{
+  // Rede de verdade (redeN8n) com respostas falsas: o que muda é o que a API do ML responde.
+  const PROD = { id: 'MLB12345678', name: 'Air Fryer Teste 4L Oficial', pictures: [{ url: 'http://http2.mlstatic.com/api.jpg' }], buy_box_winner: null };
+  const api = (vendedores, prod = PROD, stProd = 200) => redeN8n({ httpRequest: async (o) => {
+    if (/ml-token/.test(o.url)) return { token: 'teste' };
+    if (/\/items\?/.test(o.url)) { if (vendedores === 'caiu') throw new Error('timeout'); return vendedores; }
+    if (/\/products\/MLB\d+$/.test(o.url)) return { statusCode: stProd, body: JSON.stringify(prod) };
+    throw new Error('nao previsto: ' + o.url);
+  } }, { ML_SECRET: 'teste', ML_TOKEN_URL: 'https://n8n.example/ml-token' });
+  const NEGADO = { statusCode: 403, body: '{"message":"At least one policy returned UNAUTHORIZED."}' };
+  const VAZIO = { statusCode: 200, body: '{"results":[]}' };
+  const COM = { statusCode: 200, body: '{"results":[{"price":299.9,"original_price":450}]}' };
+  const ler = (...a) => api(...a).mlCatalogo('MLB12345678');
+
+  const neg = await ler(NEGADO), vaz = await ler(VAZIO), com = await ler(COM);
+  caso('vendedores com 403: precoOculto, com o nome e a foto da API', neg.precoOculto === true && neg.preco === null && neg.aberta && neg.nome === PROD.name && neg.foto === 'https://http2.mlstatic.com/api.jpg', neg);
+  caso('vendedores com 200 e lista vazia: sem precoOculto (nao tem vendedor)', vaz.preco === null && vaz.aberta && !('precoOculto' in vaz), vaz);
+  const sem = await ler({ statusCode: 404, body: '{"message":"No winners found"}' });
+  caso('vendedores com 404: produto sem vendedor, sem precoOculto', sem.preco === null && sem.aberta && !('precoOculto' in sem), sem);
+  caso('vendedores com preco: retorno igual ao de antes', com.preco === 299.9 && com.precoDe === 450 && !('precoOculto' in com), com);
+  caso('chamada dos vendedores caiu ou veio sem lista: precoOculto', (await ler('caiu')).precoOculto === true && (await ler({ statusCode: 200, body: '{}' })).precoOculto === true);
+  const bb = await ler('caiu', { ...PROD, buy_box_winner: { price: 310 } });
+  caso('com buy box: nem pergunta os vendedores', bb.preco === 310 && !('precoOculto' in bb), bb);
+
+  const CML = { ...CFG, mlEtiqueta: 'minhaetiqueta', mlTool: '12345678' };
+  const URLP = 'www.mercadolivre.com.br/air-fryer-teste/p/MLB12345678';
+  const VIT = '<html><head><meta property="og:image" content="https://http2.mlstatic.com/cartao.webp"/></head><body>'
+    + `<a href="https://${URLP}?x=1#c_id=/home/card-featured/element">x</a><script>{"unique_id":"u","metadata":{"id":"MLB777777777","product_id":"MLB12345678","url":"${URLP}"},"components":[{"type":"title","title":{"text":"Air Fryer Teste 4L Preta"}},{"type":"price","price":{"previous_price":{"value":500},"current_price":{"value":289.9}}}]}</script></body></html>`;
+  const redeDe = (r, vitrine = VIT) => ({ ...rede, mlCatalogo: r.mlCatalogo,
+    abrir: async (u) => (u === 'https://meli.la/af' ? 'https://www.mercadolivre.com.br/social/outrocanal?matt_word=outro&matt_tool=999' : u),
+    pagina: async (u) => (/social\/outrocanal/.test(u) ? vitrine : '') });
+  const pAF = (id, { por = 295, m = 45, nome = 'Air Fryer Teste 4L', link = 'https://meli.la/af' } = {}) => ({ canalum: pagina(post('canalum/' + id, min(m), `${nome}\n\n🔥 Por: R$ ${por}\n\n🛒 Link: ${link}`, 'https://cdn1.telesco.pe/file/f' + id)) });
+  const vai = async (r, opc, vitrine) => { const mem = memNova(); return { mem, r: await garimpar({ canais: pAF(200, opc), agora: AGORA, cfg: CML, mem, rede: redeDe(r, vitrine) }) }; };
+  const so = (x, motivo) => x.r.acao === 'nada' && x.r.tentou.length === 1 && x.r.tentou[0][1] === motivo;
+  const DIRETO = { link: 'https://' + URLP };
+
+  let x = await vai(api(NEGADO));
+  caso('catalogo, API sem preco, cartao com preco: posta com o preco e o "De" do cartao', x.r.acao === 'postar' && x.r.preco_loja === 289.9 && /De R\$500 por R\$289,90/.test(x.r.texto) && /\/p\/MLB12345678\?matt_word=minhaetiqueta/.test(x.r.link), x.r);
+  caso('e com a foto da API, nao a do cartao', x.r.imagem === 'https://http2.mlstatic.com/api.jpg', x.r.imagem);
+  x = await vai(api(NEGADO, { ...PROD, name: '', pictures: [] }));
+  caso('API sem nome e sem foto: usa os do cartao', x.r.acao === 'postar' && x.r.imagem === 'https://http2.mlstatic.com/cartao.webp', x.r);
+  x = await vai(api(NEGADO, PROD, 500));
+  caso('API do produto fora do ar: vale o cartao (antes virava "sem como conferir")', x.r.acao === 'postar' && x.r.preco_loja === 289.9, x.r);
+  x = await vai(api(NEGADO), { por: 199 });
+  caso('preco do cartao tambem confere o canal: canal bem mais barato sem cupom nao posta', so(x, 'preco_diferente_da_loja'), x.r);
+  x = await vai(api(NEGADO, { ...PROD, name: 'Tenis Corrida Masculino Azul' }));
+  caso('nome da API de outro produto: nao posta, mesmo com preco no cartao', so(x, 'produto_diferente_do_post'), x.r);
+  x = await vai(api(NEGADO), { ...DIRETO, m: 5 });
+  caso('catalogo sem cartao e API sem preco: motivo proprio, mesmo com post de 5 min', so(x, 'ml_catalogo_sem_preco') && !x.mem.resumo.descartes.sem_preco_na_loja, x.r);
+  caso('motivo novo com nome no resumo da noite', /Mercado Livre não mostrou o preço para conferir: 1/.test(textoResumo(x.mem, AGORA)), textoResumo(x.mem, AGORA));
+  x = await vai(api(VAZIO));
+  caso('produto sem vendedor: descarta como hoje, mesmo com preco no cartao', so(x, 'sem_preco_na_loja'), x.r);
+  x = await vai(api({ statusCode: 404, body: '{}' }));
+  caso('404 nos vendedores: descarta como hoje, mesmo com preco no cartao', so(x, 'sem_preco_na_loja'), x.r);
+  x = await vai(api(COM), { por: 305 });
+  caso('API com preco: vale o da API, nao o do cartao', x.r.acao === 'postar' && x.r.preco_loja === 299.9 && /De R\$450 por R\$299,90/.test(x.r.texto), x.r);
+  x = await vai(api(NEGADO, PROD, 500), { ...DIRETO, m: 45 });
+  caso('API do produto fora do ar e sem cartao: regra dos 30 min como hoje', so(x, 'ml_sem_conferir_antigo'), x.r);
+
+  // Descartes por loja
+  const mem = memNova();
+  const varios = { canalum: pagina(
+    post('canalum/301', min(5), 'Air Fryer Teste 4L\n\n🔥 Por: R$ 295\n\n🛒 Link: https://' + URLP, 'https://f/1'),
+    post('canalum/302', min(6), 'Monitor Teste 25 144hz\n\n🔥 Por: R$ 458\n\n🛒 Link: https://amzn.to/aaa', 'https://f/2'),
+    post('canalum/303', min(7), 'Pistola Teste Airsoft Municao\n\n🔥 Por: R$ 99\n\n🛒 Link: https://exemplo.com/x', 'https://f/3')) };
+  const rv = await garimpar({ canais: varios, agora: AGORA, cfg: { ...CML, proibido: ['airsoft'] }, mem,
+    rede: { ...redeDe(api(NEGADO)), abrir: rede.abrir, pagina: async () => '<html><body><span id="productTitle">Monitor Teste 25 144hz</span></body></html>' } });
+  const pl = mem.resumo.descartesPorLoja;
+  caso('descartes por loja: ml, amazon e link que nao diz a loja', rv.acao === 'nada' && JSON.stringify(pl.ml) === '{"ml_catalogo_sem_preco":1}' && JSON.stringify(pl.amazon) === '{"sem_preco_na_loja":1}' && JSON.stringify(pl.sem_loja) === '{"proibido":1}', { pl, t: rv.tentou });
+  const soma = {};
+  for (const l of Object.values(pl)) for (const [k, v] of Object.entries(l)) soma[k] = (soma[k] || 0) + v;
+  caso('formato antigo igual: descartes soma o mesmo e tentou continua [id, motivo]', Object.entries(mem.resumo.descartes).every(([k, v]) => soma[k] === v) && Object.keys(soma).length === Object.keys(mem.resumo.descartes).length && rv.tentou.every(l => l.length === 2), { soma, d: mem.resumo.descartes });
+  const u = mem.ultimosDescartes.find(d => d.id === 'canalum/301');
+  caso('ultimos descartes: loja, chave, nome e motivo', u && u.loja === 'ml' && u.chave === 'ml:12345678' && u.nome === 'Air Fryer Teste 4L' && u.motivo === 'ml_catalogo_sem_preco' && u.quando === AGORA.getTime(), u);
+  caso('ultimos descartes nao guardam endereco nem etiqueta', !/https?:|matt_|minhaetiqueta|tag=/.test(JSON.stringify(mem.ultimosDescartes)));
+  for (let i = 0; i < 40; i++) anotarDescarte(mem, { quando: i, id: 'x/' + i, motivo: 'repetido', loja: 'shopee', chave: 'shopee:1.' + i, nome: 'N'.repeat(200) });
+  caso('memoria: so os 30 mais recentes, nome curto', mem.ultimosDescartes.length === 30 && mem.ultimosDescartes[29].id === 'x/39' && mem.ultimosDescartes[29].nome.length === 60 && pl.shopee.repetido === 40);
+  arrumarMemoria(mem, new Date(AGORA.getTime() + 864e5));
+  caso('dia novo: a conta por loja zera junto com a do resumo', !mem.resumo.descartesPorLoja && Object.keys(mem.resumo.descartes).length === 0, mem.resumo);
+
+  // No nó, como vai para o n8n: os descartes saem na rodada que posta e na que não acha nada.
+  const cod = pegarCodigo('03-garimpo.json', 'Garimpa');
+  const naRodada = async (...posts) => (await rodar(cod, { env: { AMAZON_TAG: 'minha-20', GRUPO_OFERTAS: '120363000000000002-group', GARIMPO_CANAIS: 'canalum' }, memoria: {}, agora: AGORA, http: [
+    { quando: /t\.me\/s\/canalum/, responde: { statusCode: 200, body: pagina(...posts) } },
+    { quando: /amazon\.com\.br\/deals/, responde: { statusCode: 200, body: '<html></html>' } },
+    { quando: /amzn\.to\/aaa/, responde: { statusCode: 301, headers: { location: 'https://www.amazon.com.br/dp/B0AAAAAAAA?tag=outro-20' } } }] })).saida[0].json;
+  const ruim = post('canalum/310', min(3), 'Monitor Gamer Outro 27 165hz\n\n🔥 Por: R$ 700\n🎯 Use o cupom: CANALUM10\n\n🛒 Link: https://meli.la/x', 'https://f/4');
+  const nada = await naRodada(ruim), postou = await naRodada(ruim, post('canalum/311', min(5), P1, 'https://cdn1.telesco.pe/file/f9'));
+  caso('no: rodada sem oferta mostra os descartes por loja, e tentou igual', nada.postar === false && nada.tentou[0].length === 2 && nada.descartes_por_loja.ml.cupom_do_canal === 1 && nada.ultimos_descartes.length === 1, nada);
+  caso('no: rodada que posta tambem mostra', postou.acao === 'postar' && postou.chave === 'amazon:B0AAAAAAAA' && postou.descartes_por_loja.ml.cupom_do_canal === 1, postou);
+}
+
 console.log('\n=== Propaganda do canal e Amazon que nao e produto (21/10) ===');
 {
   const pub = post('canalum/90', min(5), '#publi · você me paga um café sem custo extra!\n\nPor R$ 194,92 no Pix\nFrete grátis\n\n🛒 https://www.amazon.com.br/gp/goldbox?tag=outro-20', 'https://cdn1.telesco.pe/file/f90');
   const r = await garimpar({ canais: { canalum: pagina(pub) }, agora: AGORA, cfg: CFG, mem: memNova(), rede });
   caso('#publi com link /gp/goldbox: nao posta, motivo no resumo', r.acao !== 'postar' && JSON.stringify(r.tentou).includes('amazon_sem_produto'), r);
+  caso('desconto, "Mais na Amazon" e "Vendido por" em linha solta nao sao nome; "100% Whey" e',
+    ['33% de desconto', 'Até 50% OFF', '10 % desconto', 'Mais na Amazon', 'Vendido por Loja Oficial no ML', 'Vendido e entregue por Loja X'].every(nomeFraco)
+    && !['100% Whey Protein Concentrado 900g', 'Creme 50% Ureia Hidratante', 'Mais Leite Integral em Pó 400g'].some(nomeFraco));
+  {
+    // formato do canal em 23/12/2026: chamada, "De", "Por" e o desconto sozinho numa linha
+    const post = (chamada) => lerPost(`💥 ${chamada}\n\n❌ De: R$99,00\n✅ Por: R$54,00\n🔻 45% de desconto\n\n🏪 Loja: #MercadoLivre\n\n🔗 PEGAR OFERTA: 👇\nhttps://meli.la/2AbCdEf\n\nVendido por Loja Oficial no ML\nMais na Amazon`);
+    caso('desconto sozinho na linha: fica sem nome (vale o da loja), com preco e link certos',
+      ['Chinelo Marca Teste Masculino - R$54,99', 'PRESENTE PRO SEU PAI'].every(c => { const l = post(c); return l.nome === '' && l.preco === 54 && l.precoAntes === 99 && l.link === 'https://meli.la/2AbCdEf'; }));
+  }
   caso('"#publi ... cafe" nao e nome de produto', nomeFraco('#publi · você me paga um café sem custo extra!') && !nomeFraco('Cafeteira Expresso Oster Teste'));
 }
 
