@@ -58,7 +58,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = [
       legenda: "Regras de conferência do Tem Descontos em 16/10/2026. Oferta que falha em uma delas não é postada, ou sai sem a informação que não deu para confirmar.",
       colunas: ["Conferência", "O problema que ela pega", "O que fazemos"],
       linhas: [
-        ["Preço na loja", "O preço do anúncio já mudou ou nunca foi aquele.", "Abre a página da loja e usa o preço de lá. Se não bate, vale o da loja."],
+        ["Preço na loja", "O preço do anúncio já mudou ou nunca foi aquele.", "Na Amazon, no Mercado Livre e na Shopee, usa o preço da loja. Se não bate, vale o da loja."],
         ["Mesmo produto", "O anúncio fala de um produto e o link abre outro.", "Compara o nome do anúncio com o da loja. Diferente, descarta."],
         ["Mesma quantidade", "\"Kit com 3\" no anúncio e uma unidade no link.", "Lê a quantidade (kit, pack, unidades) dos dois lados. Diferente, descarta."],
         ["Preço riscado (\"De\")", "\"De\" inflado para o desconto parecer maior.", "Só mostra o \"De\" quando o desconto fica em até 70%. Acima disso, o \"De\" sai do post."],

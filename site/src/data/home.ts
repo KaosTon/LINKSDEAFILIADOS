@@ -23,7 +23,7 @@ export const HOME = {
   ficha: {
     titulo: "Antes de postar, conferimos",
     itens: [
-      "O preço na página da loja",
+      "O preço na Amazon, no Mercado Livre e na Shopee",
       "Se o produto é o mesmo do anúncio",
       "Se o kit tem a mesma quantidade",
       "Se o preço riscado faz sentido",

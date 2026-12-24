@@ -132,7 +132,12 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   "Fatos com data marcada" em `DOCS/BLOG-AUTOMATICO.md` §4: o que muda em data certa e em qual post corrigir.
 - 24/12/2026: a frase "com o preço conferido na loja" deixou de incluir a Magalu na home, no `/entrar` e na description
   (decisão do Wellington: a rotina não lê o preço dela). Texto novo que junte as quatro lojas com "preço conferido" segue
-  a mesma forma: as três com o preço conferido, "e também da Magalu".
+  a mesma forma: as três com o preço conferido, "e também da Magalu". No mesmo dia, o quadro "Antes de postar,
+  conferimos" da home e a tabela do guia `como-saber-se-a-promocao-e-verdadeira` passaram a dizer de quais lojas é o
+  preço conferido.
+- 24/12/2026: aviso automático ao Bing de página nova, alterada ou retirada (fluxo 13 do n8n, `lib/aviso-bing.mjs`).
+  Publicou, não há nada a fazer. Texto corrigido só é avisado se a `dataRevisao` do post mudar. O arquivo
+  `public/temdescontos-itgljttnfjenlfpcgzhi.txt` prova ao Bing que o site é nosso: não apagar.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

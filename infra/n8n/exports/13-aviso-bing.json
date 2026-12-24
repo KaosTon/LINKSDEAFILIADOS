@@ -1,0 +1,172 @@
+{
+  "name": "[Ofertas] 13 Aviso ao Bing (página nova ou alterada dos dois sites)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 17
+            }
+          ]
+        }
+      },
+      "id": "e09abf0e-b126-558d-98fa-758c40881e3b",
+      "name": "A cada hora",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FLTYo9lD3y9zeebO"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chave",
+              "condition": "eq",
+              "keyValue": "aviso-bing"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "a9633d92-af55-53af-aa57-87c6dc2be76d",
+      "name": "Lê memória",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "\n\nconst SITES_AVISO = [\n  { nome: 'Tem Descontos', host: 'www.temdescontos.com.br', mapa: '/sitemap.xml', chave: 'temdescontos-itgljttnfjenlfpcgzhi' },\n  { nome: 'IA Novidades', host: 'ianovidades.com.br', mapa: '/sitemap-index.xml', chave: 'ianovidades-jvhldtwcyqmatfimelly' },\n];\n\nconst AVISO_DESDE = '2026-12-24';\n\nconst FALHAS_PARA_AVISAR = 24;\n\nfunction lerMapa(xml, host) {\n  const t = String(xml || '').trim();\n  const raiz = 'https://' + host;\n  const caminho = (bloco) => {\n    const m = bloco.match(/<loc>\\s*([^<\\s]+)\\s*<\\/loc>/);\n    const u = m ? m[1].replace(/&amp;/g, '&') : '';\n    return u === raiz ? '/' : u.startsWith(raiz + '/') ? u.slice(raiz.length) : null;\n  };\n  if (/<sitemapindex[\\s>]/.test(t) && t.endsWith('</sitemapindex>')) {\n    return { paginas: {}, filhos: [...t.matchAll(/<sitemap>([\\s\\S]*?)<\\/sitemap>/g)].map((m) => caminho(m[1])).filter(Boolean) };\n  }\n  if (!/<urlset[\\s>]/.test(t) || !t.endsWith('</urlset>')) return null;\n  const paginas = {};\n  for (const m of t.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)) {\n    const c = caminho(m[1]);\n    const d = m[1].match(/<lastmod>\\s*(\\d{4}-\\d{2}-\\d{2})/);\n    if (c) paginas[c] = d ? d[1] : '';\n  }\n  return { paginas, filhos: [] };\n}\n\nfunction corteDoAviso(agoraMs, desde = AVISO_DESDE) {\n  const doisDias = new Date(agoraMs - 2 * 864e5).toISOString().slice(0, 10);\n  return doisDias > desde ? doisDias : desde;\n}\n\nfunction mudancasDoMapa(antes, agora, corte) {\n  const lista = [];\n  for (const [c, d] of Object.entries(agora)) {\n    const nova = antes && !(c in antes);\n    const mudou = d && (antes && antes[c] ? d > antes[c] : d >= corte);\n    if (nova || mudou) lista.push(c);\n  }\n  if (antes) for (const c of Object.keys(antes)) if (!(c in agora)) lista.push(c);\n  return lista;\n}\n\nfunction pedidoIndexNow(site, caminhos) {\n  const raiz = 'https://' + site.host;\n  return { method: 'POST', url: 'https://api.indexnow.org/indexnow', json: true, returnFullResponse: true, ignoreHttpStatusErrors: true, timeout: 20000,\n    headers: { 'Content-Type': 'application/json; charset=utf-8' },\n    body: { host: site.host, key: site.chave, keyLocation: `${raiz}/${site.chave}.txt`, urlList: caminhos.map((c) => raiz + c) } };\n}\n\nasync function avisarSite(site, mem, http, agoraMs) {\n  const abrir = async (caminho) => {\n    const r = await http({ method: 'GET', url: `https://${site.host}${caminho}`, json: false, returnFullResponse: true, ignoreHttpStatusErrors: true, timeout: 20000 });\n    return r && r.statusCode === 200 ? String(r.body || '') : '';\n  };\n  const paginas = {}, mapas = [site.mapa];\n  for (let i = 0; i < mapas.length && i < 20; i++) {\n    const m = lerMapa(await abrir(mapas[i]), site.host);\n    if (!m) throw new Error(`o mapa ${mapas[i]} não abriu inteiro`);\n    Object.assign(paginas, m.paginas);\n    for (const f of m.filhos) if (!mapas.includes(f)) mapas.push(f);\n  }\n  const antes = mem.paginas || null, total = Object.keys(paginas).length;\n\n  if (!total || (antes && total < Object.keys(antes).length / 2)) throw new Error(`o mapa veio com ${total} páginas`);\n  const lista = mudancasDoMapa(antes, paginas, corteDoAviso(agoraMs));\n  let codigo = null;\n  if (lista.length) {\n    if ((await abrir(`/${site.chave}.txt`)).trim() !== site.chave) throw new Error('o arquivo da chave não está no ar');\n    const r = await http(pedidoIndexNow(site, lista));\n    codigo = (r && r.statusCode) || 0;\n    if (codigo !== 200 && codigo !== 202) throw new Error(`o IndexNow respondeu ${codigo}`);\n    mem.ultimo = { quando: new Date(agoraMs).toISOString(), quantas: lista.length, codigo };\n  }\n  mem.paginas = paginas;\n  return { site: site.nome, paginas: total, avisadas: lista, codigo };\n}\n\nasync function avisarBuscadores(mem, http, { agora, sites = SITES_AVISO }) {\n  const saida = [], parados = [];\n  mem.sites = mem.sites || {};\n  for (const s of sites) {\n    const m = (mem.sites[s.host] = mem.sites[s.host] || {});\n    try {\n      saida.push(await avisarSite(s, m, http, agora));\n      m.falhas = 0;\n    } catch (e) {\n      m.falhas = (m.falhas || 0) + 1;\n      const erro = String((e && e.message) || e).slice(0, 140);\n      saida.push({ site: s.nome, erro, falhas: m.falhas });\n      if (m.falhas === FALHAS_PARA_AVISAR) parados.push(`${s.nome} (${erro})`);\n    }\n  }\n  const push = parados.length ? { titulo: 'Aviso ao Bing parado há um dia', prioridade: 2,\n    texto: `As páginas novas não estão sendo avisadas ao Bing: ${parados.join('; ')}. Os sites continuam no ar. Mostre esta mensagem ao chat que cuida deles.` } : null;\n  return { sites: saida, push };\n}\n\nfunction pedidoNtfy(topico, aviso) {\n  const t = String(topico || '').trim();\n  if (!aviso || !/^[A-Za-z0-9_-]{8,64}$/.test(t)) return null;\n  return { method: 'POST', url: 'https://ntfy.sh/', json: true, timeout: 15000,\n    body: { topic: t, title: aviso.titulo, message: aviso.texto, priority: aviso.prioridade || 3, tags: [aviso.prioridade >= 5 ? 'rotating_light' : 'white_check_mark'] } };\n}\nlet mem = {};\ntry { mem = JSON.parse(($('Lê memória').first().json || {}).mem || '{}') || {}; } catch (e) { mem = {}; }\nconst r = await avisarBuscadores(mem, (op) => this.helpers.httpRequest(op), { agora: Date.now() });\nlet push = null;\nif (r.push) {\n  const p = pedidoNtfy($env.AVISO_NTFY_TOPICO, r.push);\n  try { if (p) await this.helpers.httpRequest(p); push = !!p; } catch (e) { push = false; }\n}\nreturn [{ json: { sites: r.sites, push, memJson: JSON.stringify(mem) } }];"
+      },
+      "id": "47de1df9-6e9b-51c2-bc3b-59ae1e7ba7dc",
+      "name": "Compara e avisa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FLTYo9lD3y9zeebO"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chave",
+              "condition": "eq",
+              "keyValue": "aviso-bing"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chave": "aviso-bing",
+            "mem": "={{ $json.memJson }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chave",
+              "displayName": "chave",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mem",
+              "displayName": "mem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      },
+      "id": "0ee62939-ea3f-5e08-98fc-e75b6ed24137",
+      "name": "Guarda memória",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "A cada hora": {
+      "main": [
+        [
+          {
+            "node": "Lê memória",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lê memória": {
+      "main": [
+        [
+          {
+            "node": "Compara e avisa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compara e avisa": {
+      "main": [
+        [
+          {
+            "node": "Guarda memória",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
