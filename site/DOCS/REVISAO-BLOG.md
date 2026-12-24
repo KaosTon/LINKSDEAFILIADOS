@@ -175,3 +175,22 @@ entrada dos 3 posts é pelos guias (campo `servico`) e por links entre eles.
    dono deste site"; EvolProt: "sistema para nutricionistas e personal trainers que é do mesmo dono").
 5. **Opinião na sua voz:** as três perguntas para decidir a garantia estendida e a frase "eu não vou
    cravar aqui que todo aparelho de uma marca é regular".
+
+### Revisão independente de 24/12/2026: os três liberados
+Ficaram 40 dias com `noindex` à espera desta conferência. Um revisor que não escreveu os textos abriu as fontes, e a
+sessão conferiu de novo cada correção na página oficial antes de aplicar. Entraram com `conferidoEm: "dezembro de 2026"`
+(nunca `revisadoEm`: o Wellington ainda não leu).
+- **Travas da lista acima, resolvidas:** o painel da Anatel abriu e o passo a passo foi refeito nele, em computador e em
+  celular; os posts do IPTV da Casa e do EvolProt estão no ar; o post da Virtus já diz que garantia estendida é seguro.
+- **TV box, o que estava errado:** o filtro se chama "Número de Homologação" e só acha com os 12 dígitos **sem hífen e com
+  o zero da frente** (com hífen o painel responde que não existe); faltava mandar olhar o "Status do Requerimento", porque
+  há aparelho de marca conhecida com homologação suspensa; a regra dos marketplaces já vale desde 04/12/2025 (Resolução
+  780/2025). A frase entre aspas de maio de 2026 virou paráfrase: a página da Anatel pede CAPTCHA e não deu para conferir.
+- **Whey e creatina, o que estava errado:** a consulta se faz pelo número do processo do rótulo, e a resposta é "Ativo" ou
+  "Inativo"; quem responde pelo produto só comunicado é a vigilância da cidade do **fabricante**, não a de quem compra; a
+  denúncia é pelo Fala.BR. A tela do portal da Anvisa barra acesso automático: o post só usa os passos que a própria
+  Anvisa publica.
+- **Garantia estendida:** título e FAQ corrigidos, e entraram a Resolução CNSP 436/2022 e o julgado do STJ, os dois lidos
+  no texto oficial.
+- **Para o Wellington bater o olho quando puder** (itens 4 e 5 acima): as frases que falam dos outros sites dele e as
+  opiniões em primeira pessoa.
