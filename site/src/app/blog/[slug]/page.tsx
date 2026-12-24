@@ -79,7 +79,8 @@ export default async function PaginaPost(props: Props) {
       dateModified: `${p.dataRevisao || p.dataPublicacao}T00:00:00-03:00`,
       inLanguage: "pt-BR",
       author: pessoaNode(),
-      ...(p.revisadoEm ? { reviewedBy: pessoaNode() } : {}),
+      // texto reescrito depois da leitura do autor (os dois campos): quem conferiu foi o revisor de fontes
+      ...(p.revisadoEm && !p.conferidoEm ? { reviewedBy: pessoaNode() } : {}),
       publisher: { "@id": ID_ORGANIZACAO },
       image: [urlAbsoluta(p.imagem)],
       articleSection: servico?.nome,
@@ -104,7 +105,10 @@ export default async function PaginaPost(props: Props) {
         <header className="grao">
           <div className="max-w-3xl mx-auto px-4 pt-12 pb-10 md:pt-16">
             <p className="eyebrow mb-5">{CATEGORIAS[p.categoria].nome}</p>
-            <h1 className="font-display text-4xl md:text-5xl font-extrabold leading-[1.05]">{p.titulo}</h1>
+            {/* encolhe so abaixo de 390 de largura: palavra comprida ("consumidor.gov.br") fazia a pagina rolar pro lado */}
+            <h1 className="font-display text-[clamp(1.8rem,9.2vw,2.25rem)] md:text-5xl font-extrabold leading-[1.05] break-words">
+              {p.titulo}
+            </h1>
             <p className="mt-5 text-sm text-tinta-3">
               Por <Link href={`/autor/${AUTOR.slug}`} className="text-tinta hover:text-marca-escura">{AUTOR.nome}</Link>
               {AUTOR.registro ? `, ${AUTOR.registro}` : ""} · <time dateTime={p.dataPublicacao}>{dataPorExtenso(p.dataPublicacao)}</time> · {tempoLeitura(p)} min de leitura
@@ -215,7 +219,11 @@ export default async function PaginaPost(props: Props) {
 
         <footer className="max-w-3xl mx-auto px-4 pt-10 text-sm text-tinta-2">
           <p>
-            {p.revisadoEm ? (
+            {p.revisadoEm && p.conferidoEm ? (
+              <>
+                Fontes conferidas em {p.conferidoEm}. A versão anterior foi revisada por {AUTOR.nome} em {p.revisadoEm}.
+              </>
+            ) : p.revisadoEm ? (
               <>Revisado por {AUTOR.nome} em {p.revisadoEm}.</>
             ) : p.conferidoEm ? (
               <>Fontes conferidas em {p.conferidoEm}.</>

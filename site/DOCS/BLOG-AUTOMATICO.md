@@ -73,7 +73,9 @@ Seguir `BLOG.md` §1 e §2 à risca:
 - **no começo de toda rodada:** `python3 scripts/capas-fila.py --coletar` instala as capas pedidas antes que já
   ficaram prontas; olhar cada uma e incluir no PR do dia, junto com o `capas-fila.json`;
 - **não** preencher `revisadoEm` (isso é só quando o Wellington lê). Preencher `conferidoEm` ("dezembro de 2026")
-  **só depois** da aprovação do agente B.
+  **só depois** da aprovação do agente B. Post que o Wellington já leu e que foi **reescrito** depois (texto novo, não
+  uma frase): manter o `revisadoEm` como está e preencher também o `conferidoEm`. Com os dois, a página diz "Fontes
+  conferidas em ... A versão anterior foi revisada por ..." e não afirma para o Google que o autor revisou o texto novo.
 
 ## 3. Revisar (agente B, separado)
 
@@ -100,13 +102,18 @@ Escolher **1 página**, nesta ordem (24/12/2026):
    Três posts prontos ficaram 40 dias escondidos até 24/12 porque ninguém voltou neles.
 2. **De 15/12 a 31/01, post com data comercial que já passou** (Black Friday, Cyber Monday, calendário): virar para a
    próxima edição no mesmo slug, com a data conferida em calendário e o que aconteceu na edição passada como histórico.
+   Black Friday e Cyber Monday já viraram para 2027 (24/12/2026). Falta `esquenta-black-friday-comprar-antes-ou-esperar`,
+   que ainda fala só de 2026, tem menos de 1.200 palavras e foi recusado pelo Google: é o primeiro da fila.
+   Atenção nele: abre com "Faltam poucos dias para a Black Friday" e dá R$ 4,76 bilhões para a sexta de 2025, número que
+   não combina com os R$ 5,46 bilhões (+3%) de 2026 da Confi Neotrust. Usar uma fonte só para comparar os dois anos.
 3. **Página que o Google leu e recusou.** Mesmo webhook do §1, body `{acao:"inspecionar", site:"temdescontos.com.br",
    url:"<url completa>"}`, uma chamada por URL do `sitemap.xml` (no máximo 6 ao mesmo tempo); a resposta vem em
    `inspecao.coverageState`. "Rastreada, mas não indexada no momento" = leu e não quis. Melhorar de verdade: responder
    mais dúvidas do tema com fonte oficial, dado próprio, tabela, e um link de entrada novo a partir de página que está
    no Google. Leitura de 24/12/2026: `produto-com-defeito-comprado-online`, `pix-ou-cartao-compra-online`,
    `link-de-afiliado-o-preco-muda`, `como-saber-se-um-site-e-confiavel`, `compra-online-nao-chegou-o-que-fazer`,
-   `esquenta-black-friday-comprar-antes-ou-esperar`, `cyber-monday-2026-quando-e`, `gta-6-em-qual-console-jogar` e
+   `esquenta-black-friday-comprar-antes-ou-esperar`, `cyber-monday-2026-quando-e` (reescrito em 24/12/2026),
+   `gta-6-em-qual-console-jogar` e
    `direito-de-arrependimento-compra-online` (este foi mexido em 14/12: esperar os 28 dias).
 4. **Página com muita impressão e pouco clique** no Search Console (100+ impressões e 0 clique, ou posição 4 a 15).
    Mexer em: `metaTitle` e `metaDescription` (mais específicos, com a resposta), abertura do post e FAQ com a pergunta
