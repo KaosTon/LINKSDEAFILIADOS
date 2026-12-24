@@ -1886,35 +1886,41 @@ export const POSTS: Post[] = [
     metaDescription: "Consulte o número de homologação da TV box no site da Anatel antes de pagar. Veja onde fica o selo, sinais de aparelho pirata e o que fazer se chegou sem ele.",
     resumo: "Como consultar o número de homologação de uma TV box na Anatel, que sinais do anúncio entregam o aparelho pirata e o que a lei garante se ele chegar sem selo.",
     resumoRapido: [
-      "O número de homologação fica no selo da Anatel, no corpo do aparelho ou no manual, e pode ser consultado na base pública de produtos homologados da agência.",
-      "O que é homologado é o modelo: confira se o número do selo corresponde ao modelo e ao fabricante da caixa.",
+      "O número de homologação tem 12 dígitos e fica no aparelho, na caixa ou no manual. Na consulta pública da Anatel, digite sem os hífens e com o zero da frente.",
+      "O que é homologado é o modelo: confira se o número corresponde ao modelo e ao fabricante da caixa e se a situação é \"Homologação Emitida\".",
       "Anúncio que promete canais liberados, sem autenticação, é forte indício de TV box pirata, mesmo com selo, segundo a Anatel.",
       "Chegou sem selo ou diferente do anúncio? Em compra online, o art. 49 do CDC dá 7 dias, contados do recebimento, para desistir."
     ],
     dataPublicacao: "2026-11-13",
+    dataRevisao: "2026-12-24",
+    conferidoEm: "dezembro de 2026",
     tags: ["tv box homologado anatel", "como saber se tv box é homologada", "tv box pirata", "fire tv stick homologado anatel", "selo anatel tv box", "consultar homologação anatel"],
     servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
     categoria: "seus-direitos",
     imagem: "/blog/tv-box-homologado-anatel-como-saber.webp",
     faq: [
-      { q: "Como saber se a TV box é homologada pela Anatel?", a: "Procure o número de homologação no selo da Anatel, que fica no corpo do aparelho ou no manual, e consulte esse número na base pública de produtos homologados da agência. O resultado precisa mostrar o mesmo modelo e o mesmo fabricante que estão na caixa." },
-      { q: "TV box com selo da Anatel pode ser pirata?", a: "Pode. A Anatel avisa que selo e código de homologação podem ser falsificados, e que a promessa de acesso livre e irrestrito, sem autenticação, a canais e jogos ao vivo é forte indicativo de aparelho não homologado. Por isso o número precisa ser consultado, e não só visto." },
-      { q: "O Fire TV Stick é homologado pela Anatel?", a: "A lista de Smart TV Box homologados publicada pela Anatel traz modelos da Amazon, mas a homologação é dada por modelo, não por marca. Consulte o número que está no selo ou no manual do aparelho que você vai comprar." },
+      { q: "Como saber se a TV box é homologada pela Anatel?", a: "Ache o número de homologação (12 dígitos, no aparelho, na caixa ou no manual) e digite sem os hífens no filtro \"Número de Homologação\" do painel de consulta de produtos da Anatel. O resultado precisa mostrar o mesmo modelo e o mesmo fabricante que estão na caixa, com a situação \"Homologação Emitida\"." },
+      { q: "TV box com selo da Anatel pode ser pirata?", a: "Pode ser pirata, sim: a Anatel avisa que selo e código de homologação podem ser falsificados, e que a promessa de acesso livre e irrestrito, sem autenticação, a canais e jogos ao vivo é forte indicativo de aparelho não homologado. Por isso o número precisa ser consultado, e não só visto." },
+      { q: "O Fire TV Stick é homologado pela Anatel?", a: "Depende do modelo: a homologação é dada por modelo, não por marca. Em 23 de dezembro de 2026, a base da Anatel tinha modelo da Amazon com homologação emitida (S3L46N) e modelo com homologação suspensa (E4GE9R). Consulte o número do aparelho que você vai comprar e veja a situação antes de pagar." },
       { q: "O que acontece com quem usa TV box não homologada?", a: "A Anatel informa que a comercialização e o uso de produtos irregulares podem resultar em sanções administrativas, de advertência a multa, além da apreensão do equipamento. Há também o risco de segurança: a agência identificou programas maliciosos em aparelhos não homologados." },
-      { q: "Comprei uma TV box e ela chegou sem selo. Posso devolver?", a: "Sim. Se a compra foi pela internet, o art. 49 do Código de Defesa do Consumidor dá 7 dias, contados do recebimento, para desistir sem dar motivo e receber de volta o que pagou." }
+      { q: "Comprei uma TV box e ela chegou sem selo. Posso devolver?", a: "Sim, dá para devolver em 7 dias: se a compra foi pela internet, o art. 49 do Código de Defesa do Consumidor deixa desistir sem dar motivo, contando do recebimento, e receber de volta o que pagou." }
     ],
     fontes: [
-      { nome: "Anatel: Smart TV Box homologados, lista e orientações ao consumidor (página modificada em 02/11/2026)", url: "https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/smart-tv-box-homologados" },
-      { nome: "Anatel: Certificação de produtos, dúvidas frequentes (página modificada em 07/09/2026)", url: "https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/duvidas-frequentes" },
+      { nome: "Anatel: Smart TV Box homologados, lista e orientações ao consumidor", url: "https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/smart-tv-box-homologados" },
+      { nome: "Anatel: Certificação de produtos, dúvidas frequentes", url: "https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/duvidas-frequentes" },
       { nome: "Anatel: painel de dados, consulta de produtos homologados pelo número, pelo solicitante ou pelo fabricante", url: "https://informacoes.anatel.gov.br/paineis/certificacao-de-produtos/consulta-de-produtos" },
       { nome: "Anatel: Anatel lança página com TV boxes homologados (notícia de 15/03/2023)", url: "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-pagina-com-tv-boxes-homologados" },
       { nome: "Anatel: alerta sobre o malware Bad Box 2.0 em TV boxes piratas (notícia de 12/08/2025)", url: "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-emite-alerta-sobre-malware-bad-box-2-0-em-tv-boxes-piratas" },
       { nome: "Anatel: painel com informações sobre bloqueios administrativos de TV boxes ilegais (notícia de 11/05/2026)", url: "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-painel-com-informacoes-sobre-bloqueios-administrativos-de-tv-boxes-ilegais" },
       { nome: "Anatel: novas regras para certificação de produtos, com responsabilidade dos marketplaces (notícia de 01/08/2025)", url: "https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-aprova-novas-regras-para-certificacao-de-produtos" },
       { nome: "Advocacia-Geral da União: TRF3 e a obrigação de informar o código de homologação da Anatel nos anúncios (notícia de 08/05/2026)", url: "https://www.gov.br/agu/pt-br/comunicacao/noticias/trf3-mantem-obrigacao-da-amazon-de-informar-codigo-de-homologacao-da-anatel-1" },
-      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" }
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Anatel: Resolução 715/2019, regulamento de homologação, arts. 55, 69 e 83 (texto compilado)", url: "https://informacoes.anatel.gov.br/legislacao/resolucoes/2019/1350-resolucao-715" },
+      { nome: "Anatel: Resolução 780/2025, marketplaces e código de homologação nos anúncios", url: "https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2054-resolucao-780" },
+      { nome: "Anatel: Ato 4088/2020, identificação da homologação no produto, itens 4.2 e 5.5", url: "https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2020/1451-ato-4088" },
+      { nome: "Anatel: painel de bloqueios de TV boxes ilegais", url: "https://informacoes.anatel.gov.br/paineis/fiscalizacao/bloqueios-tv-boxes-ilegais" }
     ],
-    conteudo: `<p>Antes de olhar o preço de uma TV box, eu olho outra coisa: se aquele modelo passou pela Anatel. É uma conferência de dois minutos, e é ela que separa o aparelho regular do aparelho que pode expor a rede da sua casa. <strong>Para saber se a TV box é homologada, ache o número de homologação no selo da Anatel (no corpo do aparelho ou no manual) e consulte esse número na base pública da agência: o resultado tem de mostrar o mesmo modelo e o mesmo fabricante. Se o número não existe, ou é de outro produto, o aparelho não é regular.</strong> Abaixo está o passo a passo, o que olhar no anúncio antes de pagar e o que fazer se o aparelho chegar sem selo.</p>
+    conteudo: `<p>Antes de olhar o preço de uma TV box, eu olho outra coisa: se aquele modelo passou pela Anatel. É uma conferência de dois minutos, e é ela que separa o aparelho regular do aparelho que pode expor a rede da sua casa. <strong>Para saber se a TV box é homologada, ache o número de homologação da Anatel (no aparelho, na caixa ou no manual) e digite os 12 dígitos, sem os hífens, na consulta pública da agência: o resultado tem de mostrar o mesmo modelo, o mesmo fabricante e a situação "Homologação Emitida". Se o número não aparece nem assim, ou é de outro produto, não trate o aparelho como homologado.</strong> Abaixo está o passo a passo, o que olhar no anúncio antes de pagar e o que fazer se o aparelho chegar sem selo.</p>
 
 <h2>O que é uma TV box homologada?</h2>
 <p>É um modelo que a Anatel avaliou e aprovou antes de ser vendido no Brasil. A agência descreve a TV box (ou Smart TV Box) como o aparelho que transforma uma TV comum em smart quando ligado à internet, em formato de caixa ou de pendrive ligado à entrada HDMI, que é o formato dos aparelhos do tipo stick.</p>
@@ -1924,15 +1930,16 @@ export const POSTS: Post[] = [
 <h2>Como consultar se a TV box é homologada no site da Anatel?</h2>
 <p>A consulta é pública, na base de produtos homologados da própria agência. O caminho:</p>
 <ol>
-<li><strong>Ache o número de homologação.</strong> Pelas dúvidas frequentes da Anatel, o número do Certificado de Homologação deve constar no selo da agência afixado no corpo do produto ou no manual do usuário.</li>
-<li><strong>Consulte pelo número.</strong> No <a href="https://informacoes.anatel.gov.br/paineis/certificacao-de-produtos/consulta-de-produtos" rel="noopener">painel de consulta de produtos da Anatel</a>, preencha o campo "Nº Homologação". O mesmo painel deixa pesquisar pelo nome do solicitante ou do fabricante.</li>
-<li><strong>Compare o resultado com a caixa.</strong> Modelo e fabricante do resultado têm de ser os do aparelho que você tem na mão ou que está no anúncio.</li>
+<li><strong>Ache o número de homologação.</strong> São 12 dígitos, no formato 00000-00-00000. Pela regra de identificação da Anatel (Ato 4088/2020), ele pode vir no selo, na palavra "ANATEL" seguida do número, num QR Code ou numa tela do próprio aparelho. Quando não cabe no produto, vem no manual, e pode estar também na caixa.</li>
+<li><strong>Consulte pelo número.</strong> No <a href="https://informacoes.anatel.gov.br/paineis/certificacao-de-produtos/consulta-de-produtos" rel="noopener">painel de consulta de produtos da Anatel</a>, abra o filtro "Número de Homologação" (no celular, ele fica dentro do botão com o desenho de um funil). Digite os 12 dígitos <strong>sem os hífens e com o zero da frente</strong>, se houver: 09253-20-01698 vira 092532001698. Com hífen ou sem o zero, o painel responde que não há correspondências mesmo quando o aparelho é homologado. Toque no número que aparecer e confirme. O painel também deixa pesquisar pelo fabricante ou pelo solicitante, que é a empresa que pediu a homologação.</li>
+<li><strong>Compare o resultado com a caixa.</strong> Com o número escolhido, abra os filtros "Modelos" e "Fabricante": o que fica em branco, no topo da lista, é o que foi homologado, e tem de ser o do aparelho que você tem na mão ou que está no anúncio. O nome comercial nem sempre aparece: um modelo da Amazon, por exemplo, sai só como S3L46N.</li>
+<li><strong>Veja se a homologação está valendo.</strong> Abra o filtro "Status do Requerimento" (se ele não estiver à vista, está dentro do botão do funil): a opção em branco tem de ser "Homologação Emitida". Se for outra, como "Homologação Suspensa", "Vencida" ou "Cancelada", peça explicação ao vendedor antes de pagar: depois da suspensão ou do vencimento, só podem continuar à venda as unidades que já tinham sido distribuídas, e só se a Anatel não mandar recolher (Resolução 715/2019, art. 69, § 1º).</li>
 </ol>
-<p>A Anatel também mantém uma <a href="https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/smart-tv-box-homologados" rel="noopener">página só de Smart TV Box homologados</a>, com número de homologação, solicitante, fabricante, modelo e nome comercial de cada um. Atenção ao limite dela: a lista reúne os modelos aprovados até julho de 2025; os homologados depois disso, segundo a própria página, ficam no painel de dados.</p>
+<p>A Anatel também mantém uma <a href="https://www.gov.br/anatel/pt-br/regulado/certificacao-de-produtos/smart-tv-box-homologados" rel="noopener">página só de Smart TV Box homologados</a>, com número de homologação, solicitante, fabricante, modelo e nome comercial de cada um. Atenção ao limite dela: a lista reúne os modelos aprovados até julho de 2025; os homologados depois disso, segundo a própria página, ficam no painel de dados. Lá, o filtro "Tipo de Produto" tem a opção "Smart TV Box", mas ela não traz todos os aparelhos: a busca pelo número é a que vale.</p>
 
 <h2>Fire TV Stick, Mi TV Stick e Roku são homologados?</h2>
-<p>Há modelos dessas marcas na lista da Anatel, mas a homologação é por modelo, então a resposta só vale para o aparelho que você consultar. A lista traz modelos de marcas conhecidas: há aparelhos da Amazon, da Apple, da Intelbras (Izy Play), o Mi TV Stick e o Roku Express 4K, entre outros. Mas repare no que a agência homologa: é o modelo, não a marca. O número é do certificado, e um certificado pode cobrir mais de um modelo: o que importa é o seu modelo aparecer no resultado.</p>
-<p>Por isso eu não vou cravar aqui que todo aparelho de uma marca é regular. O teste é o mesmo para o aparelho famoso e para o desconhecido: número do selo consultado, modelo conferido. Marca conhecida em anúncio de loja desconhecida também pede cuidado, porque o produto pode não ser o que a foto mostra.</p>
+<p>Há modelos dessas marcas na lista da Anatel, mas a homologação é por modelo, então a resposta só vale para o aparelho que você consultar. A lista traz modelos de marcas conhecidas: há aparelhos da Amazon, da Apple, da Intelbras (Izy Play), o Mi TV Stick e o Roku Express 4K, entre outros. Estar na lista não basta: na base da Anatel, em 23 de dezembro de 2026, a homologação do Mi TV Stick (modelo MW50230) aparecia como suspensa e a do Roku Express 4K (modelo 3940X2) como emitida. Mas repare no que a agência homologa: é o modelo, não a marca. O número é do certificado, e um certificado pode cobrir mais de um modelo: o que importa é o seu modelo aparecer no resultado.</p>
+<p>Por isso eu não vou cravar aqui que todo aparelho de uma marca é regular. O teste é o mesmo para o aparelho famoso e para o desconhecido: número consultado, modelo conferido e homologação valendo. Marca conhecida em anúncio de loja desconhecida também pede cuidado, porque o produto pode não ser o que a foto mostra.</p>
 
 <h2>Quais sinais no anúncio indicam TV box pirata?</h2>
 <p>Antes de pagar, leia o anúncio procurando quatro coisas. As três primeiras saem das orientações da própria Anatel:</p>
@@ -1945,13 +1952,13 @@ export const POSTS: Post[] = [
 <tr><td>Produto caro em loja nova, sem selo de loja oficial e com poucas vendas</td><td>Fora da nossa régua: é o tipo de oferta que não entra no grupo</td><td>Regras de conferência do Tem Descontos</td></tr>
 </tbody>
 </table>
-<p>Sobre o número no anúncio: em 1º de agosto de 2025, a Anatel aprovou a revisão do regulamento de homologação, que, segundo a agência, prevê a responsabilidade solidária dos marketplaces e a obrigação de divulgar o código de homologação nos anúncios. A exigência do código já vinha sendo cobrada antes e é discutida na Justiça por plataformas: em maio de 2026 a Advocacia-Geral da União noticiou que o TRF3 suspendeu os efeitos de uma decisão que desobrigava uma delas, até o julgamento de um recurso no STJ. Na prática, você ainda vai encontrar anúncio sem o código. Não espere a regra: peça o número.</p>
+<p>Sobre o número no anúncio: a Resolução Anatel 780/2025, de 1º de agosto de 2025, mudou o regulamento de homologação. Pela regra, desde 4 de dezembro de 2025, os marketplaces respondem solidariamente com o vendedor pela venda do produto, "inclusive pela divulgação de seu código de homologação nos anúncios" (art. 55, § 2º, da Resolução 715/2019), e anunciar sem o código é conduta passível de sanção (art. 83, VIII). A exigência do código já vinha sendo cobrada antes e é discutida na Justiça por plataformas: em maio de 2026 a Advocacia-Geral da União noticiou que o TRF3 suspendeu os efeitos de uma decisão que desobrigava uma delas, até o julgamento de um recurso no STJ. Na prática, você ainda vai encontrar anúncio sem o código. Quando for assim, peça o número ao vendedor antes de pagar.</p>
 <p>A linha da tabela que é nossa: no Tem Descontos, produto da Shopee só sai no grupo com nota 4,5 ou mais e pelo menos 50 vendas, e produto de R$ 1.000 ou mais só de Loja Oficial ou de Vendedor Indicado. Explicamos essa régua em <a href="/blog/como-saber-se-loja-da-shopee-e-confiavel">como saber se uma loja da Shopee é confiável</a>. Ela não substitui a consulta na Anatel: nota alta diz que a loja entrega, não que o modelo é homologado. A mesma lógica vale para outros produtos que têm órgão regulador: <a href="/blog/whey-e-creatina-como-saber-se-e-original">whey e creatina se conferem na Anvisa</a>.</p>
 
 <h2>O que acontece com aparelho não homologado?</h2>
 <p>Risco para a rede da sua casa, bloqueio dos endereços de que ele depende e sanção administrativa. O mais sério é o primeiro.</p>
-<p><strong>Risco de segurança.</strong> A Anatel escreveu, em maio de 2026: "O risco mais grave, e muitas vezes invisível, no uso de TV Box não homologada está na segurança cibernética". Já em 2023, em estudos de engenharia reversa, a agência encontrou programas maliciosos capazes de capturar dados e arquivos de usuários da mesma rede. Em agosto de 2025, alertou para o Bad Box 2.0, que usa o aparelho como ponto de retransmissão de tráfego para fraudes e acessos a sites de bancos, e registrou que os aparelhos geram tráfego suspeito mesmo em modo de espera. É o ponto que mais me preocupa: a TV box fica ligada na mesma rede Wi-Fi do celular em que você usa o banco.</p>
-<p><strong>Bloqueio.</strong> Desde 2023 a Anatel faz bloqueios administrativos, e é bom entender o que é bloqueado: não é o seu aparelho, são os endereços de internet (URLs e IPs) usados para autenticação desses equipamentos. A agência afirma que as medidas se limitam a esses endereços técnicos e não envolvem monitoramento do que o usuário assiste. A consequência prática é minha leitura, não frase da Anatel: aparelho que depende de endereço bloqueado pode deixar de funcionar de um dia para o outro, sem a quem reclamar.</p>
+<p><strong>Risco de segurança.</strong> Em maio de 2026, a Anatel apontou a segurança cibernética como o risco mais grave do uso de TV box não homologada. Já em 2023, em estudos de engenharia reversa, a agência encontrou programas maliciosos capazes de capturar dados e arquivos de usuários da mesma rede. Em agosto de 2025, alertou para o Bad Box 2.0, que usa o aparelho como ponto de retransmissão de tráfego para fraudes e acessos a sites de bancos, e registrou que os aparelhos geram tráfego suspeito mesmo em modo de espera. É o ponto que mais me preocupa: a TV box fica ligada na mesma rede Wi-Fi do celular em que você usa o banco.</p>
+<p><strong>Bloqueio.</strong> Desde 2023 a Anatel faz bloqueios administrativos, e é bom entender o que é bloqueado: não é o seu aparelho, são os endereços de internet (URLs e IPs) usados para autenticação desses equipamentos. A agência afirma que as medidas se limitam a esses endereços técnicos e não envolvem monitoramento do que o usuário assiste. O painel de bloqueios da Anatel diz que eles "visam exclusivamente atrapalhar o funcionamento de TV boxes ilegais (não homologadas) que possuem malwares instalados pelo fabricante". Na prática, e aqui é leitura minha, o aparelho que depende desses endereços pode parar de um dia para o outro, sem a quem reclamar.</p>
 <p><strong>Sanção.</strong> A Anatel informa que a comercialização e o uso de produtos irregulares podem resultar em sanções administrativas, de advertência a multa, além da apreensão do equipamento. E afirma, na notícia de 2023, que o acesso a conteúdo protegido por direito autoral por esses aparelhos é crime.</p>
 
 <h2>Aparelho homologado em casa: o que dá para usar nele?</h2>
@@ -1967,45 +1974,49 @@ export const POSTS: Post[] = [
 <h2>Checklist antes de pagar</h2>
 <ol>
 <li>O anúncio informa o número de homologação? Se não, o vendedor respondeu quando você pediu?</li>
-<li>O número aparece na consulta da Anatel, com o mesmo modelo e o mesmo fabricante?</li>
+<li>O número aparece na consulta da Anatel, com o mesmo modelo, o mesmo fabricante e a situação "Homologação Emitida"?</li>
 <li>O anúncio promete canais liberados ou acesso sem autenticação? Se sim, pare aqui.</li>
 <li>A loja tem histórico (nota, vendas, selo de loja oficial em produto caro)?</li>
 <li>O pagamento é dentro da plataforma, e não por Pix combinado no chat?</li>
 <li>Você sabe a data de entrega, para contar os 7 dias de arrependimento?</li>
 <li>Apareceu garantia estendida no carrinho? Ela é opcional: veja <a href="/blog/garantia-estendida-vale-a-pena">quando a garantia estendida vale a pena</a>.</li>
 </ol>
-<p>Se o preço parece bom demais para a marca, confira também se o desconto é real em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. TV box barata demais raramente é só uma boa promoção.</p>`,
+<p>Se o preço parece bom demais para a marca, confira também se o desconto é real em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. Se a TV box está muito mais barata que o mesmo modelo em outras lojas, faça a consulta na Anatel antes de pagar.</p>`,
   },
   {
     slug: "garantia-estendida-vale-a-pena",
-    titulo: "Garantia estendida vale a pena? O que ela cobre e quando o seguro faz mais sentido",
+    titulo: "Garantia estendida vale a pena? O que ela cobre e quando outro seguro faz mais sentido",
     metaTitle: "Garantia estendida vale a pena? O que cobre e como cancelar",
-    metaDescription: "Garantia estendida é um seguro opcional: cobre defeito depois da garantia de fábrica e pode ser cancelada em 7 dias. Veja o que fica de fora e quando compensa.",
+    metaDescription: "Garantia estendida vale a pena quando a de fábrica é curta e o seguro custa pouco. É opcional, cobre defeito, não roubo, e dá 7 dias para desistir.",
     resumo: "Garantia estendida é um seguro regulado pela SUSEP, opcional e com 7 dias para desistir. Veja o que ela cobre, o que não cobre e como decidir antes de aceitar.",
     resumoRapido: [
       "Garantia estendida é um seguro opcional: a loja não pode condicionar a compra nem o desconto do produto à contratação (Circular SUSEP 659/2022, art. 6º).",
-      "A cobertura só começa quando termina a garantia do fornecedor, e em regra repete o que ela cobre: defeito, não roubo nem queda.",
+      "A cobertura básica só começa quando termina a garantia do fornecedor, e em regra repete o que ela cobre: defeito, não roubo nem queda.",
       "Você pode desistir em 7 dias corridos, com devolução do valor em até 15 dias corridos.",
       "Antes de pagar, pergunte o prazo da garantia do fabricante: é ele que diz por quanto tempo o seguro fica sem uso."
     ],
     dataPublicacao: "2026-11-13",
+    conferidoEm: "dezembro de 2026",
+    dataRevisao: "2026-12-24",
     tags: ["garantia estendida vale a pena", "garantia estendida o que cobre", "cancelar garantia estendida", "garantia estendida é obrigatória", "garantia estendida venda casada", "seguro de garantia estendida susep"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "garantias-das-lojas",
     imagem: "/blog/garantia-estendida-vale-a-pena.webp",
     faq: [
-      { q: "Garantia estendida vale a pena?", a: "Depende de três coisas: quanto tempo de garantia o fabricante já dá, quanto o seguro custa em relação ao produto e o que a apólice exclui. Ela protege contra defeito depois do fim da garantia do fornecedor; não é proteção contra roubo, furto ou queda." },
-      { q: "A loja pode obrigar a contratar garantia estendida?", a: "Não. O art. 6º da Circular SUSEP 659/2022 veda condicionar a compra do bem à contratação do seguro e também condicionar desconto no preço à aquisição do seguro. O art. 39, I, do Código de Defesa do Consumidor proíbe a venda casada." },
-      { q: "Como cancelar a garantia estendida?", a: "Em até 7 dias corridos da assinatura da proposta ou da emissão do bilhete, você pode desistir pelos canais da seguradora (0800 e canal escrito, com protocolo) e receber o valor pago em até 15 dias corridos. Depois desse prazo, a rescisão segue as regras de devolução do art. 18 da Circular SUSEP 659/2022." },
-      { q: "Garantia estendida cobre queda, líquido ou roubo?", a: "Na modalidade original, não: ela repete as coberturas e as exclusões da garantia do fornecedor, que trata de defeito. Coberturas a mais só existem se estiverem escritas na apólice, e a SUSEP informa que o mau uso do bem é risco excluído. Roubo e furto pedem um seguro próprio para o aparelho." },
+      { q: "Garantia estendida vale a pena?", a: "Vale a pena quando a garantia de fábrica é curta, o seguro custa pouco perto do produto e a lista de exclusões é pequena. Ela protege contra defeito depois do fim da garantia do fornecedor; não cobre roubo nem furto e, em regra, também não cobre queda." },
+      { q: "A loja pode obrigar a contratar garantia estendida?", a: "A loja não pode obrigar: o art. 6º da Circular SUSEP 659/2022 veda condicionar a compra do bem à contratação do seguro e também condicionar desconto no preço à aquisição do seguro. O art. 39, I, do Código de Defesa do Consumidor proíbe a venda casada." },
+      { q: "Como cancelar a garantia estendida?", a: "Em até 7 dias corridos da assinatura da proposta ou da emissão do bilhete, você pode desistir pelos canais da seguradora (0800 e canal escrito, com protocolo) e receber o valor pago em até 15 dias corridos. Depois dos 7 dias, a rescisão em regra depende de acordo com a seguradora e segue as regras de devolução do art. 18 da Circular SUSEP 659/2022." },
+      { q: "Garantia estendida cobre queda, líquido ou roubo?", a: "A modalidade original não cobre queda, líquido nem roubo: ela repete as coberturas e as exclusões da garantia do fornecedor, que trata de defeito. Coberturas a mais só existem se estiverem escritas na apólice, e a SUSEP informa que o mau uso do bem é risco excluído. Roubo e furto pedem um seguro próprio para o aparelho." },
       { q: "Quando a garantia estendida começa a valer?", a: "A cobertura do risco começa no instante em que termina a garantia do fornecedor (a legal mais a do fabricante, se houver). A exceção é a cobertura de complementação de garantia, que começa junto com o contrato." }
     ],
     fontes: [
       { nome: "SUSEP: Circular SUSEP nº 659, de 4 de abril de 2022, regras do seguro de garantia estendida (texto oficial, PDF)", url: "https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F25873" },
       { nome: "SUSEP: Seguro de Garantia Estendida, orientações ao consumidor (página modificada em 20/12/2024)", url: "https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/seguros-previdencia-e-capitalizacao/seguros/seguro-de-garantia-estendida" },
-      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 26, 39 e 50, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" }
+      { nome: "CNSP: Resolução nº 436, de 4 de abril de 2022, diretrizes e coberturas do seguro de garantia estendida (texto oficial, PDF)", url: "https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F25868" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 26, 39, 49 e 50, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "STJ: fornecedor pode responder por defeito oculto fora do prazo de garantia (notícia de 11/04/2022, REsp 1.787.287)", url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/11042022-Fornecedor-pode-ser-responsabilizado-por-defeito-oculto-apresentado-em-produto-fora-do-prazo-de-garantia.aspx" }
     ],
-    conteudo: `<p>Na hora de fechar a compra de um eletrônico, quase sempre aparece a mesma pergunta na tela ou no balcão: quer levar a garantia estendida? A resposta certa começa por saber o que ela é. <strong>Garantia estendida é um seguro opcional, regulado pela SUSEP, que cobre defeito do produto depois que acaba a garantia do fornecedor. Vale a pena quando a garantia de fábrica é curta, o seguro custa pouco perto do produto e as exclusões são poucas. Não vale como proteção contra roubo, furto ou queda: para isso o caminho é outro seguro.</strong> Abaixo estão as três garantias que se somam, o que a norma da SUSEP garante a você e as perguntas para decidir.</p>
+    conteudo: `<p>Na hora de fechar a compra de um eletrônico, quase sempre aparece a mesma pergunta na tela ou no balcão: quer levar a garantia estendida? A resposta certa começa por saber o que ela é. <strong>Garantia estendida é um seguro opcional, regulado pela SUSEP, que cobre defeito do produto depois que acaba a garantia do fornecedor. Vale a pena quando a garantia de fábrica é curta, o seguro custa pouco perto do produto e as exclusões são poucas. Não cobre roubo nem furto e, em regra, também não cobre queda: para isso o caminho é outro seguro.</strong> Abaixo estão as três garantias que se somam, o que a norma da SUSEP garante a você e as perguntas para decidir.</p>
 
 <h2>Garantia legal, de fábrica e estendida: qual a diferença?</h2>
 <p>São três camadas diferentes, com donos diferentes. As duas primeiras você não paga à parte.</p>
@@ -2018,21 +2029,21 @@ export const POSTS: Post[] = [
 </tbody>
 </table>
 <p>O art. 26 do Código de Defesa do Consumidor fixa o prazo para reclamar de defeito aparente: "trinta dias, tratando-se de fornecimento de serviço e de produtos não duráveis" e "noventa dias, tratando-se de fornecimento de serviço e de produtos duráveis". O art. 50 trata da garantia de fábrica: "A garantia contratual é complementar à legal e será conferida mediante termo escrito." Complementar quer dizer que uma não apaga a outra. Os detalhes dessas duas estão em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
-<p>A garantia estendida entra depois. A Circular SUSEP 659/2022 chama de "garantia do fornecedor" a soma da garantia legal com a contratual, e é só quando essa soma termina que o seguro começa a cobrir.</p>
+<p>A garantia estendida entra depois. A Circular SUSEP 659/2022 chama de "garantia do fornecedor" a soma da garantia legal com a contratual, e é só quando essa soma termina que a cobertura básica do seguro começa. A data tem de vir em destaque no bilhete ou na apólice (art. 8º, parágrafo único).</p>
 
 <h2>Garantia estendida é seguro?</h2>
-<p>É. A SUSEP, que fiscaliza o mercado de seguros, define a garantia estendida como um seguro de contratação facultativa, pago por um valor (o prêmio), que estende no tempo a garantia do fornecedor de um bem. A página da SUSEP sobre o tema informa que ele só pode ser contratado por apólice individual ou por bilhete, e que não pode incluir coberturas de outros ramos de seguro.</p>
-<p>Isso muda a conversa na prática. Pelo seguro, quem responde pelo conserto depois do prazo de fábrica é uma seguradora, não a loja. Isso não apaga a regra do defeito oculto: pelo art. 26, § 3º, do CDC, o prazo para reclamar de defeito de fabricação que só aparece com o uso começa quando ele fica evidente, mesmo depois da garantia de fábrica. E quem define as regras do contrato é uma norma pública, que você pode ler: a <a href="https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F25873" rel="noopener">Circular SUSEP nº 659, de 4 de abril de 2022</a>, que entrou em vigor em 1º de maio de 2022.</p>
+<p>Garantia estendida é um seguro, mesmo quando é vendida no caixa da loja. A SUSEP, que fiscaliza o mercado de seguros, a define como um seguro de contratação facultativa, pago por um valor (o prêmio), que estende no tempo a garantia do fornecedor de um bem. A página da SUSEP sobre o tema informa que ele só pode ser contratado por apólice individual ou por bilhete, e que não pode incluir coberturas de outros ramos de seguro.</p>
+<p>Isso muda a conversa na prática. Pelo seguro, quem responde pelo conserto depois do prazo de fábrica é uma seguradora, não a loja. Isso não apaga a regra do defeito oculto: pelo art. 26, § 3º, do CDC, o prazo para reclamar de defeito de fabricação que só aparece com o uso começa quando ele fica evidente. O <a href="https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/11042022-Fornecedor-pode-ser-responsabilizado-por-defeito-oculto-apresentado-em-produto-fora-do-prazo-de-garantia.aspx" rel="noopener">STJ já decidiu</a> que isso vale mesmo depois da garantia de fábrica, enquanto durar a vida útil do produto (REsp 1.787.287). E as regras do contrato estão em duas normas públicas, que você pode ler: a <a href="https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F25868" rel="noopener">Resolução CNSP nº 436/2022</a>, que define as coberturas, e a <a href="https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F25873" rel="noopener">Circular SUSEP nº 659, de 4 de abril de 2022</a>, que trata da venda, da desistência e do pagamento. As duas entraram em vigor em 1º de maio de 2022 e, em 24 de dezembro de 2026, constavam como vigentes no cadastro de normas da SUSEP.</p>
 
 <h2>A loja pode empurrar a garantia estendida junto com o produto?</h2>
-<p>Não. O art. 6º da Circular SUSEP 659/2022 diz: "Fica vedado condicionar a compra do bem à contratação do seguro de garantia estendida, assim como condicionar a concessão de desconto no seu preço à aquisição do seguro." Leia de novo a segunda parte. Não é só o "só vendo com a garantia" que é proibido: o "com a garantia eu faço mais barato" também é.</p>
-<p>O mesmo artigo cria três proteções que valem a pena conhecer:</p>
+<p>A loja não pode condicionar a compra nem o desconto ao seguro. O art. 6º da Circular SUSEP 659/2022 diz: "Fica vedado condicionar a compra do bem à contratação do seguro de garantia estendida, assim como condicionar a concessão de desconto no seu preço à aquisição do seguro." Leia de novo a segunda parte. Não é só o "só vendo com a garantia" que é proibido: o "com a garantia eu faço mais barato" também é.</p>
+<p>O mesmo artigo cria três proteções que vale a pena conhecer:</p>
 <ul>
 <li><strong>Preços separados.</strong> O preço do produto e o preço do seguro têm de ser discriminados na oferta.</li>
 <li><strong>A palavra "opcional".</strong> Na apresentação do seguro por representante, devem constar o termo "opcional" e a frase "É proibido condicionar desconto no preço do bem à aquisição do seguro".</li>
 <li><strong>Pagamentos separados.</strong> A cobrança do seguro deve ser uma transação distinta da cobrança do produto, com comprovante próprio. Para cobrar tudo junto, a loja precisa de um termo de autorização assinado por você (art. 10).</li>
 </ul>
-<p>No Código de Defesa do Consumidor, a prática tem nome: venda casada. O art. 39, I, proíbe "condicionar o fornecimento de produto ou de serviço ao fornecimento de outro produto ou serviço". Se o seguro apareceu na sua nota sem você pedir, é esse o artigo a citar na reclamação.</p>
+<p>Só vender o produto com o seguro é a conhecida venda casada, que o Código de Defesa do Consumidor proíbe no art. 39, I: "condicionar o fornecimento de produto ou de serviço ao fornecimento de outro produto ou serviço". Se o seguro apareceu na sua nota sem você pedir, o artigo é o mesmo, mas o inciso é outro: o III proíbe fornecer serviço "sem solicitação prévia", e o parágrafo único diz que, nesse caso, não existe obrigação de pagar. Cite também o art. 10 da circular: sem o termo de autorização assinado por você, o seguro não pode ser cobrado junto com o produto.</p>
 <p>Um dado nosso, para você comparar oferta com oferta: o preço que o Tem Descontos confere antes de postar é o do produto, na página da loja. Garantia estendida oferecida depois, no carrinho, é item à parte e não faz parte do preço da oferta. Se o total do carrinho ficou maior do que o preço do post, olhe se não há um seguro marcado. Mais sobre conferir o total em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
 
 <h2>O que a garantia estendida cobre?</h2>
@@ -2046,25 +2057,25 @@ export const POSTS: Post[] = [
 <tr><td>Complementação de garantia (facultativa)</td><td>O que a garantia do fornecedor não prevê ou exclui, desde que não seja de outro ramo</td><td>Junto com o contrato do seguro</td></tr>
 </tbody>
 </table>
-<p>Quando o defeito aparece, a circular dá à seguradora até 30 dias para resolver (art. 21), por conserto, reposição ou pagamento em dinheiro (art. 20), e põe na conta dela o custo de transporte do produto para reparo (art. 22), seguindo a forma de entrega prevista na garantia do fornecedor. Os documentos que ela pode pedir são limitados: a nota fiscal do produto, o bilhete ou a apólice e um documento seu. No pagamento em dinheiro, ela também pode pedir os documentos de atualização cadastral (art. 21, § 5º). Guarde os três primeiros juntos.</p>
+<p>Quando o defeito aparece, a circular dá à seguradora até 30 dias para resolver (art. 21), por conserto, reposição ou pagamento em dinheiro (art. 20), e põe na conta dela o custo de transporte do produto para reparo (art. 22), seguindo a forma de entrega prevista na garantia do fornecedor. Os 30 dias contam da entrega do produto na assistência ou no ponto de coleta, com os documentos, ou do seu aviso, quando a retirada ou o atendimento é em casa (art. 21, § 1º). Se o conserto não terminar nesse prazo e você desistir dele, a seguradora tem mais 15 dias corridos para repor por um produto idêntico ou, se não houver, devolver o valor da nota ou entregar um similar, à sua escolha (arts. 20 e 21, § 6º). Os documentos que ela pode pedir são limitados: a nota fiscal do produto, o bilhete ou a apólice e um documento seu. No pagamento em dinheiro, ela também pode pedir os documentos de atualização cadastral (art. 21, § 5º). Guarde os três primeiros juntos.</p>
 
 <h2>O que a garantia estendida não cobre?</h2>
-<p>Ela não cobre o que a garantia do fornecedor não cobre, a não ser que a apólice diga o contrário por escrito. Como a garantia de fábrica trata de defeito do produto, a modalidade original deixa de fora queda, contato com líquido, roubo e furto. A SUSEP registra ainda que o mau uso do bem é risco excluído.</p>
+<p>Ela não cobre o que a garantia do fornecedor não cobre, a não ser que a apólice diga o contrário por escrito. E existe um teto: a lista de exclusões da apólice pode ser, no máximo, a mesma da garantia do fornecedor, mais os danos que o próprio segurado causar de propósito ou por culpa grave. Só a modalidade Reduzida pode excluir mais (Resolução CNSP 436/2022, art. 9º). Como a garantia de fábrica trata de defeito do produto, a modalidade original deixa de fora queda, contato com líquido, roubo e furto. A SUSEP registra ainda que o mau uso do bem é risco excluído.</p>
 <p>Três pontos da circular para ler antes de assinar:</p>
 <ul>
 <li><strong>Exclusões informadas.</strong> A seguradora ou o representante tem de informar os riscos excluídos na venda (art. 13). Peça a lista por escrito.</li>
 <li><strong>Perda da garantia de fábrica.</strong> Se você perder a garantia do fornecedor por violar as regras do fabricante, a seguradora pode se recusar a indenizar, mas tem de comprovar a perda por laudo técnico ou outro meio idôneo e explicar as razões por escrito (art. 15). Leia no termo de garantia do fabricante o que faz perder a cobertura, e guarde esse termo: a própria circular manda a apólice recomendar isso (art. 16).</li>
 <li><strong>Sem renovação automática.</strong> A renovação depende da sua concordância expressa (art. 9º).</li>
 </ul>
-<p>Um limite do que dá para afirmar daqui: cobertura de queda ou de líquido pode existir em contrato com cobertura ampliada, mas eu não posso prometer isso por você. Vale o que estiver escrito na sua apólice, com franquia ou participação se houver. Na cobertura que repete a garantia do fornecedor, a circular não admite franquia (art. 17).</p>
+<p>Um limite do que dá para afirmar daqui: cobertura de queda ou de líquido pode existir na modalidade Ampliada ou na complementação de garantia (alguns contratos chamam de "quebra acidental" e "oxidação"), mas não é a regra, e eu não tenho como saber se o seu contrato tem. Vale o que estiver escrito na sua apólice, com franquia ou participação se houver. Na cobertura que repete a garantia do fornecedor, a circular não admite franquia (art. 17).</p>
 
-<h2>Garantia estendida ou seguro: o que faz mais sentido?</h2>
-<p>Depende do risco que tira o seu sono. Garantia estendida responde a uma pergunta: e se o produto apresentar defeito depois que a garantia de fábrica acabar? Faz mais sentido em produto que fica parado em casa, como geladeira, máquina de lavar e TV, e quando a garantia do fabricante é curta.</p>
-<p>Roubo, furto e tela quebrada são outra pergunta, e pedem outro contrato: o seguro do próprio aparelho. É o caso típico do celular, que sai de casa todo dia. Para esse caso, a Virtus Corretora, corretora de seguros que é do mesmo dono deste site, tem um <a href="https://virtuscorretora.com.br/blog/seguro-celular-vs-garantia-estendida" rel="noopener">comparativo entre seguro de celular e garantia estendida</a> com o que cada um cobre em roubo, queda e dano por líquido.</p>
+<h2>Garantia estendida ou seguro do aparelho: o que faz mais sentido?</h2>
+<p>Depende do risco que tira o seu sono. Garantia estendida responde a uma pergunta: e se o produto apresentar defeito depois que a garantia de fábrica acabar? Na minha leitura, faz mais sentido em produto que fica parado em casa, como geladeira, máquina de lavar e TV, e quando a garantia do fabricante é curta.</p>
+<p>Roubo, furto e, em regra, tela quebrada são outra pergunta, e pedem outro contrato: o seguro do próprio aparelho. É o caso típico do celular, que sai de casa todo dia. Para esse caso, a Virtus Corretora, corretora de seguros que é do mesmo dono deste site, tem um <a href="https://virtuscorretora.com.br/blog/seguro-celular-vs-garantia-estendida" rel="noopener">comparativo entre seguro de celular e garantia estendida</a> com o que cada um cobre em roubo, queda e dano por líquido.</p>
 <p>Para decidir, eu faço três perguntas, nesta ordem:</p>
 <ol>
-<li><strong>Quanto tempo de garantia o fabricante já dá?</strong> A cobertura do seguro só começa quando essa garantia termina (art. 8º). Se o fabricante dá dois anos e o seguro é de um, você paga hoje por uma proteção que só vai existir no terceiro ano.</li>
-<li><strong>Quanto o seguro custa perto do produto?</strong> Divida o preço do seguro pelo preço do produto: essa fração é, grosso modo, a chance de defeito no período coberto a partir da qual o seguro empata. Se o seguro custa 20% do produto, ele só compensa se você acha que a chance de defeito grave nesse período passa de 1 em 5.</li>
+<li><strong>Quanto tempo de garantia o fabricante já dá?</strong> A cobertura básica do seguro só começa quando essa garantia termina (art. 8º). Se o fabricante dá dois anos e o seguro é de um, você paga hoje por uma proteção que só vai existir no terceiro ano.</li>
+<li><strong>Quanto o seguro custa perto do produto?</strong> Divida o preço do seguro pelo preço do produto: essa fração é, grosso modo, a chance de perder o produto inteiro por defeito, no período coberto, a partir da qual o seguro empata. Se o seguro custa 20% do produto, ele só compensa se você acha que essa chance passa de 1 em 5. Se o conserto típico custa metade do produto, ela precisa passar de 2 em 5.</li>
 <li><strong>O que está excluído?</strong> Se o defeito que você teme está na lista de exclusões, o resto da conta não importa.</li>
 </ol>
 
@@ -2074,12 +2085,13 @@ export const POSTS: Post[] = [
 <li><strong>Por onde pedir:</strong> a seguradora tem de oferecer, no mínimo, telefone gratuito 0800 ou número único nacional e um canal escrito (chat, formulário ou e-mail), sempre com protocolo. A loja também pode receber o pedido, se oferecer essa opção.</li>
 <li><strong>Devolução:</strong> em até 15 dias corridos da solicitação, quando o pedido é feito à seguradora, ou na hora, quando é feito ao representante que oferece essa opção. O valor volta na conta que você indicar ou por estorno no cartão.</li>
 </ul>
-<p>Depois dos 7 dias, a circular fala em rescisão por acordo entre você e a seguradora (art. 18) e fixa quanto volta: o valor integral do prêmio comercial (a SUSEP informa que impostos e encargos podem ser retidos quando o pedido é seu), se a rescisão acontecer antes de a cobertura começar, ou seja, ainda dentro da garantia do fornecedor; e, depois disso, no mínimo a parte proporcional ao tempo de cobertura que ainda faltava. Peça por escrito e guarde o protocolo.</p>
+<p>Depois dos 7 dias, a circular fala em rescisão por acordo entre você e a seguradora (art. 18) e fixa quanto volta: o valor integral do prêmio comercial (a SUSEP informa que impostos e encargos podem ser retidos quando o pedido é seu), se a rescisão acontecer antes de a cobertura começar, ou seja, ainda dentro da garantia do fornecedor; e, depois disso, no mínimo a parte proporcional ao tempo de cobertura que ainda faltava. Duas situações fogem do acordo: quem parcelou o seguro junto com o produto tem de receber um meio de cancelar a qualquer tempo (art. 12), e quem perdeu o produto antes de a cobertura começar pode rescindir sozinho, com devolução integral (art. 18, § 2º). Peça por escrito e guarde o protocolo.</p>
 <p>Não confunda com os 7 dias do produto: quem comprou online também pode desistir da compra inteira pelo art. 49 do CDC, e esse prazo conta do recebimento. Está tudo em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
 
 <h2>Resumo para decidir no caixa</h2>
 <ul>
 <li>É opcional. Recusar não pode custar o desconto do produto.</li>
+<li>Não precisa decidir na hora: a norma permite contratar enquanto durar a garantia do fornecedor, e nesse caso a seguradora pode exigir vistoria (Resolução CNSP 436/2022, art. 4º, e Circular SUSEP 659/2022, art. 5º).</li>
 <li>Pergunte o prazo da garantia do fabricante antes de olhar o preço do seguro.</li>
 <li>Peça o nome da modalidade e a lista de exclusões por escrito.</li>
 <li>Roubo e queda não são defeito: para isso, compare um seguro do aparelho.</li>
@@ -2091,23 +2103,25 @@ export const POSTS: Post[] = [
     slug: "whey-e-creatina-como-saber-se-e-original",
     titulo: "Whey e creatina em promoção: como conferir se o suplemento é regular antes de comprar",
     metaTitle: "Whey e creatina: como saber se o suplemento é original",
-    metaDescription: "Veja como consultar suplemento na Anvisa, os sinais de whey e creatina falsificados no anúncio e a conta do custo por grama de proteína antes de comprar.",
+    metaDescription: "Consulte na Anvisa o número do processo que vem no rótulo: \"Ativo\" é regular. Veja os sinais de whey e creatina falsos e o custo por grama de proteína.",
     resumo: "Como consultar um suplemento na Anvisa, o que conferir no anúncio e no pote, o que fazer se chegou violado e a conta que mostra se a promoção é de verdade.",
     resumoRapido: [
       "Whey e creatina não têm registro: desde 1º de setembro de 2024 a regra para suplemento alimentar é a notificação na Anvisa, que pode ser consultada no portal da agência.",
-      "Suplemento que já era vendido antes de setembro de 2024 e foi fabricado até 1º de setembro de 2026 pode estar regular sem aparecer na consulta; produto lançado depois disso tem de estar notificado.",
-      "Preço muito abaixo da média e rótulo mal redigido são alertas da Senacon; impressão ruim e selo de segurança de má qualidade foram os sinais de um caso de falsificação divulgado pela Anvisa.",
+      "Suplemento que já era vendido antes de setembro de 2024 e foi fabricado até 1º de setembro de 2026 pode estar regular sem aparecer na consulta; produto lançado de 1º de setembro de 2024 em diante tem de estar notificado.",
+      "Preço muito abaixo da média e rótulo mal redigido são alertas da Senacon; impressão ruim e selo de segurança de má qualidade foram os sinais de um suplemento que a Anvisa mandou apreender após denúncia de falsificação.",
       "Compare promoções pelo custo por grama de proteína, não pelo preço do pote."
     ],
     dataPublicacao: "2026-11-13",
+    dataRevisao: "2026-12-24",
+    conferidoEm: "dezembro de 2026",
     tags: ["como saber se whey é original", "suplemento falsificado como identificar", "whey registrado na anvisa", "creatina falsificada", "consultar suplemento na anvisa", "custo por grama de proteína"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/whey-e-creatina-como-saber-se-e-original.webp",
     faq: [
       { q: "Whey protein precisa de registro na Anvisa?", a: "Não é registro, é notificação. Desde 1º de setembro de 2024, a RDC 843/2024 e a IN 281/2024 da Anvisa exigem que os suplementos alimentares sejam notificados à agência. A consulta dos produtos é feita no portal de consultas da Anvisa." },
-      { q: "Como consultar se um suplemento é regular na Anvisa?", a: "Acesse o portal de consultas da Anvisa, na área de alimentos, e procure o produto com os dados do rótulo. Se o produto já era vendido antes de setembro de 2024 e o pote foi fabricado até 1º de setembro de 2026, ele pode estar regular sem aparecer ali: nesse caso, pergunte ao fabricante ou à vigilância sanitária local. Produto lançado depois disso tem de estar notificado." },
-      { q: "Como saber se o whey é falsificado?", a: "Compare o pote com o do site do fabricante. Num caso de falsificação de suplemento em pó divulgado pela Anvisa em fevereiro de 2026, os sinais eram código de barras fora da área branca, tabela nutricional desalinhada, selo de segurança de alumínio de baixa qualidade e impressão ruim. Preço muito abaixo da média também é alerta." },
+      { q: "Como consultar se um suplemento é regular na Anvisa?", a: "Acesse o portal de consultas da Anvisa, na área de alimentos, clique em \"busca avançada\", preencha o número do processo que vem no rótulo e clique em \"consultar\": \"Ativo\" é produto regularizado, \"Inativo\" não é. Se o produto já era vendido antes de setembro de 2024 e o pote foi fabricado até 1º de setembro de 2026, ele pode estar regular sem aparecer ali: nesse caso, pergunte ao fabricante ou à vigilância sanitária da cidade onde ele foi fabricado. Produto lançado de 1º de setembro de 2024 em diante tem de estar notificado." },
+      { q: "Como saber se o whey é falsificado?", a: "Compare o pote com o do site do fabricante. Num suplemento em pó que a Anvisa mandou apreender em fevereiro de 2026, após denúncia de falsificação, os sinais eram código de barras fora da área branca, tabela nutricional desalinhada, selo de segurança de alumínio de baixa qualidade e impressão ruim. Preço muito abaixo da média também é alerta." },
       { q: "O suplemento chegou com o lacre violado. O que fazer?", a: "Não consuma, fotografe a embalagem e abra a reclamação pelo canal da plataforma. Pelo art. 26 do Código de Defesa do Consumidor, o prazo para reclamar de defeito aparente em produto não durável é de 30 dias da entrega. Em compra online, você também pode desistir em 7 dias pelo art. 49." },
       { q: "Como comparar o preço de dois potes de whey?", a: "Calcule o custo por grama de proteína: divida o peso do pote pelo tamanho da porção, multiplique pela proteína por porção e divida o preço por esse total. O pote mais barato na etiqueta pode ser o mais caro por grama de proteína." }
     ],
@@ -2119,12 +2133,15 @@ export const POSTS: Post[] = [
       { nome: "Anvisa: portal de consultas, alimentos", url: "https://consultas.anvisa.gov.br/#/alimentos/" },
       { nome: "Anvisa: proíbe suplemento alimentar após denúncia de falsificação, RE 661/2026 (notícia de 23/02/2026)", url: "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-proibe-suplemento-alimentar-apos-denuncia-de-falsificacao" },
       { nome: "Senacon, Ministério da Justiça: creatina falsificada é alvo de fiscalização em plataformas digitais (notícia de 02/12/2024)", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/creatina-falsificada-e-alvo-de-fiscalizacao-em-plataformas-digitais" },
-      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 26 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" }
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, arts. 18, 26 e 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Anvisa: como saber se um suplemento alimentar é autorizado, passo a passo da consulta", url: "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/suplementos-alimentares/como-saber-se-um-suplemento-alimentar-e-autorizado" },
+      { nome: "Anvisa: consulte produtos irregulares", url: "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/suplementos-alimentares/consulte-produtos-irregulares" },
+      { nome: "Lei 8.234/1991, art. 4º, VII, atividades do nutricionista (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/1989_1994/l8234.htm" }
     ],
-    conteudo: `<p>Whey e creatina aparecem em promoção o ano inteiro, e são alvo conhecido de fraude: a Senacon e a Anvisa já agiram contra creatina adulterada e suplemento proteico falsificado vendidos em plataformas de comércio eletrônico. A boa notícia é que dá para conferir bastante coisa antes de pagar, sem laboratório. <strong>Para saber se o suplemento é regular, consulte o produto no portal da Anvisa, compre de loja oficial da marca ou de vendedor com histórico, confira lote, validade e lacre quando o pote chegar e desconfie de preço muito abaixo da média. Whey e creatina não têm "registro": a regra é a notificação na Anvisa.</strong> Abaixo está cada passo, o que a lei garante se o pote chegar violado e a conta que mostra se a promoção é boa de verdade.</p>
+    conteudo: `<p>Whey e creatina aparecem em promoção o ano inteiro, e são alvo conhecido de fraude: a Senacon e a Anvisa já agiram contra creatina adulterada e suplemento proteico falsificado vendidos em plataformas de comércio eletrônico. A boa notícia é que dá para conferir bastante coisa antes de pagar, sem laboratório. <strong>Para saber se o suplemento é regular, consulte no portal da Anvisa o número do processo que vem no rótulo, compre de loja oficial da marca ou de vendedor com histórico, confira lote, validade e lacre quando o pote chegar e desconfie de preço muito abaixo da média. Whey e creatina não têm "registro": a regra é a notificação na Anvisa.</strong> Abaixo está cada passo, o que a lei garante se o pote chegar violado e a conta que mostra se a promoção é boa de verdade.</p>
 
 <h2>Whey e creatina precisam de registro na Anvisa?</h2>
-<p>Não. A palavra certa é notificação (a exceção histórica são produtos com enzimas ou probióticos, que tinham registro pelas regras de 2018). A Anvisa trata whey, creatina e produtos parecidos como suplemento alimentar, categoria criada em 27 de julho de 2018 pela RDC 243/2018. Suplemento não é medicamento: segundo a agência, é destinado a pessoas saudáveis, para complementar a alimentação, e não serve para tratar, prevenir ou curar doença.</p>
+<p>Não precisam de registro: a palavra certa é notificação (a exceção histórica são produtos com enzimas ou probióticos, que tinham registro pelas regras de 2018). A Anvisa trata whey, creatina e produtos parecidos como suplemento alimentar, categoria criada em 27 de julho de 2018 pela RDC 243/2018. Suplemento não é medicamento: segundo a agência, é destinado a pessoas saudáveis, para complementar a alimentação, e não serve para tratar, prevenir ou curar doença.</p>
 <p>A forma de regularizar mudou, e isso explica muita confusão em anúncio:</p>
 <table>
 <thead><tr><th>Período</th><th>Regra para suplemento alimentar</th><th>O que você consegue consultar</th></tr></thead>
@@ -2137,14 +2154,21 @@ export const POSTS: Post[] = [
 <p>Então, quando um anúncio diz "registrado na Anvisa" para um whey comum, ele está, no mínimo, usando a palavra errada. E quando usa o nome da Anvisa como selo de resultado, desconfie: a agência diz que suplemento não pode prometer prevenir, tratar ou curar doença.</p>
 
 <h2>Como consultar o suplemento na Anvisa?</h2>
-<p>A consulta é pública e gratuita, no <a href="https://consultas.anvisa.gov.br/#/alimentos/" rel="noopener">portal de consultas da Anvisa, área de alimentos</a>. O ponto de partida são os dados do rótulo: o nome do produto e a empresa que aparece como fabricante ou importadora.</p>
+<p>A consulta é pública e gratuita, no <a href="https://consultas.anvisa.gov.br/#/alimentos/" rel="noopener">portal de consultas da Anvisa, área de alimentos</a>. O caminho que a <a href="https://www.gov.br/anvisa/pt-br/assuntos/alimentos/suplementos-alimentares/como-saber-se-um-suplemento-alimentar-e-autorizado" rel="noopener">própria Anvisa ensina</a> é este:</p>
+<ol>
+<li>Ache no rótulo a frase "Alimento notificado na Anvisa": o número do processo vem logo depois.</li>
+<li>No portal, clique em "busca avançada", preencha o "número do processo" e clique em "consultar".</li>
+<li>Leia a situação: "Ativo" quer dizer que o produto está regularizado; "Inativo", que não está.</li>
+</ol>
+<p>Confira também se o produto e a empresa do resultado são os do rótulo. Se o anúncio não mostra o número, peça ao vendedor uma foto do rótulo. E vale uma segunda busca, na <a href="https://consultas.anvisa.gov.br/#/dossie/" rel="noopener">lista de produtos irregulares da Anvisa</a>: em "tipos de produtos", escolha "alimento", escreva o nome no campo "produto" e clique em "consultar".</p>
 <p>Agora a observação honesta, porque ela evita conclusão errada: não aparecer na consulta não prova, sozinho, que o produto é irregular. Em 1º de setembro de 2026 a Anvisa escreveu que "a ausência da notificação não torna o produto automaticamente irregular no mercado": suplementos comunicados à vigilância local até 31 de agosto de 2024 e fabricados até 1º de setembro de 2026 "poderão continuar sendo comercializados até o término de seu prazo de validade". Na prática:</p>
 <ul>
-<li><strong>Apareceu na consulta, com a mesma empresa do rótulo:</strong> bom sinal de regularidade do produto. Ainda falta conferir se o pote que vai chegar é o verdadeiro.</li>
-<li><strong>Não apareceu, o produto já existia antes de setembro de 2024 e o pote foi fabricado até 1º de setembro de 2026:</strong> pode estar regular pela regra de transição. Pergunte ao fabricante, pelo canal oficial dele, ou à vigilância sanitária do seu município.</li>
+<li><strong>Apareceu como "Ativo", com o produto e a empresa do rótulo:</strong> o produto está regularizado. Ainda falta conferir se o pote que vai chegar é o verdadeiro.</li>
+<li><strong>Apareceu como "Inativo":</strong> pela Anvisa, o produto não está regularizado. Não compre.</li>
+<li><strong>Não apareceu, o produto já existia antes de setembro de 2024 e o pote foi fabricado até 1º de setembro de 2026:</strong> pode estar regular pela regra de transição. Pergunte ao fabricante, pelo canal oficial dele, ou à vigilância sanitária da cidade onde o produto foi fabricado (o endereço do fabricante tem de estar no rótulo, e a Anvisa publica os <a href="https://www.gov.br/anvisa/pt-br/assuntos/snvs/contatos-vigilancias-sanitarias" rel="noopener">contatos das vigilâncias dos estados e das capitais</a>).</li>
 <li><strong>Não apareceu e o produto é novo, ou o pote foi fabricado depois:</strong> sinal de alerta. A notificação é obrigatória para manter a regularização, e a autoridade sanitária avalia cada caso.</li>
 </ul>
-<p>Segundo a Anvisa, o rótulo do alimento notificado traz a declaração "Alimento notificado na Anvisa", com o número do processo. Rótulos impressos antes da notificação puderam ser usados por até 180 dias, só para esgotar embalagens, então um pote regular ainda pode chegar sem essa frase.</p>
+<p>Segundo a Anvisa, o rótulo do alimento notificado traz a declaração "Alimento notificado na Anvisa", com o número do processo. Rótulos impressos antes da notificação podem ser usados por até 180 dias, contados da data da notificação, só para esgotar embalagens. Para quem notificou no último dia do prazo, 1º de setembro de 2026, isso vai até o fim de fevereiro de 2027, então um pote regular ainda pode chegar sem essa frase.</p>
 
 <h2>O que o rótulo de um suplemento é obrigado a mostrar?</h2>
 <p>A Anvisa lista o que tem de estar na embalagem. É a sua régua para comparar a foto do anúncio com o pote que chegou:</p>
@@ -2159,7 +2183,7 @@ export const POSTS: Post[] = [
 <p>O que o rótulo não pode ter: promessa de prevenir, tratar ou curar doença. A Anvisa reserva esse tipo de alegação a medicamento e alerta que promessa milagrosa pode indicar produto enganoso ou com substância não permitida.</p>
 
 <h2>Quais sinais no anúncio indicam suplemento falsificado?</h2>
-<p>Preço muito abaixo da média, vendedor sem vínculo com a marca, peso ou quantidade diferentes do anúncio e fotos sem o rótulo traseiro. Esses sinais saem de dois casos oficiais. Em dezembro de 2024, a Senacon informou que plataformas de comércio eletrônico foram notificadas a suspender a venda de creatina adulterada e orientou o consumidor a ficar atento a "preços muito abaixo da média" e a "rótulos mal redigidos". Em fevereiro de 2026, a Anvisa mandou apreender um suplemento proteico em pó vendido em plataformas eletrônicas com a marca de um fabricante que disse não reconhecer o produto.</p>
+<p>Preço muito abaixo da média, vendedor sem vínculo com a marca, peso ou quantidade diferentes do anúncio e fotos sem o rótulo traseiro. O primeiro é alerta da Senacon; os outros três são da nossa conferência de oferta, e o caso da Anvisa, logo abaixo, mostra por que vale olhar quem vende. Em dezembro de 2024, a Senacon informou que plataformas de comércio eletrônico foram notificadas a suspender a venda de creatina adulterada e orientou o consumidor a ficar atento a "preços muito abaixo da média" e a "rótulos mal redigidos". Em fevereiro de 2026, a Anvisa mandou apreender um suplemento proteico em pó vendido em plataformas eletrônicas com a marca de um fabricante que disse não reconhecer o produto.</p>
 <ul>
 <li><strong>Preço muito abaixo da média</strong> das outras lojas para o mesmo pote e o mesmo peso.</li>
 <li><strong>Quem vende.</strong> Loja oficial da marca dentro da plataforma, ou vendedor que o fabricante lista no próprio site, reduz muito o risco. Na Shopee, veja <a href="/blog/como-saber-se-loja-da-shopee-e-confiavel">como saber se a loja é confiável</a>.</li>
@@ -2190,8 +2214,8 @@ export const POSTS: Post[] = [
 <tr><td>Custo por grama de proteína</td><td>R$ 0,22</td><td>R$ 0,17</td></tr>
 </tbody>
 </table>
-<p>O pote A é o mais barato na etiqueta e o mais caro no que interessa. Na creatina a lógica é a mesma: divida o preço pelo número de porções do pote e confira quanto de creatina há em cada porção. E, antes de comemorar o desconto, veja se o preço riscado é real em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
-<p>Essa conta compara potes, não decide o que você deve tomar. Se a dúvida ainda é qual tipo de suplemento faz sentido para o seu objetivo, o EvolProt, sistema para nutricionistas e personal trainers que é do mesmo dono deste site, explica <a href="https://evolprot.com/blog/whey-ou-hipercalorico-diferenca-e-quando-usar" rel="noopener">a diferença entre whey e hipercalórico e quando cada um faz sentido</a>. Aqui não indicamos marca nem dose: quem prescreve suplemento é o nutricionista.</p>
+<p>O pote A é o mais barato na etiqueta e o mais caro no que interessa. Na creatina a lógica é a mesma: multiplique o número de porções pelos gramas de creatina de cada porção e divida o preço por esse total. E, antes de comemorar o desconto, veja se o preço riscado é real em <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
+<p>Essa conta compara potes, não decide o que você deve tomar. Se a dúvida ainda é qual tipo de suplemento faz sentido para o seu objetivo, o EvolProt, sistema para nutricionistas e personal trainers que é do mesmo dono deste site, explica <a href="https://evolprot.com/blog/whey-ou-hipercalorico-diferenca-e-quando-usar" rel="noopener">a diferença entre whey e hipercalórico e quando cada um faz sentido</a>. Aqui não indicamos marca nem dose: a prescrição de suplemento está entre as atribuições do nutricionista (Lei 8.234/1991, art. 4º, VII).</p>
 
 <h2>Chegou violado, vencido ou falsificado: o que fazer?</h2>
 <p>Não consuma. Fotografe o pote, o lacre, o lote e a validade antes de qualquer outra coisa, e siga por três caminhos, que se somam:</p>
@@ -2200,12 +2224,12 @@ export const POSTS: Post[] = [
 <li><strong>Ou desista da compra.</strong> Em compra online, o art. 49 do CDC dá 7 dias, contados do recebimento, para desistir sem dar motivo. Veja como pedir em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</li>
 <li><strong>Use a proteção da plataforma.</strong> Abra o pedido pelo canal da loja, por escrito e dentro do prazo dela: explicamos a <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z da Amazon</a> e a <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</li>
 </ul>
-<p>Suspeita de falsificação também se denuncia: a Anvisa recebe denúncia de irregularidade em alimentos pela ouvidoria, e vale avisar o fabricante pelo canal oficial dele, informando o lote.</p>
+<p>Suspeita de falsificação também se denuncia: a Anvisa recebe a denúncia pela plataforma Fala.BR, na opção "denúncia" (pode ser anônima, e ajuda mandar <a href="https://www.gov.br/anvisa/pt-br/assuntos/alimentos/suplementos-alimentares" rel="noopener">foto de todos os lados do rótulo</a>), e vale avisar o fabricante pelo canal oficial dele, informando o lote.</p>
 
 <h2>Checklist antes de comprar suplemento em promoção</h2>
 <ol>
 <li>O vendedor é a loja oficial da marca ou tem histórico (nota e vendas)?</li>
-<li>O produto ou a empresa aparece no portal de consultas da Anvisa?</li>
+<li>O produto aparece como "Ativo" no portal de consultas da Anvisa, com a mesma empresa do rótulo?</li>
 <li>O anúncio mostra o rótulo, com SUPLEMENTO ALIMENTAR, tabela nutricional, lote e validade?</li>
 <li>O peso e a quantidade do link são os mesmos do anúncio?</li>
 <li>O custo por grama de proteína é melhor que o do pote que você já compra?</li>

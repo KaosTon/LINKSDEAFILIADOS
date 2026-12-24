@@ -111,6 +111,10 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   Ficaram de fora por não servirem agora: publicação agendada de post (o blog já publica sozinho), GA4 e as versões da
   fábrica de `medicao.ts`, `Medicao.tsx`, `AvisoCookies.tsx`, `WhatsFlutuante.tsx`, `fontes-og.ts` e
   `check-links-internos.mjs`, que aqui têm mudança própria: **não rodar `atualizar-motor` sem conferir esses seis**.
+- 24/12/2026: os 3 posts de ponte de 13/11 (TV box e Anatel, garantia estendida, whey e Anvisa) saíram do `noindex`
+  depois de revisão independente, com correções grandes no passo a passo das consultas (registro em
+  `DOCS/REVISAO-BLOG.md`, fim do Lote 4). Entraram com `conferidoEm`, no sitemap e no `/llms.txt`. Junto nasceu a tabela
+  "Fatos com data marcada" em `DOCS/BLOG-AUTOMATICO.md` §4: o que muda em data certa e em qual post corrigir.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
