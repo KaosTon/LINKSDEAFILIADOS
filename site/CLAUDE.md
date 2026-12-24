@@ -139,15 +139,12 @@ Antes de fechar uma entrega, responder: **"isso serve para outros sites?"**
 |---|---|
 | Código de motor | PRIMEIRO na fábrica (`inicial/`), depois desce pelo `atualizar-motor`. |
 | Lição de processo, SEO, design ou conversão | PR na fábrica: `metodo/METODO.md`, com data e número medido. |
-| Regra de um segmento | PR na fábrica: `metodo/SEGMENTOS.md` (afiliado ainda não tem linha lá). |
+| Regra de um segmento | PR na fábrica: `metodo/SEGMENTOS.md` (afiliado: linha no PR 19 de lá). |
 | Hospedagem, domínio, DNS, Cloudflare | PR na fábrica: `metodo/HOSPEDAGEM.md`. |
 | Texto, foto, cor, página ou dado só deste site | Fica aqui. |
 
-Para subir (atualizado em 24/12/2026): as duas alterações de motor acima como opção; a linha "afiliado" em SEGMENTOS
-(§4 do BRIEFING); a lição "rota dinâmica sem página quebra o export estático" (blog vazio), com a saída da pasta
-privada `_post`; o pulo de tela em página estática que lê `?q=` (busca, 23/12); o e-mail legível por `email_off` no
-código, sem mexer na conta do Cloudflare; origem própria para o link do `/llms.txt`, que mede quem chega por assistente
-de IA; a inspeção de URL do Search Console para achar post recusado; e o aviso de post esquecido com `noindex`.
+Já subiu: PR 19 da fábrica (24/12/2026, o Wellington mescla lá), com as lições de 23 e 24/12, as correções de lista,
+tabela e título no celular e a linha "afiliado" em SEGMENTOS. Falta subir, como opção: as duas alterações de motor acima.
 
 ## Regras de trabalho
 - Sem "robô" no site: fala da conferência, não da automação (decisão de 18/10/2026; trava
