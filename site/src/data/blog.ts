@@ -3884,7 +3884,7 @@ export const POSTS: Post[] = [
     resumoRapido: [
       "Jogo otimizado para Xbox Series X|S só roda no SSD interno ou no cartão de expansão. No HD ou SSD externo USB ele fica guardado, segundo o suporte do Xbox.",
       "Jogo de Xbox One, Xbox 360 e Xbox original roda direto do HD externo. Para quem joga mais esses, o HD basta.",
-      "O HD externo precisa ter 128 GB ou mais e ligar por USB 3.0 ou 3.1. O console aceita até 3 unidades USB ao mesmo tempo e apaga o que houver nelas ao formatar.",
+      "O HD externo precisa ter 128 GB ou mais e ligar por USB 3.0 ou 3.1, e a formatação apaga o que houver nele. Três dos mais vendidos do Mercado Livre passam nessa regra: Seagate Expansion de 500 GB, Expansion de 1 TB e Portable de 2 TB.",
       "O cartão de expansão existe em 512 GB, 1 TB e 2 TB, segundo o suporte do Xbox; a Seagate também lista um de 4 TB. O mesmo cartão serve no Series S e no Series X, e não serve no Xbox One nem no PC."
     ],
     dataPublicacao: "2026-12-24",
@@ -3896,7 +3896,7 @@ export const POSTS: Post[] = [
     faq: [
       { q: "HD externo funciona no Xbox Series S?", a: "Funciona, com um limite: ele roda jogos de Xbox One, Xbox 360 e Xbox original, mas só guarda os jogos otimizados para Series X|S. Para jogar um desses, é preciso mover o jogo para o SSD interno ou para o cartão de expansão. O HD deve ter 128 GB ou mais e ligação USB 3.0 ou 3.1." },
       { q: "SSD externo USB roda jogo de Xbox Series X|S?", a: "O SSD externo USB não roda jogo otimizado para Series X|S. Na tabela publicada pelo Xbox, HD e SSD USB aparecem na mesma coluna: guardam qualquer jogo, mas não rodam os otimizados. Pagar mais por um SSD USB não muda essa regra." },
-      { q: "O cartão de expansão do Series X serve no Series S?", a: "Serve. O Xbox informa que os dois consoles têm a mesma porta e que o mesmo cartão funciona em ambos. Ele não funciona no Xbox One nem em computador com Windows, segundo o suporte." },
+      { q: "O cartão de expansão do Series X serve no Series S?", a: "O mesmo cartão serve nos dois consoles: o Xbox informa que o Series X e o Series S têm a mesma porta e que ele funciona em ambos. O cartão não funciona no Xbox One nem em computador com Windows, segundo o suporte." },
       { q: "Preciso formatar o HD externo para usar no Xbox?", a: "Precisa, e a formatação apaga tudo o que estiver nele. O console pede isso na primeira vez que você conecta a unidade. Copie antes as fotos e os arquivos que quiser guardar, ou use um HD só para o Xbox." },
       { q: "Se eu apagar o jogo do console, perco o progresso?", a: "O progresso fica salvo na nuvem quando o console está conectado à rede do Xbox, e a licença do jogo continua na conta. O suporte do Xbox avisa que jogar offline pode deixar os dados fora de sincronia, então conecte o console antes de apagar." }
     ],
@@ -3905,13 +3905,67 @@ export const POSTS: Post[] = [
       { nome: "Suporte do Xbox: usar a Placa de Expansão de Armazenamento, configuração e perguntas (consultada em 24/12/2026)", url: "https://support.xbox.com/pt-BR/help/hardware-network/storage/use-storage-expansion-card-xbox-series-x-s" },
       { nome: "Xbox Wire: opções de armazenamento do Series X e do Series S, com a tabela do que roda em cada um, em inglês (2020)", url: "https://news.xbox.com/en-us/2020/09/24/xbox-series-x-and-xbox-series-s-custom-storage-solution-primer/" },
       { nome: "Xbox Brasil: Xbox Series S, modelos de 512 GB e 1 TB (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-s" },
-      { nome: "Xbox Brasil: Xbox Series X, especificações (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-x" },
+      { nome: "Xbox Brasil: Xbox Series X, especificações e perguntas frequentes (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/consoles/xbox-series-x" },
       { nome: "Microsoft: especificações do Series X e do Series S para desenvolvedores, portas USB, em inglês (consultada em 24/12/2026)", url: "https://docs.xbox.com/home/setup-install/devkits/console-comparison" },
       { nome: "Loja do Xbox: Grand Theft Auto VI, marca Otimizado para Xbox Series X|S (consultada em 24/12/2026)", url: "https://www.xbox.com/pt-BR/games/store/grand-theft-auto-vi/9NL3WWNZLZZN" },
       { nome: "Seagate: cartão de expansão para Xbox Series X|S, capacidades e garantia, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/products/gaming-drives/xbox-gaming/storage-expansion-for-xbox-series-x/" },
       { nome: "Seagate: guia de instalação do cartão de expansão, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/manuals/xbox-expansion/installation/" },
+      { nome: "Seagate: usar HD externo USB no Xbox Series X ou S, exigências e o que fazer se não for reconhecido, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/support/kb/using-an-external-usb-drive-with-an-xbox-series-x-or-s/" },
+      { nome: "Seagate: suporte da linha Expansion Portable, com os códigos STEA500400, STEA1000400 e STKM1000400, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/support/external-hard-drives/portable-hard-drives/expansion-portable/" },
+      { nome: "Seagate: ficha técnica da linha Expansion, conexão, medidas, cabo e garantia (PDF em inglês, consultada em 24/12/2026)", url: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/expansion-portable-DS1842-7-1911-WW-en_US.pdf" },
+      { nome: "Seagate: ficha técnica do Expansion de código STKM1000400, de 1 TB (PDF em inglês, consultada em 24/12/2026)", url: "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/expansion-portable-DS2060-1-2102-WW-en_US.pdf" },
+      { nome: "Seagate: por que o HD mostra menos espaço do que o escrito na caixa, com a tabela por capacidade, em inglês (consultada em 24/12/2026)", url: "https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/" },
+      { nome: "Seagate: ficha técnica do Portable Drive, código STGX2000400 de 2 TB (PDF em inglês, consultada em 24/12/2026)", url: "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/portable-drive-esk-2-5/portable-drive-2-5-DS1985-4-2508US-en_US.pdf" },
+      { nome: "Mercado Livre: mais vendidos em HDs e SSDs (ranking consultado em 24/12/2026, 14h21)", url: "https://www.mercadolivre.com.br/mais-vendidos/MLB1672" },
       { nome: "Sandisk: armazenamento para Xbox, cartão Optimus GX C50 (consultada em 24/12/2026)", url: "https://www.sandisk.com/pt-br/solutions/gaming/xbox-gaming-console-storage" },
       { nome: "Rockstar Games Newswire: GTA VI pede até 212 GB no pré-download (3/11/2026)", url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10" }
+    ],
+    ordemProdutos: "Os HDs estão em ordem de tamanho, não pela comissão.",
+    produtos: [
+      {
+        nome: "HD externo Seagate Expansion 500 GB (STEA500400)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/hd-seagate-expansion-500gb.webp",
+        link: "https://temdescontos.com.br/qc7rf",
+        posicao: "8º em HDs e SSDs",
+        destaques: [
+          "USB 3.0 e 500 GB: passa na regra do Xbox para guardar jogo e rodar os de Xbox One",
+          "A energia vem do cabo USB, sem fonte na tomada, segundo a Seagate",
+          "117 x 80 x 14,8 mm, com cabo de cerca de 45 cm",
+          "Garantia limitada de 1 ano, segundo a Seagate"
+        ],
+        paraQuem: "quem quer tirar alguns jogos de Xbox One do console, ou guardar um ou dois jogos grandes sem baixar tudo de novo.",
+        atencao: "enche rápido: dois jogos do porte do GTA VI, de até 212 GB cada, já somam 424 GB. Compare o preço por GB com o do modelo de 1 TB e confira no anúncio se ele é novo e quem dá a garantia."
+      },
+      {
+        nome: "HD externo Seagate Expansion 1 TB",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/hd-seagate-expansion-1tb.webp",
+        link: "https://temdescontos.com.br/jt4g7",
+        posicao: "14º em HDs e SSDs",
+        destaques: [
+          "USB 3.0 e 1 TB: quase o dobro dos 512 GB do Series S",
+          "A energia vem do cabo USB, sem fonte na tomada, segundo a Seagate",
+          "Garantia limitada de 1 ano nas Américas, segundo a ficha da linha"
+        ],
+        paraQuem: "quem tem o Series S de 512 GB e quer deixar os jogos de Xbox One no HD e o SSD livre para os novos.",
+        atencao: "a ficha do anúncio não traz o código do modelo. A Seagate tem mais de um Expansion de 1 TB, como o STEA1000400 e o STKM1000400, os dois com USB 3.0. Pergunte o código ao vendedor antes de pagar."
+      },
+      {
+        nome: "HD externo Seagate Portable 2 TB (STGX2000400)",
+        loja: "Mercado Livre",
+        foto: "/blog/produtos/hd-seagate-portable-2tb.webp",
+        link: "https://temdescontos.com.br/c6zip",
+        posicao: "11º em HDs e SSDs",
+        destaques: [
+          "USB 3.0 e 2 TB: o maior dos três",
+          "A energia vem do cabo USB, sem fonte na tomada, segundo a Seagate",
+          "117 x 80 x 14,8 mm, com cabo de cerca de 45 cm",
+          "Garantia limitada de 1 ano nas Américas, segundo a ficha"
+        ],
+        paraQuem: "quem tem uma biblioteca grande de Xbox One e Xbox 360 e cansou de escolher o que apagar.",
+        atencao: "o título do anúncio diz Expansion, mas o código da ficha, STGX2000400, é o da linha Portable no site da Seagate. Confira o código e a opção de 2 TB antes de pagar."
+      }
     ],
     conteudo: `<p>O console avisa que não há espaço, você procura "HD externo para Xbox" e aparece um monte de opção barata. Do lado, um cartãozinho que custa bem mais e promete a mesma coisa: espaço. Os dois não fazem a mesma coisa. <strong>No Xbox Series S e no Series X, o HD externo roda jogos de Xbox One, Xbox 360 e Xbox original, mas os jogos feitos para Series X|S ele só guarda: para jogar, é preciso mover o jogo para o SSD do console ou ter o cartão de expansão. Compre o HD se você joga mais títulos antigos ou só quer evitar baixar tudo de novo; compre o cartão se quer mais jogos novos prontos para abrir.</strong> Abaixo está o que cada um faz, com a regra do próprio Xbox, e como escolher o tamanho.</p>
 
@@ -3940,7 +3994,7 @@ export const POSTS: Post[] = [
 </ul>
 
 <h2>O Xbox Series S de 512 GB é suficiente?</h2>
-<p>É suficiente para quem joga um ou dois títulos grandes por vez; aperta para quem alterna entre vários. A página do Xbox no Brasil mostra o Series S em duas versões, de 512 GB e de 1 TB, e o Series X com 1 TB.</p>
+<p>É suficiente para quem joga um ou dois títulos grandes por vez; aperta para quem alterna entre vários. A página do Xbox no Brasil mostra o Series S em duas versões, de 512 GB e de 1 TB, e informa que o Series X sai com SSD de 1 TB ou de 2 TB.</p>
 <p>O número da caixa não é o espaço livre. O suporte explica que parte é "reservada para jogos salvos, software de console e outras funções do sistema" e que, por isso, mesmo sem nenhum jogo você não vê o total livre. A página não diz quanto é essa parte. Para saber no seu, abra Perfil e sistema, Configurações, Sistema, Dispositivos de armazenamento: a tela mostra o usado e o livre de cada unidade.</p>
 <p>Para ter uma régua, pegue o GTA VI. A Rockstar informou até 212 GB para baixar o jogo. Só ele já ocupa cerca de 41% de um SSD de 512 GB, e dois jogos desse porte somariam 424 GB antes de descontar o espaço do sistema. Jogo desse tamanho é exceção, mas mostra por que o modelo de 512 GB enche rápido. O que muda entre os consoles está em <a href="/blog/gta-6-em-qual-console-jogar">GTA 6: em qual console jogar</a>.</p>
 <p>Se você ainda não comprou o console, faça essa conta antes: some o preço do Series S de 512 GB com o de um cartão e compare com o do Series S de 1 TB, se ele estiver à venda. Pode sair mais barato já levar o maior.</p>
@@ -3966,6 +4020,22 @@ export const POSTS: Post[] = [
 <li>Marque os itens, escolha a unidade de destino e confirme em Mover selecionados.</li>
 </ol>
 <p>Conte com alguma espera, porque são arquivos grandes. Quem troca de jogo uma vez por mês nem sente. Quem quer pular de um jogo novo para outro na mesma noite vai se cansar, e é aí que o cartão começa a fazer sentido.</p>
+
+<h2>Qual HD externo comprar para o Xbox Series S e X?</h2>
+<p>Para o Series S de 512 GB, começaríamos pelo Seagate Expansion de 1 TB. O de 500 GB atende quem quer guardar poucos jogos, e o Portable de 2 TB, quem tem biblioteca grande. Nos três, jogo de Xbox One, Xbox 360 e Xbox original roda direto do HD; jogo otimizado para Series X|S só fica guardado.</p>
+<p>Partimos da lista oficial de mais vendidos do Mercado Livre em HDs e SSDs, lida em 24 de dezembro de 2026, às 14h21. Três HDs externos dela passam nas duas exigências do Xbox quando a gente confere na ficha do fabricante, todos com USB 3.0. No de 1 TB, conferimos dois modelos da Seagate, porque o anúncio não diz o código:</p>
+<table>
+<thead><tr><th>HD externo</th><th>Posição na lista</th><th>Jogos de 212 GB que ele guarda</th></tr></thead>
+<tbody>
+<tr><td>Seagate Expansion 500 GB</td><td>8º</td><td>2 (424 GB)</td></tr>
+<tr><td>Seagate Expansion 1 TB</td><td>14º</td><td>4 (848 GB)</td></tr>
+<tr><td>Seagate Portable 2 TB</td><td>11º</td><td>8 (1.696 GB)</td></tr>
+</tbody>
+</table>
+<p>A última coluna usa o tamanho do GTA VI como régua. No de 2 TB a conta seca daria 9, mas conte com 8: a caixa e o sistema medem de jeitos diferentes, e um HD de 2 TB aparece com 1,81 TB no Windows, segundo a Seagate. Guardar, aqui, é guardar mesmo: jogo otimizado precisa voltar para o SSD ou para o cartão na hora de jogar.</p>
+<p>Não testamos os três no console: comparamos a ficha com a regra. A Seagate repete a mesma exigência no site dela, 128 GB ou mais e USB 3.0 ou mais novo, para usar HD externo no Series X e no Series S. As fichas falam em garantia limitada de 1 ano nas Américas, sem citar o Brasil: confira no anúncio quem dá a garantia aqui. Ficaram de fora dois HDs da mesma lista, de 500 GB e de 1 TB da Exbom, porque não achamos a ficha do fabricante. O SSD externo mais bem colocado, um SanDisk de 1 TB em 6º lugar, também não entrou: para jogo otimizado, ele tem o mesmo limite do HD.</p>
+<!--produtos-->
+<p>O HD chegou e o Xbox não reconheceu? A Seagate orienta desconectar e conectar de novo com o console ligado. Se não resolver, desconecte, reinicie o Xbox e conecte outra vez; depois tente outra porta e ligue direto no console, sem adaptador USB com várias portas no meio.</p>
 
 <h2>Quando o cartão de expansão vale a pena?</h2>
 <p>Quando falta espaço para jogos novos e você não quer ficar movendo arquivo. Ele entra na porta própria, na parte de trás do console, e o suporte do Xbox diz que tem "desempenho idêntico ao SSD interno". Os jogos rodam direto dele.</p>
