@@ -14,7 +14,7 @@ export const ENTRAR = {
   eyebrow: "Grupo de ofertas no WhatsApp",
   h1: "Preço de antes, preço de agora",
   h1Destaque: "e cupom, no seu WhatsApp",
-  lead: "Promoções da Amazon, do Mercado Livre, da Shopee e da Magalu com o preço conferido na loja antes de postar. Você toca no link e compra direto na loja.",
+  lead: "Promoções da Amazon, do Mercado Livre e da Shopee com o preço conferido na loja antes de postar, e também da Magalu. Você toca no link e compra direto na loja.",
   pontos: [
     "Grátis, sem cadastro",
     "Só os administradores postam",
