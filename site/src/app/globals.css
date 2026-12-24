@@ -236,7 +236,7 @@ h3 {
     padding: 0.65rem 0.7rem;
   }
 }
-/* 360 de largura, o Android mais comum: um pouco mais apertado, senao 7 delas ainda cortavam */
+/* 360 de largura, comum em Android: um pouco mais apertado, senao 7 delas ainda cortavam */
 @media (max-width: 380px) {
   .prosa tr > :first-child:nth-last-child(3),
   .prosa tr > :first-child:nth-last-child(3) ~ * {

@@ -94,17 +94,17 @@ export const POSTS: Post[] = [
     slug: "black-friday-2026-quando-e",
     titulo: "Black Friday 2027: quando é e como se preparar",
     metaTitle: "Black Friday 2027: quando é e como se preparar",
-    metaDescription: "A Black Friday 2027 cai na sexta, 26 de novembro. Veja o que mais deu problema em 2026, quanto os preços caíram de verdade e o que fazer desde setembro.",
+    metaDescription: "A Black Friday 2027 cai na sexta, 26 de novembro. Veja o que mais deu problema em 2026, quanto o preço caiu em novembro e o que fazer desde setembro.",
     resumo: "A Black Friday 2027 cai na sexta-feira, 26 de novembro. Veja o que a edição de 2026 ensinou, com números do Procon-SP e da Neotrust, e o que fazer antes, no dia e depois.",
     resumoRapido: [
       "A Black Friday 2027 é na sexta-feira, 26 de novembro. A de 2026 foi em 27 de novembro.",
-      "Os mesmos produtos, nas mesmas lojas, ficaram 3,5% mais baratos em novembro de 2026 do que em outubro (Neotrust): desconto grande não é a regra.",
+      "Os mesmos produtos, nas mesmas lojas, ficaram 3,5% mais baratos em novembro de 2026 do que em outubro (Neotrust). Essa conta é do mês inteiro, sem separar a sexta.",
       "Entrega é o que mais dá problema: 675 das 2.337 reclamações de Black Friday no Procon-SP, até 30/11/2026, foram de atraso ou falta de entrega.",
-      "Comece a anotar os preços em setembro e compare no dia: é o histórico que mostra se o desconto é real.",
-      "Comprou online e se arrependeu? O CDC (art. 49) dá 7 dias a partir do recebimento para desistir."
+      "Comece a anotar os preços em setembro e compare no dia: é o histórico que mostra se o desconto é real."
     ],
     dataPublicacao: "2026-10-18",
     revisadoEm: "outubro de 2026",
+    conferidoEm: "dezembro de 2026",
     dataRevisao: "2026-12-24",
     tags: ["black friday 2027", "quando é a black friday", "como se preparar para a black friday", "black friday golpe site falso"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
@@ -114,8 +114,7 @@ export const POSTS: Post[] = [
       { q: "Quando é a Black Friday 2027?", a: "A Black Friday 2027 é na sexta-feira, 26 de novembro de 2027, a última sexta do mês. Muitas lojas começam ofertas antes e esticam até o fim de semana, mas isso varia de loja para loja." },
       { q: "Quando foi a Black Friday 2026?", a: "Em 27 de novembro de 2026, também uma sexta-feira. Segundo a Confi Neotrust, o e-commerce brasileiro vendeu R$ 5,46 bilhões naquele dia, 3% a mais que na Black Friday de 2025." },
       { q: "Como saber se o desconto da Black Friday é real?", a: "Compare o preço do dia com o histórico do mesmo produto nas semanas anteriores. A Senacon orienta pesquisar o histórico porque há lojas que sobem o preço dias antes para o desconto parecer maior." },
-      { q: "Posso devolver o que comprei na Black Friday?", a: "Pode, se a compra foi pela internet: o art. 49 do Código de Defesa do Consumidor dá 7 dias, contados do recebimento, para desistir e receber de volta o que pagou, atualizado. Compra feita dentro da loja física não tem esse prazo por lei." },
-      { q: "Como saber se um site de Black Friday é falso?", a: "Confira se o endereço é exatamente o da loja oficial e consulte a lista \"Evite estes sites\" do Procon-SP. A Senacon também recomenda verificar CNPJ ativo e canais de atendimento." },
+      { q: "Como saber se um site de Black Friday é falso?", a: "Confira se o endereço é exatamente o da loja oficial e consulte a lista \"Evite esses Sites e Perfis Digitais\" do Procon-SP. A Senacon também recomenda procurar CNPJ, endereço e canais de atendimento, e avisa que CNPJ ativo, sozinho, não garante a compra." },
       { q: "Qual é a reclamação mais comum na Black Friday?", a: "Atraso ou falta de entrega. Em novembro de 2026, foram 675 das 2.337 reclamações de Black Friday registradas no Procon-SP, 28,88% do total. Em seguida vieram produto diferente ou danificado e pedido cancelado depois da compra." },
     ],
     fontes: [
@@ -124,17 +123,20 @@ export const POSTS: Post[] = [
       { nome: "Procon-SP: pós-Black Friday, direito de arrependimento e troca (2026)", url: "https://www.procon.sp.gov.br/pos-black-friday-procon-sp-orienta-consumidores-em-relacao-ao-direito-de-arrependimento-e-troca-de-presentes/" },
       { nome: "E-Commerce Brasil: resultado da Black Friday 2026, dados da Confi Neotrust (2026)", url: "https://www.ecommercebrasil.com.br/noticias/black-friday-movimenta-r-1166-bilhoes-no-e-commerce-alta-de-44-segundo-confi" },
       { nome: "E-Commerce Brasil: preços e vendas de novembro de 2026, dados da Confi Neotrust (2026)", url: "https://www.ecommercebrasil.com.br/noticias/cyber-monday-cresce-232-e-avanca-mais-que-a-black-friday-aponta-neotrust" },
-      { nome: "Senacon, Ministério da Justiça: Black Friday 2025, orientações para evitar golpes (2025)", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/black-friday-2025-senacon-orienta-consumidores-a-evitar-golpes-e-comprar-com-seguranca" },
-      { nome: "Senacon: cartilha Black Friday, boas compras exigem atenção (edição 2025)", url: "https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025" },
-      { nome: "Procon-SP: Black Friday, orientações", url: "https://www.procon.sp.gov.br/black-friday-procon-sp-orienta/" },
-      { nome: "Procon-SP: lista Evite estes sites", url: "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php" },
+      { nome: "Confi Neotrust: horário de pico da Black Friday 2026 (2026)", url: "https://www.confi.com.vc/blog/black-friday-2026-neotrust-registra-r-5-45-bi-e-ticket-5-5-menor" },
+      { nome: "Lei 4.749/1965, prazo do 13º salário (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm" },
+      { nome: "Senacon, Ministério da Justiça: lançamento da cartilha Black Friday nas compras on-line (2026)", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/senacon-lanca-cartilha-com-orientacoes-para-compras-seguras-na-black-friday" },
+      { nome: "Senacon: cartilha Black Friday nas compras on-line, em PDF (2026)", url: "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/cartilha-black-friday-nas-compras-on-line.pdf" },
+      { nome: "Procon-SP: folheto Black Friday, com os sinais de golpe, em PDF (2025)", url: "https://www.procon.sp.gov.br/wp-content/uploads/2025/11/Folder-Black-Friday-2025-1.pdf" },
+      { nome: "Procon-SP: Portaria Normativa 01/2026, regras da lista Evite esses Sites e Perfis Digitais, em PDF (2026)", url: "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Portaria_Normativa_n__01_2026.pdf" },
+      { nome: "Procon-SP: lista Evite esses Sites e Perfis Digitais", url: "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php" },
       { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
       { nome: "Decreto 7.962/2013, comércio eletrônico (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
     ],
     conteudo: `<p>Na Black Friday o número de ofertas sobe, e com ele o de ofertas ruins: preço que sobe dias antes para o desconto parecer maior, site copiado de loja famosa, cupom que não funciona na hora de pagar. <strong>Em 2027 a data é sexta-feira, 26 de novembro, e quem compra bem é quem anotou o preço semanas antes.</strong> Este guia mostra o que a edição de 2026 ensinou, o que fazer mês a mês até lá, como reconhecer o site falso e o que a lei garante se a compra der errado.</p>
 
 <h2>Quando é a Black Friday 2027?</h2>
-<p>A Black Friday 2027 é na <strong>sexta-feira, 26 de novembro de 2027</strong>. A data segue a tradição americana: é a sexta depois do Dia de Ação de Graças, que cai sempre na quarta quinta-feira de novembro (dia 25 em 2027). Conferimos no calendário.</p>
+<p>A Black Friday 2027 é na <strong>sexta-feira, 26 de novembro de 2027</strong>. A data segue a tradição americana: é a sexta depois do Dia de Ação de Graças, que cai sempre na quarta quinta-feira de novembro (dia 25 em 2027).</p>
 <table>
 <thead><tr><th>Ano</th><th>Black Friday</th><th>Cyber Monday</th></tr></thead>
 <tbody>
@@ -145,10 +147,11 @@ export const POSTS: Post[] = [
 </table>
 <p>Muita gente guarda a data como "a última sexta de novembro". Costuma dar certo, mas nem sempre: em 2029 a Black Friday cai no dia 23, e a última sexta do mês é o dia 30.</p>
 <p>Não existe lei que fixe a data, é uma convenção do comércio. Por isso cada loja decide quando começa e quando termina. Algumas fazem "esquenta" dias antes, outras esticam até o domingo ou a segunda seguinte. Não conte com isso como regra: o que vale é o que a loja anuncia para aquele produto.</p>
+<p>Com a hora é igual: não existe horário oficial de início. O pico de vendas da sexta foi das 19h às 19h59 em 2026 e das 11h às 11h59 em 2025, segundo a Neotrust.</p>
 
 <h2>O que a Black Friday de 2026 ensinou?</h2>
-<p>Duas coisas que mudam o jeito de se preparar: o desconto médio foi pequeno, e o problema mais comum não foi o preço.</p>
-<p><strong>O desconto médio foi pequeno.</strong> A Neotrust, que mede o e-commerce brasileiro, comparou os mesmos produtos nas mesmas lojas: em novembro de 2026 eles ficaram 3,5% mais baratos do que em outubro. A queda foi de 11,8% em esporte e lazer, 9,9% em moda e 3,4% em eletrônicos. É a conta do mês inteiro, não só da sexta-feira, mas dá a medida: um "50% OFF" merece ser comparado com o seu histórico antes de virar compra.</p>
+<p>Três coisas que mudam o jeito de se preparar: na média do mês o preço caiu pouco, o problema mais comum foi a entrega e a promoção se espalhou por novembro.</p>
+<p><strong>Na média do mês, o preço caiu pouco.</strong> A Neotrust, que mede o e-commerce brasileiro, comparou os mesmos produtos nas mesmas lojas: em novembro de 2026 eles ficaram 3,5% mais baratos do que em outubro. A queda foi de 11,8% em esporte e lazer, 9,9% em moda e 3,4% em eletrônicos. É a conta do mês inteiro, sem separar a sexta-feira: naquele dia, um produto pode ter caído bem mais, ou nada. Por isso a comparação que vale é a do seu produto, com o preço que você anotou.</p>
 <p><strong>O problema mais comum foi a entrega.</strong> O Procon-SP registrou 2.337 reclamações de Black Friday entre 1º e 30 de novembro de 2026. Estas foram as cinco mais frequentes:</p>
 <table>
 <thead><tr><th>Problema relatado</th><th>Reclamações</th><th>Parte do total</th></tr></thead>
@@ -161,10 +164,10 @@ export const POSTS: Post[] = [
 </tbody>
 </table>
 <p>São queixas de consumidores do estado de São Paulo, classificadas por eles mesmos. Some as três primeiras linhas: seis em cada dez reclamações são de coisa que acontece depois de pagar. Por isso, nos passos abaixo, a escolha da loja e o prazo de entrega pesam tanto quanto o preço.</p>
-<p>Outra lição é que a promoção se espalhou pelo mês. A sexta-feira vendeu R$ 5,46 bilhões no e-commerce, 3% a mais que em 2025. O 11.11 vendeu R$ 3,79 bilhões em um dia só, alta de 44,6%, segundo a Confi Neotrust. Se vale comprar antes da sexta, explicamos em <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a>.</p>
+<p><strong>A promoção se espalhou pelo mês.</strong> Segundo a Neotrust, os quatro dias da Black Friday ficaram com 21,5% das vendas online de novembro de 2026, fatia menor que a do ano anterior. A sexta-feira vendeu R$ 5,46 bilhões, 3% a mais que no ano anterior. O 11.11 vendeu R$ 3,79 bilhões em um dia só, alta de 44,6%: essa e as outras datas estão no <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a>. Se vale comprar antes da sexta, explicamos em <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a>.</p>
 
 <h2>O que fazer antes da Black Friday de 2027?</h2>
-<p>O trabalho que mais economiza dinheiro acontece antes do dia 26, não no dia. O próprio Procon-SP começa a acompanhar os preços em setembro, dois meses antes, para achar oferta enganosa. Dá para fazer o mesmo em casa:</p>
+<p>Comece em setembro: faça a lista, anote o preço de cada item uma vez por semana e compare com o do dia 26. O Procon-SP faz parecido: acompanha os preços desde setembro, dois meses antes da data, para achar oferta enganosa. Mês a mês, fica assim:</p>
 <table>
 <thead><tr><th>Quando</th><th>O que fazer</th></tr></thead>
 <tbody>
@@ -177,41 +180,41 @@ export const POSTS: Post[] = [
 </tbody>
 </table>
 <h3>1. Faça a lista do que você realmente precisa</h3>
-<p>Escreva o produto, o modelo exato e a quantidade. "Fone bluetooth" é vago demais; "modelo X, cor preta, 1 unidade" é comparável. Isso evita a compra por impulso, que é a que mais se arrepende depois, e evita cair em anúncio que troca o modelo ou a quantidade sem você perceber.</p>
+<p>Escreva o produto, o modelo exato e a quantidade. "Fone bluetooth" é vago demais; "modelo X, cor preta, 1 unidade" é comparável. Isso segura a compra por impulso e ajuda a perceber o anúncio que troca o modelo ou a quantidade.</p>
 <h3>2. Anote o preço, com data</h3>
-<p>Pegue cada item da lista e anote o preço em cada loja onde ele aparece, com a data. Repita uma vez por semana até a Black Friday. Isso é o seu histórico de preço. A Senacon, órgão do Ministério da Justiça, orienta exatamente isso na cartilha de Black Friday de 2025, porque há lojas que aumentam o preço dias antes para a promoção parecer maior. O Procon-SP repetiu o conselho em 2026: guardar prints e usar comparador nas semanas anteriores.</p>
+<p>Pegue cada item da lista e anote o preço em cada loja onde ele aparece, com a data. Repita uma vez por semana até a Black Friday. Isso é o seu histórico de preço. A Senacon, órgão do Ministério da Justiça, recomenda, na cartilha de Black Friday de 2026, consultar o histórico e ver quanto o produto custava nos dias anteriores, porque há lojas que aumentam o preço antes para o desconto parecer maior. O Procon-SP vai na mesma linha: guardar prints e usar comparador nas semanas anteriores.</p>
 <p>Como engenheiro, eu desconfio de número sem conta. Um "50% OFF" só significa alguma coisa quando você sabe de qual preço partiu. O seu caderninho (ou planilha, ou print com data) é essa conta. Se preferir um gráfico pronto, veja <a href="/blog/historico-de-preco-como-consultar">histórico de preço: como consultar e ler</a>.</p>
 <h3>3. Cuidado com o "De" inflado</h3>
 <p>O preço riscado nem sempre é o preço que o produto tinha de verdade. Explicamos como checar isso passo a passo no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
 <h3>4. Escolha a loja pelo prazo, não só pelo preço</h3>
 <p>Com a entrega na frente das reclamações, confira antes de pagar: o prazo para o seu CEP, o valor do frete e quem é o vendedor. No marketplace, o site e o vendedor podem ser empresas diferentes. O Procon-SP recomenda exigir clareza no frete e no prazo antes do pagamento. Se der errado mesmo assim, veja o que fazer quando <a href="/blog/compra-online-nao-chegou-o-que-fazer">a compra online não chegou</a> e quando <a href="/blog/loja-cancelou-compra-preco-errado">a loja cancelou a compra</a>.</p>
 <h3>5. Deixe a conta e o pagamento prontos</h3>
-<p>Faça login nas lojas onde pretende comprar, confira o endereço de entrega e veja se o cartão está com limite. Na hora da oferta, quanto menos campos você precisar preencher, menor a chance de clicar em algo errado com pressa. Se for parcelar, confira o total: em uma consulta do Procon-SP respondida por 585 pessoas em 2026, 44,44% contaram que já parcelaram achando que era sem juros e só depois viram que o valor final era maior. Entre Pix e cartão, veja o que muda em <a href="/blog/pix-ou-cartao-compra-online">Pix ou cartão na compra online</a>.</p>
+<p>Faça login nas lojas onde pretende comprar, confira o endereço de entrega e veja se o cartão está com limite. Se você conta com o 13º, planeje antes: a primeira parcela pode sair até 30 de novembro, que em 2027 é uma terça, depois da Black Friday e da Cyber Monday. Na hora da oferta, quanto menos campos você precisar preencher, menor a chance de clicar em algo errado com pressa. Se for parcelar, confira o total: em uma consulta do Procon-SP respondida por 585 pessoas em 2026, 44,44% contaram que já parcelaram achando que era sem juros e só depois viram que o valor final era maior. Entre Pix e cartão, veja o que muda em <a href="/blog/pix-ou-cartao-compra-online">Pix ou cartão na compra online</a>.</p>
 <h3>6. Saiba como funciona cada cupom</h3>
 <p>Cupom tem regra: valor mínimo, categoria, limite por conta. Se a sua lista tem item da Amazon, leia antes o guia de <a href="/guias/cupom-da-amazon-como-usar">cupom da Amazon</a>. Para Shopee e Mercado Livre, temos o post <a href="/blog/cupom-shopee-e-mercado-livre-como-usar">cupom da Shopee e do Mercado Livre</a>.</p>
 
 <h2>Como se proteger de site falso na Black Friday?</h2>
-<p>Confira o endereço do site antes de pagar e desconfie de preço muito abaixo do que você anotou. Golpista sabe que novembro é o mês em que todo mundo procura promoção.</p>
+<p>Confira o endereço do site antes de pagar e desconfie de preço muito abaixo do que você anotou. O passo a passo completo está em <a href="/blog/como-saber-se-um-site-e-confiavel">como saber se um site é confiável</a>. O resumo para novembro:</p>
 <ul>
-<li><strong>Endereço exato.</strong> O Procon-SP alerta para sites que copiam o nome de lojas conhecidas, mas com o final do endereço diferente. Uma letra trocada já é suficiente para ser outro site.</li>
-<li><strong>Lista do Procon-SP.</strong> O Procon-SP mantém a lista "Evite estes sites", com endereços que receberam reclamação e não responderam ou não foram encontrados. Vale consultar antes de comprar em loja que você não conhece.</li>
-<li><strong>CNPJ e atendimento.</strong> A Senacon recomenda conferir se o CNPJ está ativo, ler avaliações e checar os canais de atendimento, e desconfiar de loja sem endereço físico.</li>
-<li><strong>Forma de pagamento.</strong> A Senacon pede atenção a sites que só aceitam Pix ou boleto, porque esses meios dificultam o reembolso em caso de fraude.</li>
+<li><strong>Endereço exato.</strong> A Senacon alerta para anúncio que usa a marca de uma empresa conhecida, mas leva a outro endereço. Confira se o site é o oficial: uma letra trocada já é suficiente para ser outro.</li>
+<li><strong>Lista do Procon-SP.</strong> A lista "Evite esses Sites e Perfis Digitais" reúne sites e perfis de rede social com reclamação que não respondem ao Procon-SP, não foram encontrados ou têm indício de fraude. Vale consultar antes de comprar em loja que você não conhece, mas estar fora da lista não é selo de aprovação.</li>
+<li><strong>CNPJ e atendimento.</strong> A Senacon recomenda procurar loja que informe CNPJ, endereço e canais de atendimento e ler avaliações em mais de um lugar. Ela avisa que CNPJ ativo ou avaliação positiva, sozinhos, não garantem a compra.</li>
+<li><strong>Forma de pagamento.</strong> O Procon-SP recomenda desconfiar de loja que só aceita Pix ou boleto. Antes de confirmar um dos dois, a Senacon orienta conferir o nome e o CPF ou CNPJ de quem vai receber: se for diferente do esperado, fale com a loja pelo canal oficial antes de pagar.</li>
 <li><strong>Prints.</strong> Guarde print da oferta, da página do produto e do pagamento. Se der problema, é a sua prova.</li>
 </ul>
-<p>Golpe também chega por mensagem: link encurtado, "cupom exclusivo" no privado, pedido de código. Resumimos o que é sinal de alerta em grupo de ofertas no guia <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a></p>
+<p>Golpe também chega por mensagem: link que não termina na loja, "cupom exclusivo" no privado, pedido de código. O Procon-SP pede cuidado com link de oferta recebido por e-mail, SMS e rede social, e recomenda consultar o site oficial da empresa. Resumimos o que é sinal de alerta em grupo de ofertas no guia <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a></p>
 
 <h2>O que conferimos antes de postar uma oferta?</h2>
-<p>Na Black Friday o volume de ofertas sobe, e com ele o de ofertas ruins. No Tem Descontos, conferimos cada uma antes de ir para o grupo. Estas são as regras que seguimos hoje:</p>
+<p>Conferimos o preço, o produto, o tamanho do desconto, a nota na Shopee e o destino do link. Nem sempre dá para ler os dados do produto na loja: quando não dá, essa parte fica de fora, e o que vale é a página da loja, na hora da compra. As regras são as mesmas dos outros meses:</p>
 <table>
 <thead><tr><th>O que conferimos</th><th>O que acontece se falhar</th></tr></thead>
 <tbody>
 <tr><td>Preço na própria loja (página da Amazon, API oficial de afiliados da Shopee, dados do próprio Mercado Livre)</td><td>Se o preço anunciado está mais de 3% abaixo do preço da loja e nenhum cupom explica, a oferta é descartada</td></tr>
 <tr><td>Se o link leva ao mesmo produto do texto (nome e quantidade, como kit com 3 contra 1 unidade)</td><td>Produto diferente do anunciado: descartada</td></tr>
 <tr><td>Preço "De" com mais de 70% de desconto</td><td>Se a loja não confirma, o "De" sai do post</td></tr>
-<tr><td>Shopee: nota e vendas do produto</td><td>Só posta com nota 4,5 ou mais e 50 vendas ou mais; acima de R$ 1.000, só de Loja Oficial ou loja indicada</td></tr>
+<tr><td>Shopee: nota e vendas do produto</td><td>Só posta com nota 4,5 ou mais e 50 vendas ou mais; de R$ 1.000 para cima, só de Loja Oficial ou loja indicada</td></tr>
 <tr><td>Mercado Livre que não dá para conferir</td><td>Só sai se a oferta tem até 30 minutos</td></tr>
-<tr><td>Destino do link</td><td>Sempre a loja oficial, nunca site intermediário</td></tr>
+<tr><td>Destino do link</td><td>Sempre a página da loja. O do Mercado Livre passa antes pelo nosso link curto (temdescontos.com.br/...), que só abre loja da nossa lista</td></tr>
 </tbody>
 </table>
 <p>E uma regra que vale o ano todo: o grupo não pede dado pessoal, Pix ou código no privado. Se alguém fizer isso usando o nosso nome, não é a gente. As ofertas saem das 8h à meia-noite. Mais sobre quem somos em <a href="/sobre">sobre o Tem Descontos</a>.</p>
@@ -219,10 +222,10 @@ export const POSTS: Post[] = [
 <h2>Quais são os seus direitos na compra da Black Friday?</h2>
 <p>São os mesmos de qualquer dia do ano: Black Friday não suspende o Código de Defesa do Consumidor (Lei 8.078/1990).</p>
 <h3>Arrependimento em 7 dias</h3>
-<p>Pelo art. 49 do CDC, quem compra fora do estabelecimento comercial (internet, telefone) pode desistir em até 7 dias, contados da assinatura ou do recebimento do produto, e recebe de volta os valores pagos, atualizados. O Decreto 7.962/2013, que trata do comércio eletrônico, obriga a loja a informar de forma clara como exercer esse direito e permite que você desista pela mesma ferramenta usada na compra. Explicamos prazo, frete e o caminho em cada loja em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+<p>O art. 49 do CDC diz que "o consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio". Compra pela internet entra aí, e a loja devolve o que você pagou, atualizado. O Decreto 7.962/2013, que trata do comércio eletrônico, obriga a loja a informar de forma clara como exercer esse direito e permite que você desista pela mesma ferramenta usada na compra. Explicamos prazo, frete e o caminho em cada loja em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
 <p>Dentro da loja física é diferente. O Procon-SP lembra que ali a lei não dá os 7 dias: se o produto não tem defeito, a troca por tamanho, cor ou gosto depende da política da loja. Pergunte antes e peça o prazo por escrito.</p>
 <h3>Produto com defeito</h3>
-<p>Para produto durável (eletrônico, eletrodoméstico), o art. 26 do CDC dá 90 dias para reclamar de vício aparente; para não durável, 30 dias. O passo a passo está em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
+<p>Para produto durável (eletrônico, eletrodoméstico), o art. 26 do CDC dá 90 dias, contados da entrega, para reclamar de defeito fácil de ver (a lei chama de vício aparente); para não durável, 30 dias. Se o defeito estava escondido, o prazo conta de quando ele aparece. O passo a passo está em <a href="/blog/produto-com-defeito-comprado-online">produto com defeito comprado online</a>.</p>
 <h3>Onde reclamar</h3>
 <p>Se a loja não resolver, a Senacon indica o consumidor.gov.br ou o Procon do seu estado. Ter os prints da oferta faz diferença nessa hora. O caminho completo está em <a href="/blog/como-reclamar-de-compra-online">como reclamar de compra online</a>.</p>
 
@@ -935,7 +938,7 @@ export const POSTS: Post[] = [
 <li>Guarde print da página com a data visível. Se o preço anunciado não for cumprido, é a sua prova.</li>
 <li>Se a loja tiver alerta de preço ou lista de desejos, ative: ajuda a não esquecer.</li>
 </ul>
-<p>Quatro anotações já mostram se o preço está parado, subindo ou caindo. Quem começa em setembro chega na <a href="/blog/black-friday-2026-quando-e">Black Friday 2027</a> com quase três meses de histórico próprio.</p>
+<p>Quatro anotações já mostram se o preço está parado, subindo ou caindo. Quem começa no início de setembro chega na <a href="/blog/black-friday-2026-quando-e">Black Friday 2027</a> com quase três meses de histórico próprio.</p>
 
 <h2>A loja é obrigada a mostrar o menor preço dos últimos dias?</h2>
 <p>No Brasil, não encontramos norma federal que obrigue. É diferente da União Europeia, onde a Diretiva 2019/2161 determina que todo anúncio de redução indique o preço anterior, definido como o menor preço praticado pela loja em um período de pelo menos 30 dias antes da redução.</p>
@@ -1101,11 +1104,11 @@ export const POSTS: Post[] = [
       "A Cyber Monday 2027 é na segunda-feira, 29 de novembro, a segunda-feira seguinte à Black Friday (26 de novembro).",
       "Nos eletrônicos, a sexta teve o preço melhor em 2025: 15 de 20 produtos acompanhados pela Neotrust estavam mais caros na Cyber Monday do que na Black Friday.",
       "Ela serve de segunda chance para quem perdeu a sexta: em 11 de 16 lojas analisadas pela Cuponation em 2025, o maior cupom era o mesmo nos dois dias.",
-      "No Brasil ela vendeu R$ 1,99 bilhão em 2026, 23,2% a mais que em 2025 e pouco mais de um terço da sexta (Confi Neotrust).",
-      "Seus direitos são os mesmos de qualquer compra online, incluindo os 7 dias de arrependimento."
+      "No e-commerce brasileiro ela vendeu R$ 1,99 bilhão em 2026, 23,2% a mais que em 2025 e pouco mais de um terço da sexta (Confi Neotrust)."
     ],
     dataPublicacao: "2026-11-10",
     revisadoEm: "novembro de 2026",
+    conferidoEm: "dezembro de 2026",
     dataRevisao: "2026-12-24",
     tags: ["cyber monday 2027", "quando é a cyber monday", "o que é cyber monday", "diferença entre black friday e cyber monday", "cyber monday brasil"],
     servico: "como-saber-se-a-promocao-e-verdadeira",
@@ -1113,26 +1116,28 @@ export const POSTS: Post[] = [
     imagem: "/blog/cyber-monday-2026-quando-e.webp",
     faq: [
       { q: "Quando é a Cyber Monday 2027?", a: "Na segunda-feira, 29 de novembro de 2027. A Cyber Monday é sempre a segunda-feira seguinte à Black Friday, que em 2027 cai em 26 de novembro." },
-      { q: "Qual a diferença entre Black Friday e Cyber Monday?", a: "A Black Friday nasceu no comércio de rua e acontece na sexta depois do Dia de Ação de Graças americano. A Cyber Monday foi criada em 2005 para as lojas online, na segunda seguinte. No Brasil as duas acontecem principalmente na internet e a Cyber Monday é menor." },
+      { q: "Qual a diferença entre Black Friday e Cyber Monday?", a: "A Black Friday nasceu no comércio de rua e acontece na sexta depois do Dia de Ação de Graças americano. A Cyber Monday foi criada em 2005 para as lojas online, na segunda seguinte. No Brasil, a Cyber Monday funciona como continuação da Black Friday e vende menos." },
       { q: "Os descontos da Cyber Monday são melhores que os da Black Friday?", a: "Nos eletrônicos, a sexta foi melhor em 2025. A Neotrust acompanhou 20 produtos: 15 estavam mais caros na Cyber Monday do que na Black Friday, e 14 estavam mais baratos do que a média de novembro. A segunda ganha de um dia comum, não da sexta." },
-      { q: "Vale a pena esperar a Cyber Monday?", a: "Vale para quem perdeu a sexta ou não achou o preço que queria. Para quem já encontrou um bom preço na Black Friday, esperar costuma não render desconto maior e ainda traz o risco de o produto acabar." },
+      { q: "Vale a pena esperar a Cyber Monday?", a: "Vale para quem perdeu a sexta ou não achou o preço que queria. Para quem já encontrou um bom preço na Black Friday, esperar não rendeu preço menor na maioria dos eletrônicos medidos em 2025, e ainda traz o risco de o produto acabar." },
       { q: "Quando foi a Cyber Monday 2026?", a: "Em 30 de novembro de 2026. Segundo a Confi Neotrust, foram R$ 1,99 bilhão em vendas no e-commerce brasileiro e 6,11 milhões de pedidos." },
     ],
     fontes: [
       { nome: "E-Commerce Brasil: Cyber Monday 2026, dados da Confi Neotrust (2026)", url: "https://www.ecommercebrasil.com.br/noticias/cyber-monday-cresce-232-e-avanca-mais-que-a-black-friday-aponta-neotrust" },
       { nome: "InfoMoney: vale a pena comprar na Cyber Monday?, dados da Neotrust e da Cuponation (2026)", url: "https://www.infomoney.com.br/consumo/vale-a-pena-comprar-na-cyber-monday-especialistas-respondem/" },
+      { nome: "InfoMoney: Cyber Monday e a primeira parcela do 13º, dados da TOTVS (2026)", url: "https://www.infomoney.com.br/consumo/cyber-monday-faturamento-no-varejo-fisico-cresce-478-diz-totvs/" },
       { nome: "Adobe: resultado da Cyber Monday 2026 nos Estados Unidos, em inglês (2026)", url: "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" },
-      { nome: "CBS News: de onde vem a Cyber Monday, em inglês", url: "https://www.cbsnews.com/news/where-did-cyber-monday-come-from" },
-      { nome: "NBC News: a evolução da Cyber Monday, em inglês", url: "https://www.nbcnews.com/select/shopping/cyber-monday-evolution-ncna1278160" },
+      { nome: "CBS News: de onde vem a Cyber Monday, em inglês (2014)", url: "https://www.cbsnews.com/news/where-did-cyber-monday-come-from" },
+      { nome: "NBC News: a evolução da Cyber Monday, em inglês (2025)", url: "https://www.nbcnews.com/select/shopping/cyber-monday-evolution-ncna1278160" },
       { nome: "IstoÉ Dinheiro: varejo segue com promoções após a Black Friday (2025)", url: "https://istoedinheiro.com.br/varejo-segue-com-promocoes-apos-black-friday" },
+      { nome: "InvestNews: quando começam e terminam as ofertas da Black Friday 2026 (2026)", url: "https://investnews.com.br/economia/quando-black-friday-2026-ofertas/" },
       { nome: "Procon-SP: balanço de reclamações da Black Friday 2026, até 30/11 (2026)", url: "https://www.procon.sp.gov.br/black-friday-procon-sp-monitora-precos-e-orienta-consumidores-nesta-semana/" },
-      { nome: "Senacon, Ministério da Justiça: Black Friday 2025, orientações (2025)", url: "https://www.gov.br/mj/pt-br/assuntos/noticias/black-friday-2025-senacon-orienta-consumidores-a-evitar-golpes-e-comprar-com-seguranca" },
+      { nome: "Senacon: cartilha Black Friday nas compras on-line, em PDF (2026)", url: "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/cartilha-black-friday-nas-compras-on-line.pdf" },
       { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
     ],
     conteudo: `<p>Passou a sexta e você não comprou? Ainda tem a segunda. A Cyber Monday é a data que fecha a semana de promoções de novembro, e muita gente só descobre que ela existe quando vê a oferta. <strong>Em 2027 a Cyber Monday é na segunda-feira, 29 de novembro, três dias depois da Black Friday.</strong> No Brasil ela funciona como segunda chance, não como o melhor dia: nos eletrônicos que a Neotrust acompanhou em 2025, a maioria estava mais barata na sexta.</p>
 
 <h2>Quando é a Cyber Monday 2027?</h2>
-<p>Na <strong>segunda-feira, 29 de novembro de 2027</strong>. A conta é simples: a Black Friday é a sexta depois do Dia de Ação de Graças americano (quarta quinta-feira de novembro, dia 25 em 2027), e a Cyber Monday é a segunda-feira seguinte. Conferimos no calendário.</p>
+<p>Na <strong>segunda-feira, 29 de novembro de 2027</strong>. A conta é simples: a Black Friday é a sexta depois do Dia de Ação de Graças americano (quarta quinta-feira de novembro, dia 25 em 2027), e a Cyber Monday é a segunda-feira seguinte.</p>
 <table>
 <thead><tr><th>Ano</th><th>Black Friday</th><th>Cyber Monday</th></tr></thead>
 <tbody>
@@ -1144,23 +1149,23 @@ export const POSTS: Post[] = [
 <p>Como a Black Friday, a Cyber Monday não é fixada por lei. É uma convenção do comércio, e cada loja decide se participa e por quanto tempo. O que fazer até a sexta está em <a href="/blog/black-friday-2026-quando-e">Black Friday 2027: quando é e como se preparar</a>.</p>
 
 <h2>O preço da Cyber Monday é melhor que o da Black Friday?</h2>
-<p>Nos eletrônicos, a sexta ganhou em 2025. A Neotrust acompanhou 20 produtos e comparou o preço da segunda com o da sexta e com a média do mês. A Cuponation olhou as ofertas e os cupons das lojas nos mesmos dias. O InfoMoney publicou os dois levantamentos:</p>
+<p>Nos eletrônicos, a sexta ganhou em 2025. A Neotrust acompanhou 20 produtos e comparou o preço da segunda com o da sexta e com a média do mês. A Cuponation olhou as ofertas e os cupons das lojas nos mesmos dias. O InfoMoney publicou os dois levantamentos. Nas palavras de uma executiva da dona da Cuponation, a data "vale mais como segunda chance do que como o melhor dia para comprar":</p>
 <table>
 <thead><tr><th>O que foi medido em 2025</th><th>Resultado na Cyber Monday</th></tr></thead>
 <tbody>
 <tr><td>Eletrônicos mais caros do que na Black Friday</td><td>15 de 20</td></tr>
 <tr><td>Eletrônicos mais baratos do que a média de novembro</td><td>14 de 20</td></tr>
-<tr><td>Preço no meio da lista (mediana), contra a Black Friday</td><td>1,8% mais caro</td></tr>
-<tr><td>Preço no meio da lista (mediana), contra a média de novembro</td><td>4% mais barato</td></tr>
-<tr><td>Ofertas ativas nas 20 lojas mais buscadas, contra a Black Friday</td><td>19% menos</td></tr>
+<tr><td>Diferença típica de preço (mediana), contra a Black Friday</td><td>1,8% mais caro</td></tr>
+<tr><td>Diferença típica de preço (mediana), contra a média de novembro</td><td>4% mais barato</td></tr>
+<tr><td>Ofertas ativas nas 20 lojas mais buscadas na Cuponation, contra a Black Friday</td><td>19% menos</td></tr>
 <tr><td>Lojas em que o maior cupom era o mesmo da Black Friday</td><td>11 de 16</td></tr>
 </tbody>
 </table>
 <p>Fazendo a conta em um produto de R$ 2.000 na sexta: 1,8% a mais são R$ 36. Quem perdeu a Black Friday e comprou na segunda perdeu pouco. Quem já tinha visto o preço bom e esperou para ver se baixava mais, na maioria dos casos, pagou um pouco mais caro.</p>
-<p>São 20 produtos de uma categoria só, em um ano só. Serve de referência, não de regra: o seu histórico do produto vale mais do que qualquer média.</p>
+<p>São 20 produtos de uma categoria só, em um ano só. Serve só de referência: o seu histórico do produto vale mais do que qualquer média.</p>
 
 <h2>Quando vale a pena esperar a Cyber Monday?</h2>
-<p>Três situações em que a segunda-feira ajuda:</p>
+<p>Só quando a sexta não resolveu. Se você achou um bom preço na sexta, compre: nos eletrônicos, a segunda saiu um pouco mais cara em 2025. A segunda-feira ajuda em três situações:</p>
 <ul>
 <li><strong>O produto que você queria não baixou na sexta.</strong> Se a campanha da loja vai até segunda, vale olhar de novo antes de desistir.</li>
 <li><strong>Você não conseguiu comparar na sexta.</strong> O fim de semana dá tempo de consultar o gráfico em um comparador. Mostramos como em <a href="/blog/historico-de-preco-como-consultar">histórico de preço: como consultar e ler</a>.</li>
@@ -1171,13 +1176,14 @@ export const POSTS: Post[] = [
 <ol>
 <li>Na sexta, anote o preço final de cada item que você não comprou, já com cupom e frete.</li>
 <li>Na segunda, compare com esse preço, não com o preço riscado da página.</li>
-<li>Teste o cupom da sexta: em boa parte das lojas ele continua valendo.</li>
+<li>Teste o cupom da sexta, mas confira o valor: em 2025, o maior cupom de eletrônicos ficou igual na Amazon, no Magalu e na Casas Bahia, e caiu de 40% para 20% no Mercado Livre (Cuponation).</li>
 <li>Veja o prazo de entrega para o seu CEP antes de pagar. Atraso ou falta de entrega foi a reclamação número um no Procon-SP na Black Friday de 2026.</li>
 <li>Se o preço ficou acima do que você anotou, dá para esperar: o 12.12 vem 13 dias depois. As datas do ano estão no <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a>.</li>
 </ol>
 <p>O cuidado com golpe continua. Site copiado de loja famosa e link de "última chance" aparecem até o fim da campanha. Os sinais de alerta estão no guia <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a></p>
 
 <h2>Qual a diferença entre Black Friday e Cyber Monday?</h2>
+<p>A Black Friday é na sexta e nasceu na loja de rua; a Cyber Monday é na segunda seguinte e nasceu na internet. No e-commerce brasileiro, a sexta vende quase três vezes o que vende a segunda. Para quem compra, os direitos são os mesmos.</p>
 <table>
 <thead><tr><th></th><th>Black Friday</th><th>Cyber Monday</th></tr></thead>
 <tbody>
@@ -1192,20 +1198,20 @@ export const POSTS: Post[] = [
 <p>Os valores são da Confi Neotrust, que mede o e-commerce brasileiro.</p>
 
 <h2>A Cyber Monday é grande no Brasil?</h2>
-<p>É menor que a Black Friday, mas em 2026 cresceu mais. Em 30 de novembro, segundo a Confi Neotrust, foram R$ 1,99 bilhão em vendas e 6,11 milhões de pedidos, com tíquete médio de R$ 326,20. O valor é pouco mais de um terço do que vendeu a sexta-feira.</p>
-<p>Nos Estados Unidos é o contrário: a segunda-feira é o maior dia do ano para as lojas online. Em 2026, a Adobe mediu US$ 15,6 bilhões na Cyber Monday e US$ 13,1 bilhões na Black Friday.</p>
-<p>Por aqui, poucas lojas fazem uma campanha com o nome "Cyber Monday". A Cuponation contou 7 promoções com esse nome ou "Cyber Week" em 2024 e 23 em 2025, entre os maiores varejistas que acompanha. O mais comum é a campanha de Black Friday esticada até a segunda, com os mesmos cupons.</p>
+<p>É menor que a Black Friday, mas em 2026 cresceu mais. Em 30 de novembro, segundo a Confi Neotrust, foram R$ 1,99 bilhão em vendas no e-commerce e 6,11 milhões de pedidos, uma média de R$ 326,20 por pedido. O valor é pouco mais de um terço do que vendeu a sexta-feira. Um cuidado com a alta de 23,2%: em 2026 a data caiu junto com o pagamento da primeira parcela do 13º, que em 2025 saiu na sexta da Black Friday (TOTVS).</p>
+<p>Nos Estados Unidos é o contrário: a segunda-feira é o dia do ano em que as lojas online mais vendem, em valor. Em 2026, a Adobe mediu US$ 15,6 bilhões na Cyber Monday e US$ 13,1 bilhões na Black Friday.</p>
+<p>Por aqui, o nome "Cyber Monday" ainda aparece pouco, mas está crescendo: a Cuponation contou 7 promoções com esse nome ou "Cyber Week" em 2024 e 23 em 2025, entre os maiores varejistas que acompanha. O que mais se vê é a campanha de Black Friday esticada: em 2025, a da Amazon foi até a segunda, 1º de dezembro, e a do Mercado Livre, até o dia 2 (IstoÉ Dinheiro). Nem toda loja estica: em 2026, a da Shopee foi anunciada só até o domingo, dia 29 (InvestNews).</p>
 
 <h2>De onde vem a Cyber Monday?</h2>
 <p>O nome foi lançado em 2005 nos Estados Unidos pela Shop.org, o braço de comércio eletrônico da National Retail Federation, a federação do varejo americano. A entidade tinha notado que as vendas das lojas online subiam na segunda-feira depois do feriado de Ação de Graças. A segunda-feira ganhou um nome e virou data de promoção das lojas virtuais.</p>
-<p>A divisão original era esta: Black Friday para a loja de rua, Cyber Monday para a loja online. Hoje as duas acontecem na internet e a diferença ficou mais no calendário do que no tipo de loja.</p>
+<p>A divisão original era esta: Black Friday para a loja de rua, Cyber Monday para a loja online. Hoje as duas acontecem na internet e na loja física, e a diferença ficou mais no calendário do que no tipo de loja.</p>
 
 <h2>Quais são os seus direitos na Cyber Monday?</h2>
-<p>Os mesmos de qualquer dia. Em compra pela internet, o art. 49 do Código de Defesa do Consumidor dá 7 dias, contados do recebimento do produto, para desistir sem dar motivo. A Senacon reforça que o reembolso deve ser integral, incluindo o frete. Veja o caminho em cada loja em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
-<p>Oferta anunciada precisa ser cumprida, e desconto sobre preço que nunca existiu é publicidade enganosa. Guarde print da oferta e do pagamento. Se o pacote atrasar, o passo a passo está em <a href="/blog/compra-online-nao-chegou-o-que-fazer">compra online não chegou: o que fazer</a>.</p>
+<p>Os mesmos de qualquer dia. Em compra pela internet, o art. 49 do Código de Defesa do Consumidor dá 7 dias, contados do recebimento do produto, para desistir sem dar motivo. A Senacon explica que, na devolução da compra inteira, o reembolso inclui o frete de envio, e a loja não pode cobrar o frete da volta. Veja o caminho em cada loja em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+<p>A oferta anunciada obriga a loja (CDC, art. 30), com uma exceção: o <a href="/blog/loja-cancelou-compra-preco-errado">erro grosseiro de preço</a>. Desconto sobre preço que nunca existiu é publicidade enganosa (art. 37). Guarde print da oferta e do pagamento. Se o pacote atrasar, o passo a passo está em <a href="/blog/compra-online-nao-chegou-o-que-fazer">compra online não chegou: o que fazer</a>.</p>
 
 <h2>O que o Tem Descontos faz na Cyber Monday?</h2>
-<p>O mesmo de todos os dias: conferimos cada oferta antes de enviar ao grupo, das 8h à meia-noite.</p>
+<p>O mesmo de todos os dias: a oferta passa pelas regras abaixo antes de ir para o grupo, das 8h à meia-noite. Quando não dá para ler os dados do produto na loja, essa parte fica de fora.</p>
 <table>
 <thead><tr><th>O que conferimos</th><th>O que acontece se falhar</th></tr></thead>
 <tbody>
@@ -1221,7 +1227,7 @@ export const POSTS: Post[] = [
 <ul>
 <li>Cyber Monday 2027: segunda-feira, 29 de novembro. Em 2028: 27 de novembro.</li>
 <li>Nos eletrônicos, a sexta teve o preço melhor em 2025; a segunda é a segunda chance.</li>
-<li>No Brasil vendeu R$ 1,99 bilhão em 2026, pouco mais de um terço da sexta de Black Friday.</li>
+<li>No e-commerce brasileiro, vendeu R$ 1,99 bilhão em 2026, pouco mais de um terço da sexta de Black Friday.</li>
 <li>Compare com o preço da sexta, teste o mesmo cupom e veja o prazo de entrega.</li>
 <li>Os 7 dias de arrependimento valem normalmente.</li>
 </ul>`,
@@ -1531,7 +1537,7 @@ export const POSTS: Post[] = [
 <tr><td>Natal</td><td>Sexta, 25 de dezembro</td><td>Compras de presente; confira o prazo de entrega e a <a href="/blog/troca-de-presente-de-natal-loja-e-obrigada">regra de troca</a></td></tr>
 </tbody>
 </table>
-<p>O que essas datas ensinaram, e como usar isso no próximo fim de ano, está em <a href="/blog/black-friday-2026-quando-e">Black Friday 2027: quando é e como se preparar</a>, <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a> e <a href="/blog/cyber-monday-2026-quando-e">Cyber Monday 2027: quando é e o que muda da Black Friday</a>.</p>
+<p>O que as datas de 2026 ensinaram está em <a href="/blog/black-friday-2026-quando-e">Black Friday 2027: quando é e como se preparar</a> e em <a href="/blog/cyber-monday-2026-quando-e">Cyber Monday 2027: quando é e o que muda da Black Friday</a>. Se a dúvida é levar antes da sexta, veja <a href="/blog/esquenta-black-friday-comprar-antes-ou-esperar">esquenta Black Friday: comprar antes ou esperar</a>.</p>
 
 <h2>O que são as datas duplas e de onde vem o 11.11?</h2>
 <p>Datas duplas são aquelas em que o dia e o mês têm o mesmo número: 7.7, 9.9, 10.10, 11.11, 12.12. Viraram dias de campanha no e-commerce, com cupons e frete grátis concentrados em 24 horas.</p>
@@ -1555,7 +1561,7 @@ export const POSTS: Post[] = [
 <p>As lojas costumam confirmar a data poucas semanas antes. Vale conferir na página oficial de cada uma.</p>
 
 <h2>Data de promoção garante desconto de verdade?</h2>
-<p>Não. A data garante campanha, não preço baixo. A Senacon recomenda fazer um acompanhamento prévio dos preços dos produtos que você pretende comprar, usando comparadores e sites que mostram o histórico de valor de cada item.</p>
+<p>A data garante campanha, não preço baixo. A Senacon recomenda fazer um acompanhamento prévio dos preços dos produtos que você pretende comprar, usando comparadores e sites que mostram o histórico de valor de cada item.</p>
 <p>Com o calendário na mão, isso fica fácil de organizar:</p>
 <ol>
 <li><strong>Escolha a data pelo produto.</strong> Presente de Dia das Mães se pesquisa em abril, não na véspera.</li>
@@ -1610,10 +1616,11 @@ export const POSTS: Post[] = [
       { q: "O cadeado no navegador garante que o site é seguro?", a: "O cadeado não garante que a loja é de verdade: ele indica só que a conexão é criptografada. Site falso também pode ter cadeado, então ele não prova que a loja existe nem que vai entregar." },
       { q: "Onde consultar o CNPJ de uma loja online?", a: "No site da Receita Federal, no serviço de Comprovante de Inscrição e de Situação Cadastral. A consulta é gratuita e mostra se o CNPJ está ativo. O nome que aparece deve bater com o da loja." },
       { q: "Paguei por Pix em um site falso. O que fazer?", a: "Avise o seu banco o quanto antes e peça a abertura do Mecanismo Especial de Devolução (MED). Segundo o Banco Central, o pedido vale para transações feitas há no máximo 80 dias, em caso de suspeita de fraude." },
-      { q: "Site que não está na lista do Procon é confiável?", a: "Não necessariamente. A lista reúne sites que receberam reclamação, foram notificados e não responderam ou não foram encontrados. Um site novo de golpe pode ainda não ter entrado nela." },
+      { q: "Site que não está na lista do Procon é confiável?", a: "Ficar fora da lista não prova que o site é confiável. Ela reúne sites e perfis de rede social que não respondem às notificações do Procon-SP, não foram encontrados ou têm indício de fraude, e um golpe novo pode ainda não ter entrado." },
     ],
     fontes: [
-      { nome: "Procon-SP: lista Evite esses sites", url: "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php" },
+      { nome: "Procon-SP: lista Evite esses Sites e Perfis Digitais", url: "https://sistemas.procon.sp.gov.br/evitesite/list/evitesites.php" },
+      { nome: "Procon-SP: Portaria Normativa 01/2026, regras da lista, em PDF (2026)", url: "https://www.procon.sp.gov.br/wp-content/uploads/2026/10/Portaria_Normativa_n__01_2026.pdf" },
       { nome: "Decreto 7.962/2013, comércio eletrônico (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
       { nome: "Receita Federal: comprovante de inscrição e de situação cadastral do CNPJ", url: "https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/" },
       { nome: "Registro.br: consulta Whois", url: "https://registro.br/tecnologia/ferramentas/whois/" },
@@ -1652,11 +1659,11 @@ export const POSTS: Post[] = [
 <h3>4. Pesquise a reputação</h3>
 <p>No consumidor.gov.br, plataforma do governo federal, o perfil de cada empresa mostra o índice de solução das reclamações, a satisfação de quem reclamou e o prazo médio de resposta. A participação das empresas é voluntária, então não achar a loja lá não prova nada contra ela. Complete a pesquisa em sites de reclamação e leia as queixas mais recentes, não só a nota.</p>
 <h3>5. Consulte a lista do Procon-SP</h3>
-<p>O Procon-SP mantém a lista "Evite esses sites", com endereços que tiveram reclamações de consumidores, foram notificados e não responderam ou não foram encontrados. Vale para o Brasil todo como consulta. Só não leia ao contrário: site fora da lista não está aprovado, ele só não foi denunciado ainda.</p>
+<p>O Procon-SP mantém a lista "Evite esses sites", hoje chamada "Evite esses Sites e Perfis Digitais", que também inclui perfis de rede social. Entra quem não responde às notificações do órgão, não é encontrado ou tem indício de fraude. Vale para o Brasil todo como consulta. Só não leia ao contrário: a própria regra da lista diz que ficar fora dela não é prova de idoneidade.</p>
 <p>Um extra para quem quer ir além: a ferramenta "Navegação segura", do Google, informa se um endereço está marcado como perigoso por vírus ou roubo de dados. Ela não avalia se a loja entrega.</p>
 
 <h2>O cadeado garante que o site é seguro?</h2>
-<p>Não. O cadeado ao lado do endereço indica que a conexão entre você e o site é criptografada, e só isso. Em material divulgado pelo NIC.br, o órgão que cuida dos domínios .br, o aviso é que nada impede criminosos de usar o cadeado para o site parecer legítimo.</p>
+<p>O cadeado não prova que a loja é séria. Ao lado do endereço, ele indica que a conexão entre você e o site é criptografada, e só isso. Em material divulgado pelo NIC.br, o órgão que cuida dos domínios .br, o aviso é que nada impede criminosos de usar o cadeado para o site parecer legítimo.</p>
 <p>O cadeado continua sendo necessário: sem ele, não digite dado nenhum. Ele só não é suficiente. Como engenheiro, eu trato o cadeado como o cinto de segurança: obrigatório, mas não me diz quem está dirigindo.</p>
 
 <h2>Quais sinais indicam um site falso?</h2>

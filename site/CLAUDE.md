@@ -111,6 +111,20 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   Ficaram de fora por não servirem agora: publicação agendada de post (o blog já publica sozinho), GA4 e as versões da
   fábrica de `medicao.ts`, `Medicao.tsx`, `AvisoCookies.tsx`, `WhatsFlutuante.tsx`, `fontes-og.ts` e
   `check-links-internos.mjs`, que aqui têm mudança própria: **não rodar `atualizar-motor` sem conferir esses seis**.
+- 24/12/2026: Black Friday e Cyber Monday viraram para 2027 (26/11 e 29/11/2027), no mesmo endereço de antes, com o
+  balanço de 2026 (Procon-SP, Confi Neotrust, Senacon, InfoMoney, Adobe) no lugar da previsão. O texto é novo, então os
+  dois posts guardam as duas datas: `revisadoEm` (leitura do Wellington, em outubro e novembro, da versão antiga) e
+  `conferidoEm` (fontes, dezembro). Com as duas, o rodapé fala das duas e o `reviewedBy` sai do JSON-LD até ele ler de
+  novo. O revisor independente pegou frase sobre a nossa operação que o código desmentia: **a rotina não lê preço da
+  Magalu, e da Amazon e da Shopee só quando a página ou a API respondem**. Texto novo sobre "o que conferimos" diz isso.
+- 24/12/2026: texto do blog no celular (`globals.css` e `blog/[slug]/page.tsx`), três defeitos achados ao medir todos
+  os posts em 320, 360, 390 e 430 de largura:
+  - o passo a passo aparecia sem o "1, 2, 3" em 26 posts (o Tailwind zera o marcador de toda lista);
+  - as 29 tabelas de 3 colunas cortavam a última coluna de 108 a 125 px; agora cabem inteiras a partir de 360. Com 4
+    colunas ou mais, a tabela continua rolando de lado;
+  - palavra comprida no título ("consumidor.gov.br") fazia a página inteira rolar de lado em 2 posts.
+  Post novo com tabela ou título comprido: medir em 360 (`scrollWidth` menos `clientWidth`, na tabela e na página). O
+  olho não pega: na foto o corte parece borda.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
