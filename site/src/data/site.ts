@@ -53,7 +53,7 @@ export const SITE = {
   tituloSeo: "Tem Descontos | Grupo de ofertas e cupons no WhatsApp",
   /** description da home, 140 a 160 caracteres, com o dado na frente */
   descricao:
-    "Ofertas da Amazon, Mercado Livre, Shopee e Magalu com o preço conferido na loja antes de postar. Grupo de WhatsApp grátis, das 8h à meia-noite, só com link oficial.",
+    "Ofertas da Amazon, Mercado Livre e Shopee com o preço conferido na loja, e também da Magalu. Grupo de WhatsApp grátis, das 8h à meia-noite, só com link oficial.",
   /** uma frase pro rodape e pro /links */
   descricaoCurta: "Ofertas das grandes lojas com o preço conferido antes de chegar no seu WhatsApp.",
   /** frase de marca, curta, pro /links e pra imagem de compartilhamento */

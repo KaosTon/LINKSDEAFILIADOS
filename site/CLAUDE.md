@@ -130,6 +130,9 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   depois de revisão independente, com correções grandes no passo a passo das consultas (registro em
   `DOCS/REVISAO-BLOG.md`, fim do Lote 4). Entraram com `conferidoEm`, no sitemap e no `/llms.txt`. Junto nasceu a tabela
   "Fatos com data marcada" em `DOCS/BLOG-AUTOMATICO.md` §4: o que muda em data certa e em qual post corrigir.
+- 24/12/2026: a frase "com o preço conferido na loja" deixou de incluir a Magalu na home, no `/entrar` e na description
+  (decisão do Wellington: a rotina não lê o preço dela). Texto novo que junte as quatro lojas com "preço conferido" segue
+  a mesma forma: as três com o preço conferido, "e também da Magalu".
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

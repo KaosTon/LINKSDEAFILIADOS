@@ -10,7 +10,7 @@ export const HOME = {
     h1: "As melhores ofertas,",
     h1Destaque: "conferidas antes de chegar em você",
     /** ate 20 palavras. O "grátis, sem cadastro" fica aqui, colado no botao (antes era uma linha solta embaixo) */
-    lead: "Promoções da Amazon, do Mercado Livre, da Shopee e da Magalu, com o preço conferido na loja. Grátis, sem cadastro.",
+    lead: "Promoções da Amazon, do Mercado Livre e da Shopee com o preço conferido na loja, e também da Magalu. Grátis, sem cadastro.",
     ctaSecundario: { label: "Como conferimos", href: "/guias/como-saber-se-a-promocao-e-verdadeira" },
     /** foto do topo, 4:5, em dois tamanhos (public/home/) */
     foto: {
