@@ -79,7 +79,8 @@ export default async function PaginaPost(props: Props) {
       dateModified: `${p.dataRevisao || p.dataPublicacao}T00:00:00-03:00`,
       inLanguage: "pt-BR",
       author: pessoaNode(),
-      ...(p.revisadoEm ? { reviewedBy: pessoaNode() } : {}),
+      // texto reescrito depois da leitura do autor (os dois campos): quem conferiu foi o revisor de fontes
+      ...(p.revisadoEm && !p.conferidoEm ? { reviewedBy: pessoaNode() } : {}),
       publisher: { "@id": ID_ORGANIZACAO },
       image: [urlAbsoluta(p.imagem)],
       articleSection: servico?.nome,
@@ -215,7 +216,11 @@ export default async function PaginaPost(props: Props) {
 
         <footer className="max-w-3xl mx-auto px-4 pt-10 text-sm text-tinta-2">
           <p>
-            {p.revisadoEm ? (
+            {p.revisadoEm && p.conferidoEm ? (
+              <>
+                Fontes conferidas em {p.conferidoEm}. A versão anterior foi revisada por {AUTOR.nome} em {p.revisadoEm}.
+              </>
+            ) : p.revisadoEm ? (
               <>Revisado por {AUTOR.nome} em {p.revisadoEm}.</>
             ) : p.conferidoEm ? (
               <>Fontes conferidas em {p.conferidoEm}.</>
