@@ -138,6 +138,12 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
 - 24/12/2026: aviso automático ao Bing de página nova, alterada ou retirada (fluxo 13 do n8n, `lib/aviso-bing.mjs`).
   Publicou, não há nada a fazer. Texto corrigido só é avisado se a `dataRevisao` do post mudar. O arquivo
   `public/temdescontos-itgljttnfjenlfpcgzhi.txt` prova ao Bing que o site é nosso: não apagar.
+- 24/12/2026: o post `hd-externo-ou-cartao-de-expansao-xbox-series`, escrito pela rotina sem produto, ganhou 3 cards de
+  HD externo da Seagate com link de afiliado (campo `produtos`) e a frase do Series X corrigida (existe a versão de 2 TB).
+  A rotina agendada não alcança o fluxo 95 do n8n, então post com card é sempre feito na conversa. Coluna que repete o
+  mesmo valor em todas as linhas sai da tabela e vira frase: com 3 colunas ela cabe inteira a partir de 320.
+  O revisor pegou o que nenhuma trava pegava: a 6ª pergunta no FAQ e o 5º tópico no resumo (agora `check-posts` barra em
+  post novo) e a conta de quantos jogos cabem no HD de 2 TB, feita com o número da caixa (`DOCS/BLOG.md` §6, item 2).
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 

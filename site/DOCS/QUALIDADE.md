@@ -58,7 +58,7 @@ Criado em 18/10/2026, a pedido do Wellington: "para nunca esquecer da qualidade 
 - `metaTitle` até 60 caracteres, palavra-chave na esquerda, número quando der; `metaDescription`
   de 140 a 160 com o dado na frente; sem frase repetida entre páginas.
 - Tabela com dado real (é o formato que mais ganha clique, medido na Virtus).
-- FAQ de 3 a 5, resposta na primeira frase.
+- FAQ de 3 a 5, resumo rápido de 2 a 4 tópicos, resposta na primeira frase (post novo: trava `check-posts`).
 - **Tamanho: faixa fixa de 1.200 a 3.000 palavras no corpo do post** (24/12/2026; guia, 800 ou mais). O alvo é até
   2.500; acima disso, só post de lista com produtos. Trava `scripts/check-posts.mjs`, que barra post novo fora da faixa.
   De onde saiu: a fábrica trocou a regra antiga (mediana dos 3 melhores, piso 600) pela faixa fixa por site, medida na
