@@ -120,8 +120,9 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
 - 24/12/2026: texto do blog no celular (`globals.css` e `blog/[slug]/page.tsx`), três defeitos achados ao medir todos
   os posts em 320, 360, 390 e 430 de largura:
   - o passo a passo aparecia sem o "1, 2, 3" em 26 posts (o Tailwind zera o marcador de toda lista);
-  - as 29 tabelas de 3 colunas cortavam a última coluna de 108 a 125 px; agora cabem inteiras a partir de 360. Com 4
-    colunas ou mais, a tabela continua rolando de lado;
+  - as 29 tabelas de 3 colunas cortavam a última coluna de 108 a 125 px, e a tabela das páginas `/guias/` (código
+    próprio, largura mínima de 640) escondia a coluna "O que fazemos". Com 2 ou 3 colunas, agora cabem inteiras a
+    partir de 320. Com 4 ou mais, a tabela rola de lado e a borda direita esmaece, para o leitor saber que tem mais;
   - palavra comprida no título ("consumidor.gov.br") fazia a página inteira rolar de lado em 2 posts.
   Post novo com tabela ou título comprido: medir em 360 (`scrollWidth` menos `clientWidth`, na tabela e na página). O
   olho não pega: na foto o corte parece borda.

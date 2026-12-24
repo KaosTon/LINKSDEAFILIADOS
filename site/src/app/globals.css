@@ -235,6 +235,26 @@ h3 {
     min-width: 5.5rem;
     padding: 0.65rem 0.7rem;
   }
+  /* 2 colunas: metade para cada, sem largura minima; endereco comprido quebra em vez de sair da tela */
+  .prosa tr > :first-child:nth-last-child(2),
+  .prosa tr > :first-child:nth-last-child(2) ~ * {
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  /* 4 ou mais: continua rolando de lado, mas a coluna cortada aparece e a borda esmaece, para o leitor
+     saber que tem mais (em 360 de largura cabiam 2 colunas exatas e as outras sumiam sem aviso) */
+  .prosa table:has(tr > :nth-child(4)) {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), rgba(0, 0, 0, 0.2));
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), rgba(0, 0, 0, 0.2));
+  }
+  .prosa table:has(tr > :nth-child(4)) :is(th, td) {
+    min-width: 8rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .prosa table:has(tr > :nth-child(4)) tr > :last-child {
+    padding-right: 2.25rem;
+  }
 }
 /* 360 de largura, comum em Android: um pouco mais apertado, senao 7 delas ainda cortavam */
 @media (max-width: 380px) {
@@ -243,6 +263,14 @@ h3 {
     min-width: 4.5rem;
     padding: 0.6rem 0.45rem;
     font-size: 0.875rem;
+  }
+}
+/* 320 (aparelho antigo ou letra grande): o que falta sai da letra e da margem da celula */
+@media (max-width: 340px) {
+  .prosa tr > :first-child:nth-last-child(3),
+  .prosa tr > :first-child:nth-last-child(3) ~ * {
+    padding: 0.55rem 0.35rem;
+    font-size: 0.8125rem;
   }
 }
 

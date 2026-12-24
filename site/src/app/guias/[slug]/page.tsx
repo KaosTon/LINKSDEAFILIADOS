@@ -123,21 +123,22 @@ export default async function PaginaGuia(props: PageProps<"/guias/[slug]">) {
             <h2 className="font-display text-3xl md:text-5xl font-extrabold leading-tight">{pagina.tabela.titulo}</h2>
           </div>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-linha">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            {/* No celular as 3 colunas cabem na tela: a largura minima de 640 escondia a coluna "O que fazemos" (24/12/2026). */}
+            <table className="w-full md:min-w-[640px] text-left text-[0.8125rem] md:text-sm">
               <caption className="sr-only">{pagina.tabela.titulo}</caption>
               <thead className="bg-tinta text-white">
                 <tr>
                   {pagina.tabela.colunas.map((c) => (
-                    <th key={c} scope="col" className="px-5 py-4 font-semibold">{c}</th>
+                    <th key={c} scope="col" className="px-2.5 py-3 md:px-5 md:py-4 font-semibold align-top">{c}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {pagina.tabela.linhas.map(([a, b, c]) => (
                   <tr key={a} className="border-t border-linha even:bg-fundo align-top">
-                    <th scope="row" className="px-5 py-4 font-semibold text-tinta w-1/4">{a}</th>
-                    <td className="px-5 py-4 text-tinta-2 leading-relaxed">{b}</td>
-                    <td className="px-5 py-4 text-tinta-2 leading-relaxed">{c}</td>
+                    <th scope="row" className="px-2.5 py-3 md:px-5 md:py-4 font-semibold text-tinta w-1/4">{a}</th>
+                    <td className="px-2.5 py-3 md:px-5 md:py-4 text-tinta-2 leading-relaxed">{b}</td>
+                    <td className="px-2.5 py-3 md:px-5 md:py-4 text-tinta-2 leading-relaxed">{c}</td>
                   </tr>
                 ))}
               </tbody>
