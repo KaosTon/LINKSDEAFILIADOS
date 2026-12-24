@@ -1,4 +1,5 @@
 import { AUTOR, LOJAS, SITE } from "@/data/site";
+import { jsonLd } from "@/lib/json-ld";
 
 // Dados estruturados (JSON-LD). Tudo sai de site.ts. Site de ofertas sem endereco: Organization
 // + WebSite (nao LocalBusiness). CONFIRMAR no teste de resultados avancados do Google antes do
@@ -6,8 +7,6 @@ import { AUTOR, LOJAS, SITE } from "@/data/site";
 
 export const ID_ORGANIZACAO = `${SITE.url}/#organizacao`;
 export const ID_PESSOA = `${SITE.url}/autor/${AUTOR.slug}#pessoa`;
-
-const json = (dado: unknown) => ({ __html: JSON.stringify(dado) });
 
 const redes = () => [SITE.instagram, ...SITE.redes.map((r) => r.url)].filter(Boolean);
 
@@ -47,5 +46,5 @@ export function SchemaOrganizacao() {
     { "@context": "https://schema.org", ...organizacaoNode() },
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: SITE.nome, url: SITE.url, inLanguage: "pt-BR", publisher: { "@id": ID_ORGANIZACAO } },
   ];
-  return <script type="application/ld+json" dangerouslySetInnerHTML={json(dado)} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(dado)} />;
 }

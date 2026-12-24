@@ -27,10 +27,14 @@
     "src/components/WhatsCliques.tsx",
     "src/components/WhatsFlutuante.tsx",
     "src/lib/fontes-og.ts",
+    "src/lib/json-ld.ts",
     "src/lib/medicao.ts"
   ],
   "alteradoAqui": [
     "scripts/check-links-internos.mjs (rota /guias)",
     "src/lib/fontes-og.ts (Montserrat no lugar da Cormorant, e logoOg)"
-  ]
+  ],
+  "trazidosDepois": {
+    "d740cd5": "src/lib/json-ld.ts, src/components/Breadcrumb.tsx e scripts/check-modelo.mjs iguais aos da fábrica em 24/12/2026"
+  }
 }

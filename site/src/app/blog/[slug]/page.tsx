@@ -11,6 +11,7 @@ import { destinoDaTag } from "@/data/tag-destinos";
 import { ID_ORGANIZACAO, pessoaNode } from "@/components/Schemas";
 import { MENSAGENS_POST } from "@/data/whatsapp";
 import ProdutosDoPost, { AvisoAfiliado } from "@/components/ProdutosDoPost";
+import { jsonLd } from "@/lib/json-ld";
 
 // Ate o primeiro post (16/10/2026) esta pagina ficou na pasta privada _post, porque o export
 // estatico nao aceita rota dinamica sem pagina nenhuma. Saiu de la em 18/10/2026, com os 10 primeiros.
@@ -96,7 +97,7 @@ export default async function PaginaPost(props: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Breadcrumb items={[{ name: "Início", href: "/" }, { name: "Blog", href: "/blog" }, { name: p.titulo, href: url }]} />
 
       <article>

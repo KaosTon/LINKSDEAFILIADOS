@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LOJAS, PRINCIPAIS, SITE } from "@/data/site";
+import Email from "./Email";
 import { IconeInstagram } from "./Icones";
 import { LogoCompleto } from "./Marca";
 
@@ -39,7 +40,7 @@ export default function Footer() {
         <div className="text-xs leading-relaxed text-white/65">
           <p className="text-[10px] uppercase tracking-[0.18em] text-white/50 mb-3">Aviso</p>
           <p>{SITE.aviso}</p>
-          {SITE.email ? <p className="mt-3">{SITE.email}</p> : null}
+          {SITE.email ? <p className="mt-3"><Email /></p> : null}
         </div>
       </div>
       <div className="border-t border-white/10">

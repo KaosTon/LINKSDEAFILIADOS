@@ -91,6 +91,11 @@ Conversa com o Wellington em 17/11/2026, com o blog em 22 posts e o site com um 
   nascer outro.
 - **Post parado:** se em uns 6 meses não aparecer em busca nenhuma (Search Console), reescrever ou
   juntar com outro.
+- **Post recusado pelo Google (24/12/2026):** o Search Console diz, página por página, o que o Google fez com ela.
+  "Rastreada, mas não indexada" quer dizer que ele leu e não quis: não adianta esperar nem pedir de novo, é preciso
+  melhorar o texto. Em 24/12, das 39 páginas do sitemap, 26 estavam no Google, 11 tinham sido recusadas e 2 ele ainda
+  não tinha visitado. Esses posts vêm primeiro na melhoria da semana (`BLOG-AUTOMATICO.md` §4).
+- **Post datado:** vira o ano na segunda quinzena de dezembro, no mesmo endereço (`QUALIDADE.md` §2, "Ano no título").
 - **Peso:** quantidade de posts não deixa o site lento. Cada post é uma página própria e o texto
   dos posts não entra no JavaScript das outras páginas (nenhum componente de cliente importa
   `src/data/blog.ts`; se um dia importar, o texto de todos os posts vai junto: não fazer).

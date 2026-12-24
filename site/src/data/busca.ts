@@ -144,7 +144,7 @@ export const BUSCA = {
     },
     {
       q: "Pago mais caro por usar os links desta página?",
-      a: "Não. Os links são de afiliado: quando você compra por eles, a loja nos paga uma comissão, e o preço para você é o mesmo.",
+      a: "Não paga mais caro. Os links são de afiliado: quando você compra por eles, a loja nos paga uma comissão, e o preço para você é o mesmo.",
     },
     {
       q: "Por que o produto que eu procuro não apareceu na Shopee?",
@@ -152,7 +152,7 @@ export const BUSCA = {
     },
     {
       q: "Preciso me cadastrar para buscar?",
-      a: "Não. A busca é grátis e não pede nome, telefone nem e-mail. A compra, o pagamento, a entrega e a troca são com a loja.",
+      a: "Não precisa de cadastro: a busca é grátis e não pede nome, telefone nem e-mail. A compra, o pagamento, a entrega e a troca são com a loja.",
     },
   ],
   home: {

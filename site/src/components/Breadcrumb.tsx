@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { SITE } from "@/data/site";
 
@@ -25,7 +26,7 @@ export default function Breadcrumb({ items }: { items: Item[] }) {
 
   return (
     <nav aria-label="Trilha de navegação" className="border-b border-linha">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <ol className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 text-sm text-tinta-3">
         {items.map((item, i) => (
           <li key={item.href} className="flex items-center gap-2">

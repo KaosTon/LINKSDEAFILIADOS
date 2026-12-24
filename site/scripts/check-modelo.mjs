@@ -11,7 +11,7 @@
 // O repositorio fabrica-sites testa o proprio modelo com FABRICA_MODELO=1, que libera a trava.
 // 100% estatica. Roda no `npm run build`.
 
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const ler = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
@@ -28,6 +28,8 @@ const achados = [];
 const pasta = "src/data";
 if (existsSync(pasta)) {
   for (const nome of readdirSync(pasta)) {
+    // so arquivo: subpasta em src/data quebrava a trava com EISDIR (caso do Poker Explicado, 15/11/2026)
+    if (!statSync(join(pasta, nome)).isFile()) continue;
     const texto = ler(join(pasta, nome));
     texto.split("\n").forEach((linha, i) => {
       for (const re of MARCAS) if (re.test(linha)) achados.push(`${pasta}/${nome}:${i + 1}  ${linha.trim().slice(0, 90)}`);
