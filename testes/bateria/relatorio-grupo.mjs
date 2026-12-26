@@ -2,9 +2,10 @@
 // O que não pode acontecer: guardar telefone, contar errado quem entrou e saiu, trocar a origem,
 // mandar o relatório duas vezes no dia, o token da Meta aparecer na saída, travessão no texto.
 import { pegarCodigo, rodar } from './executar.mjs';
+import fs from 'node:fs';
 import { idDoMembro, linhaDaOrigem } from '../../lib/aviso-entrada.mjs';
 import { diferencaDeIds, janelaDaOrigem, origensProvaveis, registrarMovimento, categoriaDaOrigem, conjuntosDoDia, saldoDaConta,
-  orcamentoDiario, faixaDoCusto, relatorioDoDia, horaDoRelatorio, marcarRelatorio, gruposDasOfertas, pessoasNosGrupos, separarRobos, diaFechado, idsQueSairam, aplicarAvisos, tirarQuemSaiu, entradasComAviso, origemPeloAviso, linhaDaOrigemPeloAviso } from '../../lib/relatorio-grupo.mjs';
+  orcamentoDiario, faixaDoCusto, relatorioDoDia, horaDoRelatorio, marcarRelatorio, gruposDasOfertas, pessoasNosGrupos, separarRobos, origemDePaginaDoSite, marcasDoDia, diaFechado, idsQueSairam, aplicarAvisos, tirarQuemSaiu, entradasComAviso, origemPeloAviso, linhaDaOrigemPeloAviso } from '../../lib/relatorio-grupo.mjs';
 
 let ok = 0, mau = 0;
 const caso = (nome, cond, extra) => {
@@ -49,6 +50,125 @@ caso('n = 0: nada', origensProvaveis(rec, SP('14:00'), 20, 0).length === 0);
   const t = relatorioDoDia({}, SP('23:50'), { membros: 40, recentes: [...varredura, ...gente], meta: { conjuntos: [] } });
   caso('relatório: conta só gente e avisa quantos eram de robô',
     /Cliques em "Entrar no grupo": 4 \(site: 3, anúncio v2: 1\)\n   ◦ sem contar 11 de robô que abriu os links do site/.test(t), t);
+}
+
+// Marca do toque (26/12). Em 23/12 o relatório contou 10 cliques de gente e eram robôs que a rajada e a varredura
+// não pegam: um por vez, de páginas diferentes, com mais de 10 minutos entre eles, ou 2 botões no mesmo segundo.
+{
+  const h = (hhmm, s = 0) => new Date(SP(hhmm).getTime() + s * 1000).toISOString();
+  const dia23 = [['00:26', 'home'], ['00:26', 'home:topo'], ['08:30', 'home:topo'], ['08:48', 'home'], ['08:48', 'home:topo'], ['13:32', 'privacidade'],
+    ['14:50', 'post:meli-mais'], ['15:00', 'post:esquenta-black-friday'], ['21:51', 'busca'], ['23:36', 'blog']].map(([q, de]) => ({ quando: h(q), de, toque: false }));
+  const semCampo = separarRobos(dia23.map(({ quando, de }) => ({ quando, de })));
+  const comCampo = separarRobos(dia23);
+  caso('toque: o dia 23/12 sem o campo (encurtador de antes) passava inteiro como gente', semCampo.gente.length === 10 && semCampo.robos.length === 0, semCampo.robos.map(x => x.de));
+  caso('toque: botão de página do site aberto sem toque não é gente (os 10 de 23/12)', comCampo.gente.length === 0 && comCampo.robos.length === 10, comCampo.gente.map(x => x.de));
+  const enderecoAntigo = separarRobos(dia23.map(x => ({ ...x, toque: null })));
+  caso('toque: endereço antigo de botão do site (sem o parâmetro, guardado por robô) também não é gente', enderecoAntigo.gente.length === 0 && enderecoAntigo.robos.length === 10, enderecoAntigo.gente.map(x => x.de));
+  const tocados = separarRobos(dia23.map(x => ({ ...x, toque: true })));
+  caso('toque: os mesmos cliques com a marca são gente', tocados.gente.length === 10 && tocados.robos.length === 0, tocados.robos.map(x => x.de));
+  const fora = ['direto', 'status', 'indicacao', 'facebook', 'insta', 'assistente-ia', 'anuncio', 'anuncio:v2', 'canal-novo'].map((de, i) => ({ quando: h('10:00', i * 1200), de, toque: null }));
+  const rFora = separarRobos(fora);
+  caso('toque: link de fora do site (sem o parâmetro) continua valendo: status, bio, anúncio direto, canal novo', rFora.gente.length === 9 && rFora.robos.length === 0, rFora.robos.map(x => x.de));
+  // A página do anúncio (/entrar) também é do site: o botão dela lido por programa chega com o 0.
+  const entrar = separarRobos([{ quando: h('09:00'), de: 'anuncio', toque: false }, { quando: h('09:20'), de: 'anuncio:v2', toque: false },
+    { quando: h('09:40'), de: 'anuncio:v2', toque: true }, { quando: h('10:00'), de: 'anuncio', toque: null }, { quando: h('10:20'), de: 'pagina-nova', toque: false }]);
+  caso('toque: botão aberto sem toque não conta em origem nenhuma (página do anúncio, página nova); toque de verdade e anúncio direto contam',
+    JSON.stringify(entrar.gente.map(x => [x.de, x.toque])) === JSON.stringify([['anuncio:v2', true], ['anuncio', null]]) && entrar.robos.length === 3, entrar);
+  // Robô abrindo três botões no mesmo segundo em que uma pessoa toca: o toque dela fica.
+  const junto = separarRobos([...['home:topo', 'home:fim', 'home'].map(de => ({ quando: h('12:00'), de, toque: false })), { quando: h('12:00'), de: 'post:a', toque: true }]);
+  caso('toque: rajada de robô no mesmo segundo não derruba o toque de uma pessoa', junto.gente.length === 1 && junto.gente[0].de === 'post:a' && junto.robos.length === 3, junto);
+  // Varredura de robô lendo os botões (uma página a cada 9 minutos) e, no meio dela, uma pessoa que toca num botão e outra que vem do status.
+  const lenta = Array.from({ length: 8 }, (_, i) => ({ quando: h('15:00', i * 540), de: `post:p${i}`, toque: false }));
+  const noMeio = separarRobos([...lenta, { quando: h('15:20'), de: 'home', toque: true }, { quando: h('15:31'), de: 'status', toque: null }]);
+  caso('toque: quem toca num botão ou vem do status no meio de uma varredura de robô conta', JSON.stringify(noMeio.gente.map(x => x.de)) === JSON.stringify(['home', 'status']) && noMeio.robos.length === 8, noMeio.gente.map(x => x.de));
+  const antiga = separarRobos([...lenta.map(x => ({ ...x, toque: null })), { quando: h('15:31'), de: 'status', toque: null }]);
+  caso('toque: varredura com endereço antigo de botão também não derruba quem veio do status', JSON.stringify(antiga.gente.map(x => x.de)) === JSON.stringify(['status']) && antiga.robos.length === 8, antiga.gente.map(x => x.de));
+  // Entre os links de fora, as regras de sempre: 3 no mesmo segundo e 6 origens em sequência.
+  const rajadaFora = separarRobos(['status', 'status', 'status'].map(de => ({ quando: h('16:30'), de, toque: null })));
+  const varreFora = separarRobos(['direto', 'status', 'indicacao', 'facebook', 'insta', 'canal-novo'].map((de, i) => ({ quando: h('17:30', i * 540), de, toque: null })));
+  caso('toque: link de fora segue na rajada e na varredura de sempre', rajadaFora.gente.length === 0 && rajadaFora.robos.length === 3 && varreFora.gente.length === 0 && varreFora.robos.length === 6, { rajadaFora, varreFora });
+  // Toque de verdade: a mesma pessoa tocando várias vezes (o WhatsApp demorou a abrir) e um dia cheio contam.
+  const trioTocado = separarRobos(['home:topo', 'balao', 'home', 'home:fim', 'site'].map((de, i) => ({ quando: h('16:00', i), de, toque: true })));
+  const mesmoSegundo = separarRobos(['post:a', 'post:a', 'post:a', 'post:a'].map(de => ({ quando: h('16:10'), de, toque: true })));
+  caso('toque: a mesma pessoa tocando várias vezes seguidas (botões da mesma página, mesmo segundo) conta', trioTocado.gente.length === 5 && trioTocado.robos.length === 0 && mesmoSegundo.gente.length === 4, { trioTocado, mesmoSegundo });
+  const diaCheio = separarRobos(Array.from({ length: 7 }, (_, i) => ({ quando: h('17:00', i * 60), de: `post:q${i}`, toque: true })));
+  caso('toque: dia cheio, 7 pessoas de 7 páginas em 7 minutos, todas contam', diaCheio.gente.length === 7 && diaCheio.robos.length === 0, diaCheio.robos.map(x => x.de));
+  const tresPaginas = separarRobos(['post:a', 'post:b', 'guia:c', 'site', 'anuncio:v2'].map((de, i) => ({ quando: h('18:30', i), de, toque: true })));
+  caso('toque: toques de 3 páginas diferentes em 5 segundos são de programa; o anúncio com código fica',
+    JSON.stringify(tresPaginas.robos.map(x => x.de)) === JSON.stringify(['post:a', 'post:b', 'guia:c', 'site']) && JSON.stringify(tresPaginas.gente.map(x => x.de)) === JSON.stringify(['anuncio:v2']), tresPaginas);
+  const duasPaginas = separarRobos(['post:a', 'post:b', 'site', 'balao'].map((de, i) => ({ quando: h('18:40', i), de, toque: true })));
+  const seisSegundos = separarRobos(['post:a', 'post:b', 'guia:c'].map((de, i) => ({ quando: h('18:50', i * 6), de, toque: true })));
+  caso('toque: 2 páginas em 5 segundos, ou 3 com 6 segundos entre elas, contam', duasPaginas.gente.length === 4 && seisSegundos.gente.length === 3, { duasPaginas, seisSegundos });
+  const tresAnuncios = separarRobos(['anuncio:v1', 'anuncio:v2', 'anuncio:v3', 'anuncio'].map((de, i) => ({ quando: h('19:30', i), de, toque: true })));
+  caso('toque: gente de 3 anúncios diferentes nos mesmos 5 segundos conta', tresAnuncios.gente.length === 4 && tresAnuncios.robos.length === 0, tresAnuncios.robos.map(x => x.de));
+  // Dia da virada: cliques de antes da marca (varredura de 8 páginas) junto de um toque e de um botão lido sem toque.
+  const virada = separarRobos([...lenta.map(({ quando, de }) => ({ quando, de })), { quando: h('15:20'), de: 'home', toque: true }, { quando: h('15:21'), de: 'home', toque: false }, { quando: h('21:00'), de: 'sobre' }]);
+  caso('toque: no dia da virada o clique antigo segue a regra antiga e o novo, a nova',
+    JSON.stringify(virada.gente.map(x => [x.de, x.toque])) === JSON.stringify([['home', true], ['sobre', undefined]]) && virada.robos.length === 9, virada);
+  // Clique de antes da marca (sem o campo): igual à regra de 17/11, copiada aqui, em 400 listas sorteadas (sempre as mesmas).
+  const regraDe1711 = (recentes) => {
+    const lista = recentes.map(x => ({ t: Date.parse(x.quando), de: String(x.de || ''), quando: x.quando })).filter(x => Number.isFinite(x.t)).sort((a, b) => a.t - b.t);
+    const doAnuncio = (x) => /^anuncio:/.test(x.de);
+    const robo = new Set();
+    lista.forEach((x, i) => {
+      const perto = (ms) => lista.filter(y => Math.abs(y.t - x.t) < ms);
+      if (perto(1000).length >= 3 || new Set(perto(5000).map(y => y.de)).size >= 3) robo.add(i);
+    });
+    for (let i = 0; i < lista.length;) {
+      let j = i;
+      while (j + 1 < lista.length && lista[j + 1].t - lista[j].t < 10 * 60e3) j++;
+      const paginas = new Set(lista.slice(i, j + 1).filter(x => !doAnuncio(x)).map(x => x.de));
+      if (paginas.size >= 6) for (let k = i; k <= j; k++) if (!doAnuncio(lista[k])) robo.add(k);
+      i = j + 1;
+    }
+    return { gente: lista.filter((_, i) => !robo.has(i)), robos: lista.filter((_, i) => robo.has(i)) };
+  };
+  let semente = 20261226;
+  const MODULO = 2 ** 31 - 1;
+  const sorteio = () => (semente = (semente * 48271) % MODULO) / MODULO;
+  const ORIGENS_DO_SORTEIO = ['home', 'home:topo', 'home:fim', 'site', 'balao', 'blog', 'links', 'busca', 'post:a', 'post:b', 'post:c', 'guia:x', 'status', 'direto', 'insta', 'anuncio', 'anuncio:v2', 'anuncio:v3'];
+  let diferentes = 0, comRobo = 0, comGente = 0;
+  for (let n = 0; n < 400; n++) {
+    let t = SP('08:00').getTime();
+    const lista = Array.from({ length: 2 + Math.floor(sorteio() * 30) }, () => {
+      const r = sorteio();
+      t += r < 0.3 ? Math.floor(sorteio() * 900) : r < 0.6 ? Math.floor(sorteio() * 6000) : r < 0.9 ? Math.floor(sorteio() * 9 * 60e3) : Math.floor(sorteio() * 40 * 60e3);
+      return { quando: new Date(t).toISOString(), de: ORIGENS_DO_SORTEIO[Math.floor(sorteio() * ORIGENS_DO_SORTEIO.length)] };
+    });
+    const chave = (r) => JSON.stringify([r.gente.map(x => [x.quando, x.de]), r.robos.map(x => [x.quando, x.de])]);
+    const nova = separarRobos(lista);
+    if (chave(regraDe1711(lista)) !== chave(nova)) diferentes++;
+    if (nova.robos.length) comRobo++;
+    if (nova.gente.length) comGente++;
+  }
+  caso('toque: clique de antes da marca (sem o campo) sai igual à regra antiga em 400 listas sorteadas', diferentes === 0 && comRobo > 50 && comGente > 50, { diferentes, comRobo, comGente });
+  const conferencia = separarRobos([{ quando: h('18:00'), de: 'teste-conferencia', toque: true }, { quando: h('18:01'), de: 'teste', toque: false }, { quando: h('18:02'), de: 'home', toque: true }]);
+  caso('toque: clique de conferência nosso (origem "teste...") fica fora da conta', conferencia.gente.length === 1 && conferencia.gente[0].de === 'home' && conferencia.robos.length === 0, conferencia);
+  // De onde veio quem entrou: o robô que abriu o link 5 minutos antes não leva a entrada.
+  const o = origensProvaveis([{ quando: h('13:48'), de: 'post:a', toque: true }, { quando: h('13:55'), de: 'home', toque: false }], SP('14:00'), 20, 1);
+  caso('toque: a origem de quem entrou é o clique com a marca, não o do robô mais recente', o.length === 1 && o[0].de === 'post:a', o);
+  caso('toque: sem ninguém com a marca nos 20 minutos, a entrada fica sem origem do site',
+    origensProvaveis([{ quando: h('13:55'), de: 'home', toque: false }], SP('14:00'), 20, 1).length === 0);
+  const misto = [...dia23, { quando: h('09:10'), de: 'home:topo', toque: true }, { quando: h('19:40'), de: 'post:meli-mais', toque: true },
+    { quando: h('20:05'), de: 'direto', toque: null }, { quando: h('11:00'), de: 'teste-conferencia', toque: true }];
+  const t = relatorioDoDia({}, SP('23:50'), { membros: 27, recentes: misto, meta: { conjuntos: [] } });
+  caso('toque: o relatório conta os 2 toques e o link direto, e põe os 10 sem marca na linha do robô',
+    /Cliques em "Entrar no grupo": 3 \(site: 2, link direto do convite: 1\)\n   ◦ sem contar 10 de robô que abriu os links do site/.test(t) && !TRAVESSAO.test(t), t);
+  const soRobo = relatorioDoDia({}, SP('23:50'), { membros: 27, recentes: dia23, meta: { conjuntos: [] } });
+  caso('toque: dia só de robô sai como nenhum clique, com a linha do robô', /Cliques em "Entrar no grupo": nenhum hoje\n   ◦ sem contar 10 de robô/.test(soRobo), soRobo);
+  // A lista de origens de página do site bate com o que o site gera (site/src/data/whatsapp.ts).
+  const fonte = fs.readFileSync(new URL('../../site/src/data/whatsapp.ts', import.meta.url), 'utf8');
+  const doSite = [...new Set([...fonte.matchAll(/(?:"[^"\n]*"|\b[A-Za-z_]\w*)\s*[:=]\s*"([a-z0-9:-]+)"/g)].map(m => m[1]))];
+  const semMarca = ['anuncio', 'assistente-ia'];
+  caso('toque: achou as origens do site no arquivo de dados (página fixa, guia, post e botão)', doSite.length >= 45 && ['home', 'site', 'home:topo', 'balao', 'busca', 'guia:grupo-seguro', 'post:meli-mais', ...semMarca].every(x => doSite.includes(x)), doSite);
+  const errados = doSite.filter(de => origemDePaginaDoSite(de) === semMarca.includes(de));
+  caso('toque: toda origem de página do site está na regra da marca; anúncio e assistente de IA ficam de fora', errados.length === 0, errados);
+  const conta = marcasDoDia([{ quando: h('09:00'), de: 'home', toque: true }, { quando: h('09:01'), de: 'home', toque: false }, { quando: h('09:02'), de: 'post:a', toque: false },
+    { quando: h('09:03'), de: 'status', toque: null }, { quando: h('09:04'), de: 'home' }, { quando: h('09:05'), de: 'teste-conferencia', toque: true }, { quando: h('09:06'), de: 'teste', toque: null },
+    { quando: SP('09:00', '15').toISOString(), de: 'home', toque: true }, { quando: SP('23:59').toISOString(), de: 'home', toque: true }, { quando: 'torto', de: 'home', toque: true }, null], SP('23:50'));
+  caso('conferência: conta como chegaram os cliques das últimas 24 horas (o de dois dias atrás e o do futuro ficam de fora)',
+    JSON.stringify(conta) === JSON.stringify({ tocados: 1, semToque: 2, deFora: 1, antigos: 1, testeTocados: 1, testeOutros: 1 }) && marcasDoDia(null, SP('23:50')).tocados === 0, conta);
+  caso('toque: link de fora e anúncio com código não entram na regra', !['direto', 'status', 'indicacao', 'facebook', 'insta', 'migracao', 'anuncio:v2', 'teste', '', null, undefined].some(origemDePaginaDoSite));
 }
 
 {
@@ -239,6 +359,8 @@ console.log('\n# No "Confere quem entrou" (como vai para o n8n)');
   caso('Meta fora do ar: o relatório sai sem os anúncios', r.saida[0].json.avisar === true && /Não consegui ler a Meta agora/.test(r.saida[0].json.texto), r.saida[0].json.texto);
   r = await rodar(codigo, { env, http: [fones(['5511977776666', ...base.slice(1)]), enc, ...META], memoria: JSON.parse(JSON.stringify(memoria)), agora: SP('15:00', '18'), modo: 'manual' });
   caso('rodado na mão: devolve a prévia e não manda', r.saida[0].json.avisar === false && r.saida[0].json.motivo === 'teste' && /Relatório do dia \(18\/11\)/.test(r.saida[0].json.previa), r.saida);
+  caso('rodado na mão: mostra como chegaram os cliques das últimas 24 horas (a versão do encurtador vem quando ele manda)', r.saida[0].json.encurtador === null
+    && JSON.stringify(Object.keys(r.saida[0].json.marcas)) === JSON.stringify(['tocados', 'semToque', 'deFora', 'antigos', 'testeTocados', 'testeOutros']) && r.saida[0].json.marcas.antigos > 0, r.saida[0].json);
 }
 
 console.log('\n# Entradas e saídas pelos avisos do WhatsApp (18/11)');

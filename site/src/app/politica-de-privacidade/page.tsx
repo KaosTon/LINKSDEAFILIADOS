@@ -11,7 +11,9 @@ import { MENSAGENS_ROTA } from "@/data/whatsapp";
 // guardado por pouco tempo: functions/api/busca.js); a medicao e o
 // Web Analytics do Cloudflare, sem cookies, e respeita o aviso; o pixel da Meta (14/11/2026) so
 // carrega com "Aceitar" (components/PixelMeta.tsx); o botao do grupo passa pelo
-// encurtador (temdescontos.com.br/grupo), que so conta o clique e a pagina de origem e, para quem veio
+// encurtador (temdescontos.com.br/grupo), que so conta o clique e a pagina de origem (desde 26/12/2026 o link
+// leva tambem um numero sorteado na hora do toque, que so diz que o botao foi tocado, vale uma vez e nao e
+// gravado: lib/toque.mjs) e, para quem veio
 // de anuncio e nao escolheu "Apenas essenciais", avisa a Meta do clique (16/11, lib/conversao.ts); os links
 // de oferta levam as lojas. Se entrar formulario, newsletter ou outra medicao, esta pagina muda.
 // PENDENTE (BRIEFING §2): revisao do Wellington e e-mail de contato.

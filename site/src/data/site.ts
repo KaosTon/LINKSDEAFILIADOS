@@ -6,6 +6,10 @@
 // conferidos em 16/10/2026: dominio temdescontos.com.br (Registro.br, 16/10), lojas e horario
 // do robo (infra/n8n/sdk/03-garimpo.js, valores padrao). O que falta esta no BRIEFING.md §2.
 
+// A marca do toque no link do grupo (linkWhats, mais abaixo). Unica importacao deste arquivo: o nome do
+// parametro tem que ser o mesmo no link, no script da pagina e no encurtador.
+import { PARAMETRO_DO_TOQUE, SEM_TOQUE } from "../lib/toque.mjs";
+
 /**
  * true enquanto o site ainda tem dado do modelo. A trava scripts/check-modelo.mjs barra o build
  * com isto ligado. Desligado em 16/10/2026: nada do site-modelo sobrou.
@@ -94,6 +98,17 @@ export const LOJAS = ["Amazon", "Mercado Livre", "Shopee", "Magalu"];
  * (METODO §6): saber qual pagina trouxe a pessoa. As origens moram em whatsapp.ts.
  */
 export function linkWhats(origem: string): string {
+  return `${linkDoGrupo(origem)}&${PARAMETRO_DO_TOQUE}=${SEM_TOQUE}`;
+}
+
+/**
+ * O link do grupo para ser lido FORA de um botao do site (o /llms.txt, que os assistentes de IA repassam):
+ * so a origem, sem a marca do toque. Botao do site usa sempre linkWhats: o link sai com "toque=0", que diz ao
+ * encurtador "sou de um botao do site e ainda nao fui tocado", e na hora do toque o script de lib/toque.mjs
+ * troca o 0 por um numero sorteado. Link que chega la ainda com 0 foi lido na pagina por programa, e o
+ * relatorio do grupo nao conta (26/12/2026).
+ */
+export function linkDoGrupo(origem: string): string {
   return `${SITE.grupo}?de=${encodeURIComponent(origem)}`;
 }
 

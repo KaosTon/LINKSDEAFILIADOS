@@ -28,6 +28,11 @@
 //   GET  /grupo?de=home     convite do grupo (CONVITE_GRUPO); conta de qual página do site veio
 //                           Com ?ev= (id do clique, 16/11), quem veio de anúncio vira um Lead na Meta: o clique
 //                           vai assinado para o fluxo 07 do n8n (conversao.mjs). Nada disso fica guardado aqui.
+//                           ?toque= (marca do toque, 26/12): o link de botao do site sai com toque=0 e ganha um
+//                           numero sorteado na hora do toque. Com numero novo, foi alguem que tocou no botao; ainda
+//                           com 0, o link foi aberto por quem so leu o endereco na pagina (robo); sem o parametro, e
+//                           link de fora do site (status, bio, anuncio direto). Vai no grupoRecentes como toque:
+//                           sim, nao ou nulo, e o relatorio do dia (fluxo 05) decide.
 //                           CONVITE_GRUPO pode ter vários convites separados por vírgula (17/10):
 //                           vale o ÚLTIMO, o grupo mais novo, que ainda tem vaga. /grupo?n=2 abre o 2º.
 //
@@ -111,7 +116,22 @@ export function pedidoDeRobo(headers) {
 
 const RECENTES = 300, RECENTES_DIAS = 14;
 // Versao do que esta no ar: sai no /api/cliques para dar para conferir, de fora, se a publicacao nova entrou.
-export const VERSAO = '2026-12-21-cupons-site';
+export const VERSAO = '2026-12-26-toque-no-grupo';
+// Marca do toque (26/12). Todo link de botao do site sai com ?toque=0 (linkWhats, em site/src/data/site.ts), e um
+// script da pagina troca o 0 por um numero sorteado na hora em que alguem toca no botao (site/src/lib/toque.mjs).
+// Robo que le os links da pagina e abre um por um chega com o 0, mesmo se apresentando como navegador comum:
+// em 23/12 os 10 cliques "de gente" do relatorio eram robos assim.
+// A marca e um numero sorteado a cada toque e vale uma vez: repetida, e alguem abrindo de novo o mesmo endereco.
+// O nome e "toque", e nao uma letra so, para nao confundir com o ?c= da pagina /entrar, que e o codigo do anuncio.
+// Para reconhecer a repeticao ela fica so na memoria deste processo; em disco vai apenas "toque: sim, nao ou nulo",
+// junto da hora e da origem. Nada de quem clicou.
+const MARCA_TOQUE = /^[a-z0-9]{10,32}$/;
+const TOQUES_LEMBRADOS = 2000;
+/** A marca do toque que veio no link, ou '' quando nao veio ou veio torta. */
+export function marcaDoToque(u) {
+  const c = (u && u.searchParams && u.searchParams.get('toque')) || '';
+  return MARCA_TOQUE.test(c) ? c : '';
+}
 // Entradas e saidas da comunidade (18/11), avisadas pelo WhatsApp na hora e repassadas pelo fluxo 01 do n8n.
 // So o resumo (hash) de quem entrou ou saiu, a hora e o tipo. Nunca o telefone.
 const MOVIMENTOS = 600, MOVIMENTOS_DIAS = 30;
@@ -214,6 +234,21 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
   dados.canal = Array.isArray(dados.canal) ? dados.canal : [];
   dados.cupons = dados.cupons && Array.isArray(dados.cupons.lista) ? dados.cupons : { atualizado: null, lista: [], geral: null };
   const porUrl = new Map(Object.entries(dados.links).map(([c, l]) => [l.url, c]));
+
+  // Marcas de toque ja usadas (so na memoria): a mesma marca de novo nao e um toque novo.
+  const toquesVistos = new Set();
+  /**
+   * true: toque de verdade num botao do site (marca nova). false: link de botao do site aberto sem toque
+   * (ainda com o 0, marca torta ou repetida). null: link sem o parametro, de fora do site (status, bio, anuncio direto).
+   */
+  const toqueDoClique = (u) => {
+    if (!u.searchParams.has('toque')) return null;
+    const c = marcaDoToque(u);
+    if (!c || toquesVistos.has(c)) return false;
+    toquesVistos.add(c);
+    if (toquesVistos.size > TOQUES_LEMBRADOS) toquesVistos.delete(toquesVistos.values().next().value);
+    return true;
+  };
 
   let sujo = false;
   const salvar = () => {
@@ -376,9 +411,14 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
       if (pedidoDeRobo(req.headers)) dados.robos.grupo++;
       else {
         dados.grupo[de] = (dados.grupo[de] || 0) + 1;
-        // só a hora e a origem; nada de quem clicou (sem IP, sem aparelho)
+        // só a hora, a origem e se veio com a marca do toque; nada de quem clicou (sem IP, sem aparelho)
         const limite = Date.now() - RECENTES_DIAS * 864e5;
-        dados.grupoRecentes = [...dados.grupoRecentes.filter(x => Date.parse(x.quando) > limite), { quando: new Date().toISOString(), de }].slice(-RECENTES);
+        const todos = [...dados.grupoRecentes.filter(x => Date.parse(x.quando) > limite), { quando: new Date().toISOString(), de, toque: toqueDoClique(u) }];
+        // Cada tipo com o seu limite (toque; botão aberto sem toque; e o resto: link de fora e clique antigo): robô que abre
+        // os links do site não empurra para fora nem o clique de quem tocou no botão nem o de quem veio do status ou da bio.
+        const ultimos = (qual) => todos.filter(qual).slice(-RECENTES);
+        dados.grupoRecentes = [...ultimos(x => x.toque === true), ...ultimos(x => x.toque === false), ...ultimos(x => x.toque !== true && x.toque !== false)]
+          .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
         // Clique de quem veio de anúncio: avisa a Meta sem segurar o redirecionamento (16/11).
         const c = conversao ? camposDoClique(u, req.headers) : null;
         if (c) Promise.resolve().then(() => conversao(c)).catch(() => {});

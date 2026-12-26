@@ -144,6 +144,23 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   mesmo valor em todas as linhas sai da tabela e vira frase: com 3 colunas ela cabe inteira a partir de 320.
   O revisor pegou o que nenhuma trava pegava: a 6ª pergunta no FAQ e o 5º tópico no resumo (agora `check-posts` barra em
   post novo) e a conta de quantos jogos cabem no HD de 2 TB, feita com o número da caixa (`DOCS/BLOG.md` §6, item 2).
+- 26/12/2026: marca do toque nos botões "Entrar no grupo". O relatório do grupo contava como gente quem só abria os
+  links do site por programa (23/12: 10 cliques, nenhum de pessoa, conferidos com os acessos do Cloudflare). Agora:
+  - todo link de botão sai com `&toque=0` (`linkWhats`, em `src/data/site.ts`): "sou de um botão do site e ainda não
+    fui tocado";
+  - um script pequeno, antes de tudo no `<body>` (`src/lib/toque.mjs`, montado no layout por
+    `components/ToqueNoGrupo.tsx`), troca o 0 por um número sorteado na hora do toque ou do clique de verdade
+    (`isTrusted`; vale também o clique que um leitor de tela ou comando de voz dispara logo depois de um gesto
+    da pessoa). O encurtador e o relatório do dia só contam esse (regra no `CLAUDE.md` da raiz).
+  Sem cookie, sem nada guardado no aparelho, nada de quem clicou. **Botão novo não precisa de nada** (um ouvinte só, no
+  documento), mas tem que ser um `<a>` com `linkWhats(...)`: navegação por código (`window.open`) sairia sem a marca e
+  não contaria. Link do grupo para ser lido fora de um botão (hoje só o `/llms.txt`) usa `linkDoGrupo(...)`, sem o
+  `toque`. `scripts/check-toque.mjs` (deste site, no fim do `npm run build`) trava página com link do grupo sem o
+  script e link sem o `toque=0`. Conferido em navegador de verdade, celular e computador, em 13 tipos de página: toque,
+  Enter, clique do meio, botão direito, página sem o React e a página `/entrar` (mesma aba, com o id da conversão
+  junto). Limites: quem está com JavaScript desligado entra no grupo mas não entra na conta; se o site ganhar
+  Content-Security-Policy, liberar o script lá. A política de privacidade não mudou de texto (segue valendo: contamos
+  o clique e a página, nada de quem clicou); só o comentário do topo do arquivo cita a marca.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
@@ -158,7 +175,9 @@ Antes de fechar uma entrega, responder: **"isso serve para outros sites?"**
 | Texto, foto, cor, página ou dado só deste site | Fica aqui. |
 
 Já subiu: PR 19 da fábrica (24/12/2026, o Wellington mescla lá), com as lições de 23 e 24/12, as correções de lista,
-tabela e título no celular e a linha "afiliado" em SEGMENTOS. Falta subir, como opção: as duas alterações de motor acima.
+tabela e título no celular e a linha "afiliado" em SEGMENTOS. Falta subir, como opção: as duas alterações de motor acima
+e a lição da marca do toque (26/12), que serve para qualquer site que conte clique de botão num servidor: link no HTML
+é aberto por programa, e só o toque de verdade deve contar.
 
 ## Regras de trabalho
 - Sem "robô" no site: fala da conferência, não da automação (decisão de 18/10/2026; trava

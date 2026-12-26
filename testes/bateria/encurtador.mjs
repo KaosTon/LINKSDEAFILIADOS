@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { criarServidor, lojaPermitida, novoCodigo, ehRobo, ehRedeDaMeta, ipDoPedido, pedidoDeRobo, lerMovimento, lerPostDeCanal, lerCuponsDoSite, VERSAO } from '../../encurtador/servidor.mjs';
+import { criarServidor, lojaPermitida, novoCodigo, ehRobo, ehRedeDaMeta, ipDoPedido, pedidoDeRobo, lerMovimento, lerPostDeCanal, lerCuponsDoSite, marcaDoToque, VERSAO } from '../../encurtador/servidor.mjs';
+import { scriptDoToque, PARAMETRO_DO_TOQUE } from '../../site/src/lib/toque.mjs';
 import { assinarFoto } from '../../encurtador/foto.mjs';
 import { assinarCard, dadosDoCard, linhasDoNome } from '../../encurtador/card.mjs';
 import { assinarReel, lerReel, ffmpegDisponivel } from '../../encurtador/reel.mjs';
@@ -66,7 +67,107 @@ await fetch(`${raiz}/grupo?de=post:pix`, { redirect: 'manual', headers: { 'User-
 const cg2 = await (await fetch(`${raiz}/api/cliques`, { headers: { Authorization: `Bearer ${SENHA}` } })).json();
 caso('/grupo: Googlebot vai ao convite mas nao conta', gb.status === 302 && !cg2.grupo['post:black-friday'] && cg2.robos.grupo === 1, cg2);
 const ult1 = cg2.grupoRecentes[cg2.grupoRecentes.length - 1];
-caso('/grupo: guarda a hora e a origem do clique de gente (sem IP)', ult1.de === 'post:pix' && Math.abs(Date.parse(ult1.quando) - Date.now()) < 60000 && Object.keys(ult1).length === 2, cg2.grupoRecentes);
+caso('/grupo: guarda a hora, a origem e a marca do toque (sem IP); link sem o parametro fica como nulo', ult1.de === 'post:pix' && Math.abs(Date.parse(ult1.quando) - Date.now()) < 60000
+  && JSON.stringify(Object.keys(ult1).sort()) === JSON.stringify(['de', 'quando', 'toque']) && ult1.toque === null, cg2.grupoRecentes);
+// 26/12: a marca do toque. O link de botao do site sai com toque=0 e ganha um numero sorteado na hora do toque; robo que le o link na pagina chega com o 0.
+{
+  const u = (q) => new URL(`http://x/grupo?${q}`);
+  caso('marca do toque: letras minusculas e numeros, de 10 a 32', marcaDoToque(u('de=home&toque=mj9k2l1a0b3c4d5e6f7g')) === 'mj9k2l1a0b3c4d5e6f7g'
+    && [u('de=home'), u('de=home&toque='), u('de=home&toque=curto'), u('de=home&toque=COM-MAIUSCULA1'), u('de=home&toque=' + 'a'.repeat(33)), u('de=home&toque=%3Cscript%3Eaaaaaa'), null, {}].every(x => marcaDoToque(x) === ''));
+  const abre = (q, ua = GENTE) => fetch(`${raiz}/grupo?${q}`, { redirect: 'manual', headers: { 'User-Agent': ua } });
+  const ultimo = async () => { const j = await (await fetch(`${raiz}/api/cliques`, { headers: { Authorization: `Bearer ${SENHA}` } })).json(); return { j, x: j.grupoRecentes[j.grupoRecentes.length - 1] }; };
+  const t1 = await abre('de=home:topo&toque=mj9k2l1a0b3c4d5e6f7g');
+  const a1 = await ultimo();
+  caso('/grupo com a marca: vai ao convite e fica como toque', t1.status === 302 && t1.headers.get('location') === 'https://chat.whatsapp.com/CONVITE' && a1.x.de === 'home:topo' && a1.x.toque === true, a1.x);
+  caso('/grupo: a marca nao volta no /api/cliques, so sim ou nao', !JSON.stringify(a1.j).includes('mj9k2l1a0b3c4d5e6f7g'));
+  await abre('de=home:topo&toque=mj9k2l1a0b3c4d5e6f7g');
+  const a2 = await ultimo();
+  caso('/grupo: a mesma marca de novo (endereco reaberto) nao e outro toque', a2.x.toque === false && a2.j.grupoRecentes.filter(x => x.toque === true).length === 1, a2.j.grupoRecentes);
+  await abre('de=guia:cupom-amazon&toque=torta');
+  const torta = (await ultimo()).x;
+  caso('/grupo: marca torta nao vale', torta.de === 'guia:cupom-amazon' && torta.toque === false, torta);
+  const t0 = await abre('de=home:fim&toque=0');
+  const a0 = await ultimo();
+  caso('/grupo: link de botao do site aberto sem toque (ainda com o 0) vai ao convite e fica como nao tocado', t0.status === 302 && t0.headers.get('location') === 'https://chat.whatsapp.com/CONVITE' && a0.x.de === 'home:fim' && a0.x.toque === false, a0.x);
+  await abre('de=blog&toque=');
+  const vazio = (await ultimo()).x;
+  await abre('de=status');
+  const deForaDoSite = (await ultimo()).x;
+  caso('/grupo: parametro vazio e nao tocado; link de fora do site (sem o parametro) fica nulo',
+    vazio.de === 'blog' && vazio.toque === false && deForaDoSite.de === 'status' && deForaDoSite.toque === null, { vazio, deForaDoSite });
+  const antes = (await ultimo()).j;
+  await abre('de=sobre&toque=robo9k2l1a0b3c4d5e6f', 'Mozilla/5.0 (compatible; Googlebot/2.1)');
+  const depois = (await ultimo()).j;
+  caso('/grupo: robo que se apresenta nao conta nem com a marca', depois.robos.grupo === antes.robos.grupo + 1 && depois.grupoRecentes.length === antes.grupoRecentes.length);
+  await abre('de=sobre&toque=robo9k2l1a0b3c4d5e6f');
+  const aposRobo = (await ultimo()).x;
+  caso('/grupo: a marca que um robo abriu antes nao fica gasta: a pessoa que chega com ela conta', aposRobo.de === 'sobre' && aposRobo.toque === true, aposRobo);
+  // O site marca, o servidor reconhece: o mesmo script que vai na pagina (site/src/lib/toque.mjs), num documento de mentira.
+  {
+    const ouvintes = [];
+    const navegador = { userActivation: { isActive: false } };
+    new Function('document', 'navigator', scriptDoToque('https://temdescontos.com.br/grupo'))({ addEventListener: (tipo, f, captura) => ouvintes.push({ tipo, f, captura }) }, navegador);
+    const link = (href) => { const a = { href, setAttribute(n, v) { if (n === 'href') a.href = v; }, closest: (seletor) => (seletor === 'a[href]' ? a : null) }; return a; };
+    const evento = (tipo, a, isTrusted = true) => ouvintes.filter(o => o.tipo === tipo).forEach(o => o.f({ isTrusted, target: a }));
+    caso('site: o script ouve toque, clique, clique do meio e menu, antes de todo mundo (captura)',
+      JSON.stringify(ouvintes.map(o => o.tipo).sort()) === JSON.stringify(['auxclick', 'click', 'contextmenu', 'pointerdown']) && ouvintes.every(o => o.captura === true), ouvintes);
+    const botao = link('https://temdescontos.com.br/grupo?de=guia%3Acupom-amazon&toque=0');
+    evento('pointerdown', botao);
+    const m1 = marcaDoToque(new URL(botao.href));
+    evento('click', botao);
+    const m2 = marcaDoToque(new URL(botao.href));
+    caso('site: o toque poe a marca no link e guarda a origem; o clique seguinte troca por outra', !!m1 && !!m2 && m1 !== m2
+      && new URL(botao.href).searchParams.get('de') === 'guia:cupom-amazon' && new URL(botao.href).searchParams.getAll(PARAMETRO_DO_TOQUE).length === 1, botao.href);
+    const fabricado = link('https://temdescontos.com.br/grupo?de=home&toque=0');
+    for (const tipo of ['pointerdown', 'click', 'auxclick', 'contextmenu']) evento(tipo, fabricado, false);
+    caso('site: clique fabricado por codigo (nao veio do aparelho) nao marca', fabricado.href === 'https://temdescontos.com.br/grupo?de=home&toque=0', fabricado.href);
+    // O fabricado logo depois de um gesto de verdade vale (leitor de tela, comando de voz); navegador antigo, sem userActivation, segue so pelo isTrusted.
+    navegador.userActivation = undefined;
+    evento('click', fabricado, false);
+    const semApi = fabricado.href;
+    navegador.userActivation = { isActive: true };
+    evento('click', fabricado, false);
+    caso('site: clique fabricado logo depois de um gesto de verdade marca; sem gesto, ou em navegador antigo, nao',
+      semApi === 'https://temdescontos.com.br/grupo?de=home&toque=0' && !!marcaDoToque(new URL(fabricado.href)) && new URL(fabricado.href).searchParams.get('de') === 'home', { semApi, depois: fabricado.href });
+    navegador.userActivation = { isActive: false };
+    const fora = ['https://temdescontos.com.br/ab2cd', 'https://temdescontos.com.br/grupo/', 'https://temdescontos.com.br/grupos?de=home', 'https://www.temdescontos.com.br/blog/grupo',
+      'https://chat.whatsapp.com/CONVITE', 'https://golpe.example/grupo?de=home', 'https://temdescontos.com.br.golpe.example/grupo', 'mailto:alguem@site.example', 'nao e endereco'];
+    const outros = fora.map(link);
+    for (const a of outros) for (const tipo of ['pointerdown', 'click', 'auxclick', 'contextmenu']) evento(tipo, a);
+    caso('site: link que nao e o do grupo fica como esta', outros.every((a, i) => a.href === fora[i]), outros.map(a => a.href));
+    const comWww = link('https://www.temdescontos.com.br/grupo?de=links&toque=0');
+    evento('contextmenu', comWww);
+    const anuncio = link('https://temdescontos.com.br/grupo?de=anuncio%3Av2&toque=0&ev=abc12345def&fbc=fb.1.1700000000000.AbCd');
+    evento('auxclick', anuncio);
+    const ua = new URL(anuncio.href);
+    caso('site: vale com www, e o id da conversao de quem veio de anuncio fica no link', !!marcaDoToque(new URL(comWww.href)) && !!marcaDoToque(ua)
+      && ua.searchParams.get('ev') === 'abc12345def' && ua.searchParams.get('fbc') === 'fb.1.1700000000000.AbCd' && ua.searchParams.get('de') === 'anuncio:v2', anuncio.href);
+    let quebrou = false;
+    try {
+      for (const target of [null, undefined, 'texto', {}, { closest: () => null }, { closest: () => ({ href: 'torto' }) }, { closest: () => ({ href: { baseVal: 'https://temdescontos.com.br/grupo' } }) }]) ouvintes.forEach(o => o.f({ isTrusted: true, target }));
+      ouvintes.forEach(o => { o.f({}); o.f(undefined); o.f(null); });
+    } catch { quebrou = true; }
+    caso('site: alvo estranho nunca derruba o clique', !quebrou);
+    await abre(new URL(botao.href).search.slice(1));
+    const vindo = await ultimo();
+    caso('site e servidor: o link marcado pelo script da pagina chega como toque', vindo.x.de === 'guia:cupom-amazon' && vindo.x.toque === true, vindo.x);
+  }
+  // Robo abrindo os links do site sem parar nao tira da lista nem o toque de quem tocou nem o clique de quem veio de fora.
+  const outros = (x) => x.toque !== true && x.toque !== false;
+  const antesDaEnchente = (await ultimo()).j.grupoRecentes;
+  const tocados = antesDaEnchente.filter(x => x.toque === true).length, deFora = antesDaEnchente.filter(outros).length;
+  for (let i = 0; i < 305; i++) await abre(`de=post:p${i % 40}&toque=0`);
+  const cheio = (await ultimo()).j.grupoRecentes;
+  caso('/grupo: 305 botoes abertos sem toque nao empurram para fora o toque nem o link de fora (cada tipo com o seu limite de 300)',
+    tocados === 3 && deFora >= 2 && cheio.filter(x => x.toque === true).length === tocados && cheio.filter(x => x.toque === false).length === 300
+    && cheio.filter(outros).length === deFora && cheio.some(x => x.de === 'status' && x.toque === null)
+    && cheio.every((x, i, l) => i === 0 || Date.parse(l[i - 1].quando) <= Date.parse(x.quando)), { tocados, deFora, total: cheio.length });
+  for (let i = 0; i < 305; i++) await abre('de=status');
+  const cheio2 = (await ultimo()).j.grupoRecentes;
+  caso('/grupo: 305 links de fora tambem nao empurram o toque, e cada tipo para no seu limite', cheio2.filter(x => x.toque === true).length === tocados
+    && cheio2.filter(x => x.toque === false).length === 300 && cheio2.filter(outros).length === 300 && cheio2.length === 600 + tocados
+    && cheio2.every((x, i, l) => i === 0 || Date.parse(l[i - 1].quando) <= Date.parse(x.quando)), cheio2.length);
+}
 // 17/11: a revisao de anuncio da Meta abriu a pagina do v3 com User-Agent de celular comum e tocou em "Entrar no grupo".
 // Contou como toque do anuncio e virou Lead. Quem vem da rede da propria Meta e robo, mesmo com cara de gente.
 const DA_META = ['57.141.0.65', '31.13.24.1', '31.13.31.255', '157.240.0.1', '157.240.255.255', '173.252.127.255', '57.147.255.255',
@@ -167,6 +268,10 @@ for (const [nome, ruim] of [['codigo minusculo', { cupons: [CS({ codigo: 'teste'
 caso('cupons: lista torta nao apaga a boa', (await (await fetch(`${raiz}/api/cupons`)).json()).cupons.length === 3);
 caso('cupons: codigo repetido na lista entra uma vez', lerCuponsDoSite({ cupons: [CS(), CS()] }, 'https://promox.example').lista.length === 1);
 await new Promise((ok) => s.close(ok));
+{
+  const gravado = fs.readFileSync(path.join(pasta, 'links.json'), 'utf8');
+  caso('/grupo: no disco fica so toque sim, nao ou nulo; a marca em si nunca', /"toque":true/.test(gravado) && /"toque":null/.test(gravado) && !/"toque":"/.test(gravado) && !gravado.includes('mj9k2l1a0b3c4d5e6f7g') && !gravado.includes('robo9k2l1a0b3c4d5e6f'), gravado.slice(0, 200));
+}
 ({ s, raiz } = await sobe({ convite: 'https://chat.whatsapp.com/CONVITE' }));
 const cm2 = await (await fetch(`${raiz}/api/cliques`, { headers: { Authorization: `Bearer ${SENHA}` } })).json();
 caso('reiniciou: os movimentos continuam (salvos no volume)', cm2.movimentos.length === 3, cm2.movimentos);

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AvisoCookies from "@/components/AvisoCookies";
 import Medicao from "@/components/Medicao";
 import PixelMeta from "@/components/PixelMeta";
+import ToqueNoGrupo from "@/components/ToqueNoGrupo";
 import WhatsCliques from "@/components/WhatsCliques";
 import WhatsFlutuante from "@/components/WhatsFlutuante";
 import ForaDaEntrada from "@/components/ForaDaEntrada";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${figtree.variable} ${montserrat.variable}`}>
       <body className="min-h-screen flex flex-col">
+        <ToqueNoGrupo />
         <SchemaOrganizacao />
         <Header />
         <main className="flex-1">{children}</main>
