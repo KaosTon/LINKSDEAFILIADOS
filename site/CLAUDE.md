@@ -150,7 +150,8 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
     fui tocado";
   - um script pequeno, antes de tudo no `<body>` (`src/lib/toque.mjs`, montado no layout por
     `components/ToqueNoGrupo.tsx`), troca o 0 por um número sorteado na hora do toque ou do clique de verdade
-    (`isTrusted`). O encurtador e o relatório do dia só contam esse (regra no `CLAUDE.md` da raiz).
+    (`isTrusted`; vale também o clique que um leitor de tela ou comando de voz dispara logo depois de um gesto
+    da pessoa). O encurtador e o relatório do dia só contam esse (regra no `CLAUDE.md` da raiz).
   Sem cookie, sem nada guardado no aparelho, nada de quem clicou. **Botão novo não precisa de nada** (um ouvinte só, no
   documento), mas tem que ser um `<a>` com `linkWhats(...)`: navegação por código (`window.open`) sairia sem a marca e
   não contaria. Link do grupo para ser lido fora de um botão (hoje só o `/llms.txt`) usa `linkDoGrupo(...)`, sem o

@@ -14,6 +14,10 @@
 // nao diz nada sobre a pessoa nem e gravado no servidor (fica so na memoria dele, para nao valer duas vezes).
 //
 // - isTrusted: so evento que veio do aparelho. Clique fabricado por codigo (elemento.click()) nao marca.
+//   Excecao: o fabricado que chega logo depois de um gesto de verdade da pessoa (navigator.userActivation).
+//   Fica por garantia para o clique que um leitor de tela, um comando de voz ou uma extensao de teclado
+//   dispara pela pessoa, caso o navegador nao o marque como vindo do aparelho (nao deu para conferir em aparelho).
+//   Programa que le a pagina sozinho nao tem gesto nenhum antes, e segue sem marcar.
 // - pointerdown, click, auxclick e contextmenu: toque e clique comuns, Enter no teclado, clique do meio
 //   e "abrir em nova aba". O ultimo evento antes da navegacao e o que vale.
 // - Os outros parametros do link ficam (a origem em ?de= e o id da conversao que o PixelMeta poe para
@@ -38,7 +42,7 @@ export function scriptDoToque(linkDoGrupo) {
     "(function(){",
     `var H=${JSON.stringify(hostname.replace(/^www\./, ""))},P=${JSON.stringify(pathname)};`,
     "function marca(e){try{",
-    "if(!e.isTrusted)return;",
+    "if(!e.isTrusted&&!(navigator.userActivation&&navigator.userActivation.isActive))return;",
     'var a=e.target&&e.target.closest&&e.target.closest("a[href]");',
     "if(!a)return;",
     "var u=new URL(a.href);",

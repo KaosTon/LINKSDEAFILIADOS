@@ -83,23 +83,30 @@ caso('/grupo: guarda a hora, a origem e a marca do toque (sem IP); link sem o pa
   await abre('de=home:topo&toque=mj9k2l1a0b3c4d5e6f7g');
   const a2 = await ultimo();
   caso('/grupo: a mesma marca de novo (endereco reaberto) nao e outro toque', a2.x.toque === false && a2.j.grupoRecentes.filter(x => x.toque === true).length === 1, a2.j.grupoRecentes);
-  await abre('de=home:fim&toque=torta');
-  caso('/grupo: marca torta nao vale', (await ultimo()).x.toque === false);
+  await abre('de=guia:cupom-amazon&toque=torta');
+  const torta = (await ultimo()).x;
+  caso('/grupo: marca torta nao vale', torta.de === 'guia:cupom-amazon' && torta.toque === false, torta);
   const t0 = await abre('de=home:fim&toque=0');
   const a0 = await ultimo();
   caso('/grupo: link de botao do site aberto sem toque (ainda com o 0) vai ao convite e fica como nao tocado', t0.status === 302 && t0.headers.get('location') === 'https://chat.whatsapp.com/CONVITE' && a0.x.de === 'home:fim' && a0.x.toque === false, a0.x);
-  await abre('de=home:fim&toque=');
-  const vazio = (await ultimo()).x.toque;
+  await abre('de=blog&toque=');
+  const vazio = (await ultimo()).x;
   await abre('de=status');
-  caso('/grupo: parametro vazio e nao tocado; link de fora do site (sem o parametro) fica nulo', vazio === false && (await ultimo()).x.toque === null);
+  const deForaDoSite = (await ultimo()).x;
+  caso('/grupo: parametro vazio e nao tocado; link de fora do site (sem o parametro) fica nulo',
+    vazio.de === 'blog' && vazio.toque === false && deForaDoSite.de === 'status' && deForaDoSite.toque === null, { vazio, deForaDoSite });
   const antes = (await ultimo()).j;
   await abre('de=sobre&toque=robo9k2l1a0b3c4d5e6f', 'Mozilla/5.0 (compatible; Googlebot/2.1)');
   const depois = (await ultimo()).j;
   caso('/grupo: robo que se apresenta nao conta nem com a marca', depois.robos.grupo === antes.robos.grupo + 1 && depois.grupoRecentes.length === antes.grupoRecentes.length);
+  await abre('de=sobre&toque=robo9k2l1a0b3c4d5e6f');
+  const aposRobo = (await ultimo()).x;
+  caso('/grupo: a marca que um robo abriu antes nao fica gasta: a pessoa que chega com ela conta', aposRobo.de === 'sobre' && aposRobo.toque === true, aposRobo);
   // O site marca, o servidor reconhece: o mesmo script que vai na pagina (site/src/lib/toque.mjs), num documento de mentira.
   {
     const ouvintes = [];
-    new Function('document', scriptDoToque('https://temdescontos.com.br/grupo'))({ addEventListener: (tipo, f, captura) => ouvintes.push({ tipo, f, captura }) });
+    const navegador = { userActivation: { isActive: false } };
+    new Function('document', 'navigator', scriptDoToque('https://temdescontos.com.br/grupo'))({ addEventListener: (tipo, f, captura) => ouvintes.push({ tipo, f, captura }) }, navegador);
     const link = (href) => { const a = { href, setAttribute(n, v) { if (n === 'href') a.href = v; }, closest: (seletor) => (seletor === 'a[href]' ? a : null) }; return a; };
     const evento = (tipo, a, isTrusted = true) => ouvintes.filter(o => o.tipo === tipo).forEach(o => o.f({ isTrusted, target: a }));
     caso('site: o script ouve toque, clique, clique do meio e menu, antes de todo mundo (captura)',
@@ -114,6 +121,15 @@ caso('/grupo: guarda a hora, a origem e a marca do toque (sem IP); link sem o pa
     const fabricado = link('https://temdescontos.com.br/grupo?de=home&toque=0');
     for (const tipo of ['pointerdown', 'click', 'auxclick', 'contextmenu']) evento(tipo, fabricado, false);
     caso('site: clique fabricado por codigo (nao veio do aparelho) nao marca', fabricado.href === 'https://temdescontos.com.br/grupo?de=home&toque=0', fabricado.href);
+    // O fabricado logo depois de um gesto de verdade vale (leitor de tela, comando de voz); navegador antigo, sem userActivation, segue so pelo isTrusted.
+    navegador.userActivation = undefined;
+    evento('click', fabricado, false);
+    const semApi = fabricado.href;
+    navegador.userActivation = { isActive: true };
+    evento('click', fabricado, false);
+    caso('site: clique fabricado logo depois de um gesto de verdade marca; sem gesto, ou em navegador antigo, nao',
+      semApi === 'https://temdescontos.com.br/grupo?de=home&toque=0' && !!marcaDoToque(new URL(fabricado.href)) && new URL(fabricado.href).searchParams.get('de') === 'home', { semApi, depois: fabricado.href });
+    navegador.userActivation = { isActive: false };
     const fora = ['https://temdescontos.com.br/ab2cd', 'https://temdescontos.com.br/grupo/', 'https://temdescontos.com.br/grupos?de=home', 'https://www.temdescontos.com.br/blog/grupo',
       'https://chat.whatsapp.com/CONVITE', 'https://golpe.example/grupo?de=home', 'https://temdescontos.com.br.golpe.example/grupo', 'mailto:alguem@site.example', 'nao e endereco'];
     const outros = fora.map(link);
@@ -136,13 +152,21 @@ caso('/grupo: guarda a hora, a origem e a marca do toque (sem IP); link sem o pa
     const vindo = await ultimo();
     caso('site e servidor: o link marcado pelo script da pagina chega como toque', vindo.x.de === 'guia:cupom-amazon' && vindo.x.toque === true, vindo.x);
   }
-  // Robo abrindo os links do site sem parar nao tira da lista o toque de quem tocou.
-  const tocados = (await ultimo()).j.grupoRecentes.filter(x => x.toque === true).length;
-  for (let i = 0; i < 305; i++) await abre(`de=post:p${i % 40}`);
-  const cheio = (await ultimo()).j;
-  caso('/grupo: 305 aberturas sem marca nao empurram o toque para fora (cada tipo com o seu limite de 300)',
-    tocados === 2 && cheio.grupoRecentes.filter(x => x.toque === true).length === tocados && cheio.grupoRecentes.filter(x => x.toque !== true).length === 300
-    && cheio.grupoRecentes.every((x, i, l) => i === 0 || Date.parse(l[i - 1].quando) <= Date.parse(x.quando)), cheio.grupoRecentes.length);
+  // Robo abrindo os links do site sem parar nao tira da lista nem o toque de quem tocou nem o clique de quem veio de fora.
+  const outros = (x) => x.toque !== true && x.toque !== false;
+  const antesDaEnchente = (await ultimo()).j.grupoRecentes;
+  const tocados = antesDaEnchente.filter(x => x.toque === true).length, deFora = antesDaEnchente.filter(outros).length;
+  for (let i = 0; i < 305; i++) await abre(`de=post:p${i % 40}&toque=0`);
+  const cheio = (await ultimo()).j.grupoRecentes;
+  caso('/grupo: 305 botoes abertos sem toque nao empurram para fora o toque nem o link de fora (cada tipo com o seu limite de 300)',
+    tocados === 3 && deFora >= 2 && cheio.filter(x => x.toque === true).length === tocados && cheio.filter(x => x.toque === false).length === 300
+    && cheio.filter(outros).length === deFora && cheio.some(x => x.de === 'status' && x.toque === null)
+    && cheio.every((x, i, l) => i === 0 || Date.parse(l[i - 1].quando) <= Date.parse(x.quando)), { tocados, deFora, total: cheio.length });
+  for (let i = 0; i < 305; i++) await abre('de=status');
+  const cheio2 = (await ultimo()).j.grupoRecentes;
+  caso('/grupo: 305 links de fora tambem nao empurram o toque, e cada tipo para no seu limite', cheio2.filter(x => x.toque === true).length === tocados
+    && cheio2.filter(x => x.toque === false).length === 300 && cheio2.filter(outros).length === 300 && cheio2.length === 600 + tocados
+    && cheio2.every((x, i, l) => i === 0 || Date.parse(l[i - 1].quando) <= Date.parse(x.quando)), cheio2.length);
 }
 // 17/11: a revisao de anuncio da Meta abriu a pagina do v3 com User-Agent de celular comum e tocou em "Entrar no grupo".
 // Contou como toque do anuncio e virou Lead. Quem vem da rede da propria Meta e robo, mesmo com cara de gente.

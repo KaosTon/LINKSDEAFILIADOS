@@ -116,9 +116,10 @@ Cada grupo do WhatsApp aceita até 1.024 pessoas. Quando o grupo atual estiver p
   (`site/src/lib/toque.mjs`; o número vale uma vez e nunca é gravado em disco). O encurtador anota em cada clique
   o que chegou (`grupoRecentes`: hora, origem e `toque`, nada de quem clicou): `true`, alguém tocou no botão;
   `false`, link de botão aberto sem toque (programa lendo a página); `null`, link sem o parâmetro, de fora do
-  site. O relatório do dia (fluxo 05, `separarRobos` em `lib/relatorio-grupo.mjs`) conta `true` como gente, tira
-  `false` e deixa `null` na regra antiga (rajada e varredura), menos quando a origem é de página do site
-  (endereço antigo, guardado por robô). Nasceu do relatório de 23/12: 10 cliques "de gente", todos de programa
+  site. O relatório do dia (fluxo 05, `separarRobos` em `lib/relatorio-grupo.mjs`) conta `true` como gente (só
+  não conta toque vindo de 3 páginas diferentes em 5 segundos, que é programa tocando de verdade), tira `false` e
+  deixa `null` na regra antiga (rajada e varredura, medidas só entre eles), menos quando a origem é de página do
+  site (endereço antigo, guardado por robô). Nasceu do relatório de 23/12: 10 cliques "de gente", todos de programa
   lendo os links. **Link para colar fora do site (bio, status, anúncio direto) é escrito à mão, com origem
   própria (`insta`, `status`, `indicacao`, `facebook`, `anuncio`), nunca copiado de um botão do site**: o copiado
   leva a marca já usada e a origem da página, e conta como acesso automático. Origem começada por `teste` fica

@@ -10,7 +10,8 @@
 // O build FALHA se, no site ja exportado (out/):
 //   1. alguma pagina com link do grupo estiver sem o script, com mais de um, ou com ele depois do link;
 //   2. o texto do script na pagina for diferente do que src/lib/toque.mjs gera (alguem mexeu no meio);
-//   3. algum link do grupo numa pagina sair sem "toque=0" ou sem a origem (montado fora do linkWhats);
+//   3. algum link do grupo numa pagina sair sem "toque=0" ou sem a origem, ou escrito de outro jeito
+//      (com www ou so o caminho /grupo): tudo isso e link montado fora do linkWhats;
 //   4. nenhuma pagina tiver link do grupo (a trava ficou cega: mudou o link ou a pasta).
 //
 // Roda depois do `next build`, no fim do `npm run build`. 100% local, sem rede.
@@ -36,22 +37,26 @@ const esperado = scriptDoToque(grupo);
 const erros = [];
 let comLink = 0, links = 0;
 const escapa = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const LINK = new RegExp(`href="(${escapa(grupo)}(?:[?#][^"]*)?)"`, "g");
+// O link do grupo como o linkWhats escreve e tambem as outras formas que caem no mesmo lugar (com www, sem o
+// dominio): assim link montado a mao nao passa calado.
+const { hostname, pathname } = new URL(grupo);
+const LINK = new RegExp(`href="((?:(?:https?:)?//(?:www\\.)?${escapa(hostname.replace(/^www\./, ""))})?${escapa(pathname)}(?:[?#][^"]*)?)"`, "g");
 for (const arq of paginas(OUT)) {
   const html = readFileSync(arq, "utf8");
-  const link = html.indexOf(`href="${grupo}`);
-  if (link < 0) continue;
+  const achados = [...html.matchAll(LINK)];
+  if (!achados.length) continue;
+  const link = achados[0].index;
   comLink++;
-  const scripts = [...html.matchAll(/<script data-toque-no-grupo[^>]*>([\s\S]*?)<\/script>/g)];
+  const scripts = [...html.matchAll(/<script\b[^>]*\bdata-toque-no-grupo\b[^>]*>([\s\S]*?)<\/script>/g)];
   if (scripts.length !== 1) { erros.push(`${arq}: ${scripts.length} script(s) da marca do toque (tem que ser 1)`); continue; }
   if (scripts[0][1] !== esperado) erros.push(`${arq}: o script da marca do toque nao e o de src/lib/toque.mjs`);
   if (scripts[0].index > link) erros.push(`${arq}: o script da marca do toque vem depois do link do grupo`);
-  for (const m of html.matchAll(LINK)) {
+  for (const m of achados) {
     links++;
     let u = null;
-    try { u = new URL(m[1].replace(/&amp;/g, "&")); } catch { u = null; }
-    if (!u || u.searchParams.get(PARAMETRO_DO_TOQUE) !== SEM_TOQUE || !u.searchParams.get("de")) {
-      erros.push(`${arq}: link do grupo sem "${PARAMETRO_DO_TOQUE}=${SEM_TOQUE}" ou sem origem (use linkWhats, de src/data/site.ts): ${m[1].slice(0, 90)}`);
+    try { u = new URL(m[1].replace(/&amp;/g, "&"), grupo); } catch { u = null; }
+    if (!u || !m[1].startsWith(grupo) || u.searchParams.get(PARAMETRO_DO_TOQUE) !== SEM_TOQUE || !u.searchParams.get("de")) {
+      erros.push(`${arq}: link do grupo fora do padrao (sem "${PARAMETRO_DO_TOQUE}=${SEM_TOQUE}", sem origem, com www ou so o caminho; use linkWhats, de src/data/site.ts): ${m[1].slice(0, 90)}`);
     }
   }
 }

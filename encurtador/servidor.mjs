@@ -414,8 +414,10 @@ export function criarServidor({ pasta, segredo, base, convite, site, baixarFoto,
         // só a hora, a origem e se veio com a marca do toque; nada de quem clicou (sem IP, sem aparelho)
         const limite = Date.now() - RECENTES_DIAS * 864e5;
         const todos = [...dados.grupoRecentes.filter(x => Date.parse(x.quando) > limite), { quando: new Date().toISOString(), de, toque: toqueDoClique(u) }];
-        // Cada tipo com o seu limite: robô que abre os links do site não empurra para fora o clique de quem tocou no botão.
-        dados.grupoRecentes = [...todos.filter(x => x.toque === true).slice(-RECENTES), ...todos.filter(x => x.toque !== true).slice(-RECENTES)]
+        // Cada tipo com o seu limite (toque; botão aberto sem toque; e o resto: link de fora e clique antigo): robô que abre
+        // os links do site não empurra para fora nem o clique de quem tocou no botão nem o de quem veio do status ou da bio.
+        const ultimos = (qual) => todos.filter(qual).slice(-RECENTES);
+        dados.grupoRecentes = [...ultimos(x => x.toque === true), ...ultimos(x => x.toque === false), ...ultimos(x => x.toque !== true && x.toque !== false)]
           .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
         // Clique de quem veio de anúncio: avisa a Meta sem segurar o redirecionamento (16/11).
         const c = conversao ? camposDoClique(u, req.headers) : null;
