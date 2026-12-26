@@ -16,7 +16,9 @@ qualquer coisa, e marcar no fim o que já foi feito.
   com os números reais.
 - **Onde ler:** o resumo das 22h no rascunho já mostra "Cliques no convite hoje" por origem (o
   `?de=`) e os membros do dia. O encurtador separa clique de robô (prévia do WhatsApp, crawler)
-  do clique de gente.
+  do clique de gente. Desde 26/12 o botão do site marca o toque de verdade e o relatório só conta
+  esse; por isso link para colar fora do site (bio, status, anúncio direto) é escrito à mão, com
+  origem própria (`insta`, `status`, `facebook`, `anuncio`), e nunca copiado de um botão do site.
 
 Origens combinadas (usar sempre estas, para o resumo somar certo):
 

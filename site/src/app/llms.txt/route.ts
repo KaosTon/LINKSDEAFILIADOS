@@ -3,7 +3,7 @@ import { POSTS } from "@/data/blog";
 import { BUSCA } from "@/data/busca";
 import { CUPONS_ML } from "@/data/cupons";
 import { PAGINAS_SERVICO } from "@/data/paginas-servico";
-import { AUTOR, SERVICOS, SITE, TEXTOS, linkWhats } from "@/data/site";
+import { AUTOR, SERVICOS, SITE, TEXTOS, linkDoGrupo } from "@/data/site";
 import { MENSAGENS_CTA } from "@/data/whatsapp";
 
 // /llms.txt: indice do site para assistentes de IA (ChatGPT, Claude, Gemini, Muse da Meta). Veio da fabrica
@@ -62,7 +62,7 @@ export function GET() {
   }
 
   const contato = [
-    `- [${SITE.titulo}, grátis](${linkWhats(MENSAGENS_CTA.assistentes)}): ${umaLinha(SITE.horario)}`,
+    `- [${SITE.titulo}, grátis](${linkDoGrupo(MENSAGENS_CTA.assistentes)}): ${umaLinha(SITE.horario)}`,
     SITE.instagram ? `- [Instagram ${SITE.instagramUsuario}](${SITE.instagram})` : "",
     SITE.email ? `- E-mail: ${SITE.email}` : "",
   ].filter(Boolean);

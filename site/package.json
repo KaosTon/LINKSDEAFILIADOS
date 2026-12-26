@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-modelo.mjs && node scripts/check-tema.mjs && node scripts/check-copy.mjs && node scripts/check-robo.mjs && node scripts/check-links-internos.mjs && node scripts/check-markdown.mjs && node scripts/check-indice-blog.mjs && node scripts/check-posts.mjs && node scripts/check-whatsapp.mjs && node scripts/check-paginas.mjs && next build && node scripts/pos-export.mjs",
+    "build": "node scripts/check-modelo.mjs && node scripts/check-tema.mjs && node scripts/check-copy.mjs && node scripts/check-robo.mjs && node scripts/check-links-internos.mjs && node scripts/check-markdown.mjs && node scripts/check-indice-blog.mjs && node scripts/check-posts.mjs && node scripts/check-whatsapp.mjs && node scripts/check-paginas.mjs && next build && node scripts/pos-export.mjs && node scripts/check-toque.mjs",
     "check:copy": "node scripts/check-copy.mjs",
     "check:robo": "node scripts/check-robo.mjs",
     "check:fontes": "node scripts/check-fontes.mjs",
@@ -17,7 +17,8 @@
     "check:whatsapp": "node scripts/check-whatsapp.mjs",
     "check:paginas": "node scripts/check-paginas.mjs",
     "check:modelo": "node scripts/check-modelo.mjs",
-    "check:tema": "node scripts/check-tema.mjs"
+    "check:tema": "node scripts/check-tema.mjs",
+    "check:toque": "node scripts/check-toque.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

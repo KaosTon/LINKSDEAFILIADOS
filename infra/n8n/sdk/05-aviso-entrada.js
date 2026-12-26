@@ -17,6 +17,13 @@ import { workflow, node, trigger, ifElse, expr } from '@n8n/workflow-sdk';
  * "Entrar no grupo", gasto e resultado de cada anúncio (Meta, só leitura), saldo,
  * e quantos dos que vieram de fora continuam no grupo. Rodado na mão, devolve a
  * prévia do relatório sem mandar.
+ *
+ * MARCA DO TOQUE (26/12): o encurtador diz em cada clique se ele veio com a marca
+ * que o botão do site põe na hora do toque. Clique de botão do site sem ela não é
+ * gente (programa lendo os links): fica fora da conta e da origem de quem entrou.
+ * A regra mora em separarRobos (lib/relatorio-grupo.mjs). Rodado na mão, o fluxo
+ * devolve também a versão do encurtador e como chegaram os cliques das últimas
+ * 24 horas (marcasDoDia), para conferir de fora se a marca está chegando.
  */
 const GATEWAY = '0lJeNYqZyDG9Rq2J';
 const ENTRADAS = ['phone', 'message', 'image', 'origem', 'link', 'titulo'].map(id => ({
@@ -89,7 +96,7 @@ const confere = node({
 "    try { listas.push(await participantesDoGrupo(this.helpers, $env, g)); } catch (e) { listas.push(null); }",
 "  }",
 "  const texto = relatorioDoDia(mem, agora, { membros: part && part.length ? mem.entradaIds.length : null, total: pessoasNosGrupos(listas), recentes: c && c.grupoRecentes, meta });",
-"  if (teste) return [{ json: { avisar: false, motivo: 'teste', entrou, total: (mem.entradaIds || []).length, previa: texto } }];",
+"  if (teste) return [{ json: { avisar: false, motivo: 'teste', entrou, total: (mem.entradaIds || []).length, previa: texto, encurtador: (c && c.versao) || null, marcas: marcasDoDia(c && c.grupoRecentes, agora) } }];",
 "  marcarRelatorio(mem, agora);",
 "  return [{ json: { avisar: true, tipo: 'relatorio', grupo: $env.GRUPO_RASCUNHO, texto } }];",
 "}",
