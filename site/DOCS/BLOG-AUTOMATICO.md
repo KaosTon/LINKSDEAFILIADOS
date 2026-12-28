@@ -119,7 +119,7 @@ Escolher **1 página**, nesta ordem (24/12/2026):
 
 Sempre: atualizar `dataRevisao`, mesma revisão do agente B (§3), nunca mudar o slug e nunca mexer só no tamanho de post
 que já tem clique. Posts em que ainda há resposta começando com "Não." sozinho, para trocar quando forem mexidos:
-`compra-garantida-mercado-livre`, `frete-gratis-amazon-mercado-livre-shopee` e `direito-de-arrependimento-compra-online`.
+`compra-garantida-mercado-livre` e `direito-de-arrependimento-compra-online`.
 
 **Uma página diferente a cada rodada (23/12/2026).** Não escolher página com `dataRevisao` nos últimos 28 dias: o
 Google leva de 3 a 4 semanas para mostrar o efeito de uma mudança, e mexer de novo antes disso apaga a medida. Se

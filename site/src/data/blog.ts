@@ -1259,34 +1259,39 @@ export const POSTS: Post[] = [
   },
   {
     slug: "frete-gratis-amazon-mercado-livre-shopee",
-    titulo: "Frete grátis na Amazon, Mercado Livre e Shopee: as regras",
-    metaTitle: "Frete grátis: valor mínimo na Amazon, Mercado Livre e Shopee",
-    metaDescription: "Amazon e Mercado Livre informam frete grátis a partir de R$ 19 em produtos elegíveis, e a Shopee usa cupom no app. Veja as regras e o que muda com assinatura.",
-    resumo: "Cada loja tem um valor mínimo e uma lista de exceções para o frete grátis. Veja as regras da Amazon, do Mercado Livre, da Shopee e do Magalu lado a lado.",
+    titulo: "Frete grátis na Amazon, Mercado Livre, Shopee e Magalu: valor mínimo e o que fica de fora",
+    metaTitle: "Frete grátis: valor mínimo na Amazon, Shopee e Mercado Livre",
+    metaDescription: "R$ 19 no Mercado Livre, R$ 99 no app do Magalu, cupom na Shopee e mínimo mostrado no carrinho na Amazon: as regras do frete grátis e o que fica de fora.",
+    resumo: "Valor mínimo, teto e exceções do frete grátis em quatro lojas, o que muda com assinatura, e um roteiro para descobrir por que o seu carrinho ainda cobra entrega.",
     resumoRapido: [
-      "Amazon: frete grátis em pedidos a partir de R$ 19 com produtos elegíveis enviados pela Amazon; com Prime, sem valor mínimo nos elegíveis.",
-      "Mercado Livre: disponível em compras a partir de R$ 19, com exceções; procure a legenda verde no anúncio.",
-      "Shopee: funciona por cupom de frete grátis, só no aplicativo e acima do valor mínimo escrito no cupom.",
-      "Frete grátis não quer dizer menor preço: compare sempre o total, produto mais entrega."
+      "Amazon: frete grátis a partir de um valor mínimo em produtos elegíveis enviados por ela. A central de ajuda não informa mais o número: ele aparece no fechamento do pedido.",
+      "Mercado Livre: a partir de R$ 19, mas não em todo anúncio; Supermercado e Compras Internacionais ficam de fora.",
+      "Shopee: funciona por cupom, só no aplicativo, com valor mínimo por loja e desconto de até R$ 20 no frete.",
+      "Magalu: no aplicativo, a partir de R$ 99 na maioria das categorias, menos na região Norte e em produtos vendidos e entregues por lojas parceiras."
     ],
     dataPublicacao: "2026-11-10",
     revisadoEm: "novembro de 2026",
-    tags: ["frete grátis", "frete grátis amazon", "frete grátis mercado livre", "frete grátis shopee", "valor mínimo frete grátis"],
+    conferidoEm: "dezembro de 2026",
+    dataRevisao: "2026-12-28",
+    tags: ["frete grátis", "frete grátis amazon", "frete grátis mercado livre", "frete grátis shopee", "frete grátis magalu", "valor mínimo frete grátis"],
     servico: "cupom-da-amazon-como-usar",
     categoria: "ofertas-e-cupons",
     imagem: "/blog/frete-gratis-amazon-mercado-livre-shopee.webp",
     faq: [
-      { q: "A partir de quanto o frete é grátis na Amazon?", a: "Segundo a central de ajuda da Amazon, pedidos a partir de R$ 19 com produtos elegíveis enviados pela Amazon têm frete grátis. Com o Amazon Prime, os produtos elegíveis têm entrega gratuita sem valor mínimo. O valor pode mudar: confira no carrinho." },
-      { q: "A partir de quanto o frete é grátis no Mercado Livre?", a: "O Mercado Livre informa que o frete grátis está disponível em compras a partir de R$ 19 e depende de outros fatores. Não vale para Supermercado nem para Compras Internacionais. O anúncio com o benefício mostra uma legenda verde." },
-      { q: "Como ter frete grátis na Shopee?", a: "Com cupom de frete grátis. Pela central de ajuda da Shopee, ele vale somente no aplicativo e em pedidos acima do valor mínimo indicado no próprio cupom, calculado por loja." },
-      { q: "Frete grátis é sempre mais barato?", a: "Não. O custo da entrega pode estar embutido no preço do produto. Compare o total (produto mais frete) entre as lojas antes de decidir." },
-      { q: "A loja pode cobrar frete diferente do anunciado?", a: "Não. Pelo art. 30 do Código de Defesa do Consumidor, a oferta anunciada obriga a loja. O Decreto 7.962/2013 também exige que o site discrimine no preço as despesas de entrega." },
+      { q: "A partir de quanto o frete é grátis na Amazon?", a: "A Amazon dá frete grátis a partir de um valor mínimo em produtos elegíveis enviados por ela, mas a central de ajuda não informava o número em 28 de dezembro de 2026. A página da promoção de primeiro pedido citava R$ 19. O mínimo que vale é o que aparece no fechamento do seu pedido." },
+      { q: "A partir de quanto o frete é grátis no Mercado Livre?", a: "O frete grátis do Mercado Livre começa em compras de R$ 19, mas não vale para todo anúncio. Pela página oficial, consultada em novembro de 2026, depende de outros fatores e deixa de fora Supermercado e Compras Internacionais. O anúncio com o benefício mostra uma legenda verde." },
+      { q: "Como ter frete grátis na Shopee?", a: "Com cupom de frete grátis, que só funciona no aplicativo e em pedidos acima do valor mínimo, contado por loja. Pela central de ajuda, o cupom desconta até R$ 20 do frete: acima disso, você paga a diferença." },
+      { q: "Por que meu pedido passou do valor mínimo e ainda cobra frete?", a: "Os motivos estão nas regras das lojas: produto enviado pelo vendedor e não pela loja, itens de lojas diferentes somados no carrinho, categoria excluída, região não atendida ou opção de entrega rápida selecionada no lugar da grátis." },
+      { q: "A loja pode cobrar frete diferente do anunciado?", a: "A loja tem que cumprir o frete que anunciou: pelo art. 30 do Código de Defesa do Consumidor, a oferta obriga quem a fez. O Decreto 7.962/2013 também exige que o site discrimine no preço as despesas de entrega." },
     ],
     fontes: [
-      { nome: "Amazon, central de ajuda: pedido com frete grátis da Amazon", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=201910160" },
-      { nome: "Amazon Prime: página do programa", url: "https://www.amazon.com.br/prime" },
-      { nome: "Mercado Livre: frete grátis", url: "https://www.mercadolivre.com.br/l/fretegratis" },
-      { nome: "Mercado Livre: planos do Meli+", url: "https://www.mercadolivre.com.br/assinaturas/melimaisv2/planos" },
+      { nome: "Amazon, central de ajuda: pedido com frete grátis da Amazon (consultada em 28/12/2026)", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H" },
+      { nome: "Amazon: regras do frete grátis no primeiro pedido (consultada em 28/12/2026)", url: "https://www.amazon.com.br/fretegratis" },
+      { nome: "Amazon, central de ajuda: benefícios de entrega do Amazon Prime", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GRPQFCNVUDYCBG24" },
+      { nome: "Mercado Livre: frete grátis (consultada em novembro de 2026; hoje pede login)", url: "https://www.mercadolivre.com.br/l/fretegratis" },
+      { nome: "Mercado Livre, Central de Vendedores: frete grátis a partir de R$ 19", url: "https://vendedores.mercadolivre.com.br/nota/frete-gratis-a-partir-de-r-19-o-que-muda-pro-vendedor" },
+      { nome: "Mercado Livre, central de ajuda: Termos e condições da Contratação de Assinaturas (Meli+)", url: "https://www.mercadolivre.com.br/ajuda/Terminos-y-condiciones-de-Meli-mas_30487" },
+      { nome: "Mercado Livre: página do Meli+", url: "https://www.mercadolivre.com.br/assinaturas/melimais" },
       { nome: "Shopee, central de ajuda: cupons de frete grátis", url: "https://help.shopee.com.br/portal/4/article/76220" },
       { nome: "Shopee, central de ajuda: ShopeeVIP", url: "https://help.shopee.com.br/portal/4/article/223874" },
       { nome: "Magazine Luiza: regra do frete grátis no aplicativo", url: "https://especiais.magazineluiza.com.br/app-webviews/regra-frete-gratis/" },
@@ -1294,77 +1299,93 @@ export const POSTS: Post[] = [
       { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
       { nome: "Decreto 7.962/2013, comércio eletrônico (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" },
     ],
-    conteudo: `<p>O frete decide muita compra. Um produto mais barato com entrega cara perde para outro mais caro com entrega grátis, e cada loja tem uma regra diferente para dar o benefício. <strong>Em novembro de 2026, Amazon e Mercado Livre informam frete grátis a partir de R$ 19 em produtos elegíveis, e a Shopee trabalha com cupom de frete grátis no aplicativo.</strong> Em todas existem exceções, e a conta que vale é sempre a do total no carrinho.</p>
+    conteudo: `<p>O frete decide muita compra. Um produto mais barato com entrega cara perde para outro mais caro com entrega grátis, e cada loja escreve a regra de um jeito. Voltei às páginas oficiais em 28 de dezembro de 2026, e duas mudaram: a central de ajuda da Amazon não diz mais qual é o valor mínimo, e a página de frete grátis do Mercado Livre passou a pedir login. <strong>O frete grátis começa em R$ 19 no Mercado Livre e em R$ 99 no aplicativo do Magalu na maioria das categorias; na Shopee depende de um cupom que desconta até R$ 20 do frete; e na Amazon existe um valor mínimo para produtos enviados por ela, que você confere no fechamento do pedido.</strong> Nas quatro há exceções, e é nelas que o frete costuma reaparecer.</p>
 
 <h2>A partir de quanto o frete é grátis em cada loja?</h2>
-<p>A tabela resume o que as páginas oficiais informavam em novembro de 2026. Valores e regras mudam: o que vale é o que aparece no seu carrinho.</p>
+<p>A tabela resume a regra para quem não tem assinatura. Valores mudam, e o que vale é o que aparece no seu carrinho, com o seu CEP.</p>
 <table>
-<thead><tr><th>Loja</th><th>Regra informada</th><th>Principais exceções</th></tr></thead>
+<thead><tr><th>Loja</th><th>Valor mínimo</th><th>O que fica de fora</th></tr></thead>
 <tbody>
-<tr><td>Amazon</td><td>Pedidos a partir de R$ 19 com produtos elegíveis enviados pela Amazon</td><td>Itens enviados por vendedores parceiros não contam para o mínimo</td></tr>
-<tr><td>Mercado Livre</td><td>Disponível em compras a partir de R$ 19, considerando "diversos fatores"</td><td>Supermercado e Compras Internacionais</td></tr>
-<tr><td>Shopee</td><td>Cupom de frete grátis, só no aplicativo, acima do valor mínimo do cupom</td><td>Mínimo calculado por loja; limite de cupons por semana</td></tr>
-<tr><td>Magalu</td><td>No aplicativo, a partir de R$ 99 na maioria das categorias</td><td>Região Norte e produtos de parceiros do marketplace; algumas categorias têm mínimo próprio</td></tr>
+<tr><td>Amazon</td><td>Existe, mas a ajuda não informa o número; aparece no fechamento do pedido</td><td>Produtos enviados pelo próprio vendedor</td></tr>
+<tr><td>Mercado Livre</td><td>R$ 19, considerando "diversos fatores"</td><td>Supermercado e Compras Internacionais</td></tr>
+<tr><td>Shopee</td><td>O do cupom de frete grátis, contado por loja</td><td>Compra pelo site; frete acima de R$ 20 (você paga a diferença); vendedores sem o cupom</td></tr>
+<tr><td>Magalu</td><td>No aplicativo: R$ 99 na maioria das categorias, R$ 49 em Mercado e R$ 799 em Móveis</td><td>Região Norte e produtos vendidos e entregues por lojas parceiras</td></tr>
 </tbody>
 </table>
 
 <h2>Como funciona o frete grátis na Amazon?</h2>
-<p>Pela central de ajuda, para quem já é cliente, pedidos a partir de R$ 19 com produtos elegíveis enviados pela Amazon se qualificam para o frete grátis. A palavra que importa é "enviados pela Amazon": na página do produto, veja quem envia. Item enviado por vendedor parceiro tem o frete definido por ele e não entra na soma do mínimo.</p>
-<p>Com o Amazon Prime, a loja informa entrega gratuita de produtos elegíveis sem valor mínimo de compra. O Prime é uma assinatura paga, com plano mensal ou anual, e o valor está na página do programa. Para saber se compensa, some o frete que você pagou nos últimos meses e compare com o valor da assinatura.</p>
-<p>A regra pode mudar, e o que vale é o que aparece no carrinho. Se o seu pedido vai usar cupom, veja como ele entra na conta no guia <a href="/guias/cupom-da-amazon-como-usar">cupom da Amazon: como usar</a>.</p>
+<p>A central de ajuda diz hoje que "todos os pedidos a partir de um determinado valor com produtos elegíveis enviados pela Amazon se qualificam para o Frete GRÁTIS". Em novembro, a mesma regra trazia o número: R$ 19. Ele saiu dessa página, mas continua em outra, a da promoção de primeiro pedido, que fala em cobrança de frete para "cada novo pedido de valor abaixo de R$ 19". Essa segunda página traz "©2020" no rodapé das regras, sinal de que pode ser antiga. Como as duas são da própria Amazon e não dizem a mesma coisa, não dá para tratar R$ 19 como garantido. A ajuda também avisa que o benefício "pode ser revogado ou alterado a qualquer momento".</p>
+<p>O que está claro nas regras:</p>
+<ul>
+<li><strong>Quem envia decide.</strong> Produto enviado pelo vendedor parceiro não entra na soma do mínimo e pode ter frete próprio, definido por ele. Na página do produto, veja a linha que diz quem envia.</li>
+<li><strong>É preciso escolher a opção grátis.</strong> No fechamento, a entrega "Frete GRÁTIS" é uma das opções da lista. Se uma mais rápida estiver marcada, o frete é cobrado.</li>
+<li><strong>A opção grátis pode demorar mais.</strong> A Amazon envia o pedido quando todos os itens estiverem disponíveis, inclusive os de pré-venda.</li>
+<li><strong>O primeiro pedido tem regra própria.</strong> Quem criou a conta e nunca comprou na Amazon.com.br pode ter frete grátis sem valor mínimo, uma única vez, na entrega padrão.</li>
+</ul>
+<p>Com o Amazon Prime, os produtos elegíveis têm entrega grátis sem valor mínimo. Para quem compra pouco ou já junta os pedidos, isso pode não pagar a mensalidade: a conta completa está em <a href="/blog/amazon-prime-vale-a-pena">Amazon Prime vale a pena?</a> Se o seu pedido vai usar cupom, veja como ele entra no total no guia <a href="/guias/cupom-da-amazon-como-usar">cupom da Amazon: como usar</a>.</p>
 
 <h2>Como funciona o frete grátis no Mercado Livre?</h2>
-<p>A página oficial diz que "o benefício do frete grátis está disponível em compras a partir de R$ 19 e leva em consideração diversos fatores". Na prática, não é todo anúncio acima de R$ 19 que tem. Para saber, a orientação do próprio Mercado Livre é procurar a legenda verde no detalhe do anúncio ou verificar no carrinho.</p>
-<p>O valor mínimo era de R$ 79 e caiu para R$ 19 em junho de 2025. O benefício não se aplica a produtos da categoria Supermercado nem a Compras Internacionais. Quando o frete grátis não está disponível, o Mercado Livre informa que pode haver um desconto no frete.</p>
-<p>A assinatura Meli+ acrescenta frete grátis rápido a partir de R$ 19 em produtos selecionados com a etiqueta Meli+. A página de perguntas do programa lista limites: há um teto para o custo de envio coberto, e em alguns casos o benefício vira um desconto no envio rápido em vez de frete grátis. Os planos, os preços e a conta para saber se a assinatura compensa estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Se a compra der problema na entrega, o caminho está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</p>
+<p>O mínimo é de R$ 19, mas passar dele não garante o benefício. Em 28 de dezembro de 2026, confirmamos o valor na Central de Vendedores, que fala em "implementação permanente do Frete Grátis a partir de R$ 19". As exceções vêm da nossa consulta de novembro, quando a página de frete grátis ainda abria sem login. Ela dizia que "o benefício do frete grátis está disponível em compras a partir de R$ 19 e leva em consideração diversos fatores". Antes de junho de 2025, o mínimo era de R$ 79.</p>
+<p>Para saber se o anúncio tem o benefício, a orientação dessa página era procurar a legenda verde no detalhe do anúncio ou verificar no carrinho. Supermercado e Compras Internacionais ficavam de fora. Se a compra der problema na entrega, o caminho está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</p>
 
 <h2>Como funciona o frete grátis na Shopee?</h2>
-<p>Por cupom. A central de ajuda da Shopee informa que "o uso de cupons de frete grátis é válido somente no aplicativo e em pedidos acima de um valor pré-estabelecido". Três detalhes que confundem:</p>
+<p>O frete grátis da Shopee é um cupom, e não uma regra automática. A central de ajuda informa que o uso "é válido somente no aplicativo e em pedidos acima de um valor pré-estabelecido". Cinco detalhes explicam a maioria das surpresas:</p>
 <ul>
-<li><strong>O mínimo é por loja.</strong> Dois produtos de vendedores diferentes no mesmo carrinho não somam para o mesmo cupom.</li>
-<li><strong>O cupom tem teto.</strong> Ele cobre o frete até um valor máximo. Se o frete passar disso, você paga a diferença.</li>
-<li><strong>Há limite de uso.</strong> A ajuda informa um limite de 10 cupons de frete grátis por semana.</li>
+<li><strong>O mínimo é por loja.</strong> Produtos de vendedores diferentes no mesmo carrinho não somam: cada loja tem a sua conta.</li>
+<li><strong>O cupom cobre até R$ 20.</strong> Se o frete for de R$ 27, você paga R$ 7. A ajuda pede para confirmar o teto do dia na página de frete grátis.</li>
+<li><strong>Há limite por semana.</strong> São 10 cupons de frete grátis por semana, e um cupom serve para até 3 pacotes do mesmo pedido.</li>
+<li><strong>Nem todo vendedor participa.</strong> O cupom pode não estar disponível em todas as lojas.</li>
+<li><strong>É preciso aplicar.</strong> O cupom é selecionado em "Cupom de desconto", antes de finalizar.</li>
 </ul>
-<p>Em 2026 a Shopee lançou o ShopeeVIP, assinatura de R$ 9,90 por mês que, segundo a central de ajuda, dá cupons de frete grátis ilimitados para compras acima de R$ 10 com frete de até R$ 20. Confira as condições atuais antes de assinar.</p>
-<p>O cupom de frete pode ser combinado com outros cupons no mesmo pedido. Como empilhar está em <a href="/blog/cupom-shopee-e-mercado-livre-como-usar">cupom da Shopee e do Mercado Livre: como usar</a>.</p>
+<p>Se o cupom aparece e não entra no pedido, os motivos estão em <a href="/blog/cupom-shopee-e-mercado-livre-como-usar">cupom da Shopee e do Mercado Livre: como usar</a>.</p>
 
 <h2>E no Magalu?</h2>
-<p>A regra publicada pelo Magalu vale para compras no aplicativo a partir de R$ 99 na maioria das categorias. Ela não se aplica à região Norte nem a produtos vendidos e entregues por parceiros do marketplace, e algumas categorias, como Mercado e Móveis, têm valor mínimo próprio, informado na página da regra. Na página do produto, veja quem vende e simule o frete com o seu CEP antes de fechar.</p>
+<p>A regra publicada vale para compras no aplicativo: R$ 99 na maioria das categorias, R$ 49 em Mercado e R$ 799 em Móveis. Ela exclui a região Norte e os produtos vendidos e entregues por lojas parceiras. Como o Magalu também funciona como marketplace, veja na página do produto quem vende e quem entrega antes de contar com o frete grátis.</p>
 
-<h2>Frete grátis é sempre o melhor negócio?</h2>
-<p>Não. Entrega tem custo, e alguém paga: às vezes a loja, às vezes o vendedor, às vezes você, dentro do preço do produto. Por isso a comparação certa é pelo total.</p>
-<p>Um exemplo com a conta feita. Loja A: produto por R$ 89,90 com frete grátis, total de R$ 89,90. Loja B: o mesmo produto por R$ 74,90 com frete de R$ 9,90, total de R$ 84,80. A loja com frete pago sai R$ 5,10 mais barata. Como engenheiro, eu comparo o total e o prazo, nunca só a etiqueta.</p>
-<p>Três cuidados antes de pagar:</p>
-<ol>
-<li><strong>Não encha o carrinho só para bater o mínimo.</strong> Gastar R$ 15 a mais para economizar R$ 8 de frete é prejuízo de R$ 7.</li>
-<li><strong>Olhe o prazo.</strong> Frete grátis pode vir com entrega mais lenta. Se você precisa do produto até uma data, confira a previsão de entrega.</li>
-<li><strong>Confira na última tela.</strong> O frete que vale é o do resumo do pedido, com o seu CEP.</li>
-</ol>
-
-<h2>O que a lei diz sobre o frete anunciado?</h2>
-<p>Que ele precisa ser cumprido e estar claro antes do pagamento. O art. 30 do Código de Defesa do Consumidor diz que toda informação ou publicidade suficientemente precisa "obriga o fornecedor que a fizer veicular ou dela se utilizar e integra o contrato que vier a ser celebrado". Se o anúncio promete frete grátis e a cobrança aparece no fim, guarde o print e reclame na loja, no consumidor.gov.br ou no Procon.</p>
-<p>O Decreto 7.962/2013, que trata do comércio eletrônico, exige no art. 2º, inciso IV, a "discriminação, no preço, de quaisquer despesas adicionais ou acessórias, tais como as de entrega ou seguros".</p>
-<p>E se você desistir da compra dentro dos 7 dias do art. 49, a Senacon orienta que o reembolso inclua o frete. Detalhes em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
-
-<h2>O que o Tem Descontos confere sobre frete?</h2>
-<p>Sendo direto: o frete depende do seu CEP, e isso nós não temos como conferir por você. O que conferimos é o preço do produto na própria loja e o destino do link.</p>
+<h2>Assinatura com frete grátis: o que cada uma promete?</h2>
+<p>Amazon, Mercado Livre e Shopee têm assinatura que mexe no frete. Nenhuma das três libera tudo:</p>
 <table>
-<thead><tr><th>O que conferimos</th><th>O que fica com você</th></tr></thead>
+<thead><tr><th>Assinatura</th><th>O que muda no frete</th><th>O limite</th></tr></thead>
 <tbody>
-<tr><td>Preço anunciado contra o preço na loja; mais de 3% abaixo sem cupom que explique, a oferta é descartada</td><td>Simular o frete com o seu CEP</td></tr>
-<tr><td>Produto do link igual ao do texto, em nome e quantidade</td><td>Ver quem vende e quem envia</td></tr>
-<tr><td>Link direto para a loja oficial</td><td>Conferir o total na última tela antes de pagar</td></tr>
+<tr><td>Amazon Prime</td><td>Grátis sem valor mínimo e com entrega mais rápida</td><td>Só produtos com o selo Prime; envio feito pelo vendedor fica de fora</td></tr>
+<tr><td>Meli+ (Mercado Livre)</td><td>Grátis nos envios rápidos a partir de R$ 19</td><td>Só produtos com a etiqueta Meli+; cobre até R$ 15 por envio</td></tr>
+<tr><td>ShopeeVIP</td><td>Cupons de frete grátis sem limite de quantidade, em compras acima de R$ 10</td><td>Frete de até R$ 20; a assinatura não é reembolsável</td></tr>
 </tbody>
 </table>
-<p>Quando o post diz que tem frete grátis, a informação veio da oferta. A confirmação é no seu carrinho.</p>
+<p>O ShopeeVIP custava R$ 9,90 por mês na central de ajuda em 28 de dezembro de 2026, com renovação automática no cartão de crédito. Os planos do Mercado Livre e a conta para decidir estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Antes de assinar qualquer uma, some o frete que você pagou nos últimos três meses naquela loja: se a média por mês for menor que a mensalidade, a assinatura não se paga só pelo frete.</p>
+
+<h2>Por que o pedido passou do mínimo e ainda cobra frete?</h2>
+<p>A resposta costuma estar em uma das regras acima. Confira nesta ordem:</p>
+<ol>
+<li><strong>Quem envia cada item?</strong> Na Amazon e no Magalu, o que é entregue por vendedor parceiro segue outra regra.</li>
+<li><strong>Os itens são da mesma loja?</strong> Na Shopee, o mínimo é contado por vendedor.</li>
+<li><strong>A categoria entra?</strong> Supermercado e Compras Internacionais ficam fora no Mercado Livre. Móveis têm mínimo bem maior no Magalu.</li>
+<li><strong>Você está no aplicativo?</strong> As regras da Shopee e do Magalu valem para compras feitas nele.</li>
+<li><strong>A entrega marcada é a grátis?</strong> A opção rápida pode estar selecionada no lugar dela.</li>
+<li><strong>O endereço é atendido?</strong> A regra do Magalu, por exemplo, exclui a região Norte.</li>
+</ol>
+
+<h2>Frete grátis é sempre o melhor negócio?</h2>
+<p>Frete grátis nem sempre é o menor preço. Entrega tem custo, e alguém paga: às vezes a loja, às vezes o vendedor, às vezes você, dentro do preço do produto. Por isso a comparação certa é pelo total.</p>
+<p>Um exemplo com a conta feita. Loja A: produto por R$ 89,90 com frete grátis, total de R$ 89,90. Loja B: o mesmo produto por R$ 74,90 com frete de R$ 9,90, total de R$ 84,80. A loja com frete pago sai R$ 5,10 mais barata. Como engenheiro, eu comparo o total e o prazo, nunca só a etiqueta.</p>
+<p>E cuidado com o carrinho completado só para bater o mínimo: gastar R$ 15 a mais em algo de que você não precisa, para economizar R$ 8 de frete, é prejuízo de R$ 7.</p>
+
+<h2>O que a lei diz sobre o frete anunciado?</h2>
+<p>Que ele precisa ser cumprido e estar claro antes do pagamento. O art. 30 do Código de Defesa do Consumidor diz que toda informação ou publicidade suficientemente precisa "obriga o fornecedor que a fizer veicular ou dela se utilizar e integra o contrato que vier a ser celebrado". Se o anúncio promete frete grátis e a cobrança aparece no fim, guarde o print. Os canais, na ordem certa, estão em <a href="/blog/como-reclamar-de-compra-online">como reclamar de compra online</a>.</p>
+<p>O Decreto 7.962/2013, que trata do comércio eletrônico, exige no art. 2º, inciso IV, a "discriminação, no preço, de quaisquer despesas adicionais ou acessórias, tais como as de entrega ou seguros".</p>
+<p>E se você desistir da compra dentro dos 7 dias do art. 49, o frete também entra na devolução. Detalhes em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+
+<h2>O que o Tem Descontos confere sobre frete?</h2>
+<p>Sendo direto: o frete depende do seu CEP, e isso nós não temos como conferir por você. Quando a oferta informa frete grátis, a mensagem do grupo repete a informação e, quando identificamos que é só para assinante Prime ou Meli+, avisa.</p>
+<p>O que conferimos é o preço do produto nas ofertas que selecionamos nos canais: na Amazon, no Mercado Livre e na Shopee, quando a página ou o sistema da loja responde, a oferta anunciada mais de 3% abaixo do preço da loja, sem cupom que explique a diferença, é descartada. No Magalu não fazemos essa leitura de preço. O frete fica com você, em três passos: simule com o seu CEP, veja quem vende e quem envia, e confira o total na última tela.</p>
 
 <h2>Resumo para não esquecer</h2>
 <ul>
-<li>Amazon: a partir de R$ 19 em produtos elegíveis enviados pela Amazon; Prime tira o mínimo nos elegíveis.</li>
+<li>Amazon: mínimo no fechamento do pedido, só em produtos enviados por ela; Prime tira o mínimo nos produtos com o selo.</li>
 <li>Mercado Livre: a partir de R$ 19, com exceções; procure a legenda verde.</li>
-<li>Shopee: cupom de frete grátis no aplicativo, com mínimo por loja e teto.</li>
-<li>Magalu: no aplicativo, a partir de R$ 99 na maioria das categorias, com exceções.</li>
-<li>Compare o total e confira o frete na última tela.</li>
+<li>Shopee: cupom no aplicativo, mínimo por loja, desconto de até R$ 20 no frete.</li>
+<li>Magalu: no aplicativo, a partir de R$ 99 na maioria das categorias, fora região Norte e lojas parceiras.</li>
+<li>Compare o total, e não a etiqueta de frete grátis.</li>
 </ul>`,
   },
   {
@@ -1575,7 +1596,7 @@ export const POSTS: Post[] = [
 <table>
 <thead><tr><th>Loja</th><th>Campanha</th><th>Quando foi em 2026</th></tr></thead>
 <tbody>
-<tr><td>Amazon</td><td>Prime Day, para assinantes Prime</td><td>De 1º a 7 de julho</td></tr>
+<tr><td>Amazon</td><td>Prime Day, para <a href="/blog/amazon-prime-vale-a-pena">assinantes Prime</a></td><td>De 1º a 7 de julho</td></tr>
 <tr><td>Amazon</td><td>Mega Oferta Amazon Prime</td><td>De 5 a 11 de outubro</td></tr>
 <tr><td>Shopee</td><td>7.7, aniversário da chegada ao Brasil</td><td>7 de julho</td></tr>
 <tr><td>Magalu</td><td>Liquidação Fantástica</td><td>A partir de 9 de janeiro</td></tr>
@@ -3518,7 +3539,7 @@ export const POSTS: Post[] = [
 <li><strong>Some o cashback só se você usa o cartão de crédito Mercado Pago</strong>, lembrando do teto de R$ 15 por mês e de que ele vem em Meli Dólar.</li>
 <li><strong>No Total e no Mega, compare com o que você já paga de streaming.</strong> Se você já assina o Disney+ e ia continuar assinando, a comparação certa é o preço do plano contra o Essencial mais a sua assinatura atual. A página do Disney+ mostra o valor do dia; não repetimos aqui porque muda.</li>
 </ol>
-<p>Dois perfis ajudam a visualizar. Quem compra toda semana itens baratos com envio rápido (ração, produto de limpeza, acessório de celular) tende a recuperar a mensalidade no frete. Quem faz uma compra grande a cada dois ou três meses provavelmente já tem frete grátis nela, com ou sem assinatura, e paga a mensalidade nos meses em que não compra nada.</p>
+<p>Dois perfis ajudam a visualizar. Quem compra toda semana itens baratos com envio rápido (ração, produto de limpeza, acessório de celular) tende a recuperar a mensalidade no frete. Quem faz uma compra grande a cada dois ou três meses provavelmente já tem frete grátis nela, com ou sem assinatura, e paga a mensalidade nos meses em que não compra nada. Se a maior parte das suas compras é na Amazon, a conta é outra: veja <a href="/blog/amazon-prime-vale-a-pena">Amazon Prime vale a pena?</a></p>
 <p>Nas ofertas do Mercado Livre que saem no grupo do Tem Descontos, o preço é o da página da loja, conferido antes de a oferta ser postada, e a chamada só fala de frete quando a informação vem da própria loja. Como o frete do Meli+ depende de assinatura, do CEP e do produto, o valor final para você é sempre o do carrinho. As outras conferências estão no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. E um aviso de transparência: somos afiliados do Mercado Livre nas ofertas de produto, mas este post não tem link de afiliado para a assinatura.</p>
 
 <h2>Como é a cobrança e o que acontece com teste grátis?</h2>
@@ -4087,6 +4108,153 @@ export const POSTS: Post[] = [
 <li>Quer vários jogos novos prontos: cartão de expansão, comparando o preço por GB.</li>
 <li>SSD externo USB não muda a regra: também só guarda os jogos otimizados.</li>
 <li>Ainda vai comprar o console: compare o Series S de 1 TB com o de 512 GB mais o cartão.</li>
+</ul>`,
+  },
+  {
+    slug: "amazon-prime-vale-a-pena",
+    titulo: "Amazon Prime vale a pena? A conta do frete, os planos e as regras de cancelamento",
+    metaTitle: "Amazon Prime vale a pena? Frete, planos e cancelamento",
+    metaDescription: "O Amazon Prime compensa para quem faz pedidos pequenos com frequência ou usa o Prime Video. Veja o que tem frete grátis, a conta do anual e o reembolso.",
+    resumo: "O que o Prime entrega de frete no Brasil, o que fica de fora, quando o plano anual ganha do mensal e o que os termos dizem sobre teste grátis, cancelamento e reembolso.",
+    resumoRapido: [
+      "O Prime tira o valor mínimo do frete grátis, mas só nos produtos com o selo Prime. O que é vendido e enviado pelo próprio vendedor fica de fora.",
+      "Quem já fecha pedidos acima do valor mínimo da Amazon tem frete grátis sem assinar: aí o Prime vale pela rapidez e pelo Prime Video.",
+      "Em 28 de dezembro de 2026, o plano anual custava o mesmo que 8,4 mensalidades. Para quem vai ficar menos de 9 meses, o mensal sai mais barato.",
+      "O teste grátis de 30 dias vira assinatura paga sozinho, e o reembolso fora do prazo inicial só sai se nenhum benefício tiver sido usado."
+    ],
+    dataPublicacao: "2026-12-28",
+    conferidoEm: "dezembro de 2026",
+    tags: ["amazon prime vale a pena", "o que é amazon prime", "amazon prime frete grátis", "amazon prime mensal ou anual", "cancelar amazon prime", "teste grátis amazon prime", "amazon prime compras"],
+    servico: "cupom-da-amazon-como-usar",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/amazon-prime-vale-a-pena.webp",
+    faq: [
+      { q: "O Amazon Prime dá frete grátis em tudo?", a: "O Amazon Prime não dá frete grátis em tudo: vale para os produtos com o selo Prime, que são enviados pela Amazon. Produto vendido e enviado por vendedor parceiro e entrega agendada ficam de fora. Se só parte do carrinho for elegível, você paga o frete do restante." },
+      { q: "É melhor assinar o Amazon Prime mensal ou anual?", a: "O anual ganha para quem vai ficar pelo menos 9 meses: em 28 de dezembro de 2026 ele custava o equivalente a 8,4 mensalidades. O mensal é melhor para quem quer testar, assinar só em época de compras ou poder pausar, porque o plano anual não pode ser pausado." },
+      { q: "Posso cancelar o Amazon Prime e receber o dinheiro de volta?", a: "O cancelamento é livre a qualquer momento. Pelos termos, a taxa volta inteira em até 7 dias úteis da assinatura, com possível desconto do que você usou. Depois disso, só se você não tiver feito compra elegível nem usado benefício desde a última cobrança." },
+      { q: "O Prime Video do Amazon Prime tem anúncios?", a: "O Prime Video incluído no Prime tem anúncios limitados em filmes e séries. A opção sem anúncios é uma assinatura mensal à parte, e mesmo com ela a TV ao vivo e os eventos esportivos continuam com publicidade." },
+      { q: "Quem já assinou o Prime pode fazer o teste grátis de novo?", a: "Pelos termos, o mês grátis é para novos assinantes ou para quem não usou nenhuma promoção do Prime nos últimos 12 meses, uma oferta por cliente e conta. A oferta aparece, ou não, quando você entra na página do Prime com a sua conta." },
+    ],
+    fontes: [
+      { nome: "Amazon: página do Amazon Prime (consultada em 28/12/2026)", url: "https://www.amazon.com.br/prime" },
+      { nome: "Amazon, central de ajuda: o que é o Amazon Prime", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G6LDPN7YJHYKH2J6" },
+      { nome: "Amazon, central de ajuda: benefícios de entrega do Amazon Prime", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GRPQFCNVUDYCBG24" },
+      { nome: "Amazon: página de benefícios e entrega no mesmo dia (consultada em 28/12/2026)", url: "https://www.amazon.com.br/b?ie=UTF8&node=19427888011" },
+      { nome: "Amazon: regras do frete grátis no primeiro pedido (consultada em 28/12/2026)", url: "https://www.amazon.com.br/fretegratis" },
+      { nome: "Amazon, central de ajuda: taxa de assinatura Amazon Prime (consultada em 28/12/2026)", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G34EUPKVMYFW8N2U" },
+      { nome: "Amazon, central de ajuda: termos e condições do Amazon Prime", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G2B9L3YR7LR8J4XP" },
+      { nome: "Amazon, central de ajuda: alterar ou cancelar sua assinatura", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GTJQ7QZY7QL2HK4Y" },
+      { nome: "Amazon, central de ajuda: pausar sua assinatura", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GEG9TDENGGVMB453" },
+      { nome: "Amazon, central de ajuda: teste gratuito do Amazon Prime", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=G6RZ3AA6NQMCKYEM" },
+      { nome: "Amazon, central de ajuda: plano Amazon Prime Compras", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=TCbZ3gKsASNXZSr4Ol" },
+      { nome: "Amazon, central de ajuda: pedido com frete grátis da Amazon", url: "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H" },
+      { nome: "Prime Video, ajuda: o que é a opção sem anúncios", url: "https://www.primevideo.com/-/pt/help?nodeId=TR7P4YDu3J97ETYJ7S" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, art. 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+    ],
+    conteudo: `<p>O botão de assinar o Prime costuma aparecer na pior hora para decidir: no fechamento do pedido, com o frete na tela e a promessa de que ele some. Como engenheiro, eu prefiro fazer essa conta com calma, com as regras abertas ao lado. Foi o que fiz para este post. <strong>O Amazon Prime vale a pena para quem faz vários pedidos pequenos por mês de produtos com o selo Prime, para quem precisa da entrega rápida e para quem já pagaria pelo Prime Video. Para quem compra pouco, ou junta tudo em pedidos que já têm frete grátis sem assinatura, o frete sozinho não paga a mensalidade.</strong> Abaixo estão o que o Prime cobre, o que fica de fora e a conta para fazer com os seus pedidos.</p>
+
+<h2>O que vem no Amazon Prime?</h2>
+<p>A central de ajuda da Amazon define o Prime como "um serviço de assinatura mensal ou anual com vários benefícios". Na página do programa, em 28 de dezembro de 2026, eles se dividiam assim:</p>
+<table>
+<thead><tr><th>Benefício</th><th>O que inclui</th><th>O limite</th></tr></thead>
+<tbody>
+<tr><td>Entrega</td><td>Frete grátis sem valor mínimo de compra</td><td>Só em produtos com o selo Prime, e a rapidez depende do CEP</td></tr>
+<tr><td>Ofertas</td><td>Ofertas exclusivas e eventos para assinantes</td><td>Ser exclusiva não garante que seja o menor preço do mercado</td></tr>
+<tr><td>Prime Video</td><td>Filmes, séries e esportes ao vivo</td><td>Tem anúncios limitados; tirar os anúncios é uma assinatura à parte</td></tr>
+<tr><td>Música e leitura</td><td>Amazon Music Prime e Prime Reading</td><td>O catálogo de leitura é rotativo: o título de hoje pode sair</td></tr>
+<tr><td>Jogos</td><td>Jogos para resgatar e uma assinatura de canal da Twitch por mês</td><td>É preciso resgatar</td></tr>
+</tbody>
+</table>
+<p>O valor da assinatura não está aqui de propósito: por regra nossa, o site não publica preço da Amazon, porque ele muda e o que vale é o da página oficial. O número do dia, mensal e anual, está na <a href="https://www.amazon.com.br/prime" rel="noopener">página do Prime</a>. A conta deste post funciona com qualquer valor.</p>
+
+<h2>O frete grátis do Prime vale para qualquer produto?</h2>
+<p>O frete grátis do Prime vale só para produto elegível, e é aqui que muita gente se engana. A regra da central de ajuda é esta: "Os produtos elegíveis para o frete grátis do Amazon Prime têm o selo 'Amazon Prime' ou estão marcados como 'frete grátis do Amazon Prime'". O que decide é quem envia:</p>
+<ul>
+<li><strong>Vendido e enviado pela Amazon:</strong> pode ter o selo.</li>
+<li><strong>Vendido por parceiro e enviado pela Amazon:</strong> também pode.</li>
+<li><strong>Vendido e enviado pelo vendedor:</strong> a ajuda lista como inelegível. O frete é o que o vendedor cobrar, com ou sem Prime.</li>
+<li><strong>Entrega agendada:</strong> também fica de fora.</li>
+</ul>
+<p>E se o carrinho misturar os dois tipos? Os termos respondem: "Se somente alguns itens do pedido forem elegíveis para o Prime, você pagará os valores de envio aplicáveis dos itens não elegíveis."</p>
+
+<h3>Em quanto tempo chega?</h3>
+<p>A ajuda separa a entrega grátis em três tipos: prioritária (1 dia útil, em mais de 100 cidades), expressa (a partir de 2 dias úteis, para quase todos os endereços do país) e padrão (prazo variável, para todos os endereços). Produto grande, item em pré-venda e material com regra especial de transporte vão pela entrega padrão. Fim de semana e feriado não contam no prazo.</p>
+<p>Uma observação honesta sobre a entrega no mesmo dia: as páginas da Amazon não dizem a mesma coisa. A central de ajuda do Prime fala em "20% de desconto" em CEPs elegíveis; a do plano Prime Compras fala em entrega gratuita; e a página de benefícios fala em entrega grátis no mesmo dia, em pedidos feitos até o horário limite, em sete capitais (São Paulo, Rio de Janeiro, Belo Horizonte, Brasília, Recife, Fortaleza e Porto Alegre). Se esse é o seu motivo para assinar, coloque um produto no carrinho e veja o que aparece para o seu CEP antes de decidir.</p>
+
+<h2>Sem Prime já tem frete grátis na Amazon?</h2>
+<p>Em muitos pedidos, sim, e isso muda a conta. A Amazon oferece frete grátis para qualquer cliente em pedidos "a partir de um determinado valor com produtos elegíveis enviados pela Amazon". Quem nunca comprou lá pode ter ainda o primeiro pedido com frete grátis, sem valor mínimo. Atenção à ordem: pelas regras dessa promoção, quem já fez uma compra na Amazon, "incluindo o Amazon Prime", não tem mais direito a ela. As duas regras, com os limites de cada uma, estão no post sobre <a href="/blog/frete-gratis-amazon-mercado-livre-shopee">frete grátis na Amazon, no Mercado Livre e na Shopee</a>.</p>
+<p>Então o que o Prime acrescenta no frete é mais estreito do que parece:</p>
+<ul>
+<li>o pedido pequeno, abaixo do valor mínimo, deixa de pagar entrega;</li>
+<li>o pedido que já teria frete grátis pode chegar antes, porque a própria ajuda avisa que, na opção grátis comum, "o envio pode demorar mais".</li>
+</ul>
+<p>Se você sempre junta as compras e espera alguns dias sem problema, esses dois ganhos valem pouco. Se você compra um item por vez, valem bastante.</p>
+
+<h2>Como saber se o Amazon Prime compensa para você?</h2>
+<p>Dá para responder em cinco minutos, com o seu histórico e a página do Prime abertos:</p>
+<ol>
+<li><strong>Abra "Seus pedidos" e olhe os últimos três meses.</strong> Some só o frete que você pagou em produtos enviados pela Amazon. Frete de vendedor parceiro que envia por conta própria não entra: o Prime não mexe nele.</li>
+<li><strong>Divida por três</strong> para achar a média do mês.</li>
+<li><strong>Compare com a mensalidade do dia.</strong> Média maior que a mensalidade: o frete sozinho paga o Prime. Média menor: falta alguma coisa para fechar a conta.</li>
+<li><strong>Some o que você usaria mesmo do resto.</strong> Se já paga por um streaming e trocaria pelo Prime Video, conte esse valor. Se só "talvez assista", conte zero.</li>
+</ol>
+<p>Outro jeito de ver o mesmo número: divida a mensalidade pelo frete que você costuma pagar num pedido pequeno. O resultado é quantos pedidos desses você precisa fazer por mês para empatar. Se deu 2 e você faz 1 a cada dois meses, a resposta está dada.</p>
+<p>Um cuidado com a conta ao contrário: assinar e passar a comprar mais "porque o frete é grátis" não é economia. Gastar mais só para aproveitar a assinatura faz ela sair mais cara do que parece.</p>
+
+<h2>Amazon Prime mensal ou anual: qual compensa?</h2>
+<p>O anual compensa a partir do nono mês. A Amazon diz que "com o plano anual, você economiza até 30%" e que dá para parcelar em até 12 vezes sem juros no cartão de crédito. Fizemos a divisão com os valores da central de ajuda em 28 de dezembro de 2026: o ano inteiro custava o mesmo que 8,4 mensalidades. É com esse número que cada linha da tabela se compara:</p>
+<table>
+<thead><tr><th>Se você ficar</th><th>No mensal, você paga</th><th>Mais barato</th></tr></thead>
+<tbody>
+<tr><td>3 meses</td><td>3 mensalidades</td><td>Mensal</td></tr>
+<tr><td>6 meses</td><td>6 mensalidades</td><td>Mensal</td></tr>
+<tr><td>8 meses</td><td>8 mensalidades</td><td>Mensal, por pouco</td></tr>
+<tr><td>9 meses</td><td>9 mensalidades</td><td>Anual</td></tr>
+<tr><td>12 meses</td><td>12 mensalidades</td><td>Anual</td></tr>
+</tbody>
+</table>
+<p>A tabela vale enquanto a proporção entre os dois preços for essa. Para refazer, divida o valor anual pelo mensal.</p>
+<p>Há uma diferença que não aparece no preço: o plano mensal pode ser pausado por um mês, com retomada automática, e o anual não pode. A pausa também não vale durante o teste grátis, em oferta com desconto ou em assinatura feita por outra empresa. Quem compra muito em novembro e dezembro e quase nada no resto do ano tende a se dar melhor no mensal, ligado só na época de uso. O <a href="/blog/calendario-de-promocoes-datas-de-desconto">calendário de promoções</a> ajuda a escolher os meses.</p>
+
+<h3>E o plano Prime Compras?</h3>
+<p>O Amazon Prime Compras tem os benefícios de entrega e de ofertas, sem Prime Video, música, leitura e jogos. Só que ele não sai mais barato: a central de ajuda informa a mesma taxa do Prime mensal e nenhuma opção anual. A mesma página de taxas diz que quem está nele pode ativar os benefícios de entretenimento sem custo adicional. Ou seja, não há economia em escolher o plano menor.</p>
+
+<h2>Como funciona o teste grátis de 30 dias?</h2>
+<p>O teste dá acesso ao programa por 30 dias e, no fim, vira assinatura paga automaticamente. Pelos termos, ele é para novos assinantes ou para quem não aproveitou nenhuma promoção do Prime nos últimos 12 meses. Para entrar, a conta precisa de um cartão de crédito ou débito válido, ou de uma autorização de Pix Automático. Pontos Livelo e vale-presente não são aceitos.</p>
+<p>Duas dicas para usar bem:</p>
+<ol>
+<li><strong>Comece o teste no mês em que você vai comprar</strong>, e não num mês parado. É o único jeito de medir o ganho com o seu CEP e os seus produtos.</li>
+<li><strong>Anote a data do fim.</strong> Os termos permitem optar, a qualquer momento do teste, por não continuar na assinatura paga. Quem não faz nada é cobrado.</li>
+</ol>
+<p>Se aparecer um valor na fatura durante o teste, a ajuda explica que pode ser só uma autorização do cartão, removida depois conforme as regras do emissor.</p>
+
+<h2>Como cancelar o Amazon Prime e quando há reembolso?</h2>
+<p>Você cancela sozinho, a qualquer momento. O caminho oficial é abrir a página "Assinatura do Amazon Prime" na sua conta e escolher "Atualizar, cancelar e muito mais". Quem assinou pelo aplicativo do Prime Video no celular cancela pelo Google ou pela Apple, e quem assinou por outra empresa cancela com ela. Se você assina outros canais dentro do Prime Video, confira cada um: a ajuda avisa que assinaturas como a do Paramount+ continuam ativas depois do fim do Prime.</p>
+<p>O reembolso depende de quando você pede e do que usou:</p>
+<table>
+<thead><tr><th>Quando cancela</th><th>O que os termos preveem</th></tr></thead>
+<tbody>
+<tr><td>Até 7 dias úteis da assinatura, ou da virada do teste para a paga</td><td>Taxa devolvida inteira, mas a Amazon pode descontar o valor dos benefícios usados nesses dias</td></tr>
+<tr><td>Depois disso, sem ter usado nada</td><td>Taxa devolvida inteira, se não houve compra elegível nem uso de benefício desde a última cobrança</td></tr>
+<tr><td>Depois disso, tendo usado</td><td>Os termos não preveem devolução</td></tr>
+</tbody>
+</table>
+<p>Esse é o risco real do plano anual: quem paga o ano, usa por três meses e desiste não recebe os outros nove de volta, pelos termos.</p>
+<p>A lei tem uma regra própria para os primeiros dias. O art. 49 do Código de Defesa do Consumidor (Lei 8.078/1990) diz que "o consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço", quando a contratação é feita fora do estabelecimento comercial, e o parágrafo único manda devolver "os valores eventualmente pagos, a qualquer título, durante o prazo de reflexão". O artigo fala em produto e em serviço, e na nossa leitura alcança a assinatura feita pela internet. Ele não menciona desconto por uso. Como esse prazo funciona em detalhe está em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+
+<h2>Amazon Prime ou Meli+: qual escolher?</h2>
+<p>A escolha segue a loja em que você já compra, porque o frete de um não serve na outra. Olhe os pedidos do último semestre: se a maioria é da Amazon e com o selo Prime, a conta a fazer é a deste post. Se é do Mercado Livre, as regras são outras, com teto por envio e etiqueta própria, e estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Assinar os dois só se paga quando cada um passa na conta sozinho.</p>
+<p>Se o que pesa é o streaming, compare o catálogo que você realmente vai assistir, não o tamanho da lista. E lembre que o Prime Video do plano vem com anúncios.</p>
+
+<h2>O Prime muda o preço das ofertas do grupo?</h2>
+<p>Em algumas, sim. Há oferta da Amazon com preço só para assinante. Quando identificamos na oferta que o preço ou o frete é só para assinante Prime, a mensagem do Tem Descontos leva o aviso. Pode escapar algum, então confira na página do produto. O link vai direto para a Amazon, e o valor final, com o seu CEP e a sua conta, é sempre o da última tela.</p>
+<p>Também vale somar o que não depende de assinatura: há cupom para marcar na própria página do produto, como mostra o guia <a href="/guias/cupom-da-amazon-como-usar">cupom da Amazon: como usar</a>. E a proteção na compra de vendedor parceiro, a <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z</a>, não é um benefício do Prime. Por transparência: somos afiliados da Amazon nas ofertas de produto, e os links deste post para a página do Prime não são de afiliado.</p>
+
+<h2>Resumo para decidir</h2>
+<ul>
+<li><strong>Tende a compensar:</strong> pedidos pequenos e frequentes de produtos com o selo Prime, pressa na entrega, ou uso certo do Prime Video.</li>
+<li><strong>Tende a não compensar:</strong> poucas compras por ano, carrinho que já passa do mínimo do frete grátis, ou compras de vendedores que enviam por conta própria.</li>
+<li><strong>Na dúvida:</strong> teste de 30 dias num mês de compras, com a data do fim anotada; depois o mensal; o anual só quando você souber que fica 9 meses ou mais.</li>
 </ul>`,
   },
 ];

@@ -69,6 +69,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "como-reclamar-de-compra-online": "post:como-reclamar",
   "ssd-para-ps5-qual-comprar": "post:ssd-ps5",
   "hd-externo-ou-cartao-de-expansao-xbox-series": "post:hd-ou-cartao-xbox",
+  "amazon-prime-vale-a-pena": "post:amazon-prime",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */
