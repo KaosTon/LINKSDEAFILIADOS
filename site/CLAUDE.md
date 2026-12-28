@@ -161,6 +161,17 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
   junto). Limites: quem está com JavaScript desligado entra no grupo mas não entra na conta; se o site ganhar
   Content-Security-Policy, liberar o script lá. A política de privacidade não mudou de texto (segue valendo: contamos
   o clique e a página, nada de quem clicou); só o comentário do topo do arquivo cita a marca.
+- 26 a 28/12/2026: conferências com o Wellington, sem mudança no site.
+  - A marca do toque funciona em celular de verdade: o toque do Wellington num "Entrar no grupo" chegou marcado (27/12).
+  - Os links dos mais vendidos do Mercado Livre na busca abrem no celular do Wellington (26/12). Vão direto para a loja,
+    com a mesma etiqueta das ofertas do grupo: no painel de afiliado os cliques da busca vêm somados aos do grupo.
+  - Os 3 posts liberados em 24/12 (TV box, garantia estendida, whey) tiveram o "pode postar" do Wellington em 26/12,
+    sem confirmação de leitura: seguem só com `conferidoEm`. `revisadoEm` fica para quando a leitura for confirmada.
+  - O Wellington pediu no Google a indexação de 5 páginas em 26/12 (TV box, garantia estendida, whey, liquidação de
+    janeiro e Cyber Monday). Black Friday e `/buscar` já estavam no Google. Nada no site segura as cinco: estão no
+    mapa, abertas ao Google e cada uma recebe link de 5 a 7 páginas.
+  - Em 28/12 a regra do relatório do grupo ganhou o "colado em rajada" (no `CLAUDE.md` da raiz): o link do `/llms.txt`,
+    aberto por programa junto dos botões do site, tinha contado como clique de gente em 27/12.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
@@ -177,7 +188,8 @@ Antes de fechar uma entrega, responder: **"isso serve para outros sites?"**
 Já subiu: PR 19 da fábrica (24/12/2026, o Wellington mescla lá), com as lições de 23 e 24/12, as correções de lista,
 tabela e título no celular e a linha "afiliado" em SEGMENTOS. Falta subir, como opção: as duas alterações de motor acima
 e a lição da marca do toque (26/12), que serve para qualquer site que conte clique de botão num servidor: link no HTML
-é aberto por programa, e só o toque de verdade deve contar.
+é aberto por programa, e só o toque de verdade deve contar. Vale junto a de 28/12: link publicado para ser lido fora
+de botão (o do `/llms.txt`) não tem marca, e o que chega colado numa rajada de aberturas sem toque é do mesmo programa.
 
 ## Regras de trabalho
 - Sem "robô" no site: fala da conferência, não da automação (decisão de 18/10/2026; trava
