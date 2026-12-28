@@ -171,6 +171,53 @@ caso('n = 0: nada', origensProvaveis(rec, SP('14:00'), 20, 0).length === 0);
   caso('toque: link de fora e anúncio com código não entram na regra', !['direto', 'status', 'indicacao', 'facebook', 'insta', 'migracao', 'anuncio:v2', 'teste', '', null, undefined].some(origemDePaginaDoSite));
 }
 
+// Colado em rajada (28/12). Em 27/12, às 17h53, um programa abriu 34 botões do site em 2 segundos e, no meio deles,
+// o link do /llms.txt (origem "assistente-ia": de fora, chega sem o parâmetro). Medido só entre os links de fora ele
+// estava sozinho e contou como gente: o relatório disse 2 cliques e o único de pessoa era um toque de conferência.
+{
+  const ms = (hhmm, m) => new Date(SP(hhmm).getTime() + m).toISOString();
+  // A rajada como chegou: milésimos depois das 17h53:04, origem e marca (F = botão aberto sem toque, N = sem o parâmetro).
+  const rajada27 = ('1 home:topo F|167 home:fim F|257 nao-encontrada F|680 sobre F|685 home F|721 assistente-ia N|975 cupons:mercado-livre F|977 guia:promocao-verdadeira F|'
+    + '1051 autor F|1332 guia:cupom-amazon F|1333 guia:grupo-seguro F|1337 post:black-friday-2026 F|1391 post:taxa-importacao F|1393 post:produto-com-defeito F|'
+    + '1556 post:arrependimento-7-dias F|1697 post:garantia-a-a-z F|1699 post:compra-garantida-ml F|1700 post:loja-shopee-confiavel F|1701 post:cupom-shopee-ml F|'
+    + '1701 post:historico-de-preco F|1702 post:link-de-afiliado F|1703 post:pix-ou-cartao F|1870 post:esquenta-black-friday F|1871 post:cashback F|1943 post:site-confiavel F|'
+    + '1943 post:cyber-monday-2026 F|1944 post:preco-errado F|1944 post:frete-gratis F|1945 post:calendario-promocoes F|2034 post:compra-nao-chegou F|2082 site F|'
+    + '2084 post:tv-box-anatel F|2196 privacidade F|2197 busca F|2227 post:garantia-estendida F').split('|').map(x => x.split(' '))
+    .map(([m, de, marca]) => ({ quando: ms('17:53:04', Number(m)), de, toque: marca === 'N' ? null : false }));
+  const toqueDeVerdade = { quando: ms('00:28:55', 565), de: 'home:topo', toque: true };
+  const dia27 = separarRobos([toqueDeVerdade, ...rajada27]);
+  caso('rajada: o link de fora aberto no meio da rajada de 27/12 (34 botões em 2 segundos) não é gente; o toque do dia fica',
+    rajada27.length === 35 && dia27.robos.length === 35 && JSON.stringify(dia27.gente.map(x => [x.de, x.toque])) === JSON.stringify([['home:topo', true]]), dia27.gente);
+  const t = relatorioDoDia({}, SP('23:50'), { membros: 27, recentes: [toqueDeVerdade, ...rajada27], meta: { conjuntos: [] } });
+  caso('rajada: o relatório de 27/12 sai com 1 clique e 35 na linha do robô',
+    /Cliques em "Entrar no grupo": 1 \(site: 1\)\n   ◦ sem contar 35 de robô que abriu os links do site/.test(t) && !TRAVESSAO.test(t), t);
+  caso('rajada: quem entra 5 minutos depois não ganha a origem do link aberto na rajada', origensProvaveis(rajada27, SP('17:58'), 20, 1).length === 0);
+  // O mesmo link 10 minutos depois da rajada, ou 6 segundos depois do último botão, é clique de alguém.
+  const semF = rajada27.filter(x => x.toque === false);
+  const longe = separarRobos([...semF, { quando: ms('18:03:04', 0), de: 'assistente-ia', toque: null }]);
+  const seisSeg = separarRobos([...semF, { quando: ms('17:53:04', 2227 + 6000), de: 'status', toque: null }]);
+  caso('rajada: o link de fora longe da rajada (10 minutos, ou 6 segundos depois do fim) conta',
+    JSON.stringify(longe.gente.map(x => x.de)) === JSON.stringify(['assistente-ia']) && JSON.stringify(seisSeg.gente.map(x => x.de)) === JSON.stringify(['status']) && longe.robos.length === 34, { longe: longe.gente, seisSeg: seisSeg.gente });
+  // Os números são os da rajada de sempre, contando o link de fora: 3 no mesmo segundo, ou 3 origens diferentes em 5 segundos.
+  const fora = (m, de = 'status') => ({ quando: ms('12:00:00', m), de, toque: null });
+  const botao = (m, de) => ({ quando: ms('12:00:00', m), de, toque: false });
+  const doisBotoes = separarRobos([botao(0, 'home'), botao(300, 'home:topo'), fora(4000)]);
+  const mesmoSegundo = separarRobos([botao(0, 'post:a'), botao(200, 'post:a'), fora(700)]);
+  caso('rajada: link de fora a menos de 5 segundos de 2 botões de páginas diferentes, ou no mesmo segundo de 2 aberturas, é do programa',
+    doisBotoes.gente.length === 0 && doisBotoes.robos.length === 3 && mesmoSegundo.gente.length === 0 && mesmoSegundo.robos.length === 3, { doisBotoes, mesmoSegundo });
+  const umBotao = separarRobos([botao(0, 'home'), fora(100)]);
+  const mesmaPagina = separarRobos([botao(0, 'home'), botao(2000, 'home'), fora(4000)]);
+  const enderecoAntigo = separarRobos([{ ...botao(0, 'home'), toque: null }, { ...botao(300, 'blog'), toque: null }, fora(900, 'direto')]);
+  caso('rajada: com 1 botão só por perto, ou 2 aberturas da mesma página espaçadas, o link de fora conta; com 2 endereços antigos de botão, não',
+    JSON.stringify(umBotao.gente.map(x => x.de)) === JSON.stringify(['status']) && JSON.stringify(mesmaPagina.gente.map(x => x.de)) === JSON.stringify(['status']) && enderecoAntigo.gente.length === 0, { umBotao, mesmaPagina, enderecoAntigo });
+  // O que não muda: toque de verdade no meio da rajada (inclusive o da página do anúncio) e clique de antes da marca.
+  const comToques = separarRobos([...rajada27, { quando: ms('17:53:04', 1000), de: 'post:meli-mais', toque: true }, { quando: ms('17:53:04', 1500), de: 'anuncio:v2', toque: true }]);
+  caso('rajada: toque de verdade no meio da rajada conta, o do botão do site e o da página do anúncio',
+    JSON.stringify(comToques.gente.map(x => x.de).sort()) === JSON.stringify(['anuncio:v2', 'post:meli-mais']) && comToques.robos.length === 35, comToques.gente);
+  const antigo = separarRobos([...semF, { quando: ms('17:53:04', 1000), de: 'status' }]);
+  caso('rajada: clique de antes da marca (sem o campo) segue a regra antiga, só entre os dele', JSON.stringify(antigo.gente.map(x => x.de)) === JSON.stringify(['status']) && antigo.robos.length === 34, antigo.gente);
+}
+
 {
   const ids = (n) => Array.from({ length: n }, (_, i) => idDoMembro('55119000000' + String(i).padStart(2, '0')));
   const mem = { entradaIds: ids(10) };
