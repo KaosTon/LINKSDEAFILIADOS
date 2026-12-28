@@ -44,6 +44,7 @@ CAPAS = {
     "como-reclamar-de-compra-online": ("SEUS DIREITOS", "Como reclamar de compra online: loja, Procon e Juizado", "4 passos", MARINHO, LARANJA_CLARO, 250, "grade"),
     "hd-externo-ou-cartao-de-expansao-xbox-series": ("XBOX SERIES X|S", "HD externo ou cartão de expansão no Xbox Series", "512 GB", AZUL, VERMELHO, 210, "pontos"),
     "gta-5-em-cada-console": ("CONSOLES", "GTA 5 em cada console: PS5, PS4, Xbox e qual escolher", "60 qps", LARANJA_CLARO, LARANJA, 165, "faixas"),
+    "amazon-prime-vale-a-pena": ("ASSINATURA", "Amazon Prime vale a pena? Frete, planos e cancelamento", "9 meses", MARINHO, AZUL, 135, "circulos"),
 }
 
 

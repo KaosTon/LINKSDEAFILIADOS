@@ -23,7 +23,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/historico-de-preco-como-consultar", tags: ["histórico de preço", "como ver histórico de preço", "gráfico de preço", "alerta de preço", "menor preço dos últimos 30 dias"] },
   { href: "/blog/esquenta-black-friday-comprar-antes-ou-esperar", tags: ["esquenta black friday", "esquenta black friday 2027", "esquenta black friday vale a pena", "black november", "comprar antes da black friday", "preço caiu depois da compra", "agora ou nunca black friday"] },
   { href: "/blog/cyber-monday-2026-quando-e", tags: ["cyber monday 2027", "quando é a cyber monday", "o que é cyber monday", "diferença entre black friday e cyber monday", "cyber monday brasil"] },
-  { href: "/blog/frete-gratis-amazon-mercado-livre-shopee", tags: ["frete grátis", "frete grátis amazon", "frete grátis mercado livre", "frete grátis shopee", "valor mínimo frete grátis"] },
+  { href: "/blog/frete-gratis-amazon-mercado-livre-shopee", tags: ["frete grátis", "frete grátis amazon", "frete grátis mercado livre", "frete grátis shopee", "frete grátis magalu", "valor mínimo frete grátis"] },
   { href: "/blog/cashback-como-funciona", tags: ["cashback", "cashback como funciona", "cashback vale a pena", "cashback não caiu", "cashback ou cupom"] },
   { href: "/blog/calendario-de-promocoes-datas-de-desconto", tags: ["calendário de promoções", "datas de promoção 2027", "11.11", "12.12", "datas duplas", "dia do consumidor 2027"] },
   { href: "/blog/como-saber-se-um-site-e-confiavel", tags: ["site confiável", "como saber se um site é confiável", "site falso", "consultar cnpj de loja", "evite esses sites procon", "loja online é segura"] },
@@ -43,6 +43,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/como-reclamar-de-compra-online", tags: ["como reclamar de compra online", "consumidor.gov.br como funciona", "onde reclamar de loja online", "reclamar no procon compra online", "juizado especial sem advogado", "prazo de resposta consumidor.gov.br"] },
   { href: "/blog/ssd-para-ps5-qual-comprar", tags: ["ssd para ps5", "qual ssd serve no ps5", "ssd compatível com ps5", "ssd para ps5 precisa de dissipador", "ps5 aceita qualquer ssd m.2", "ps5 slim aceita ssd", "tamanho máximo de ssd no ps5"] },
   { href: "/blog/hd-externo-ou-cartao-de-expansao-xbox-series", tags: ["cartão de expansão xbox series s", "hd externo xbox series s", "hd externo xbox series x", "ssd para xbox series s", "xbox series s 512 gb é suficiente", "como aumentar a memória do xbox series s", "cartão de expansão xbox vale a pena"] },
+  { href: "/blog/amazon-prime-vale-a-pena", tags: ["amazon prime vale a pena", "o que é amazon prime", "amazon prime frete grátis", "amazon prime mensal ou anual", "cancelar amazon prime", "teste grátis amazon prime", "amazon prime compras"] },
 ];
 
 const MAPA = new Map<string, string>();

@@ -58,6 +58,7 @@ CENAS = {
     "como-reclamar-de-compra-online": "At a wooden desk in a bright Brazilian home office corner, a calm focused woman in her forties types on a plain unbranded laptop whose screen is turned away from the camera and not visible, an opened brown cardboard shipping box with a plain white kettle inside beside her, a few printed sheets of paper turned face down and a smartphone lying face down on the desk, a potted plant, soft afternoon daylight from the window.",
     "whey-e-creatina-como-saber-se-e-original": "On a kitchen counter, a person's hands turning a plain unlabeled protein powder tub to read the back, a measuring scoop with white powder and a smartphone lying beside it.",
     "hd-externo-ou-cartao-de-expansao-xbox-series": "A smiling Brazilian teenager kneeling beside a wooden TV stand in a lived-in Brazilian living room, plugging a tiny plain unbranded black memory module into the back of a small plain white game console box with no logo, a simple portable external hard drive with a short cable resting on the wood next to it, no game controller visible, soft afternoon window light.",
+    "amazon-prime-vale-a-pena": "A relaxed Brazilian couple in their thirties on a sofa in a lived-in Brazilian living room in the early evening, the woman opening a small plain unbranded brown cardboard box on her lap, the man beside her writing in a small notebook with a pen, a wooden coffee table with a bowl of popcorn and a plain remote control, a warm floor lamp and houseplants behind them, no television screen visible.",
 }
 
 
