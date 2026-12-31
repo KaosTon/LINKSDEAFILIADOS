@@ -140,7 +140,14 @@ h3 {
   text-decoration-color: color-mix(in srgb, var(--marca) 40%, transparent);
   text-underline-offset: 4px;
 }
-.prosa a:hover {
+/* Efeito de passar o mouse so onde existe mouse (31/12/2026): no toque o navegador "prende" o
+   :hover ate a pessoa tocar em outro lugar. Quem toca recebe o retorno no :active, na hora. */
+@media (hover: hover) and (pointer: fine) {
+  .prosa a:hover {
+    text-decoration-color: var(--marca);
+  }
+}
+.prosa a:active {
   text-decoration-color: var(--marca);
 }
 .prosa ul {
@@ -216,10 +223,19 @@ h3 {
   box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--marca-escura) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.botao-marca:hover {
-  filter: brightness(1.05) saturate(1.08);
-  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--marca-escura) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
+/* brilho e subida so com mouse: no celular isso ficava preso no botao depois do toque */
+@media (hover: hover) and (pointer: fine) {
+  .botao-marca:hover {
+    filter: brightness(1.05) saturate(1.08);
+    box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--marca-escura) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+  }
+}
+/* apertado (dedo ou mouse): o fundo escurece por baixo do texto e a sombra encolhe. O botao nao
+   muda de tamanho nem de lugar, pra um toque na beirada nunca cair fora dele. */
+.botao-marca:active {
+  box-shadow: 0 5px 12px -10px color-mix(in srgb, var(--marca-escura) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 999px rgba(0, 0, 0, 0.12);
+  transition-duration: 0.08s;
 }
 
 /* no celular a tabela rola sozinha pro lado (a pagina nunca); no desktop ocupa a largura toda */
@@ -300,9 +316,14 @@ h3 {
 .pagina-home .entra { animation: sobe-entrando .5s cubic-bezier(.16, 1, .3, 1) both; }
 .pagina-home .entra-depois { animation-delay: .1s; }
 
-/* zoom leve da foto quando o mouse passa no card */
+/* zoom leve da foto quando o mouse passa no card (so com mouse: no toque ficava preso) */
 .pagina-home .foto-zoom { transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.pagina-home .cartao-link:hover .foto-zoom { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) {
+  .pagina-home .cartao-link:hover .foto-zoom { transform: scale(1.04); }
+}
+/* card apertado (dedo ou mouse): esmaece de leve, sem mudar de tamanho */
+.pagina-home .cartao-link { transition: opacity .1s ease-out; }
+.pagina-home .cartao-link:active { opacity: .84; }
 
 /* foco do teclado: contorno em tudo que se toca; no card inteiro clicavel, em volta do card */
 .pagina-home :is(a, button, summary, [tabindex]):focus-visible,
@@ -317,6 +338,8 @@ h3 {
   .pagina-home *,
   .pagina-home *::before,
   .pagina-home *::after { animation: none !important; transition: none !important; }
-  .pagina-home .botao-marca:hover,
-  .pagina-home .cartao-link:hover .foto-zoom { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .pagina-home .botao-marca:hover,
+    .pagina-home .cartao-link:hover .foto-zoom { transform: none; }
+  }
 }
