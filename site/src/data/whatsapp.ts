@@ -70,6 +70,7 @@ export const MENSAGENS_POST: Record<string, string> = {
   "ssd-para-ps5-qual-comprar": "post:ssd-ps5",
   "hd-externo-ou-cartao-de-expansao-xbox-series": "post:hd-ou-cartao-xbox",
   "amazon-prime-vale-a-pena": "post:amazon-prime",
+  "shopeevip-vale-a-pena": "post:shopeevip",
 };
 
 /** botoes com assunto proprio dentro de uma pagina */

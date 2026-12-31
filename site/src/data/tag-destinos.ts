@@ -44,6 +44,7 @@ const DESTINOS: Destino[] = [
   { href: "/blog/ssd-para-ps5-qual-comprar", tags: ["ssd para ps5", "qual ssd serve no ps5", "ssd compatível com ps5", "ssd para ps5 precisa de dissipador", "ps5 aceita qualquer ssd m.2", "ps5 slim aceita ssd", "tamanho máximo de ssd no ps5"] },
   { href: "/blog/hd-externo-ou-cartao-de-expansao-xbox-series", tags: ["cartão de expansão xbox series s", "hd externo xbox series s", "hd externo xbox series x", "ssd para xbox series s", "xbox series s 512 gb é suficiente", "como aumentar a memória do xbox series s", "cartão de expansão xbox vale a pena"] },
   { href: "/blog/amazon-prime-vale-a-pena", tags: ["amazon prime vale a pena", "o que é amazon prime", "amazon prime frete grátis", "amazon prime mensal ou anual", "cancelar amazon prime", "teste grátis amazon prime", "amazon prime compras"] },
+  { href: "/blog/shopeevip-vale-a-pena", tags: ["shopeevip vale a pena", "shopee vip", "o que é shopeevip", "quanto custa o shopeevip", "shopeevip frete grátis", "shopeevip+ youtube premium", "cancelar shopeevip"] },
 ];
 
 const MAPA = new Map<string, string>();
