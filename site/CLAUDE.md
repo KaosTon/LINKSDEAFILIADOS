@@ -172,6 +172,18 @@ Outras diferenças do modelo, todas fora do motor: o botão verde abre o grupo (
     mapa, abertas ao Google e cada uma recebe link de 5 a 7 páginas.
   - Em 28/12 a regra do relatório do grupo ganhou o "colado em rajada" (no `CLAUDE.md` da raiz): o link do `/llms.txt`,
     aberto por programa junto dos botões do site, tinha contado como clique de gente em 27/12.
+- 31/12/2026: efeito de passar o mouse só onde existe mouse (só `src/app/globals.css`). No celular o navegador
+  "prende" o `:hover` depois do toque: o botão principal ficava mais claro e 1 px acima, a foto do card da home ficava
+  ampliada e o sublinhado do link do texto ficava forte até a pessoa tocar em outro lugar. As 4 regras soltas entraram
+  em `@media (hover: hover) and (pointer: fine)`; as utilitárias `hover:` do Tailwind 4 já nascem dentro de
+  `(hover: hover)`. Quem aperta, com dedo ou mouse, recebe o retorno no `:active`: no botão o fundo escurece por baixo
+  do texto e a sombra encolhe; no card da home, o card esmaece. O botão apertado não muda de tamanho nem de lugar, de
+  propósito: toque na beirada não pode cair fora do "Entrar no grupo". Vale para todo `botao-marca`, o da `/entrar`
+  incluído (lá só o estado do botão mudou; texto, layout e caminho da conversão iguais).
+  - Medido antes e depois em 8 páginas: regras soltas de 4 para 0; no celular emulado com o ponteiro em cima, nada
+    muda; no computador, o efeito do mouse igual ao de antes; parado, as telas idênticas ponto a ponto em 390 e 1280.
+  - Limite: o apertado pelo toque não aparece em emulação (pelo mouse, sim). Falta conferir em aparelho de verdade.
+    Em iPhone o `:active` depende de a página escutar o toque; aqui o React escuta no documento depois de carregar.
 
 ## Caminho de volta para a fábrica (obrigatório ao fechar qualquer trabalho)
 
@@ -190,6 +202,8 @@ tabela e título no celular e a linha "afiliado" em SEGMENTOS. Falta subir, como
 e a lição da marca do toque (26/12), que serve para qualquer site que conte clique de botão num servidor: link no HTML
 é aberto por programa, e só o toque de verdade deve contar. Vale junto a de 28/12: link publicado para ser lido fora
 de botão (o do `/llms.txt`) não tem marca, e o que chega colado numa rajada de aberturas sem toque é do mesmo programa.
+E a de 31/12, de design: regra de `:hover` escrita à mão vai dentro de `@media (hover: hover) and (pointer: fine)`, com o
+retorno do aperto no `:active` e sem mexer no tamanho do botão principal.
 
 ## Regras de trabalho
 - Sem "robô" no site: fala da conferência, não da automação (decisão de 18/10/2026; trava
