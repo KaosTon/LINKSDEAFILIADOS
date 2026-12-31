@@ -59,6 +59,7 @@ CENAS = {
     "whey-e-creatina-como-saber-se-e-original": "On a kitchen counter, a person's hands turning a plain unlabeled protein powder tub to read the back, a measuring scoop with white powder and a smartphone lying beside it.",
     "hd-externo-ou-cartao-de-expansao-xbox-series": "A smiling Brazilian teenager kneeling beside a wooden TV stand in a lived-in Brazilian living room, plugging a tiny plain unbranded black memory module into the back of a small plain white game console box with no logo, a simple portable external hard drive with a short cable resting on the wood next to it, no game controller visible, soft afternoon window light.",
     "amazon-prime-vale-a-pena": "A relaxed Brazilian couple in their thirties on a sofa in a lived-in Brazilian living room in the early evening, the woman opening a small plain unbranded brown cardboard box on her lap, the man beside her writing in a small notebook with a pen, a wooden coffee table with a bowl of popcorn and a plain remote control, a warm floor lamp and houseplants behind them, no television screen visible.",
+    "shopeevip-vale-a-pena": "A cheerful Brazilian woman in her late twenties sitting cross-legged on a colorful rug in a small bright Brazilian apartment, opening one of four small plain unbranded padded mailing bags spread around her, a simple ceramic mug and a pair of plain socks already unpacked beside her, a smartphone lying face down on the rug, a green plant and a window with soft morning daylight behind her.",
 }
 
 

@@ -492,38 +492,129 @@ export const POSTS: Post[] = [
     slug: "pix-ou-cartao-compra-online",
     titulo: "Pix ou cartão na compra online: qual é mais seguro e quando vale o desconto",
     metaTitle: "Pix ou cartão na compra online: qual é mais seguro?",
-    metaDescription: "Pix não tem estorno como cartão: o MED do Banco Central só vale para golpe e tem prazo de até 80 dias. Veja quando o desconto no Pix compensa o parcelado.",
-    resumo: "A diferença real de proteção entre Pix e cartão de crédito na compra online, como funciona o MED do Banco Central e a conta para saber se o desconto no Pix vale mais que o parcelado sem juros.",
+    metaDescription: "O cartão de crédito é mais seguro se a compra der problema, porque a cobrança pode ser contestada. O Pix ganha no preço. Veja prazos, a lei e a conta.",
+    resumo: "O que a lei garante a quem contesta uma compra no cartão, o que o MED do Banco Central cobre no Pix e a tabela para saber se o desconto no Pix vale mais que o parcelado sem juros.",
     resumoRapido: [
-      "Pix não tem estorno como o cartão: depois de enviado, a volta do dinheiro depende do recebedor ou do MED.",
-      "O MED do Banco Central é para fraude e golpe, não para arrependimento ou desacordo comercial; o pedido pode ser feito para Pix de até 80 dias.",
-      "No cartão, a compra não reconhecida é contestada com o emissor; prazos variam por banco e bandeira.",
-      "Desconto no Pix compensa quando é maior que o rendimento que você teria deixando o dinheiro aplicado durante o parcelamento."
+      "No cartão de crédito, o Código de Defesa do Consumidor proíbe cobrar o valor contestado enquanto a disputa não é resolvida, se você avisar o emissor pelo menos 10 dias antes do vencimento da fatura.",
+      "No Pix, o dinheiro sai na hora. O MED do Banco Central só cobre fraude, golpe ou falha do banco, com pedido em até 80 dias, e depende de haver saldo na conta de quem recebeu.",
+      "Dentro da Shopee, do Mercado Livre e da Amazon há também a proteção da própria loja, que só vale para compra paga pela plataforma.",
+      "Desconto no Pix ganha do parcelado sem juros quando é maior que o rendimento do dinheiro parado: em 10 vezes, a 1% ao mês, o empate fica em 5,3%."
     ],
     dataPublicacao: "2026-10-18",
     revisadoEm: "outubro de 2026",
-    dataRevisao: "2026-10-19",
+    conferidoEm: "dezembro de 2026",
+    dataRevisao: "2026-12-31",
     tags: ["pix ou cartão", "pix é seguro para compra online", "med pix", "desconto no pix vale a pena", "estorno pix"],
     servico: "grupo-de-ofertas-no-whatsapp-e-seguro",
     categoria: "pagamento-e-impostos",
     imagem: "/blog/pix-ou-cartao-compra-online.webp",
     faq: [
-      { q: "Pix tem estorno?", a: "Não do jeito que o cartão tem. O Pix enviado só volta se o recebedor devolver ou, em caso de fraude, pelo Mecanismo Especial de Devolução (MED) do Banco Central, que depende de análise e de haver saldo na conta de destino." },
-      { q: "Qual o prazo para pedir o MED do Pix?", a: "O pedido pode ser aberto para transações de até 80 dias, segundo o Banco Central. O ideal é pedir no mesmo dia, pelo app do seu banco, porque a devolução depende de ainda haver dinheiro na conta do golpista." },
-      { q: "O MED devolve Pix de compra que não chegou?", a: "Depende do que aconteceu: se foi golpe (loja falsa, link falso), é caso de MED. Se foi problema comercial com uma loja real, como atraso ou produto diferente, o MED não se aplica e o caminho é a loja, o Procon ou a Justiça." },
-      { q: "É mais seguro pagar com cartão de crédito virtual?", a: "Ele reduz o risco de vazamento do número do cartão físico, porque você pode apagar ou trocar o virtual. A proteção de contestação continua a mesma do cartão de crédito." },
-      { q: "Desconto no Pix vale mais que parcelar sem juros?", a: "Vale quando o desconto é maior que o rendimento que o dinheiro teria durante as parcelas. No nosso exemplo hipotético, com rendimento de 1% ao mês, 10x sem juros equivalem a cerca de 5,3% de desconto." }
+      { q: "Pix tem estorno?", a: "O Pix não tem um estorno como o do cartão. O dinheiro volta se quem recebeu devolver, o que o Banco Central permite em até 90 dias pela função de devolução, ou pelo Mecanismo Especial de Devolução (MED), só em caso de fraude, golpe ou falha do banco." },
+      { q: "Qual o prazo para pedir o MED do Pix?", a: "O prazo é de 80 dias a partir da data do Pix, segundo o Banco Central. O ideal é pedir no mesmo dia, pelo aplicativo do seu banco, porque a devolução depende de ainda haver dinheiro nas contas dos envolvidos." },
+      { q: "O MED devolve o Pix de uma compra que não chegou?", a: "O MED cobre a compra que não chegou quando houve golpe, como loja falsa. Se a loja existe e atrasou, ou mandou um modelo um pouco diferente, é desacordo comercial: o caminho é a loja, a proteção da plataforma, o Procon ou a Justiça." },
+      { q: "Posso deixar de pagar a fatura quando contesto uma compra?", a: "Só a parte contestada pode ser descontada da fatura. O art. 54-G do Código de Defesa do Consumidor garante esse direito a quem avisou a administradora do cartão pelo menos 10 dias antes do vencimento. O restante da fatura precisa ser pago normalmente." },
+      { q: "Desconto no Pix vale mais que parcelar sem juros?", a: "O desconto no Pix vale mais quando é maior que o rendimento que o dinheiro teria durante as parcelas. No nosso exemplo, com rendimento de 1% ao mês, o empate é de cerca de 2% em 3 vezes, 3,4% em 6 vezes e 5,3% em 10 vezes." }
     ],
     fontes: [
-      { nome: "Banco Central, Guia do Mecanismo Especial de Devolução (MED)", url: "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf" },
-      { nome: "Banco Central, FAQ Participantes do Pix", url: "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/FAQ_Participantes.pdf" },
+      { nome: "Banco Central: o que é e como funciona o MED (atualizado em 18/09/2026)", url: "https://www.bcb.gov.br/meubc/faqs/p/o-que-e-e-como-funciona-o-mecanismo-especial-de-devolucao-med" },
+      { nome: "Banco Central, Guia do Mecanismo Especial de Devolução (MED), versão 4.4", url: "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, art. 54-G, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+      { nome: "Lei nº 13.455, de 26 de junho de 2017 (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13455.htm" },
       { nome: "Agência Brasil, Novas regras de segurança do Pix entram em vigor (fev. 2026)", url: "https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/novas-regras-de-seguranca-do-pix-entram-em-vigor-veja-mudancas" },
       { nome: "Agência Brasil, Nova regra do Pix amplia prazo para contestar golpe (set. 2026)", url: "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe" },
-      { nome: "Lei nº 13.455, de 26 de junho de 2017 (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13455.htm" },
+      { nome: "Banco Central, Voto 131/2026: oferta de crédito durante um Pix (23/10/2026)", url: "https://normativos.bcb.gov.br/Votos/BCB/2026131/Voto_do_BC_131_2026.pdf" },
+      { nome: "Agência Brasil, na Folha de Pernambuco: novas regras para empréstimos pelo Pix (28/12/2026)", url: "https://www.folhape.com.br/economia/banco-central-amplia-protecao-ao-consumidor-em-emprestimos-pelo-pix/531965/" },
       { nome: "Ministério da Justiça, Fizeram compras indevidas com meu cartão", url: "https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/sofri-um-golpe-e-agora/fizeram-compras-on-line-com-os-dados-do-meu-cartao" },
-      { nome: "Gov.br, Reclamar contra instituição supervisionada pelo Banco Central", url: "https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central" }
+      { nome: "Febraban, Confira 10 dicas para compras seguras no Dia das Mães (05/05/2026)", url: "https://portal.febraban.org.br/noticia/4445/pt-br/" },
+      { nome: "Shopee, Termos de Serviço, item 12: Garantia Shopee", url: "https://help.shopee.com.br/portal/4/article/77113" },
+      { nome: "Banco Central: reclamação contra bancos e outras instituições", url: "https://www.bcb.gov.br/meubc/registrar_reclamacao" }
     ],
-    conteudo: `<h2>Pix ou cartão: qual é mais seguro na compra online?</h2><p>Para se proteger de problema com a compra, o cartão de crédito é mais seguro; para pagar menos, o Pix costuma ganhar. A diferença está no que acontece depois do pagamento: no cartão, você contesta uma compra não reconhecida com o banco emissor e a cobrança pode ser suspensa enquanto ele analisa. No Pix, o dinheiro sai na hora e não existe estorno nesse formato. Se algo der errado, a volta depende de o recebedor devolver ou, em caso de golpe, do Mecanismo Especial de Devolução (MED) do Banco Central.</p><p>Isso não quer dizer que Pix seja inseguro. Pix numa loja oficial, dentro do site ou do app dela, é tão confiável quanto a loja. O risco aparece quando o Pix vai para uma conta que não é a da loja: link falso, "vendedor" no privado, QR code mandado por mensagem.</p><h2>Pix tem estorno?</h2><p>Não como o cartão. Depois de confirmado, o Pix só volta de três jeitos: o recebedor devolve por vontade própria (a função "devolver" do app, ligada à transação), a loja faz o reembolso pelo canal dela, ou o seu banco aciona o MED por suspeita de fraude. Não há um botão que desfaça a compra por arrependimento.</p><h3>O que é o MED e quando ele vale?</h3><p>O MED é o mecanismo do Banco Central para devolver Pix em caso de fraude ou golpe, inclusive quando você mesmo digitou a senha ou usou a biometria, porque foi enganado. Segundo o <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf" rel="noopener">guia do MED do Banco Central</a>, ele <strong>não</strong> serve para desacordo comercial: produto que atrasou, não agradou ou não era como o anunciado, comprado de uma loja real, se resolve com a loja, o Procon ou a Justiça. Também não cobre erro seu, como digitar a chave errada.</p><h3>Quais são os prazos do MED?</h3><ul><li><strong>Até 80 dias</strong> da transação para o pedido ser aberto, segundo a <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/pix/FAQ_Participantes.pdf" rel="noopener">FAQ de participantes do Pix do Banco Central</a>.</li><li>Depois de aberto, a instituição do recebedor tem 7 dias corridos para analisar a notificação, de acordo com o mesmo documento.</li><li>A devolução depende de haver saldo na conta de destino e pode ser total ou parcial.</li></ul><p>Na prática, o prazo de 80 dias é o limite, não a meta. Golpista tira o dinheiro rápido, então peça no mesmo dia. Desde outubro de 2025, a contestação pode ser feita pelo próprio app do banco, no autoatendimento do MED.</p><h3>O que mudou com o MED 2.0?</h3><p>O MED 2.0 passou a ser obrigatório para as instituições do Pix em 2 de fevereiro de 2026, conforme o Banco Central e a <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/novas-regras-de-seguranca-do-pix-entram-em-vigor-veja-mudancas" rel="noopener">Agência Brasil</a>. A novidade é rastrear o dinheiro além da primeira conta: antes, a tentativa de recuperação parava na conta que recebeu o Pix; agora pode seguir as transferências seguintes. Mesmo assim, a devolução não é garantida se o dinheiro já tiver sido sacado. Em setembro de 2026, a <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe" rel="noopener">Agência Brasil</a> noticiou que o prazo para contestar uma devolução feita pelo MED passou de 30 para 80 dias, mudança que protege principalmente quem recebeu um Pix legítimo e teve o valor devolvido por engano.</p><h2>Como funciona a contestação no cartão de crédito?</h2><p>No cartão, quem resolve é o banco emissor. Se aparece uma compra que você não fez, a orientação do <a href="https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/sofri-um-golpe-e-agora/fizeram-compras-on-line-com-os-dados-do-meu-cartao" rel="noopener">Ministério da Justiça</a> é bloquear o cartão, contestar com o emissor e registrar boletim de ocorrência com valor, data, estabelecimento e os últimos quatro dígitos do cartão. O processo de contestação entre banco, bandeira e loja é o que o mercado chama de chargeback.</p><p>Não há um prazo único definido pelo Banco Central para isso: cada emissor e cada bandeira têm suas regras, e os prazos mudam conforme o banco. O que vale para todos é agir rápido e guardar provas (prints do anúncio, do pedido, das conversas). Se o banco não resolver, o caminho é a ouvidoria da instituição e, depois, a <a href="https://www.gov.br/pt-br/servicos/registrar-reclamacao-contra-instituicao-supervisionada-pelo-banco-central" rel="noopener">reclamação no Banco Central</a>, lembrando que o BC usa a reclamação para fiscalizar e não decide o caso individual.</p><h3>Cartão virtual ajuda?</h3><p>Ajuda contra vazamento de dados. O cartão virtual é um número gerado no app do banco só para compras online: se ele vazar, você apaga e gera outro, sem trocar o cartão físico. Alguns bancos oferecem virtual temporário, que expira depois de pouco tempo ou de uma compra. A proteção de contestação é a mesma do crédito comum; o que muda é que o estrago de um vazamento fica menor. Para comprar em loja nova ou pouco conhecida, é a opção mais tranquila.</p><h2>Quando o desconto no Pix compensa o parcelado sem juros?</h2><p>Compensa quando o desconto é maior do que o rendimento que você teria deixando o dinheiro aplicado enquanto paga as parcelas. A loja pode cobrar preços diferentes conforme a forma de pagamento: a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13455.htm" rel="noopener">Lei nº 13.455/2017</a> autoriza essa diferença e obriga o fornecedor a informar o desconto de forma visível.</p><p>Como engenheiro, eu desconfio de número sem conta, então vamos à conta. O exemplo abaixo é <strong>hipotético</strong>: um produto de R$ 1.000, parcelado em 10x de R$ 100 sem juros, e o dinheiro guardado rendendo 1% ao mês (taxa escolhida só para o exemplo; o seu rendimento real pode ser maior ou menor). Trazendo as 10 parcelas para valor de hoje, pagar parcelado equivale a pagar cerca de R$ 947,13 à vista.</p><table><thead><tr><th>Cenário (exemplo)</th><th>Quanto você paga</th><th>Valor de hoje do parcelado (1% a.m.)</th><th>Quem ganha</th></tr></thead><tbody><tr><td>Pix com 3% de desconto</td><td>R$ 970,00</td><td>R$ 947,13</td><td>Parcelado sem juros</td></tr><tr><td>Pix com 5% de desconto</td><td>R$ 950,00</td><td>R$ 947,13</td><td>Praticamente empate</td></tr><tr><td>Pix com 10% de desconto</td><td>R$ 900,00</td><td>R$ 947,13</td><td>Pix</td></tr><tr><td>Pix com 15% de desconto</td><td>R$ 850,00</td><td>R$ 947,13</td><td>Pix</td></tr></tbody></table><p>Resumo da conta: nesse exemplo, 10x sem juros valem cerca de 5,3% de desconto. Desconto no Pix acima disso ganha; abaixo, o parcelado ganha, desde que você de fato deixe o dinheiro rendendo e pague a fatura em dia. Se você não tem o dinheiro guardado e ia gastar de qualquer jeito, qualquer desconto no Pix é economia. E se a fatura for atrasar, nenhum desconto compensa os juros do rotativo.</p><h3>O desconto no Pix é real?</h3><p>Nem sempre. Às vezes o "desconto no Pix" é calculado em cima de um preço cheio inflado. Antes de comemorar, compare o valor final no Pix com o preço de outras lojas; para isso, veja nosso guia sobre <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. Nos marketplaces, o pagamento também passa por proteções da própria plataforma, como explicamos em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a> e <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z da Amazon</a>.</p><h2>Golpe de Pix em link falso: como evitar?</h2><p>O golpe mais comum é a página falsa que copia uma loja grande e só aceita Pix, com preço bom demais. A regra é simples: pague só dentro do site ou app oficial da loja e nunca faça Pix para chave mandada por mensagem. Detalhamos os sinais de golpe em <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a>.</p><p>No Tem Descontos, o link de toda oferta leva sempre para a loja oficial, nunca para site intermediário, e o grupo não pede dado, Pix ou código no privado. Se alguém usando nosso nome pedir isso, é golpe. Antes de postar, também conferimos o preço na própria loja e descartamos a oferta quando o link leva a um produto diferente do texto. Assim, quando você paga, seja no Pix ou no cartão, está pagando para a loja certa.</p>`,
+    conteudo: `<p>Na última tela da compra, o Pix aparece com desconto e o cartão aparece com parcelas. A maioria decide pelo preço, e o preço importa mesmo. Só que a escolha também define o que você consegue fazer se o produto não chegar, e isso quase ninguém olha antes. <strong>O cartão de crédito é mais seguro quando existe risco de a compra dar problema, porque a cobrança pode ser contestada e a lei protege quem contesta no prazo. O Pix é a melhor escolha quando a loja é conhecida e o desconto é maior que o ganho de parcelar sem juros.</strong> Abaixo estão as regras de cada um e a conta pronta por número de parcelas.</p>
+
+<h2>Pix ou cartão: o que muda se a compra der problema?</h2>
+<p>Muda quem está com o dinheiro na hora da briga. No cartão, a cobrança ainda vai chegar na fatura e pode ser discutida antes. No Pix, o valor já saiu da sua conta e alguém precisa devolver.</p>
+<table>
+<thead><tr><th>O que aconteceu</th><th>Pagou no cartão de crédito</th><th>Pagou no Pix</th></tr></thead>
+<tbody>
+<tr><td>Loja falsa, golpe</td><td>Contestar com o emissor do cartão</td><td>Pedir o MED no aplicativo do banco, em até 80 dias</td></tr>
+<tr><td>Loja real atrasou ou trocou o modelo</td><td>Reclamar com a loja e, sem solução, contestar com o emissor</td><td>Reclamar com a loja ou a plataforma; o MED não cobre</td></tr>
+<tr><td>Compra que você não fez</td><td>Bloquear o cartão e contestar</td><td>Pedir o MED por fraude</td></tr>
+<tr><td>Você se arrependeu</td><td>Pedir a devolução à loja em 7 dias</td><td>Pedir a devolução à loja em 7 dias</td></tr>
+<tr><td>Você digitou a chave errada</td><td>Não se aplica</td><td>Só volta se quem recebeu devolver</td></tr>
+</tbody>
+</table>
+<p>A linha do arrependimento é igual nas duas colunas de propósito: o direito de desistir em 7 dias não depende da forma de pagamento. As regras estão em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>, e o tempo para o dinheiro voltar, em <a href="/blog/estorno-de-compra-prazo-para-o-dinheiro-voltar">prazo para estorno de compra</a>.</p>
+
+<h2>O que a lei garante a quem contesta no cartão?</h2>
+<p>O Código de Defesa do Consumidor tem uma regra pouco conhecida sobre isso, incluída em 2021. O art. 54-G proíbe o fornecedor de crédito de cobrar "qualquer quantia que houver sido contestada pelo consumidor em compra realizada com cartão de crédito ou similar, enquanto não for adequadamente solucionada a controvérsia".</p>
+<p>Leia agora a condição, que vem no mesmo trecho: "desde que o consumidor haja notificado a administradora do cartão com antecedência de pelo menos 10 (dez) dias contados da data de vencimento da fatura". Cumprido esse prazo, o artigo prevê três coisas:</p>
+<ul>
+<li>o valor contestado não pode ser mantido na fatura seguinte;</li>
+<li>você pode descontar do total o valor em disputa e pagar só a parte não contestada;</li>
+<li>se o valor já tiver sido cobrado, o emissor pode lançar um crédito em confiança até terminar a apuração.</li>
+</ul>
+<p>Uma observação honesta: contestar não é ganhar. O emissor analisa o caso, e a cobrança pode voltar se ele concluir que a compra foi regular. Não desconte nada da fatura sem ter o protocolo da contestação em mãos. Pagar menos sem esse registro vira atraso, com juros.</p>
+<h3>Como contestar sem perder o prazo?</h3>
+<ol>
+<li><strong>Abra a contestação assim que notar o problema</strong>, pelo aplicativo ou telefone do banco, e guarde o protocolo com a data.</li>
+<li><strong>Olhe o vencimento da fatura.</strong> Fatura que vence no dia 20 pede aviso até o dia 10 do mesmo mês.</li>
+<li><strong>Junte as provas:</strong> anúncio, pedido, conversa com a loja e rastreio.</li>
+<li><strong>Se for compra que você não fez</strong>, o Ministério da Justiça orienta também a bloquear o cartão, registrar boletim de ocorrência e avisar a loja.</li>
+</ol>
+<p>Na compra de vendedor parceiro da Amazon, comece pela loja: quem contesta com o banco deixa de ter direito à proteção dela, como explicamos em <a href="/blog/garantia-de-a-a-z-amazon">Garantia de A a Z</a>. Só depois, se ela não resolver, pense na contestação, de olho nos 10 dias antes do vencimento.</p>
+
+<h2>Pix tem estorno? O que o MED cobre</h2>
+<p>O Pix não tem um estorno como o do cartão. O próprio Banco Central escreve, no guia do Mecanismo Especial de Devolução (MED), que ele "é completamente diferente do chargeback existente nos arranjos de cartão de pagamento". Chargeback é o nome que o mercado dá à reversão de uma compra contestada no cartão.</p>
+<p>O dinheiro de um Pix volta de dois jeitos. O primeiro é quem recebeu devolver, no valor total ou em parte, em até 90 dias. O segundo é o MED, que existe para "fraude, golpe ou crime" e para falha do banco, como um Pix feito em duplicidade. Funciona assim:</p>
+<ol>
+<li><strong>Você pede a devolução no aplicativo do banco</strong>, em até 80 dias da data do Pix.</li>
+<li><strong>As contas por onde o dinheiro passou são mapeadas</strong>, e não só a primeira. Essa é a mudança do MED 2.0, obrigatório desde 2 de fevereiro de 2026.</li>
+<li><strong>O saldo disponível é bloqueado</strong> e as instituições avaliam o caso em até 7 dias. O processo inteiro pode ir além disso: a Agência Brasil fala em bloqueio de até 11 dias.</li>
+<li><strong>Confirmada a fraude, o dinheiro volta</strong>, inteiro ou em parte, conforme o que ainda houver nas contas.</li>
+</ol>
+<p>O limite está no fim da lista: se o golpista já sacou tudo, não há o que devolver. Por isso 80 dias é o prazo máximo, não a meta. Peça no mesmo dia.</p>
+<p>O que fica de fora também está escrito. O Banco Central diz que o MED não se aplica a desacordo comercial, a dinheiro que foi parar com um terceiro de boa-fé nem a erro de quem pagou, "como Pix enviado para pessoa errada". O guia dá exemplos de compra: produto "fora do prazo", que não agradou ou que não era exatamente do modelo comprado.</p>
+
+<h2>Pix é seguro para comprar em marketplace?</h2>
+<p>O Pix é seguro em marketplace quando você paga dentro do aplicativo ou do site da loja, porque aí entra uma proteção que não depende do banco. A Shopee, por exemplo, diz nos termos que o pagamento ao vendedor fica bloqueado durante o período da Garantia Shopee, e que ela só é oferecida a quem pagou "por meio dos canais e métodos de pagamento" da plataforma. "Quaisquer outros acordos" entre comprador e vendedor ficam sem cobertura.</p>
+<p>No Mercado Livre a lógica é a mesma, com prazos próprios: veja <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>. A regra prática cabe numa frase: Pix gerado no carrinho da loja, sim; chave Pix mandada pelo vendedor na conversa, nunca, nem com desconto.</p>
+<p>Em loja que você não conhece, faça antes a checagem de <a href="/blog/como-saber-se-um-site-e-confiavel">como saber se um site é confiável</a>. A Febraban recomenda estranhar quando o site oferece poucas opções de pagamento. Página que só aceita Pix e tem preço bom demais junta dois sinais ruins.</p>
+<h3>E o cartão virtual?</h3>
+<p>O cartão virtual é a recomendação da Febraban para compra pela internet. Ele é um número gerado no aplicativo do banco, separado do cartão físico. Se esse número vazar, você bloqueia o virtual e continua usando o de plástico. As regras de validade e de troca variam por banco.</p>
+
+<h2>Quando o desconto no Pix ganha do parcelado sem juros?</h2>
+<p>O desconto no Pix ganha quando é maior que o rendimento que o dinheiro teria enquanto você paga as parcelas. A loja pode cobrar preços diferentes: a Lei nº 13.455/2017 autoriza "a diferenciação de preços de bens e serviços oferecidos ao público em função do prazo ou do instrumento de pagamento utilizado" e manda informar o desconto em local visível.</p>
+<p>Como engenheiro, eu desconfio de número sem conta. A tabela mostra o desconto que empata com cada parcelamento, em duas hipóteses de rendimento líquido, com a primeira parcela daqui a um mês. As taxas são exemplos; troque pela do lugar em que o seu dinheiro está:</p>
+<table>
+<thead><tr><th>Parcelado sem juros</th><th>Empate a 0,8% ao mês</th><th>Empate a 1% ao mês</th></tr></thead>
+<tbody>
+<tr><td>2 vezes</td><td>1,2%</td><td>1,5%</td></tr>
+<tr><td>3 vezes</td><td>1,6%</td><td>2,0%</td></tr>
+<tr><td>6 vezes</td><td>2,7%</td><td>3,4%</td></tr>
+<tr><td>10 vezes</td><td>4,3%</td><td>5,3%</td></tr>
+<tr><td>12 vezes</td><td>5,0%</td><td>6,2%</td></tr>
+</tbody>
+</table>
+<p>Exemplo de leitura: um produto de R$ 1.000 em 10 vezes de R$ 100. Com o dinheiro rendendo 1% ao mês, essas parcelas equivalem a R$ 947,13 hoje. Se o Pix sai por R$ 900, ganha o Pix. Se sai por R$ 970, ganha o parcelado.</p>
+<p>Isso só vale para quem tem o dinheiro guardado e vai deixá-lo rendendo. Se ele ia ficar parado na conta, sem render, qualquer desconto verdadeiro no Pix é economia.</p>
+<h3>O desconto no Pix é de verdade?</h3>
+<p>Nem sempre o desconto é o que parece, porque ele pode ser calculado sobre um preço que subiu antes. Compare o valor final no Pix com o de outras lojas, e não a porcentagem. O passo a passo está no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>.</p>
+
+<h2>Parcelar no Pix é igual a parcelar no cartão?</h2>
+<p>Parcelar no Pix não é o mesmo que o "sem juros" do cartão: é um empréstimo do banco. O Banco Central descreve a operação, num voto de outubro de 2026, como uma dívida a pagar "em data futura, em uma ou mais parcelas, acrescida de encargos financeiros e de demais despesas previstas em contrato, se houver". A loja recebe tudo na hora, e você fica devendo ao banco.</p>
+<p>Em 28 de dezembro de 2026, o Banco Central anunciou regras novas, que deverão ser implementadas a partir de 1º de julho de 2027. Antes da contratação, o aplicativo terá de mostrar o custo total em reais e o custo efetivo total (CET). Até lá, some todas as parcelas do empréstimo antes de confirmar. Se o total passar do preço sem o desconto do Pix, a compra ficou mais cara.</p>
+
+<h2>O banco não resolveu: a quem reclamar?</h2>
+<p>O próximo passo é a ouvidoria do banco e o registro no Banco Central, que pede conta gov.br prata ou ouro com verificação em duas etapas. Passar antes pela ouvidoria não é obrigatório, mas o próprio Banco Central diz que pode ser mais rápido. Saiba o que esperar: a página avisa que "o BC não resolve casos individuais" e que a resposta da instituição pode levar até 10 dias úteis. Para cobrar solução do seu caso, use o consumidor.gov.br, o Procon ou o Juizado, na ordem que está em <a href="/blog/como-reclamar-de-compra-online">como reclamar de compra online</a>.</p>
+
+<h2>Qual usar em cada compra?</h2>
+<ul>
+<li><strong>Loja nova ou desconhecida:</strong> cartão de crédito, de preferência virtual. Se só houver Pix, desista ou pesquise mais.</li>
+<li><strong>Marketplace grande, dentro do aplicativo:</strong> os dois servem. Decida pela tabela do desconto.</li>
+<li><strong>Produto caro, com entrega demorada:</strong> cartão, porque você ainda pode contestar enquanto espera.</li>
+<li><strong>Vendedor que chama para pagar por fora:</strong> nenhum dos dois.</li>
+</ul>
+<p>No Tem Descontos, o link de toda oferta leva para a loja oficial, nunca para site intermediário, e o grupo não pede dado, Pix ou código no privado. Se alguém usar o nosso nome para pedir isso, é golpe; os sinais estão em <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a></p>`,
   },
 {
     slug: "como-saber-se-loja-da-shopee-e-confiavel",
@@ -1329,7 +1420,7 @@ export const POSTS: Post[] = [
 <p>Para saber se o anúncio tem o benefício, a orientação dessa página era procurar a legenda verde no detalhe do anúncio ou verificar no carrinho. Supermercado e Compras Internacionais ficavam de fora. Se a compra der problema na entrega, o caminho está em <a href="/blog/compra-garantida-mercado-livre">Compra Garantida do Mercado Livre</a>.</p>
 
 <h2>Como funciona o frete grátis na Shopee?</h2>
-<p>O frete grátis da Shopee é um cupom, e não uma regra automática. A central de ajuda informa que o uso "é válido somente no aplicativo e em pedidos acima de um valor pré-estabelecido". Cinco detalhes explicam a maioria das surpresas:</p>
+<p>O frete grátis da Shopee é um cupom, e não uma regra automática. A central de ajuda informa que "o uso é exclusivo do aplicativo e exige gasto mínimo". Cinco detalhes explicam a maioria das surpresas:</p>
 <ul>
 <li><strong>O mínimo é por loja.</strong> Produtos de vendedores diferentes no mesmo carrinho não somam: cada loja tem a sua conta.</li>
 <li><strong>O cupom cobre até R$ 20.</strong> Se o frete for de R$ 27, você paga R$ 7. A ajuda pede para confirmar o teto do dia na página de frete grátis.</li>
@@ -1349,10 +1440,10 @@ export const POSTS: Post[] = [
 <tbody>
 <tr><td>Amazon Prime</td><td>Grátis sem valor mínimo e com entrega mais rápida</td><td>Só produtos com o selo Prime; envio feito pelo vendedor fica de fora</td></tr>
 <tr><td>Meli+ (Mercado Livre)</td><td>Grátis nos envios rápidos a partir de R$ 19</td><td>Só produtos com a etiqueta Meli+; cobre até R$ 15 por envio</td></tr>
-<tr><td>ShopeeVIP</td><td>Cupons de frete grátis sem limite de quantidade, em compras acima de R$ 10</td><td>Frete de até R$ 20; a assinatura não é reembolsável</td></tr>
+<tr><td>ShopeeVIP</td><td>Cupons de frete grátis sem limite de quantidade, em compras acima de R$ 10</td><td>Desconto de até R$ 20 no frete de cada pedido</td></tr>
 </tbody>
 </table>
-<p>O ShopeeVIP custava R$ 9,90 por mês na central de ajuda em 28 de dezembro de 2026, com renovação automática no cartão de crédito. Os planos do Mercado Livre e a conta para decidir estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Antes de assinar qualquer uma, some o frete que você pagou nos últimos três meses naquela loja: se a média por mês for menor que a mensalidade, a assinatura não se paga só pelo frete.</p>
+<p>O ShopeeVIP custava R$ 9,90 por mês nas páginas da Shopee em 31 de dezembro de 2026, com renovação automática; os limites, a conta e o plano VIP+ estão em <a href="/blog/shopeevip-vale-a-pena">ShopeeVIP vale a pena?</a> Os planos do Mercado Livre e a conta para decidir estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> Antes de assinar qualquer uma, some o frete que você pagou nos últimos três meses naquela loja: se a média por mês for menor que a mensalidade, a assinatura não se paga só pelo frete.</p>
 
 <h2>Por que o pedido passou do mínimo e ainda cobra frete?</h2>
 <p>A resposta costuma estar em uma das regras acima. Confira nesta ordem:</p>
@@ -3539,7 +3630,7 @@ export const POSTS: Post[] = [
 <li><strong>Some o cashback só se você usa o cartão de crédito Mercado Pago</strong>, lembrando do teto de R$ 15 por mês e de que ele vem em Meli Dólar.</li>
 <li><strong>No Total e no Mega, compare com o que você já paga de streaming.</strong> Se você já assina o Disney+ e ia continuar assinando, a comparação certa é o preço do plano contra o Essencial mais a sua assinatura atual. A página do Disney+ mostra o valor do dia; não repetimos aqui porque muda.</li>
 </ol>
-<p>Dois perfis ajudam a visualizar. Quem compra toda semana itens baratos com envio rápido (ração, produto de limpeza, acessório de celular) tende a recuperar a mensalidade no frete. Quem faz uma compra grande a cada dois ou três meses provavelmente já tem frete grátis nela, com ou sem assinatura, e paga a mensalidade nos meses em que não compra nada. Se a maior parte das suas compras é na Amazon, a conta é outra: veja <a href="/blog/amazon-prime-vale-a-pena">Amazon Prime vale a pena?</a></p>
+<p>Dois perfis ajudam a visualizar. Quem compra toda semana itens baratos com envio rápido (ração, produto de limpeza, acessório de celular) tende a recuperar a mensalidade no frete. Quem faz uma compra grande a cada dois ou três meses provavelmente já tem frete grátis nela, com ou sem assinatura, e paga a mensalidade nos meses em que não compra nada. Se a maior parte das suas compras é em outra loja, a conta muda: veja <a href="/blog/amazon-prime-vale-a-pena">Amazon Prime vale a pena?</a> e <a href="/blog/shopeevip-vale-a-pena">ShopeeVIP vale a pena?</a></p>
 <p>Nas ofertas do Mercado Livre que saem no grupo do Tem Descontos, o preço é o da página da loja, conferido antes de a oferta ser postada, e a chamada só fala de frete quando a informação vem da própria loja. Como o frete do Meli+ depende de assinatura, do CEP e do produto, o valor final para você é sempre o do carrinho. As outras conferências estão no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. E um aviso de transparência: somos afiliados do Mercado Livre nas ofertas de produto, mas este post não tem link de afiliado para a assinatura.</p>
 
 <h2>Como é a cobrança e o que acontece com teste grátis?</h2>
@@ -4255,6 +4346,157 @@ export const POSTS: Post[] = [
 <li><strong>Tende a compensar:</strong> pedidos pequenos e frequentes de produtos com o selo Prime, pressa na entrega, ou uso certo do Prime Video.</li>
 <li><strong>Tende a não compensar:</strong> poucas compras por ano, carrinho que já passa do mínimo do frete grátis, ou compras de vendedores que enviam por conta própria.</li>
 <li><strong>Na dúvida:</strong> teste de 30 dias num mês de compras, com a data do fim anotada; depois o mensal; o anual só quando você souber que fica 9 meses ou mais.</li>
+</ul>`,
+  },
+  {
+    slug: "shopeevip-vale-a-pena",
+    titulo: "ShopeeVIP vale a pena? Preço, frete grátis e o que muda no VIP+ com YouTube Premium",
+    metaTitle: "ShopeeVIP vale a pena? Preço, frete grátis e VIP+",
+    metaDescription: "O ShopeeVIP custa R$ 9,90 por mês e compensa para quem paga mais do que isso de frete na Shopee. Veja os limites, a conta e quando o VIP+ de R$ 19,90 vale.",
+    resumo: "O que o ShopeeVIP de R$ 9,90 e o VIP+ de R$ 19,90 entregam, o que muda em relação ao cupom de frete que todo mundo já tem e a conta para decidir com o seu histórico de pedidos.",
+    resumoRapido: [
+      "O ShopeeVIP custa R$ 9,90 por mês e dá cupons de frete grátis sem limite de quantidade em pedidos acima de R$ 10, com até R$ 20 de desconto no frete de cada um.",
+      "Quem não assina também recebe cupom de frete, até 10 por semana, com o gasto mínimo que a Shopee definir. O ganho da assinatura está nos pedidos que não alcançam esse mínimo.",
+      "O VIP+ custa R$ 19,90 e soma o YouTube Premium. Só faz sentido para quem já paga, ou pagaria, pelo YouTube sem anúncios.",
+      "A assinatura renova sozinha todo mês. O cancelamento é no aplicativo, e os benefícios seguem até o fim do ciclo já pago."
+    ],
+    dataPublicacao: "2026-12-31",
+    conferidoEm: "dezembro de 2026",
+    tags: ["shopeevip vale a pena", "shopee vip", "o que é shopeevip", "quanto custa o shopeevip", "shopeevip frete grátis", "shopeevip+ youtube premium", "cancelar shopeevip"],
+    servico: "como-saber-se-a-promocao-e-verdadeira",
+    categoria: "ofertas-e-cupons",
+    imagem: "/blog/shopeevip-vale-a-pena.webp",
+    faq: [
+      { q: "Quanto custa o ShopeeVIP?", a: "O ShopeeVIP custa R$ 9,90 por mês e o ShopeeVIP+ custa R$ 19,90, segundo as páginas da Shopee consultadas em 31 de dezembro de 2026. O blog da loja avisa que o valor pode variar conforme a campanha, então vale o que aparece no aplicativo na hora de assinar." },
+      { q: "O ShopeeVIP dá frete grátis em tudo?", a: "O ShopeeVIP não zera o frete de tudo: o benefício vale para pedidos acima de R$ 10 e desconta até R$ 20 do frete. Se a entrega custar R$ 28, você paga R$ 8. A Shopee também pede para conferir as condições de elegibilidade no aplicativo." },
+      { q: "Como cancelar o ShopeeVIP?", a: "No aplicativo da Shopee, toque em Eu, abra o banner ShopeeVIP, vá até o final da página e toque em Cancelar assinatura. Os benefícios continuam até o fim do ciclo que já foi pago." },
+      { q: "Já tenho YouTube Premium. Posso assinar o VIP+?", a: "Pode, mas a Shopee orienta a cancelar primeiro o plano atual do YouTube e depois ativar o que vem no VIP+. Quem divide um plano família deve esperar: a página da Shopee não informa se o acesso é individual ou familiar." },
+      { q: "Posso dividir o ShopeeVIP com outra pessoa?", a: "A assinatura não pode ser dividida: a central de ajuda diz que ela é pessoal e intransferível e só funciona na conta que assinou. Se duas pessoas da casa compram, junte os pedidos na conta assinante." },
+    ],
+    fontes: [
+      { nome: "Shopee, central de ajuda: ShopeeVIP, como assinar, usar benefícios e cancelar (consultada em 31/12/2026)", url: "https://help.shopee.com.br/portal/4/article/223874" },
+      { nome: "Blog da Shopee: ShopeeVIP, benefícios, preço e como assinar (14/12/2026)", url: "https://shopee.com.br/blog/shopeevip/" },
+      { nome: "Shopee, central de ajuda: como funciona o frete grátis (consultada em 31/12/2026)", url: "https://help.shopee.com.br/portal/4/article/76220" },
+      { nome: "Shopee, central de ajuda: termos do Programa de Indicação ShopeeVIP", url: "https://help.shopee.com.br/portal/4/article/224607" },
+      { nome: "Mercado & Consumo: Shopee lança programa de assinatura no Brasil (29/04/2026)", url: "https://mercadoeconsumo.com.br/29/04/2026/ecommerce/shopee-lanca-programa-de-assinatura-no-brasil-com-mensalidade-de-r-990/" },
+      { nome: "Tecnoblog: Shopee e YouTube se unem em novo plano (16/12/2026)", url: "https://tecnoblog.net/noticias/shopee-e-youtube-se-unem-em-novo-plano-de-assinatura-do-e-commerce/" },
+      { nome: "Mobile Time: ShopeeVIP+ com YouTube Premium (15/12/2026)", url: "https://www.mobiletime.com.br/noticias/15/12/2026/shopee-youtube-premium/" },
+      { nome: "Tecnoblog: preços do YouTube Premium no Brasil depois do reajuste de 2025", url: "https://tecnoblog.net/noticias/youtube-premium-fica-ate-28-mais-caro-no-brasil/" },
+      { nome: "Código de Defesa do Consumidor, Lei 8.078/1990, art. 49, texto compilado (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" },
+    ],
+    conteudo: `<p>Mensalidade de R$ 9,90 é daquelas que a gente assina sem pensar, porque parece troco. O problema é que troco todo mês vira R$ 118,80 no fim do ano. Então fiz com o ShopeeVIP o que faço com qualquer assinatura: abri as páginas da Shopee, separei o que é regra do que é propaganda e montei a conta. <strong>O ShopeeVIP vale a pena para quem paga mais de R$ 9,90 de frete por mês na Shopee em pedidos acima de R$ 10, contando no máximo R$ 20 por entrega. Abaixo disso, a mensalidade só se paga se o cupom de R$ 10 for usado numa compra que você faria de qualquer jeito.</strong> O VIP+, de R$ 19,90, é outra decisão: ele depende do YouTube, não da Shopee.</p>
+
+<h2>O que é o ShopeeVIP e quanto custa?</h2>
+<p>O ShopeeVIP é a assinatura mensal da Shopee, lançada no Brasil em abril de 2026. Desde 15 de dezembro de 2026 há dois planos. Estes são os valores e benefícios que a loja publicava em 31 de dezembro de 2026:</p>
+<table>
+<thead><tr><th>Benefício</th><th>ShopeeVIP (R$ 9,90 por mês)</th><th>ShopeeVIP+ (R$ 19,90 por mês)</th></tr></thead>
+<tbody>
+<tr><td>Frete</td><td>Cupons sem limite de quantidade, em pedidos acima de R$ 10, com até R$ 20 de desconto no frete</td><td>Igual</td></tr>
+<tr><td>Cupom do mês</td><td>1 cupom de até R$ 10, em compra acima de R$ 40</td><td>Igual</td></tr>
+<tr><td>Cupons extras</td><td>Em datas duplas e campanhas selecionadas</td><td>Igual</td></tr>
+<tr><td>Parceiros</td><td>3 meses de ChatGPT Go, 18 mensalidades da ConectCar e 35% de desconto em assistência pet e em seguro de vida</td><td>Igual</td></tr>
+<tr><td>YouTube Premium</td><td>Não tem</td><td>Tem, com o YouTube Music Premium</td></tr>
+</tbody>
+</table>
+<p>A central de ajuda cita ainda o atendimento prioritário para assinantes. No ano, o plano simples soma R$ 118,80 e o VIP+, R$ 238,80. O blog da Shopee avisa que o valor "aparece diretamente no aplicativo" na contratação e pode variar conforme a campanha. Se a sua tela mostrar outro número, vale o da tela.</p>
+<p>Um conselho sobre a linha dos parceiros: conte zero para o que você não usaria. Dezoito mensalidades de tag de pedágio são ótimas para quem pega estrada e não valem nada para quem não tem carro. Cada parceiro tem regras próprias, então leia o que acontece quando o período grátis acaba.</p>
+
+<h2>O frete grátis do ShopeeVIP é ilimitado mesmo?</h2>
+<p>O número de cupons é ilimitado; o desconto em cada um, não. A central de ajuda descreve assim: "cupons de frete grátis ilimitados para compras acima de R$10 para fretes de até R$20". São duas travas:</p>
+<ul>
+<li><strong>Pedido acima de R$ 10.</strong> Aquele acessório de R$ 7 continua pagando entrega, a não ser que você some outro item. Na regra geral do frete grátis da Shopee, o mínimo é contado por vendedor. Por isso, some itens da mesma loja.</li>
+<li><strong>Até R$ 20 de desconto no frete.</strong> Entrega de R$ 28 sai por R$ 8. Quem mora longe dos vendedores ou compra coisa grande sente esse teto.</li>
+</ul>
+<p>O blog da loja ainda pede para conferir "as condições de elegibilidade no app". Traduzindo: antes de assinar, simule no carrinho um produto que você compra sempre e veja o valor do frete para o seu CEP.</p>
+
+<h2>Quem não assina já tem frete grátis na Shopee?</h2>
+<p>Quem não assina também recebe cupom de frete, e é aqui que a conta costuma errar. Muita gente compara o ShopeeVIP com pagar frete cheio sempre, só que a comparação certa é com o cupom comum:</p>
+<table>
+<thead><tr><th>Regra</th><th>Cupom comum</th><th>ShopeeVIP</th></tr></thead>
+<tbody>
+<tr><td>Pedido mínimo</td><td>O que aparece no cupom do dia, contado por vendedor</td><td>Acima de R$ 10</td></tr>
+<tr><td>Quantidade</td><td>Até 10 por semana, cada um para até 3 pacotes do pedido</td><td>Sem limite</td></tr>
+<tr><td>Desconto no frete</td><td>Até R$ 20</td><td>Até R$ 20</td></tr>
+<tr><td>Onde usar</td><td>Só no aplicativo; pode não valer para todos os vendedores</td><td>Condições no aplicativo</td></tr>
+</tbody>
+</table>
+<p>Repare que o teto de R$ 20 é o mesmo. Dez cupons por semana também sobram para quase todo mundo. Então o que a assinatura compra, de verdade, é um pedido mínimo fixo e baixo. Quanto maior for o mínimo do cupom comum no dia, maior a vantagem do VIP. Se os seus pedidos já passam do mínimo do cupom comum e a loja aceita o cupom, o VIP não muda o frete deles. As regras completas do cupom comum estão em <a href="/blog/frete-gratis-amazon-mercado-livre-shopee">frete grátis na Amazon, no Mercado Livre e na Shopee</a>.</p>
+
+<h2>Como saber se o ShopeeVIP compensa para você?</h2>
+<p>Dá para responder com o histórico de compras do aplicativo, em poucos minutos:</p>
+<ol>
+<li><strong>Abra os pedidos dos últimos três meses</strong> e anote o frete que você pagou em cada um que passou de R$ 10.</li>
+<li><strong>Limite cada frete a R$ 20.</strong> Se pagou R$ 26 numa entrega, conte R$ 20, porque a diferença continuaria sua.</li>
+<li><strong>Some e divida por três.</strong> Essa é a economia média por mês que a assinatura poderia ter dado.</li>
+<li><strong>Compare com R$ 9,90.</strong> Deu mais? O frete sozinho paga o plano. Deu menos? Siga para o cupom.</li>
+</ol>
+<p>Alguns exemplos, com valores hipotéticos de frete, só para mostrar como a conta se comporta:</p>
+<table>
+<thead><tr><th>Seu mês na Shopee</th><th>Frete que o VIP tiraria</th><th>Saldo depois dos R$ 9,90</th></tr></thead>
+<tbody>
+<tr><td>4 pedidos pequenos, frete de R$ 8 em cada</td><td>R$ 32,00</td><td>Sobram R$ 22,10</td></tr>
+<tr><td>2 pedidos pequenos, frete de R$ 6 em cada</td><td>R$ 12,00</td><td>Sobram R$ 2,10</td></tr>
+<tr><td>1 pedido, frete de R$ 7</td><td>R$ 7,00</td><td>Faltam R$ 2,90</td></tr>
+<tr><td>1 pedido que já usou o cupom comum</td><td>R$ 0,00</td><td>Faltam R$ 9,90</td></tr>
+</tbody>
+</table>
+
+<h3>O cupom de R$ 10 já paga a mensalidade?</h3>
+<p>No papel, sim: um cupom de R$ 10 contra uma mensalidade de R$ 9,90 deixa 10 centavos de sobra. Na prática, há três condições. A compra precisa passar de R$ 40. O blog da Shopee fala em cupom "de até R$ 10" e manda conferir as categorias em que ele vale. E ele não acumula: o que não foi usado num ciclo não soma com o do seguinte.</p>
+<p>O teste honesto é perguntar se você faria aquela compra de R$ 40 sem o cupom. Se faria, ele é economia. Se a compra só apareceu para "não perder o cupom", você gastou R$ 30 para economizar R$ 10. Se ele não entrar no carrinho, as causas mais comuns estão em <a href="/blog/cupom-shopee-e-mercado-livre-como-usar">cupom da Shopee: como usar e por que não funciona</a>.</p>
+
+<h2>ShopeeVIP+ com YouTube Premium: quando compensa?</h2>
+<p>O VIP+ compensa para quem já paga o YouTube Premium individual ou decidiu pagar. Pela tabela do último reajuste que encontramos, noticiado pelo Tecnoblog em 2025, o Premium individual custava R$ 26,90 por mês. Contra esse valor, o VIP+ inteiro sai R$ 7,00 mais barato, mesmo que você nunca use um cupom de frete. Confirme o preço do dia na página do YouTube antes de trocar, porque não conseguimos abrir a tabela oficial nesta consulta.</p>
+<p>Para quem não liga para anúncio no YouTube, são R$ 10 a mais por mês, R$ 120 no ano, por algo que não faria falta. Fique no plano simples.</p>
+<p>Antes de mudar, quatro regras da página da Shopee merecem atenção:</p>
+<ul>
+<li><strong>A mudança cobra o valor cheio.</strong> Quem está no VIP e sobe para o VIP+ paga os R$ 19,90 inteiros, e um novo ciclo começa naquele dia. Uma parte da imprensa falou em "pagar a diferença", mas a página da loja diz "cobrança integral". Os cupons antigos valem até o fim do ciclo original, e os novos entram na hora. Mesmo assim, trocar perto da renovação desperdiça menos.</li>
+<li><strong>Não há volta direta.</strong> Para descer do VIP+ para o VIP é preciso cancelar, esperar o ciclo acabar e assinar de novo.</li>
+<li><strong>Quem já tem o Premium cancela antes.</strong> A orientação é encerrar o plano atual do YouTube e ativar o da Shopee com uma conta Google elegível.</li>
+<li><strong>O acesso acaba junto.</strong> O YouTube Premium dura enquanto o VIP+ estiver ativo.</li>
+</ul>
+<p>Há um ponto em aberto. Procuramos nas páginas da Shopee se o YouTube do VIP+ serve para a família inteira ou só para uma conta, e elas não informam. Quem hoje paga o plano família deve perguntar isso no atendimento da loja e guardar a resposta por escrito antes de trocar.</p>
+
+<h3>Cuidado com a mensagem de ativação</h3>
+<p>Segundo a Shopee, o link de ativação chega pelo aplicativo, por e-mail ou por WhatsApp. No Android, dá para ativar dentro do próprio aplicativo; no iPhone, as instruções chegam por e-mail, segundo o Mobile Time. Mensagem desse tipo é fácil de imitar. Confirme antes, no aplicativo, que a assinatura está ativa, e nunca informe a senha da conta Google a quem prometer "liberar" o Premium. Os sinais de link falso estão no guia <a href="/guias/grupo-de-ofertas-no-whatsapp-e-seguro">grupo de ofertas no WhatsApp é seguro?</a></p>
+
+<h2>Como assinar e como cancelar o ShopeeVIP?</h2>
+<p>Os dois caminhos começam no mesmo lugar do aplicativo. É preciso ter um número de celular cadastrado na conta.</p>
+<ol>
+<li>Toque em <strong>Eu</strong>.</li>
+<li>Abra o banner <strong>ShopeeVIP</strong>. No topo aparecem a situação da assinatura e a data de expiração.</li>
+<li>Para assinar, escolha o plano e siga as instruções de pagamento. Para sair, vá até o final da página e toque em <strong>Cancelar assinatura</strong>.</li>
+</ol>
+<p>A renovação é automática. O blog da Shopee cita pagamento "por cartão ou ShopeePay" num trecho e só cartão de crédito em outro, então confira as opções na sua tela. Depois de cancelar, os benefícios continuam até o fim do ciclo já pago. Vale tirar um print da confirmação.</p>
+
+<h3>E se eu ganhei um mês grátis?</h3>
+<p>O mês grátis também vira cobrança se você não cancelar. O programa de indicação que a Shopee publicou para o período de 24 de agosto a 31 de dezembro de 2026 dava 1 mês a quem entrava por convite e avisava que, no fim do teste, a assinatura "será renovada automaticamente pelo valor da assinatura vigente". A regra serve de alerta para qualquer campanha parecida: no dia em que ativar, anote a data de expiração que aparece no topo da página.</p>
+
+<h3>Dá para receber o dinheiro de volta?</h3>
+<p>A central de ajuda e o blog da Shopee não falam em reembolso do mês em andamento; dizem só que os benefícios seguem até o fim do ciclo. Para os primeiros dias, existe a lei. O art. 49 do Código de Defesa do Consumidor (Lei 8.078/1990) diz que "o consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço", quando a contratação é feita fora do estabelecimento comercial. O artigo fala em produto e em serviço, e na nossa leitura alcança a assinatura feita pelo aplicativo. Como ele funciona em detalhe está em <a href="/blog/direito-de-arrependimento-compra-online">direito de arrependimento na compra online</a>.</p>
+
+<h2>ShopeeVIP, Meli+ ou Amazon Prime: qual escolher?</h2>
+<p>Escolha pela loja em que você já compra, porque o frete de uma assinatura não serve na outra. O que muda entre elas é o tipo de limite:</p>
+<table>
+<thead><tr><th>Assinatura</th><th>Onde o frete vale</th><th>Limite principal</th></tr></thead>
+<tbody>
+<tr><td>ShopeeVIP</td><td>Pedidos acima de R$ 10</td><td>Até R$ 20 de desconto por frete</td></tr>
+<tr><td>Meli+</td><td>Produtos a partir de R$ 19 com a etiqueta Meli+</td><td>Até R$ 15 por envio</td></tr>
+<tr><td>Amazon Prime</td><td>Produtos com o selo Prime, sem valor mínimo</td><td>O que o vendedor envia por conta própria fica de fora</td></tr>
+</tbody>
+</table>
+<p>As contas das outras duas estão em <a href="/blog/meli-mais-vale-a-pena">Meli+ vale a pena?</a> e <a href="/blog/amazon-prime-vale-a-pena">Amazon Prime vale a pena?</a> Ter mais de uma só se justifica quando cada uma passa na conta sozinha.</p>
+
+<h2>Assinar o ShopeeVIP deixa a compra mais segura?</h2>
+<p>A assinatura mexe no frete, nos cupons e na fila do atendimento, e nada na lista de benefícios fala da qualidade do vendedor. Quem escolhe a loja continua sendo você. No Tem Descontos, quando a Shopee informa os dados do produto, a nossa seleção descarta o que tem nota abaixo de 4,5 ou menos de 50 vendas e, de R$ 1.000 para cima, o que não é de loja oficial ou indicada. Você pode usar a mesma régua no aplicativo, e ela está explicada em <a href="/blog/como-saber-se-loja-da-shopee-e-confiavel">como saber se a loja da Shopee é confiável</a>.</p>
+<p>Também não deixe o frete grátis esconder o preço. Um produto R$ 12 mais caro com frete zerado perde para outro com frete de R$ 8. Compare o total da última tela, como no guia <a href="/guias/como-saber-se-a-promocao-e-verdadeira">como saber se a promoção é verdadeira</a>. Por transparência: somos afiliados da Shopee nas ofertas de produto, e este post não tem link de afiliado para a assinatura.</p>
+
+<h2>Resumo para decidir</h2>
+<ul>
+<li><strong>Assine o VIP</strong> se a média de frete dos últimos três meses, em pedidos acima de R$ 10, passa de R$ 9,90 por mês.</li>
+<li><strong>Pense no VIP+</strong> se você já paga o YouTube Premium individual ou ia assinar.</li>
+<li><strong>Fique sem</strong> se compra pouco, ou se o cupom de frete comum já resolve os seus pedidos.</li>
+<li><strong>Na dúvida</strong>, assine num mês de compras, anote a data de renovação e refaça a conta antes dela.</li>
 </ul>`,
   },
 ];

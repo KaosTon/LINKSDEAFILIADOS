@@ -108,7 +108,7 @@ Escolher **1 página**, nesta ordem (24/12/2026):
    url:"<url completa>"}`, uma chamada por URL do `sitemap.xml` (no máximo 6 ao mesmo tempo); a resposta vem em
    `inspecao.coverageState`. "Rastreada, mas não indexada no momento" = leu e não quis. Melhorar de verdade: responder
    mais dúvidas do tema com fonte oficial, dado próprio, tabela, e um link de entrada novo a partir de página que está
-   no Google. Leitura de 24/12/2026: `produto-com-defeito-comprado-online`, `pix-ou-cartao-compra-online`,
+   no Google. Leitura de 24/12/2026: `produto-com-defeito-comprado-online`, `pix-ou-cartao-compra-online` (reescrito em 31/12/2026),
    `link-de-afiliado-o-preco-muda`, `como-saber-se-um-site-e-confiavel`, `compra-online-nao-chegou-o-que-fazer`,
    `esquenta-black-friday-comprar-antes-ou-esperar` e `cyber-monday-2026-quando-e` (os dois reescritos em 24/12/2026),
    `gta-6-em-qual-console-jogar` e
@@ -135,6 +135,7 @@ menos de 28 dias: fato errado não espera medida.
 | 01/03/2027 | Acaba o prazo de 180 dias dos rótulos sem "Alimento notificado na Anvisa": trocar a frase que diz que um pote regular ainda pode chegar sem ela | `whey-e-creatina-como-saber-se-e-original` |
 | 01/03/2027 | PL 5229/2025, sobre suplementos, foi da Câmara ao Senado em dezembro de 2026: se virou lei, revisar o post | `whey-e-creatina-como-saber-se-e-original` |
 | 01/06/2027 | Situação dos aparelhos citados na base da Anatel (S3L46N, E4GE9R, MW50230 e 3940X2), lida em 23/12/2026: consultar de novo e trocar a data | `tv-box-homologado-anatel-como-saber` |
+| 01/07/2027 | Regras do Banco Central para empréstimo durante o Pix passam a valer: trocar "deverão ser implementadas" e conferir o que o aplicativo mostra | `pix-ou-cartao-compra-online` |
 
 ## 5. Travas e publicação
 

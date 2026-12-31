@@ -45,6 +45,7 @@ CAPAS = {
     "hd-externo-ou-cartao-de-expansao-xbox-series": ("XBOX SERIES X|S", "HD externo ou cartão de expansão no Xbox Series", "512 GB", AZUL, VERMELHO, 210, "pontos"),
     "gta-5-em-cada-console": ("CONSOLES", "GTA 5 em cada console: PS5, PS4, Xbox e qual escolher", "60 qps", LARANJA_CLARO, LARANJA, 165, "faixas"),
     "amazon-prime-vale-a-pena": ("ASSINATURA", "Amazon Prime vale a pena? Frete, planos e cancelamento", "9 meses", MARINHO, AZUL, 135, "circulos"),
+    "shopeevip-vale-a-pena": ("ASSINATURA", "ShopeeVIP vale a pena? Preço, frete grátis e VIP+", "R$ 9,90", LARANJA, VERMELHO, 75, "pontos"),
 }
 
 
