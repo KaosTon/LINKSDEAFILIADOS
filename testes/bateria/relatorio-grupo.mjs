@@ -356,10 +356,10 @@ console.log('\n# No "Confere quem entrou" (como vai para o n8n)');
   let recentes = [];
   const enc = { quando: /^https:\/\/enc\.test\/api\/cliques$/, metodo: 'GET', responde: () => ({ grupo: {}, grupoRecentes: recentes }) };
   const META = [
-    { quando: /graph\.facebook\.com\/v21\.0\/act_123\/insights\?level=adset&date_preset=today/, metodo: 'GET', responde: INSIGHTS },
-    { quando: /graph\.facebook\.com\/v21\.0\/act_123\?fields=is_prepay_account/, metodo: 'GET', responde: { is_prepay_account: true, funding_source_details: { display_string: 'Saldo disponível (R$154,25 BRL)' } } },
-    { quando: /graph\.facebook\.com\/v21\.0\/act_123\/insights\?date_preset=yesterday/, metodo: 'GET', responde: { data: [{ spend: '18.16', date_start: '2026-11-16' }] } },
-    { quando: /graph\.facebook\.com\/v21\.0\/act_123\/adsets\?/, metodo: 'GET', responde: { data: [{ effective_status: 'ACTIVE', daily_budget: '600' }, { effective_status: 'ACTIVE', daily_budget: '600' }, { effective_status: 'ACTIVE', daily_budget: '600' }] } },
+    { quando: /graph\.facebook\.com\/v27\.0\/act_123\/insights\?level=adset&date_preset=today/, metodo: 'GET', responde: INSIGHTS },
+    { quando: /graph\.facebook\.com\/v27\.0\/act_123\?fields=is_prepay_account/, metodo: 'GET', responde: { is_prepay_account: true, funding_source_details: { display_string: 'Saldo disponível (R$154,25 BRL)' } } },
+    { quando: /graph\.facebook\.com\/v27\.0\/act_123\/insights\?date_preset=yesterday/, metodo: 'GET', responde: { data: [{ spend: '18.16', date_start: '2026-11-16' }] } },
+    { quando: /graph\.facebook\.com\/v27\.0\/act_123\/adsets\?/, metodo: 'GET', responde: { data: [{ effective_status: 'ACTIVE', daily_budget: '600' }, { effective_status: 'ACTIVE', daily_budget: '600' }, { effective_status: 'ACTIVE', daily_budget: '600' }] } },
   ];
   const memoria = {};
   let r = await rodar(codigo, { env, http: [fones(base), enc, ...META], memoria, agora: SP('14:00') });

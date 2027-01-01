@@ -56,7 +56,7 @@ console.log('\n=== n8n: confere e monta o evento ===');
   const sem = eventoLead({ ...c, fbc: '', fbp: '' });
   caso('sem fbc/fbp: os campos vazios não vão', !('fbc' in sem.user_data) && !('fbp' in sem.user_data), sem.user_data);
   const p = pedidoEventos([e], 'TOKEN', 'TEST123');
-  caso('pedido no pixel da Tem Descontos (não o da Virtus), com o código de teste quando houver', p.url === URL_EVENTOS && p.url.endsWith(`/${PIXEL_TD}/events`) && p.url !== 'https://graph.facebook.com/v21.0/27148685771418614/events' && p.body.test_event_code === 'TEST123' && JSON.parse(p.body.data)[0].event_id === 'abcd1234efgh', p);
+  caso('pedido no pixel da Tem Descontos (não o da Virtus), com o código de teste quando houver', p.url === URL_EVENTOS && p.url.endsWith(`/${PIXEL_TD}/events`) && p.url !== 'https://graph.facebook.com/v27.0/27148685771418614/events' && p.body.test_event_code === 'TEST123' && JSON.parse(p.body.data)[0].event_id === 'abcd1234efgh', p);
   caso('sem código de teste, o pedido não leva test_event_code', !('test_event_code' in pedidoEventos([e], 'TOKEN').body));
 }
 
